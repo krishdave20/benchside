@@ -25,6 +25,7 @@ import Testing
     private(set) var openings = 0
     private(set) var isFinishing = false
     private(set) var phrases: [String] = []
+    private(set) var isHandsFree = false
     private var stream: AsyncThrowingStream<Transcript, any Error>.Continuation?
 
     var isOpen: Bool { stream != nil }
@@ -34,8 +35,9 @@ import Testing
         return problem
     }
 
-    func listen(for phrases: [String]) -> AsyncThrowingStream<Transcript, any Error> {
+    func listen(for phrases: [String], isHandsFree: Bool) -> AsyncThrowingStream<Transcript, any Error> {
         self.phrases = phrases
+        self.isHandsFree = isHandsFree
         openings += 1
         isFinishing = false
         let (stream, continuation) = AsyncThrowingStream<Transcript, any Error>.makeStream()

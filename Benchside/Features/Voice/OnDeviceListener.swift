@@ -28,14 +28,13 @@ import Speech
         // iOS ignores `requiresOnDeviceRecognition` when this is false and would use a server.
         guard let recognizer, recognizer.supportsOnDeviceRecognition else { return .notOnDevice }
         guard recognizer.isAvailable else { return .unavailable }
-        do { try activateSession() } catch { return .stopped }
         return nil
     }
 
-    private func activateSession() throws {
+    private func activateSession(isHandsFree: Bool) throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(
-            .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP, .duckOthers])
+            .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP, isHandsFree ? .mixWithOthers : .duckOthers])
         // Without this, iOS mutes haptics while the microphone is on.
         try session.setAllowHapticsAndSystemSoundsDuringRecording(true)
         try session.setActive(true)
@@ -52,7 +51,7 @@ import Speech
 
     // MARK: Listening
 
-    func listen(for phrases: [String]) -> AsyncThrowingStream<Transcript, any Error> {
+    func listen(for phrases: [String], isHandsFree: Bool) -> AsyncThrowingStream<Transcript, any Error> {
         cancel()
         let (stream, continuation) = AsyncThrowingStream<Transcript, any Error>.makeStream()
         self.stream = continuation
@@ -62,7 +61,7 @@ import Speech
             end(throwing: .notOnDevice)
             return stream
         }
-        do { try activateSession() } catch {
+        do { try activateSession(isHandsFree: isHandsFree) } catch {
             end(throwing: .stopped)
             return stream
         }

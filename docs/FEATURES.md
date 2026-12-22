@@ -15,8 +15,9 @@ first, then these.
 This comes before anything else on the list. Voice is a shortcut for when your hands are
 full. It is never the only way to do something.
 
-1. **Everything works by touch.** Timers do now. Calculators need forms with fields, unit
-   menus and recent values. Protocols need a library, an editor and a screen to follow.
+1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
+   digest and a master mix still need forms, because they take a sequence or a list.
+   Protocols need a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
    with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
    the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
@@ -39,6 +40,8 @@ full. It is never the only way to do something.
    - Recognition stays on the phone, and nothing heard before the wake word is kept.
    - A command heard this way always waits for a yes before it is recorded, since it could
      have come from someone else in the room.
+   - Built so far: calculations on the Bench screen. Not yet: timers and protocol steps by
+     voice, the other tabs, and interrupting the app while it talks.
    - Test it next to a running hood and centrifuge. Measure misses, false starts and battery
      use before calling it done. The tap target stays.
 6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all

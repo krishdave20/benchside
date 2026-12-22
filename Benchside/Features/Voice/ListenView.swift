@@ -10,6 +10,7 @@ struct ListenView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
+    @AppStorage("voice.handsFree") private var wantsHandsFree = false
 
     var body: some View {
         NavigationStack {
@@ -28,7 +29,10 @@ struct ListenView: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         PhaseView(flow: flow, figure: figure)
-                        if showsCalculators { CalculatorShelf() }
+                        if showsCalculators {
+                            HandsFreeSwitch(flow: flow).sketchCard()
+                            CalculatorShelf()
+                        }
                     }
                     .padding(20)
                 }
@@ -53,9 +57,19 @@ struct ListenView: View {
         .onChange(of: scenePhase) { _, phase in
             // `.inactive` also happens under a permission prompt, so only the background counts.
             if phase == .background { flow.leaveScreen() }
+            if phase == .active { flow.returnToScreen(handsFree: wantsHandsFree) }
         }
         // Another tab hides the read-back, so nothing may go ahead there either.
-        .onDisappear { flow.leaveScreen() }
+        .onDisappear {
+            flow.leaveScreen()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .onAppear { flow.returnToScreen(handsFree: wantsHandsFree) }
+        .onChange(of: flow.isHandsFree) { _, isOn in wantsHandsFree = isOn }
+        // A locked phone hears nothing. Once the microphone is off, the screen may sleep again.
+        .onChange(of: flow.isHandsFree && flow.activity != .still, initial: true) { _, staysOn in
+            UIApplication.shared.isIdleTimerDisabled = staysOn
+        }
         .onChange(of: flow.conversation.phase) { _, phase in
             if case .answered = phase { figure += 1 }
         }
@@ -82,7 +96,7 @@ struct ListenView: View {
 
     /// Out of the way while something is being read back or asked.
     private var showsCalculators: Bool {
-        guard case .still = flow.activity else { return false }
+        guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .idle, .answered, .notice, .notAvailable: true
         case .proposed, .asking, .refused: false

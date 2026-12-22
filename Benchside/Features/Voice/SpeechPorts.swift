@@ -21,10 +21,11 @@ enum ListenProblem: String, Error, CaseIterable, Sendable {
 @MainActor protocol SpeechListening: AnyObject {
     /// True until the system has asked for both permissions once.
     var hasToAskPermission: Bool { get }
-    /// Asks for permission if needed and gets the audio ready. Returns what is in the way.
+    /// Asks for permission if needed. Returns what is in the way.
     func prepare() async -> ListenProblem?
-    /// Partial transcripts, then a final one. Throws a `ListenProblem`.
-    func listen(for phrases: [String]) -> AsyncThrowingStream<Transcript, any Error>
+    /// Partial transcripts, then a final one. Throws a `ListenProblem`. `isHandsFree` leaves
+    /// other sound on the phone at its normal volume, because it may go on for hours.
+    func listen(for phrases: [String], isHandsFree: Bool) -> AsyncThrowingStream<Transcript, any Error>
     /// No more audio. The final transcript still comes.
     func finish()
     /// Stop now and end the stream.
@@ -51,6 +52,8 @@ enum Wait: CaseIterable, Sendable {
     case finalTranscript
     /// Apple's documentation says to plan for a limit of one minute.
     case longest
+    /// Before the microphone is tried again, so a fault cannot turn into a busy loop.
+    case reopen
 
     var duration: Duration {
         switch self {
@@ -59,6 +62,7 @@ enum Wait: CaseIterable, Sendable {
         case .sayNo: .seconds(4)
         case .finalTranscript: .seconds(3)
         case .longest: .seconds(55)
+        case .reopen: .seconds(0.5)
         }
     }
 }

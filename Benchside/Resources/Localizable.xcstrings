@@ -4852,6 +4852,83 @@
           }
         }
       }
+    },
+    "handsFree.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hands-free"
+          }
+        }
+      }
+    },
+    "handsFree.on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening for \"Hey Benchside\". The screen stays on."
+          }
+        }
+      }
+    },
+    "handsFree.off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Benchside\" instead of tapping."
+          }
+        }
+      }
+    },
+    "handsFree.waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Benchside\"!"
+          }
+        }
+      }
+    },
+    "handsFree.reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Benchside\" to answer"
+          }
+        }
+      }
+    },
+    "handsFree.goAhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go ahead!"
+          }
+        }
+      }
+    },
+    "handsFree.paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not listening right now. Tap the flask to start again."
+          }
+        }
+      }
     }
   }
 }

@@ -6,21 +6,25 @@ import Observation
 @MainActor @Observable final class VoiceFlow {
     enum Activity: Equatable {
         case still, preparing, speaking
+        /// Hands-free, listening for the app's name and nothing else.
+        case waiting
         /// Holds what has been heard so far.
         case listening(String)
     }
 
-    private(set) var conversation: Conversation
-    private(set) var activity: Activity = .still
-    private(set) var problem: ListenProblem?
+    var conversation: Conversation
+    // Set only here and in `VoiceFlow+HandsFree.swift`, which is why these are not private.
+    var activity: Activity = .still
+    var problem: ListenProblem?
+    var isHandsFree = false
     /// When the calculation goes ahead by itself. The screen draws this as a shrinking line.
     private(set) var window: ClosedRange<Date>?
-    private(set) var showsPermissionIntro = false
+    var showsPermissionIntro = false
 
-    @ObservationIgnored private let listener: any SpeechListening
-    @ObservationIgnored private let speaker: any Speaking
-    @ObservationIgnored private let phrases: [String]
-    @ObservationIgnored private let wait: @MainActor (Wait) async -> Void
+    @ObservationIgnored let listener: any SpeechListening
+    @ObservationIgnored let speaker: any Speaking
+    @ObservationIgnored let phrases: [String]
+    @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
     @ObservationIgnored private let spokenText = SpokenText()
@@ -30,9 +34,11 @@ import Observation
     @ObservationIgnored private var windowPassed = false
     /// Typed phrases get a silent answer, for a quiet room, and never open the microphone.
     @ObservationIgnored private var isSilent = false
+    /// The last command came by name, so anyone in the room could have said it. It needs a yes.
+    @ObservationIgnored var wasCalled = false
 
     /// Background talk could keep the microphone reopening. After this many it waits for a tap.
-    private static let mostTurnsPerTap = 4
+    static let mostTurnsPerTap = 4
 
     init(
         parser: IntentParser, listener: any SpeechListening, speaker: any Speaking, phrases: [String],
@@ -57,7 +63,7 @@ import Observation
             // Whatever was cut off may not have been heard, so it no longer goes ahead alone.
             conversation.requireYes()
             speaker.stop()
-        case .still:
+        case .still, .waiting:
             if listener.hasToAskPermission {
                 showsPermissionIntro = true
             } else {
@@ -68,14 +74,18 @@ import Observation
 
     func acceptPermissionIntro() {
         showsPermissionIntro = false
-        startListening()
+        if isHandsFree { startWaiting() } else { startListening() }
     }
 
-    func declinePermissionIntro() { showsPermissionIntro = false }
+    func declinePermissionIntro() {
+        showsPermissionIntro = false
+        isHandsFree = false
+    }
 
     func submit(typed text: String) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        wasCalled = false
         restart(silent: true) { flow in
             _ = flow.conversation.hear(text)
             await flow.present(turnsLeft: 0)
@@ -87,6 +97,7 @@ import Observation
         guard case .proposed = conversation.phase else { return }
         stopEverything()
         conversation.requireYes()
+        if isHandsFree { startWaiting() }
     }
 
     func confirm() { press { $0.confirm() } }
@@ -109,6 +120,7 @@ import Observation
     // MARK: Running
 
     private func startListening() {
+        wasCalled = false
         restart(silent: false) { flow in
             flow.activity = .preparing
             if let problem = await flow.listener.prepare() {
@@ -120,7 +132,7 @@ import Observation
         }
     }
 
-    private func restart(silent: Bool, _ body: @escaping @MainActor (VoiceFlow) async -> Void) {
+    func restart(silent: Bool, _ body: @escaping @MainActor (VoiceFlow) async -> Void) {
         stopEverything()
         isSilent = silent
         problem = nil
@@ -129,12 +141,14 @@ import Observation
             await body(self)
             // A cancelled task has been replaced, and its successor owns the state now.
             guard !Task.isCancelled else { return }
+            if self.isHandsFree { await self.waitForName() }
+            guard !Task.isCancelled else { return }
             self.activity = .still
             self.listener.release()
         }
     }
 
-    private func stopEverything() {
+    func stopEverything() {
         work?.cancel()
         work = nil
         timer?.cancel()
@@ -145,15 +159,15 @@ import Observation
         activity = .still
     }
 
-    private func stop(with problem: ListenProblem) {
+    func stop(with problem: ListenProblem) {
         self.problem = problem
         // Without a microphone there is no way to say no, so silence must not mean yes.
         conversation.requireYes()
     }
 
     /// Reads the phase aloud, then waits for whatever it needs.
-    private func present(turnsLeft: Int) async {
-        if alwaysNeedsYes() { conversation.requireYes() }
+    func present(turnsLeft: Int) async {
+        if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
         if !isSilent, let line = spokenText.line(for: conversation.phase) {
             activity = .speaking
             await speaker.speak(line)
@@ -188,7 +202,7 @@ import Observation
         window = now...now.addingTimeInterval(Double(Wait.sayNo.duration.components.seconds))
     }
 
-    private func takeTurn(canGoAhead: Bool, turnsLeft: Int) async {
+    func takeTurn(canGoAhead: Bool, turnsLeft: Int) async {
         let heard = await listen(canGoAhead: canGoAhead)
         guard !Task.isCancelled else { return }
         window = nil
@@ -202,7 +216,8 @@ import Observation
             // A yes or an answer can still come from a tap, so silence there is not a problem.
             switch conversation.phase {
             case .proposed, .asking: conversation.requireYes()
-            default: problem = .noSpeech
+            // Called by name and then nothing: most likely nobody meant to.
+            default: if !wasCalled { problem = .noSpeech }
             }
         case .problem(let problem): stop(with: problem)
         }
@@ -219,7 +234,7 @@ import Observation
         windowPassed = false
         activity = .listening("")
         if canGoAhead { openWindow() }
-        let stream = listener.listen(for: phrases)
+        let stream = listener.listen(for: phrases, isHandsFree: isHandsFree)
         startTimer(canGoAhead ? .sayNo : .noSpeech) { flow in
             flow.windowPassed = canGoAhead
             flow.listener.cancel()
@@ -254,7 +269,7 @@ import Observation
         return windowPassed ? .windowPassed : .nothing
     }
 
-    private func finishListening() {
+    func finishListening() {
         guard case .listening = activity else { return }
         // Tapping to finish without a word is not a yes either.
         conversation.requireYes()
@@ -263,7 +278,9 @@ import Observation
         startTimer(.finalTranscript) { $0.listener.cancel() }
     }
 
-    private func startTimer(_ kind: Wait, then action: @escaping @MainActor (VoiceFlow) -> Void) {
+    func stopTimer() { timer?.cancel() }
+
+    func startTimer(_ kind: Wait, then action: @escaping @MainActor (VoiceFlow) -> Void) {
         timer?.cancel()
         timer = Task { [weak self, wait] in
             await wait(kind)

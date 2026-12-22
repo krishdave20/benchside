@@ -51,8 +51,10 @@ struct ListenTarget: View {
         switch flow.activity {
         case .preparing: return .thinking
         case .listening: return .listening
+        // Wide awake, so a glance across the bench shows that the microphone is on.
+        case .waiting where !isWaitingForReply: return .listening
         case .speaking: return .talking
-        case .still:
+        case .still, .waiting:
             if flow.problem != nil { return .unsure }
             switch flow.conversation.phase {
             case .answered: return .happy
@@ -63,6 +65,20 @@ struct ListenTarget: View {
         }
     }
 
+    private var isAsked: Bool {
+        switch flow.conversation.phase {
+        case .proposed, .asking: true
+        default: false
+        }
+    }
+
+    private var isWaitingForReply: Bool {
+        switch flow.conversation.phase {
+        case .proposed, .asking, .refused, .answered: true
+        default: false
+        }
+    }
+
     private var isListening: Bool {
         if case .listening = flow.activity { true } else { false }
     }
@@ -70,6 +86,7 @@ struct ListenTarget: View {
     private var symbol: String {
         switch flow.activity {
         case .still, .preparing: "mic.fill"
+        case .waiting: "ear.fill"
         case .listening: "waveform"
         case .speaking: "speaker.wave.2.fill"
         }
@@ -80,6 +97,7 @@ struct ListenTarget: View {
         case .preparing: return Copy.text("listen.wait")
         case .listening: return Copy.text("listen.tapDone")
         case .speaking: return Copy.text("listen.speaking")
+        case .waiting: return Copy.text(isAsked ? "handsFree.reply" : "handsFree.waiting")
         case .still:
             switch flow.conversation.phase {
             case .proposed, .asking: return Copy.text("listen.tapAnswer")

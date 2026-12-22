@@ -141,7 +141,8 @@ import Testing
         ]
         let cheerful = [
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
-            "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.",
+            "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
+            "handsFree.goAhead",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {
