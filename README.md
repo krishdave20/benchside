@@ -1,0 +1,32 @@
+# benchside
+
+A voice-first bench companion for researchers. You talk, it runs the timer, does the
+math, and writes down what you did.
+
+Status: early. Nothing to install yet.
+
+## Why
+
+At the bench your hands are busy and often gloved. Dilution math, protocol timers, and
+notes all happen on a phone you should not be touching, or they do not happen at all and
+get reconstructed from memory hours later.
+
+benchside listens, confirms what it heard out loud, and keeps a timestamped record of the
+session that exports to markdown, CSV, or PDF.
+
+## Privacy
+
+Speech recognition runs on the device. The app makes no network calls and has no accounts.
+Your session data stays on your phone until you export it.
+
+## Scope
+
+benchside is a research and teaching tool. It does not give clinical, diagnostic, or
+dosing guidance.
+
+It captures at the bench and exports into whatever electronic lab notebook your lab
+already uses. It does not try to replace one.
+
+## License
+
+MIT.

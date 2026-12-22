@@ -1,0 +1,275 @@
+# Expanded features
+
+The goal is an app that is useful for a full day in the lab and fun to use. This list adds
+to `docs/PLAN.md`. It does not replace the stages or loosen any rule in `CLAUDE.md`: no
+network, no accounts, on-device speech, no clinical guidance.
+
+`docs/PLAN.md` decides which phase each feature is in. Items for phase 1 are marked
+[phase 1] here. Everything else is phase 0.
+
+Each group names the stage it belongs to. Within a stage, build what `docs/PLAN.md` lists
+first, then these.
+
+## More calculators (stage 2)
+
+- DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
+- Ligation: insert mass from vector mass, lengths and molar ratio
+- DNA mass to moles and copy number, given length
+- Primer tools: GC content, reverse complement, length and melting temperature
+- Primer resuspension: volume to add for a target stock concentration
+- Cell counting with a hemocytometer, including the trypan blue dilution and viability
+- CFU per mL from colony count, dilution and volume plated
+- Transformation efficiency
+- Doubling time and growth rate from two OD600 readings
+- Restriction digest setup: DNA, enzyme, buffer and water volumes
+- Agarose gel: mass of agarose for a percentage and volume
+- Recipe scaler: enter a buffer recipe once, then scale it to any volume
+- Protein standard curve: linear fit and unknowns read from it [phase 1]
+
+## More voice commands (stages 3 and 4)
+
+- Tally counter: "count" adds one, "undo" removes one. For colonies and cells.
+- "What did I just add?" reads back the last log entry
+- "How long is left on the digest?" reads a timer
+- "Next step" and "repeat that" while a protocol runs
+- "Repeat the last calculation for twenty mils"
+
+## Timers and protocols (stage 5)
+
+- Follow-along mode for any saved protocol. It reads each step aloud, starts that step's
+  timer if it has one, and waits for "next".
+- While following: "repeat that", "go back", "skip this", "pause", "where am I?" and "what's
+  next?". Skipped steps are marked as skipped in the record.
+- The screen shows the current step in large type, with the next step and progress below
+- Leaving the app or locking the phone keeps your place in the protocol
+- Quick add: type or paste the protocol you are about to run, one step per line, check the
+  steps, then start. Saving it for next time is one tap.
+- Saved protocols: a library on the device, with search, favorites and recently run
+- Protocol editor: create, rename, duplicate and delete protocols. Add, edit, reorder and
+  delete steps. Each step has a name, notes, and an optional time, temperature and speed.
+- Start a saved protocol by voice: "start my miniprep"
+- Editing a saved protocol never changes a run in progress or a past record. The session
+  log keeps a copy of the steps as they were run.
+- Edit at any point in a run, whether or not something went wrong: change a step's time,
+  temperature or notes, add a step, reorder the steps still to come, or redo a step
+- After an edit, choose whether to keep it for this run only or save it to the protocol.
+  This run only is the default.
+- "Something went wrong" adds a spoken note to the current step and offers redo, skip or
+  carry on. It records what happened and does not advise on how to rescue the experiment.
+- The record shows the planned step next to what was actually done
+- When a run ends, offer to save its edits to the protocol or as a new copy
+- Saving needs the SwiftData container in stage 5, for protocols and PCR programs. Stage 6
+  adds sessions to the same container.
+- Protocol checklists, so a skipped step is visible
+- Preloaded protocols, ready to run on first launch. See "Preloaded protocols" below.
+- PCR view with the temperature steps and the current cycle
+- Time course reminders: "remind me to take an OD every thirty minutes, six times"
+
+## Preloaded protocols (stage 5)
+
+A built-in library, sorted by toolkit, so a new user can start something in the first
+minute.
+
+Phase 0:
+
+- Molecular: PCR, colony PCR, restriction digest, ligation, Gibson assembly, agarose gel,
+  miniprep, heat shock transformation, making LB and LB agar plates
+- Microbial culture: overnight culture, streak plate, glycerol stock, serial dilution and
+  plating for CFU, growth curve, IPTG induction
+- Cell culture: passaging adherent cells, thawing cells, freezing cells, cell counting
+
+Phase 1: SDS-PAGE, Western blot, Bradford or BCA assay, immunofluorescence staining, TLC.
+
+How they work:
+
+- The original stays as shipped. Editing makes the user's own copy, and "reset to
+  original" is always there.
+- Stored as a versioned data file, like the lexicon, so people can contribute
+- Every time, temperature, speed, volume and concentration has a cited source, shown on
+  the protocol screen. If there is no source, the step says "set from your kit or lab
+  protocol" and asks before the run starts.
+- Values that depend on the enzyme, kit, strain or cell line are marked as such. The app
+  asks for them and does not assume. PCR extension time and annealing temperature are
+  examples.
+- Steps are written in our own words. Do not copy text from kit manuals, papers or
+  protocol sites. Check the license of any source before using more than its facts.
+- Steps with a known hazard, such as ethidium bromide, UV light or liquid nitrogen, say
+  so and point to the lab's own safety rules
+- The user or someone who has run the protocol reviews it before it ships
+- App updates never overwrite a user's copy
+
+## Record (stage 6)
+
+- Photos of gels, plates and tubes attached to a log entry, stored on the device
+- Plate map for 6, 12, 24, 48, 96 and 384 wells: label wells, then export
+- Growth curve chart built from the OD readings logged in a session [phase 1]
+- Tags and search across past sessions [phase 1]
+- Tube label text: name, date and concentration from a calculation
+
+## Bench buddy (stage in brackets)
+
+Small things that remove a daily annoyance. If one needs its own settings page, it is too
+big.
+
+- Plate place keeper [5]: say "next" after each well. The app reads the next well, sample
+  and volume, and marks the last one filled on the plate map. "Back" undoes one.
+- Master mix tick-off [5]: reads each reagent and volume, and marks it added on "next"
+- "Hold my place" and "where was I?" [5]: works in a plate, a mix or a protocol
+- Before you start [5]: a short list per protocol of what to thaw, preheat, chill or label
+- Finish time [5]: "if I start now, when am I done?" Uses the step times, and says when
+  steps have no time set.
+- Timer clash warning [5]: says when two timers will end within a minute of each other
+- Tomorrow reminders [5]: "remind me to take the plates out at nine"
+- Running low list [6, phase 1]: "we're low on filter tips" adds a line to a list you can share
+- Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
+  reminders set
+- Quiet mode [4, phase 1]: a chime and haptic in place of speech, for shared rooms. Read-back
+  before saving stays on screen.
+
+## Fields
+
+During onboarding the user picks one or more fields, or skips. The choice decides what
+shows first: calculators, protocol templates, suggested phrases and vocabulary. It never
+hides or locks anything, and it can be changed in settings.
+
+Fields overlap, so they are built from shared toolkits. A field is a list of toolkits plus
+a few extras. A tool lives in one toolkit and is never copied into a second.
+
+Toolkits:
+
+- Core: timers, protocols, notes, photos, dilutions, serial dilutions, molarity, percent
+  solutions, buffer recipes, rpm to rcf, plate maps, tally counter, long-running items
+  with a "check at" time
+- Molecular: PCR, digests, ligations, gels, primers, minipreps, transformations, master
+  mixes, DNA and RNA concentration
+- Microbial culture: overnight cultures, incubator plates, OD600, growth curves,
+  induction, CFU, media, antibiotic plates, streak and glycerol stock templates
+- Cell culture: passage number, split ratio, seeding density, cell counts and viability,
+  feeding reminders, confluence notes, transfection, thaw and freeze templates
+- Protein [phase 1]: protein concentration, standard curves, SDS-PAGE, Western blots, purification
+  fractions, dialysis
+- Staining and imaging [phase 1]: fixation, wash series, antibody dilutions, slide and section
+  labels, imaging notes
+- Synthesis [phase 1]: reagent equivalents, limiting reagent, percent yield, reaction checks, TLC
+  notes and Rf
+
+| Field | Shown first | Also suggested |
+|---|---|---|
+| Microbiology | Core, microbial culture, molecular | Protein, staining and imaging |
+| Cell culture | Core, cell culture, molecular | Protein, staining and imaging |
+| Molecular biology | Core, molecular, microbial culture | Protein, cell culture |
+| Protein and biochemistry | Core, protein, molecular, microbial culture | Cell culture |
+| Chemistry | Core, synthesis | Protein |
+| Microscopy and histology | Core, staining and imaging | Cell culture, molecular |
+| Plant biology | Core, molecular, microbial culture | Staining and imaging, protein |
+| Teaching lab | Core, molecular, microbial culture | Synthesis, staining and imaging |
+
+Extras by field:
+
+- Molecular biology: cloning plans that chain digest, ligation, transformation and
+  miniprep
+- Plant biology: germination and growth logs over days, light cycle notes
+- Teaching lab: plain-language prompts, worked steps shown for each calculation
+
+Picking several fields combines their toolkits. The user can also turn single toolkits on
+or off in settings.
+
+How it fits the stages:
+
+- Stage 1: tag each lexicon term with the toolkits it belongs to, not the fields. The
+  recognizer takes a limited list of phrases, so the active toolkits decide which terms go
+  in first. Check the current limit in Apple's documentation.
+- Stage 2: the extra calculators above: seeding density and split ratio. Equivalents,
+  yield and Rf come in phase 1.
+- Stage 5: templates and long-running items. An incubator item has a name, a start time and
+  a "check at" time the user sets. The app never claims a culture is ready.
+- Stage 7: the onboarding question, one screen, added to the walkthrough
+
+No field covers patient samples, diagnosis or dosing, including animal dosing.
+
+## New to research mode (phase 1)
+
+For someone's first months in a lab. Offered at onboarding next to the field question, and
+can be turned on or off in settings at any time.
+
+Lessons are short, a few minutes each, and most end with something to do at the bench:
+
+- Working safely: protective equipment, reading a safety data sheet, labels, waste, what
+  to do after a spill. Always points to the lab's own training.
+- Basic technique: pipetting, choosing the right pipette, balancing a centrifuge, using a
+  balance, labeling tubes, making a solution
+- Sterile technique: working near a flame or in a biosafety cabinet, what counts as
+  sterile, spotting contamination
+- Bench math: units, dilutions, molarity, with practice problems
+- First techniques: streaking a plate, running a gel, a miniprep, passaging cells
+- How research works: asking a question, controls, replicates, changing one thing at a
+  time, keeping a good record, reading a paper, what to do when an experiment fails
+- Lab life: asking for help, preparing for a meeting, sharing equipment
+
+How it changes the rest of the app:
+
+- Protocols show a "why" under each step, common mistakes, and what it should look like
+- Calculators show the working
+- Unfamiliar words can be tapped, or asked aloud: "what does resuspend mean?" Answers come
+  from a glossary in the lexicon data, not from a chatbot.
+- A practice run walks through a protocol with no samples and shortened timers. The log
+  marks it as practice.
+- A checklist of techniques to practice with a mentor. The app never certifies anyone.
+
+Rules:
+
+- It does not replace safety training or supervision. The first screen says so, and so
+  does every safety lesson.
+- Content works offline, has cited sources, is written in our own words, and is reviewed
+  by someone with lab teaching experience before release
+- Plain and friendly, never talking down
+
+Phase 0 groundwork: preloaded protocols have optional "why", "common mistakes" and "looks
+like" fields, and lexicon terms have an optional definition. Fill them in when the source
+is at hand.
+
+## Left out on purpose
+
+Lab management (team inventory, equipment booking, roles, a PI view), chat, social feeds,
+paper reading, and advice on rescuing an experiment. Each is a separate app or breaks a
+rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md`.
+
+## Fun (phase 1, except items marked phase 0)
+
+- A short closing summary for each session: tubes made, cycles run, colonies counted
+- Phase 0: haptics and a small animation when a long run finishes, off with Reduce Motion
+- A choice of read-back voice
+- Phase 0: fun lines for finished runs, empty screens and waits, on by default with a
+  setting to turn them off. Never in numbers, warnings or the record. See `docs/COPY.md`.
+- Personal bests, such as most colonies counted or longest protocol. No streaks that nag.
+
+## Lock Screen and Dynamic Island timers (stage 5, approved by the user)
+
+- Live Activities show running timers on the Lock Screen and in the Dynamic Island. They
+  need a widget extension target, added in stage 5.
+- Started and updated by the app only. No push updates, because those need a server.
+- They are a display layer, like the in-app countdown. The scheduled notifications still
+  do the alerting.
+- Show the countdown with the system's own timer text, so it keeps running while the app
+  is suspended.
+- A suspended app cannot update other content, such as the PCR cycle number. Show the
+  end time and total cycles, and never show a cycle number that may be out of date.
+- iOS limits how long a Live Activity can run. Check the current limit in Apple's
+  documentation and handle longer runs, such as overnight cultures, with notifications.
+- Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
+
+## Needs a decision before building
+
+- Siri and Shortcuts. The action would start in Siri, so check what leaves the device
+  before promising that nothing does.
+- Apple Watch timers. A second app target.
+
+## Rules for anything on this list
+
+- Every constant needs a cited source: extinction coefficients, melting temperature
+  parameters, average base pair mass, hemocytometer chamber volume. If the source is not
+  certain, leave the value empty and ask.
+- Melting temperature, OD and absorbance results are estimates. Label them that way.
+- Preloaded protocols follow the rules in their own section. No uncited times,
+  temperatures or amounts.
+- Every calculator gets a hand-checked worked example.

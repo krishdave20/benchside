@@ -1,0 +1,429 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BE0C51DE0000000000000001 /* Lexicon in Frameworks */ = {isa = PBXBuildFile; productRef = BE0C51DE0000000000000002 /* Lexicon */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BE0C51DE0000000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BE0C51DE0000000000000003 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BE0C51DE0000000000000004;
+			remoteInfo = Benchside;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BE0C51DE0000000000000006 /* Benchside.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Benchside.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE0C51DE0000000000000007 /* BenchsideTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BenchsideTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		BE0C51DE0000000000000008 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		BE0C51DE0000000000000009 /* Models */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BE0C51DE000000000000000A /* Parsing */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Parsing;
+			sourceTree = "<group>";
+		};
+		BE0C51DE000000000000000B /* Storage */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		BE0C51DE000000000000000C /* Features */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BE0C51DE000000000000000D /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BE0C51DE000000000000000E /* BenchsideTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BenchsideTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BE0C51DE000000000000000F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE0C51DE0000000000000001 /* Lexicon in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE0C51DE0000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BE0C51DE0000000000000013 /* root */ = {
+			isa = PBXGroup;
+			children = (
+				BE0C51DE0000000000000011 /* Benchside */,
+				BE0C51DE000000000000000E /* BenchsideTests */,
+				BE0C51DE0000000000000012 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BE0C51DE0000000000000011 /* Benchside */ = {
+			isa = PBXGroup;
+			children = (
+				BE0C51DE0000000000000008 /* App */,
+				BE0C51DE0000000000000014 /* Core */,
+				BE0C51DE000000000000000C /* Features */,
+				BE0C51DE000000000000000D /* Resources */,
+			);
+			path = Benchside;
+			sourceTree = "<group>";
+		};
+		BE0C51DE0000000000000014 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BE0C51DE0000000000000009 /* Models */,
+				BE0C51DE000000000000000A /* Parsing */,
+				BE0C51DE000000000000000B /* Storage */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		BE0C51DE0000000000000012 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BE0C51DE0000000000000006 /* Benchside.app */,
+				BE0C51DE0000000000000007 /* BenchsideTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BE0C51DE0000000000000004 /* Benchside */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE0C51DE0000000000000017 /* Build configuration list for PBXNativeTarget "Benchside" */;
+			buildPhases = (
+				BE0C51DE0000000000000015 /* Sources */,
+				BE0C51DE000000000000000F /* Frameworks */,
+				BE0C51DE0000000000000016 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BE0C51DE0000000000000008 /* App */,
+				BE0C51DE0000000000000009 /* Models */,
+				BE0C51DE000000000000000A /* Parsing */,
+				BE0C51DE000000000000000B /* Storage */,
+				BE0C51DE000000000000000C /* Features */,
+				BE0C51DE000000000000000D /* Resources */,
+			);
+			name = Benchside;
+			packageProductDependencies = (
+				BE0C51DE0000000000000002 /* Lexicon */,
+			);
+			productName = Benchside;
+			productReference = BE0C51DE0000000000000006 /* Benchside.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BE0C51DE000000000000001C /* BenchsideTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE0C51DE000000000000001B /* Build configuration list for PBXNativeTarget "BenchsideTests" */;
+			buildPhases = (
+				BE0C51DE0000000000000018 /* Sources */,
+				BE0C51DE0000000000000010 /* Frameworks */,
+				BE0C51DE0000000000000019 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BE0C51DE000000000000001A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BE0C51DE000000000000000E /* BenchsideTests */,
+			);
+			name = BenchsideTests;
+			packageProductDependencies = (
+			);
+			productName = BenchsideTests;
+			productReference = BE0C51DE0000000000000007 /* BenchsideTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BE0C51DE0000000000000003 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					BE0C51DE0000000000000004 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					BE0C51DE000000000000001C = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = BE0C51DE0000000000000004;
+					};
+				};
+			};
+			buildConfigurationList = BE0C51DE000000000000001D /* Build configuration list for PBXProject "Benchside" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BE0C51DE0000000000000013;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BE0C51DE000000000000001E /* XCLocalSwiftPackageReference "Benchside/Core/Lexicon" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BE0C51DE0000000000000012 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BE0C51DE0000000000000004 /* Benchside */,
+				BE0C51DE000000000000001C /* BenchsideTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE0C51DE0000000000000016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE0C51DE0000000000000019 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BE0C51DE0000000000000015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE0C51DE0000000000000018 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BE0C51DE000000000000001A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BE0C51DE0000000000000004 /* Benchside */;
+			targetProxy = BE0C51DE0000000000000005 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BE0C51DE000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = .gitkeep;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BE0C51DE0000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = .gitkeep;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BE0C51DE0000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.benchside.Benchside;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BE0C51DE0000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.benchside.Benchside;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BE0C51DE0000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.benchside.BenchsideTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Benchside.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Benchside";
+			};
+			name = Debug;
+		};
+		BE0C51DE0000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.benchside.BenchsideTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Benchside.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Benchside";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BE0C51DE000000000000001D /* Build configuration list for PBXProject "Benchside" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE0C51DE000000000000001F /* Debug */,
+				BE0C51DE0000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BE0C51DE0000000000000017 /* Build configuration list for PBXNativeTarget "Benchside" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE0C51DE0000000000000021 /* Debug */,
+				BE0C51DE0000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BE0C51DE000000000000001B /* Build configuration list for PBXNativeTarget "BenchsideTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE0C51DE0000000000000023 /* Debug */,
+				BE0C51DE0000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		BE0C51DE000000000000001E /* XCLocalSwiftPackageReference "Benchside/Core/Lexicon" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Benchside/Core/Lexicon;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BE0C51DE0000000000000002 /* Lexicon */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BE0C51DE000000000000001E /* XCLocalSwiftPackageReference "Benchside/Core/Lexicon" */;
+			productName = Lexicon;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = BE0C51DE0000000000000003 /* Project object */;
+}
