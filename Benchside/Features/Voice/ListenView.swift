@@ -59,7 +59,11 @@ struct ListenView: View {
 
     private func targetHeight(in height: CGFloat) -> CGFloat {
         if isProposed { return max(72, height * (typeSize.isAccessibilitySize ? 0.1 : 0.13)) }
-        return max(140, height * (typeSize.isAccessibilitySize ? 0.24 : 0.34))
+        // Big when it is the only thing to do. Smaller once there are numbers to read.
+        switch flow.conversation.phase {
+        case .answered, .asking, .refused: return max(96, height * 0.17)
+        default: return max(140, height * (typeSize.isAccessibilitySize ? 0.24 : 0.34))
+        }
     }
 
     private var isProposed: Bool {
