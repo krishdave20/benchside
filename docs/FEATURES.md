@@ -10,6 +10,27 @@ network, no accounts, on-device speech, no clinical guidance.
 Each group names the stage it belongs to. Within a stage, build what `docs/PLAN.md` lists
 first, then these.
 
+## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
+
+This comes before anything else on the list. Voice is a shortcut for when your hands are
+full. It is never the only way to do something.
+
+1. **Everything works by touch.** Timers do now. Calculators need forms with fields, unit
+   menus and recent values. Protocols need a library, an editor and a screen to follow.
+2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
+   with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
+   the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
+   bench before and after. Training our own network is not planned: it needs far more
+   recorded speech than we have.
+3. **Understand ordinary sentences.** Where Apple's on-device model is available, let it turn
+   a sentence into one of our commands. The user suggested iOS 27 and later. Rules for it:
+   - It never does math and never supplies a value. Every number and unit has to appear in
+     what was said, or the app asks.
+   - Our own code still checks, calculates and reads back.
+   - The current parser stays for phones without the model.
+   - Nothing leaves the phone.
+4. **Notice things.** What is running, what is next, and two timers that end together.
+
 ## More calculators (stage 2)
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios

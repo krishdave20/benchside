@@ -1,0 +1,197 @@
+import SwiftUI
+
+/// Timers by touch. One tap on a common time starts one.
+struct TimersView: View {
+    let board: TimerBoard
+    @State private var name = ""
+    @State private var isSettingTime = false
+    @FocusState private var isNaming: Bool
+
+    private static let quickMinutes = [1, 5, 10, 15, 30, 60]
+    private let text = TimerText()
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    notices
+                    // Redraws once a second. The board keeps dates, so nothing has to count.
+                    TimelineView(.periodic(from: .now, by: 1)) { moment in
+                        VStack(spacing: 14) {
+                            ForEach(board.timers.inOrder(at: moment.date)) { run in
+                                TimerCard(run: run, date: moment.date, board: board)
+                            }
+                        }
+                    }
+                    newTimer
+                }
+                .padding(20)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .background { PageBackground() }
+            .foregroundStyle(Look.ink)
+            .navigationTitle(Copy.text("tab.timers"))
+            .sheet(isPresented: $isSettingTime) {
+                TimePicker { start($0) }
+            }
+        }
+    }
+
+    @ViewBuilder private var notices: some View {
+        if let notice = board.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
+        if let notice = board.storageNotice { Text(text.notice(notice)).font(.callout).sketchCard() }
+    }
+
+    private var newTimer: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(Copy.text("timers.new")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
+            TextField("", text: $name, prompt: Text(Copy.text("timers.name")).foregroundStyle(Look.faintInk))
+                .frame(minHeight: 48)
+                .padding(.horizontal, 14)
+                .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: 1.5) }
+                .submitLabel(.done)
+                .focused($isNaming)
+                .accessibilityLabel(Copy.text("timers.name.label"))
+            Text(Copy.text("timers.quick")).foregroundStyle(Look.faintInk)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
+                ForEach(Self.quickMinutes, id: \.self) { minutes in
+                    Button { start(TimeSpan(Double(minutes), .minutes)) } label: {
+                        Text(Copy.text("timers.quick.item", String(minutes))).frame(maxWidth: .infinity)
+                    }
+                    .accessibilityLabel(Copy.text("timers.quick.label", String(minutes)))
+                }
+            }
+            .buttonStyle(InkButtonStyle())
+            Button { isSettingTime = true } label: {
+                Text(Copy.text("timers.custom")).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(InkButtonStyle(isProminent: true))
+        }
+        .sketchCard()
+    }
+
+    private func start(_ duration: TimeSpan) {
+        // Every time offered here is above zero, which is all that `start` can refuse.
+        _ = try? board.start(name: name.nilIfBlank, duration: duration)
+        name = ""
+        isNaming = false
+    }
+}
+
+private struct TimerCard: View {
+    let run: TimerRun
+    let date: Date
+    let board: TimerBoard
+    @State private var isAskingToStop = false
+    private let text = TimerText()
+
+    var body: some View {
+        let phase = run.phase(at: date)
+        VStack(alignment: .leading, spacing: 8) {
+            Text(text.name(run.name)).font(Look.title(.title3))
+            VStack(alignment: .leading, spacing: 4) {
+                if phase != .finished, let left = run.timeLeftInStep(at: date) {
+                    Text(TimerClock.text(left))
+                        .font(Look.number(.largeTitle))
+                        .monospacedDigit()
+                        .accessibilityLabel(Copy.text("timers.left", TimerClock.spoken(left)))
+                }
+                status(phase)
+            }
+            HStack(spacing: 12) {
+                if phase == .running {
+                    Button(Copy.text("timers.pause")) { board.pause(run.id) }
+                } else if phase == .paused {
+                    Button(Copy.text("timers.resume")) { board.resume(run.id) }
+                }
+                Button(Copy.text(phase == .finished ? "timers.clear" : "timers.stop")) {
+                    if phase == .finished { board.remove(run.id) } else { isAskingToStop = true }
+                }
+            }
+            .buttonStyle(InkButtonStyle())
+        }
+        .sketchCard()
+        .confirmationDialog(
+            Copy.text("timers.stop.title", text.name(run.name)), isPresented: $isAskingToStop, titleVisibility: .visible
+        ) {
+            Button(Copy.text("timers.stop"), role: .destructive) { board.remove(run.id) }
+            Button(Copy.text("timers.stop.keep"), role: .cancel) {}
+        }
+    }
+
+    @ViewBuilder private func status(_ phase: TimerRun.Phase) -> some View {
+        switch phase {
+        case .finished: Text(Copy.text("timers.done")).font(Look.number(.title)).highlighted()
+        case .paused: Text(Copy.text("timers.paused")).foregroundStyle(Look.faintInk)
+        case .holding: Text(Copy.text("timers.holding")).foregroundStyle(Look.faintInk)
+        case .running:
+            if let end = run.estimatedFinish(at: date) {
+                Text(Copy.text("timers.ends", end.formatted(date: .omitted, time: .shortened)))
+                    .foregroundStyle(Look.faintInk)
+            }
+        }
+    }
+}
+
+/// Time left as a clock face shows it.
+enum TimerClock {
+    /// Rounded up, so it reads 0:01 until the moment it ends.
+    static func text(_ left: TimeSpan) -> String {
+        let total = seconds(left)
+        let (hours, minutes, seconds) = (total / 3600, total / 60 % 60, total % 60)
+        return hours > 0
+            ? String(format: "%d:%02d:%02d", hours, minutes, seconds) : String(format: "%d:%02d", minutes, seconds)
+    }
+
+    static func spoken(_ left: TimeSpan) -> String {
+        Duration.seconds(seconds(left)).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
+    }
+
+    private static func seconds(_ left: TimeSpan) -> Int {
+        // The small amount keeps floating point noise from adding a second.
+        Int((left.value(in: .seconds) - 0.01).rounded(.up))
+    }
+}
+
+private struct TimePicker: View {
+    let start: (TimeSpan) -> Void
+    @State private var hours = 0
+    @State private var minutes = 20
+    @State private var seconds = 0
+    @Environment(\.dismiss) private var dismiss
+
+    private var total: Int { hours * 3600 + minutes * 60 + seconds }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 0) {
+                wheel("timers.hours", $hours, 0..<100)
+                wheel("timers.minutes", $minutes, 0..<60)
+                wheel("timers.seconds", $seconds, 0..<60)
+            }
+            HStack(spacing: 12) {
+                Button(Copy.text("timers.cancel")) { dismiss() }.buttonStyle(InkButtonStyle())
+                Button(Copy.text("timers.start")) {
+                    start(TimeSpan(Double(total), .seconds))
+                    dismiss()
+                }
+                .buttonStyle(InkButtonStyle(isProminent: true))
+                .disabled(total == 0)
+            }
+        }
+        .padding(20)
+        .foregroundStyle(Look.ink)
+        .presentationDetents([.medium])
+        .presentationBackground(Look.page)
+    }
+
+    private func wheel(_ key: String, _ value: Binding<Int>, _ range: Range<Int>) -> some View {
+        VStack {
+            Text(Copy.text(key)).font(.headline).accessibilityHidden(true)
+            Picker(Copy.text(key), selection: value) {
+                ForEach(range, id: \.self) { Text(String($0)).tag($0) }
+            }
+            .pickerStyle(.wheel)
+        }
+    }
+}

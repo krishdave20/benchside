@@ -7,18 +7,21 @@ struct BenchsideApp: App {
     /// rebuilt whenever SwiftUI makes the struct again.
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
+    @State private var board: TimerBoard
 
     init() {
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
         _flow = State(initialValue: Self.makeFlow(voices: voices))
+        let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
+        _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
         Self.useSerifTitles()
     }
 
     var body: some Scene {
         WindowGroup {
             if let flow {
-                RootView(flow: flow, voices: voices)
+                RootView(flow: flow, voices: voices, board: board)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }

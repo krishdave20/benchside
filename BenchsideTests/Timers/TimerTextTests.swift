@@ -18,8 +18,8 @@ import UserNotifications
             "Test: cycle 1 of 3", "Test: Step three", "Test: cycle 2 of 3", "Test: Step three",
             "Test: cycle 3 of 3", "Test: Step three", "Test: Step four", "Test: timed steps done",
         ])
-        #expect(all[0].body == "Step two, 10 s.")
-        #expect(all[6].body == "30 s.")
+        #expect(all[0].body == "Step two, 10\u{00A0}s.")
+        #expect(all[6].body == "30\u{00A0}s.")
         #expect(all[7].body == "On hold until someone stops it.")
     }
 

@@ -1,6 +1,6 @@
 # benchside
 
-Voice-first bench companion for researchers. iOS first, Mac second. MIT licensed.
+Bench companion for researchers, by touch or by voice. iOS first, Mac second. MIT licensed.
 
 ## Who is building this
 

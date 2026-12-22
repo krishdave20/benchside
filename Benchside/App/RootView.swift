@@ -5,6 +5,7 @@ import SwiftUI
 struct RootView: View {
     let flow: VoiceFlow
     let voices: VoiceCatalog
+    let board: TimerBoard
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @State private var tab = 0
     @Environment(\.scenePhase) private var scenePhase
@@ -14,7 +15,7 @@ struct RootView: View {
             ListenView(flow: flow)
                 .tabItem { Label(Copy.text("tab.bench"), systemImage: "flask.fill") }
                 .tag(0)
-            EmptyPlace(name: "timers", labware: .timer)
+            TimersView(board: board)
                 .tabItem { Label(Copy.text("tab.timers"), systemImage: "timer") }
                 .tag(1)
             EmptyPlace(name: "protocols", labware: .clipboard)
@@ -38,7 +39,9 @@ struct RootView: View {
         #endif
         // A voice downloaded in Settings should be in use as soon as the app is back.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await voices.refresh() } }
+            guard phase == .active else { return }
+            board.refresh()
+            Task { await voices.refresh() }
         }
     }
 
@@ -48,6 +51,8 @@ struct RootView: View {
     private func openForScreenshot() async {
         let defaults = UserDefaults.standard
         tab = defaults.integer(forKey: "shot.tab")
+        let minutes = defaults.double(forKey: "shot.timer")
+        if minutes > 0 { _ = try? board.start(name: "digest", duration: TimeSpan(minutes, .minutes)) }
         guard let phrase = defaults.string(forKey: "shot.phrase") else { return }
         flow.submit(typed: phrase)
         guard defaults.bool(forKey: "shot.yes") else { return }
