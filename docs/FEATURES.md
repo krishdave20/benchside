@@ -30,6 +30,19 @@ full. It is never the only way to do something.
    - The current parser stays for phones without the model.
    - Nothing leaves the phone.
 4. **Notice things.** What is running, what is next, and two timers that end together.
+5. **Tap free.** A whole session has to work without touching the phone, once hands-free mode
+   is on: say "Hey Benchside", give the command, answer questions, confirm, move through a
+   protocol, stop a timer. The app hears when a person has finished talking, keeps listening
+   for the answer after it asks something, and keeps the screen awake. Rules for it:
+   - Off until the user turns it on. It listens only while the app is open, and the screen
+     shows that it is listening.
+   - Recognition stays on the phone, and nothing heard before the wake word is kept.
+   - A command heard this way always waits for a yes before it is recorded, since it could
+     have come from someone else in the room.
+   - Test it next to a running hood and centrifuge. Measure misses, false starts and battery
+     use before calling it done. The tap target stays.
+6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all
+   move. Reduce Motion gets still versions, and nothing moves while a number is being read.
 
 ## More calculators (stage 2)
 

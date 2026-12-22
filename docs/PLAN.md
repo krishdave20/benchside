@@ -189,7 +189,9 @@ promise. Start with files.
 ## Risks
 
 - Wet labs are loud. Biosafety cabinets, fume hoods, and centrifuges run while you work,
-  so a wake word will fail. Use a large tap-anywhere target and support AirPods.
+  so a wake word will miss some commands and start on others by mistake. It is an optional
+  hands-free mode, tested in real lab noise. Keep the large tap-anywhere target and support
+  AirPods.
 - Voice output matters as much as input. If the app cannot read back what it heard,
   nobody will trust it with a record.
 - The Apple Developer Program costs 99 USD a year, and the App Store release needs it.
