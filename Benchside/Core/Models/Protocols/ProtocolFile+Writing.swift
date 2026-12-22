@@ -1,0 +1,63 @@
+import Foundation
+
+extension ProtocolFile {
+    /// Leaves out the ID and the version, which belong to this device's library.
+    static func write(_ saved: BenchProtocol) throws -> Data {
+        let content = saved.content
+        var file: [String: JSONValue] = [
+            "format": .text(format), "formatVersion": .number(Double(formatVersion)),
+            "name": .text(content.name), "steps": .array(content.steps.map(json)),
+        ]
+        file["notes"] = json(content.notes)
+        if !content.materials.isEmpty { file["materials"] = .array(content.materials.map(json)) }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(JSONValue.object(file))
+    }
+
+    /// Nil leaves the field out.
+    private static func json(_ text: String?) -> JSONValue? {
+        guard let text, !text.isBlank else { return nil }
+        return .text(text)
+    }
+
+    private static func json(_ value: RecordedValue?) -> JSONValue? {
+        value?.quantity.map { .text(FileQuantity.write($0)) }
+    }
+
+    private static func json(_ material: Material) -> JSONValue {
+        var fields: [String: JSONValue] = ["name": .text(material.name)]
+        fields["amount"] = json(material.amount)
+        fields["concentration"] = json(material.concentration)
+        fields["notes"] = json(material.notes)
+        return .object(fields)
+    }
+
+    private static func json(_ step: ProtocolStep) -> JSONValue {
+        var fields: [String: JSONValue] = ["name": .text(step.name)]
+        fields["notes"] = json(step.notes)
+        fields["timer"] = step.timer.map(json)
+        return .object(fields)
+    }
+
+    private static func json(_ timer: TimerProgram) -> JSONValue {
+        if let time = timer.stages.first?.steps.first?.duration, timer == .single(time) {
+            return .text(FileQuantity.write(time))
+        }
+        let stages = timer.stages.map { stage in
+            JSONValue.object([
+                "repeats": .number(Double(stage.repeats)), "steps": .array(stage.steps.map(json)),
+            ])
+        }
+        return .object(["stages": .array(stages)])
+    }
+
+    private static func json(_ step: TimerProgram.Step) -> JSONValue {
+        var fields: [String: JSONValue] = [
+            "time": .text(step.duration.map { FileQuantity.write($0) } ?? "hold")
+        ]
+        fields["name"] = json(step.name)
+        fields["temperature"] = step.temperature.map { .text(FileQuantity.write($0)) }
+        return .object(fields)
+    }
+}

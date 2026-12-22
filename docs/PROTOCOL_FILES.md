@@ -1,0 +1,100 @@
+# Protocol files
+
+Benchside imports and exports protocols as plain JSON text, in UTF-8. One file holds one
+protocol. You can write one in any text editor.
+
+This is format version 1.
+
+## Example
+
+The names and numbers are placeholders. This is not a real protocol.
+
+```json
+{
+  "format": "benchside-protocol",
+  "formatVersion": 1,
+  "name": "Example",
+  "notes": "Not a real protocol.",
+  "materials": [
+    { "name": "Material A", "amount": "5 mL", "concentration": "10 X" }
+  ],
+  "steps": [
+    { "name": "Step A", "timer": "5 min" },
+    { "name": "Step B", "notes": "No timer." },
+    {
+      "name": "Step C",
+      "timer": {
+        "stages": [
+          {
+            "repeats": 3,
+            "steps": [
+              { "name": "Part 1", "temperature": "30 °C", "time": "30 s" },
+              { "name": "Part 2", "time": "1 min" }
+            ]
+          },
+          { "repeats": 1, "steps": [{ "temperature": "4 °C", "time": "hold" }] }
+        ]
+      }
+    }
+  ]
+}
+```
+
+## Fields
+
+| Field | Needed | Value |
+|---|---|---|
+| `format` | yes | Always `benchside-protocol` |
+| `formatVersion` | yes | `1` |
+| `name` | yes | Text |
+| `notes` | no | Text |
+| `materials` | no | List of materials |
+| `steps` | yes | List of steps, in order. It can be empty. |
+
+A material has a `name`, and can have an `amount`, a `concentration` and `notes`.
+
+A step has a `name`, and can have `notes` and a `timer`.
+
+A timer is either one time, such as `"5 min"`, or a list of `stages` for a program with
+several parts. Each stage has:
+
+- `repeats`: how many times to run its steps, as a whole number from 1
+- `steps`: each has a `time`, and can have a `name` and a `temperature`
+
+The `time` is a quantity, or `"hold"` to wait until someone moves on. It cannot be left out.
+
+## Quantities
+
+A quantity is a number, a space and a unit, in quotes: `"5 mL"`. Use a point for decimals.
+`"2.5e-3 g"` also works. Amounts, concentrations and times must be more than zero.
+
+| For | Units |
+|---|---|
+| `time`, `timer` | s, min, h, d |
+| `temperature` | °C |
+| `amount` | L, mL, µL, nL, kg, g, mg, µg, ng, pg, mol, mmol, µmol, nmol, pmol, fmol, U |
+| `concentration` | M, mM, µM, nM, pM, g/L, mg/mL, µg/µL, µg/mL, ng/µL, ng/mL, X, % w/v, % v/v, U/µL, U/mL, cells/mL, OD600 |
+
+Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`.
+
+Benchside does not guess units. `"5"`, `"5 m"` and `"5 %"` are errors, because each could
+mean more than one thing.
+
+## Errors
+
+If anything is wrong, nothing is imported. The error gives the place and the reason, such as
+step 2, timer: no unit. Places count from 1.
+
+These are also errors:
+
+- a field Benchside does not know, since it may be a spelling mistake
+- the same field twice in one object
+- a file from a later format version
+
+## Importing and exporting
+
+An imported protocol is always a new one, at version 1. It never replaces a saved protocol.
+Export leaves out the version number and the history of past runs.
+
+The numbers in a file are read as written. Benchside does not check that they are right for
+your experiment.
