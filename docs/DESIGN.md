@@ -1,7 +1,29 @@
 # Design direction
 
-Apple native, scientific, and readable at a glance. This adds detail to the "Design"
-section of `CLAUDE.md`. Text follows `docs/COPY.md`.
+Academic, fun and a bit cartoony, on top of an app that still works like an Apple app. This
+adds detail to the "Design" section of `CLAUDE.md`. Text follows `docs/COPY.md`.
+
+## The look: an illustrated lab notebook
+
+Think of a good textbook figure redrawn by the funniest person in the lab.
+
+- Light mode is a notebook page: paper, faint grid, dark ink. Dark mode is a chalkboard:
+  deep board color, chalk lines. Both follow the system setting, and both get equal care.
+- Labware is drawn as cartoons: tubes, flasks, plates, pipettes, gels, the centrifuge.
+  Thick, slightly uneven outlines, flat fills, rounded shapes. They can have faces and
+  moods. They never speak, and they have no names.
+- The academic part is the page furniture: figure captions, margin notes, ruled lines,
+  labeled axes, brackets and callouts. Use it where it says something true about the data.
+- Titles in the system serif, numbers and buttons in the system rounded face with
+  monospaced digits, body text in the standard face. No font files.
+- The art reacts to what is happening: a tube fills as a timer runs, a flask leans in while
+  listening. It must never cover, delay or compete with a number.
+- One set of ink, paper and highlighter colors, defined in one place
+- Draw the art in SwiftUI or as original vector assets. No stock art, no emoji, nothing
+  copied from another app.
+- Navigation, sheets, lists, text fields and gestures stay standard iOS
+
+Not this: a plain gray settings-style list, a generic gradient, or a children's game.
 
 ## Reference: Flighty
 
@@ -20,8 +42,7 @@ What to take from it:
 - The Lock Screen and Dynamic Island are treated as main screens, not extras
 - A finished record worth looking back at
 - It looks like Apple could have made it. Standard iOS type, controls and materials, with
-  the personality in the data. For benchside that means the numbers, timelines and plate
-  maps.
+  the personality in the data. For benchside the drawn labware adds to that.
 
 ## Main screens
 
@@ -39,4 +60,5 @@ What to take from it:
 - Works in bright light and in a dark room
 - Status uses a word or symbol as well as color
 - Still clear at the largest text sizes, even if that means showing less
-- Motion explains a change, such as one step moving to the next. None for decoration.
+- Motion explains a change or shows what the app is doing. Small character moments are fine
+  when nothing is waiting on the user. Reduce Motion gets a still version.

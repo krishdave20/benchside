@@ -53,7 +53,8 @@ Details and the main screens are in `docs/DESIGN.md`.
 - Use system haptics and standard animations. Respect Reduce Motion.
 - The listen target is the one deliberate exception: much larger than a normal control,
   because it is used with gloves.
-- The scientific character comes from the data, not from flask or DNA artwork. Use
+- The look is an illustrated lab notebook in light mode and a chalkboard in dark mode, with
+  cartoon labware. The data still comes first. Use
   monospaced digits for timers and results. Put a space between number and unit, use µL and
   µg on screen, and set species names in italics. VoiceOver and speech use full unit names.
 - Show a calculation like a lab record: inputs, formula, result, and a label on estimates.
