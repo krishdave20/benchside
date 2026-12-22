@@ -9,7 +9,8 @@ let package = Package(
         .library(name: "Lexicon", targets: ["Lexicon"])
     ],
     targets: [
-        .target(name: "Lexicon"),
+        // The package manager copies terms.json into the build and generates `Bundle.module`.
+        .target(name: "Lexicon", resources: [.process("Resources")]),
         .testTarget(name: "LexiconTests", dependencies: ["Lexicon"]),
     ]
 )

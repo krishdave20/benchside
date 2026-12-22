@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "terms": [
+    {
+      "canonical": "ampicillin",
+      "spokenVariants": ["amp"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["amp", "ampicillin"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "free acid", "gramsPerMole": 349.4, "source": "PubChem CID 6249"},
+        {"name": "sodium salt", "gramsPerMole": 371.4, "source": "PubChem CID 23663979"}
+      ]
+    },
+    {
+      "canonical": "kanamycin",
+      "spokenVariants": ["kan", "kana"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["kan", "kanamycin"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "kanamycin A base", "gramsPerMole": 484.5, "source": "PubChem CID 6032"},
+        {"name": "sulfate", "gramsPerMole": 582.6, "source": "PubChem CID 441374"}
+      ]
+    },
+    {
+      "canonical": "chloramphenicol",
+      "spokenVariants": ["cam", "chlor"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["cam", "chloramphenicol"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "chloramphenicol", "gramsPerMole": 323.13, "source": "PubChem CID 5959"}
+      ]
+    },
+    {
+      "canonical": "tetracycline",
+      "spokenVariants": ["tet"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["tet", "tetracycline"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "free base", "gramsPerMole": 444.4, "source": "PubChem CID 54675776"},
+        {"name": "hydrochloride", "gramsPerMole": 480.9, "source": "PubChem CID 54704426"}
+      ]
+    },
+    {
+      "canonical": "gentamicin",
+      "spokenVariants": ["gent", "gentamycin"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture", "cellCulture"],
+      "biasPhrases": ["gent", "gentamicin"],
+      "priority": "high"
+    },
+    {
+      "canonical": "spectinomycin",
+      "spokenVariants": ["spec", "spectino"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["spec", "spectinomycin"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "free base", "gramsPerMole": 332.35, "source": "PubChem CID 15541"},
+        {"name": "dihydrochloride pentahydrate", "gramsPerMole": 495.3, "source": "PubChem CID 30971"}
+      ]
+    },
+    {
+      "canonical": "carbenicillin",
+      "spokenVariants": ["carb"],
+      "category": "antibiotic",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["carb", "carbenicillin"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "free acid", "gramsPerMole": 378.4, "source": "PubChem CID 20824"},
+        {"name": "disodium salt", "gramsPerMole": 422.4, "source": "PubChem CID 20933"}
+      ]
+    },
+    {
+      "canonical": "IPTG",
+      "spokenVariants": ["i p t g"],
+      "category": "inducer",
+      "toolkits": ["molecular", "microbialCulture", "protein"],
+      "biasPhrases": ["IPTG"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "IPTG", "gramsPerMole": 238.3, "source": "PubChem CID 656894"}
+      ]
+    },
+    {
+      "canonical": "X-gal",
+      "spokenVariants": ["x gal", "ex gal"],
+      "category": "inducer",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["X-gal"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "X-gal", "gramsPerMole": 408.63, "source": "PubChem CID 65181"}
+      ]
+    },
+    {
+      "canonical": "arabinose",
+      "spokenVariants": ["L-arabinose", "ara"],
+      "category": "inducer",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["arabinose"],
+      "chemicalForms": [
+        {"name": "L-arabinose", "gramsPerMole": 150.13, "source": "PubChem CID 439195"}
+      ]
+    },
+    {
+      "canonical": "aTc",
+      "spokenVariants": ["a t c", "anhydrotetracycline"],
+      "category": "inducer",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["aTc", "anhydrotetracycline"],
+      "chemicalForms": [
+        {"name": "free base", "gramsPerMole": 426.4, "source": "PubChem CID 54675758"},
+        {"name": "hydrochloride", "gramsPerMole": 462.9, "source": "PubChem CID 54710409"}
+      ]
+    },
+    {
+      "canonical": "Tris",
+      "spokenVariants": ["tris base", "tris HCl", "trizma"],
+      "category": "reagent",
+      "toolkits": ["core", "molecular", "protein"],
+      "biasPhrases": ["Tris"],
+      "chemicalForms": [
+        {"name": "Tris base", "gramsPerMole": 121.14, "source": "PubChem CID 6503"},
+        {"name": "Tris hydrochloride", "gramsPerMole": 157.59, "source": "PubChem CID 93573"}
+      ]
+    },
+    {
+      "canonical": "EDTA",
+      "spokenVariants": ["e d t a"],
+      "category": "reagent",
+      "toolkits": ["core", "molecular", "cellCulture", "protein"],
+      "biasPhrases": ["EDTA"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "free acid", "gramsPerMole": 292.24, "source": "PubChem CID 6049"},
+        {"name": "disodium salt dihydrate", "gramsPerMole": 372.24, "source": "PubChem CID 44120005"}
+      ]
+    },
+    {
+      "canonical": "TAE",
+      "spokenVariants": ["t a e", "TAE buffer"],
+      "category": "buffer",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["TAE"],
+      "priority": "high"
+    },
+    {
+      "canonical": "TBE",
+      "spokenVariants": ["t b e", "TBE buffer"],
+      "category": "buffer",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["TBE"],
+      "priority": "high"
+    },
+    {
+      "canonical": "PBS",
+      "spokenVariants": ["p b s", "phosphate buffered saline"],
+      "category": "buffer",
+      "toolkits": ["core", "cellCulture", "protein", "stainingAndImaging"],
+      "biasPhrases": ["PBS"],
+      "priority": "high"
+    },
+    {
+      "canonical": "SDS",
+      "spokenVariants": ["s d s", "sodium dodecyl sulfate"],
+      "category": "reagent",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["SDS"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "SDS", "gramsPerMole": 288.38, "source": "PubChem CID 3423265"}
+      ]
+    },
+    {
+      "canonical": "LB",
+      "spokenVariants": ["l b", "LB broth", "LB medium", "Luria broth", "Luria Bertani", "lysogeny broth"],
+      "category": "medium",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["LB"],
+      "priority": "high"
+    },
+    {
+      "canonical": "LB agar",
+      "spokenVariants": ["l b agar", "LB plates", "agar plates"],
+      "category": "medium",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["LB agar"],
+      "priority": "high"
+    },
+    {
+      "canonical": "SOC",
+      "spokenVariants": ["s o c", "SOC medium", "sock"],
+      "category": "medium",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["SOC"]
+    },
+    {
+      "canonical": "agarose",
+      "category": "reagent",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["agarose"]
+    },
+    {
+      "canonical": "glycerol",
+      "category": "reagent",
+      "toolkits": ["molecular", "microbialCulture", "cellCulture", "protein"],
+      "biasPhrases": ["glycerol"],
+      "chemicalForms": [
+        {"name": "glycerol", "gramsPerMole": 92.09, "source": "PubChem CID 753"}
+      ]
+    },
+    {
+      "canonical": "DMSO",
+      "spokenVariants": ["d m s o", "dimethyl sulfoxide"],
+      "category": "reagent",
+      "toolkits": ["molecular", "cellCulture", "stainingAndImaging", "synthesis"],
+      "biasPhrases": ["DMSO"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "DMSO", "gramsPerMole": 78.14, "source": "PubChem CID 679"}
+      ]
+    },
+    {
+      "canonical": "DTT",
+      "spokenVariants": ["d t t", "dithiothreitol"],
+      "category": "reagent",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["DTT"],
+      "priority": "high",
+      "chemicalForms": [
+        {"name": "DTT", "gramsPerMole": 154.3, "source": "PubChem CID 439196"}
+      ]
+    },
+    {
+      "canonical": "beta-mercaptoethanol",
+      "spokenVariants": ["BME", "b m e", "2-mercaptoethanol", "mercaptoethanol"],
+      "category": "reagent",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["BME", "beta mercaptoethanol"],
+      "chemicalForms": [
+        {"name": "2-mercaptoethanol", "gramsPerMole": 78.14, "source": "PubChem CID 1567"}
+      ]
+    },
+    {
+      "canonical": "sodium chloride",
+      "spokenVariants": ["NaCl", "salt"],
+      "category": "reagent",
+      "toolkits": ["core", "microbialCulture", "synthesis"],
+      "biasPhrases": ["sodium chloride"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "sodium chloride", "gramsPerMole": 58.44, "source": "PubChem CID 5234"}
+      ]
+    },
+    {
+      "canonical": "potassium chloride",
+      "spokenVariants": ["KCl"],
+      "category": "reagent",
+      "toolkits": ["core", "synthesis"],
+      "biasPhrases": ["potassium chloride"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "potassium chloride", "gramsPerMole": 74.55, "source": "PubChem CID 4873"}
+      ]
+    },
+    {
+      "canonical": "magnesium chloride",
+      "spokenVariants": ["MgCl2", "mag chloride"],
+      "category": "reagent",
+      "toolkits": ["core", "molecular", "synthesis"],
+      "biasPhrases": ["magnesium chloride"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "anhydrous", "gramsPerMole": 95.21, "source": "PubChem CID 5360315"},
+        {"name": "hexahydrate", "gramsPerMole": 203.3, "source": "PubChem CID 24644"}
+      ]
+    },
+    {
+      "canonical": "calcium chloride",
+      "spokenVariants": ["CaCl2"],
+      "category": "reagent",
+      "toolkits": ["core", "molecular", "synthesis"],
+      "biasPhrases": ["calcium chloride"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "anhydrous", "gramsPerMole": 110.98, "source": "PubChem CID 5284359"},
+        {"name": "dihydrate", "gramsPerMole": 147.01, "source": "PubChem CID 6093260"},
+        {"name": "hexahydrate", "gramsPerMole": 219.07, "source": "PubChem CID 6093252"}
+      ]
+    },
+    {
+      "canonical": "sodium hydroxide",
+      "spokenVariants": ["NaOH"],
+      "category": "reagent",
+      "toolkits": ["core", "synthesis"],
+      "biasPhrases": ["sodium hydroxide"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "sodium hydroxide", "gramsPerMole": 39.997, "source": "PubChem CID 14798"}
+      ]
+    },
+    {
+      "canonical": "boric acid",
+      "category": "reagent",
+      "toolkits": ["core", "molecular"],
+      "biasPhrases": ["boric acid"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "boric acid", "gramsPerMole": 61.84, "source": "PubChem CID 7628"}
+      ]
+    },
+    {
+      "canonical": "acetic acid",
+      "spokenVariants": ["glacial acetic acid"],
+      "category": "reagent",
+      "toolkits": ["core", "synthesis"],
+      "biasPhrases": ["acetic acid"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "acetic acid", "gramsPerMole": 60.05, "source": "PubChem CID 176"}
+      ]
+    },
+    {
+      "canonical": "glucose",
+      "spokenVariants": ["dextrose"],
+      "category": "reagent",
+      "toolkits": ["core", "microbialCulture", "cellCulture"],
+      "biasPhrases": ["glucose"],
+      "priority": "low",
+      "chemicalForms": [
+        {"name": "anhydrous", "gramsPerMole": 180.16, "source": "PubChem CID 5793"},
+        {"name": "monohydrate", "gramsPerMole": 198.17, "source": "PubChem CID 66370"}
+      ]
+    },
+    {
+      "canonical": "Taq",
+      "spokenVariants": ["tack", "taq polymerase"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["Taq"],
+      "priority": "high"
+    },
+    {
+      "canonical": "Q5",
+      "spokenVariants": ["q five", "Q5 polymerase"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["Q5"],
+      "priority": "high"
+    },
+    {
+      "canonical": "Phusion",
+      "spokenVariants": ["fusion", "phusion polymerase"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["Phusion"],
+      "priority": "high"
+    },
+    {
+      "canonical": "DpnI",
+      "spokenVariants": ["dpn one", "d p n one", "dpn 1"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["DpnI"],
+      "priority": "high"
+    },
+    {
+      "canonical": "EcoRI",
+      "spokenVariants": ["eco r one", "eco r 1"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["EcoRI"]
+    },
+    {
+      "canonical": "BamHI",
+      "spokenVariants": ["bam h one", "bam h 1"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["BamHI"]
+    },
+    {
+      "canonical": "HindIII",
+      "spokenVariants": ["hin d three", "hind three", "hind 3"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["HindIII"]
+    },
+    {
+      "canonical": "T4 ligase",
+      "spokenVariants": ["T4 DNA ligase", "t four ligase", "ligase"],
+      "category": "enzyme",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["T4 ligase"],
+      "priority": "high"
+    },
+    {
+      "canonical": "Gibson",
+      "spokenVariants": ["Gibson assembly"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["Gibson", "Gibson assembly"],
+      "priority": "high"
+    },
+    {
+      "canonical": "PCR",
+      "spokenVariants": ["p c r", "polymerase chain reaction"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["PCR"],
+      "priority": "high"
+    },
+    {
+      "canonical": "colony PCR",
+      "spokenVariants": ["colony p c r"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["colony PCR"]
+    },
+    {
+      "canonical": "miniprep",
+      "spokenVariants": ["mini prep", "minipreps", "minis"],
+      "category": "technique",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["miniprep"],
+      "priority": "high"
+    },
+    {
+      "canonical": "midiprep",
+      "spokenVariants": ["midi prep", "midipreps", "midis"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["midiprep"],
+      "priority": "high"
+    },
+    {
+      "canonical": "restriction digest",
+      "spokenVariants": ["digest", "digests", "digestion"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["restriction digest"]
+    },
+    {
+      "canonical": "ligation",
+      "spokenVariants": ["ligations", "ligate"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["ligation"]
+    },
+    {
+      "canonical": "agarose gel",
+      "spokenVariants": ["gel", "gels"],
+      "category": "technique",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["agarose gel"]
+    },
+    {
+      "canonical": "master mix",
+      "spokenVariants": ["mastermix"],
+      "category": "technique",
+      "toolkits": ["core", "molecular"],
+      "biasPhrases": ["master mix"]
+    },
+    {
+      "canonical": "primer",
+      "spokenVariants": ["primers", "oligo", "oligos"],
+      "category": "reagent",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["primer", "oligo"]
+    },
+    {
+      "canonical": "plasmid",
+      "spokenVariants": ["plasmids"],
+      "category": "reagent",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["plasmid"]
+    },
+    {
+      "canonical": "E. coli",
+      "spokenVariants": ["Escherichia coli"],
+      "category": "organism",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["E. coli"],
+      "priority": "high"
+    },
+    {
+      "canonical": "DH5-alpha",
+      "spokenVariants": ["dh five alpha"],
+      "category": "organism",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["DH5 alpha"],
+      "priority": "high"
+    },
+    {
+      "canonical": "BL21",
+      "spokenVariants": ["b l twenty one", "BL21 DE3"],
+      "category": "organism",
+      "toolkits": ["molecular", "microbialCulture", "protein"],
+      "biasPhrases": ["BL21"],
+      "priority": "high"
+    },
+    {
+      "canonical": "Top10",
+      "spokenVariants": ["top ten"],
+      "category": "organism",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["Top10"],
+      "priority": "high"
+    },
+    {
+      "canonical": "MG1655",
+      "spokenVariants": ["m g sixteen fifty five"],
+      "category": "organism",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["MG1655"],
+      "priority": "high"
+    },
+    {
+      "canonical": "S. aureus",
+      "spokenVariants": ["Staphylococcus aureus", "staph aureus"],
+      "category": "organism",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["S. aureus", "staph aureus"]
+    },
+    {
+      "canonical": "P. aeruginosa",
+      "spokenVariants": ["Pseudomonas aeruginosa", "pseudomonas"],
+      "category": "organism",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["P. aeruginosa", "Pseudomonas aeruginosa"]
+    },
+    {
+      "canonical": "HEK293",
+      "spokenVariants": ["HEK", "HEK cells", "hek two ninety three"],
+      "category": "organism",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["HEK293", "HEK cells"],
+      "priority": "high"
+    },
+    {
+      "canonical": "HeLa",
+      "spokenVariants": ["HeLa cells"],
+      "category": "organism",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["HeLa"],
+      "priority": "high"
+    },
+    {
+      "canonical": "thermocycler",
+      "spokenVariants": ["thermal cycler", "PCR machine"],
+      "category": "instrument",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["thermocycler"]
+    },
+    {
+      "canonical": "nanodrop",
+      "spokenVariants": ["nano drop"],
+      "category": "instrument",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["nanodrop"],
+      "priority": "high"
+    },
+    {
+      "canonical": "plate reader",
+      "category": "instrument",
+      "toolkits": ["microbialCulture", "cellCulture", "protein"],
+      "biasPhrases": ["plate reader"],
+      "priority": "low"
+    },
+    {
+      "canonical": "centrifuge",
+      "spokenVariants": ["microfuge", "minifuge"],
+      "category": "instrument",
+      "toolkits": ["core"],
+      "biasPhrases": ["microfuge"],
+      "priority": "low"
+    },
+    {
+      "canonical": "biosafety cabinet",
+      "spokenVariants": ["BSC", "b s c", "tissue culture hood"],
+      "category": "instrument",
+      "toolkits": ["cellCulture", "microbialCulture"],
+      "biasPhrases": ["biosafety cabinet"],
+      "priority": "low"
+    },
+    {
+      "canonical": "incubator",
+      "spokenVariants": ["shaking incubator", "shaker"],
+      "category": "instrument",
+      "toolkits": ["microbialCulture", "cellCulture"]
+    },
+    {
+      "canonical": "hemocytometer",
+      "spokenVariants": ["haemocytometer", "hemacytometer"],
+      "category": "instrument",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["hemocytometer"],
+      "priority": "high",
+      "definition": {"text": "A glass slide with a ruled grid and a fixed depth, used to count cells by eye. Each 1 mm square of a Neubauer grid holds 0.1 cubic millimeters.", "source": "Thermo Fisher, Gibco cell culture basics, \"Counting cells in a hemacytometer\""}
+    },
+    {
+      "canonical": "trypan blue",
+      "category": "reagent",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["trypan blue"],
+      "priority": "high"
+    },
+    {
+      "canonical": "trypsin",
+      "spokenVariants": ["trypsin EDTA", "trypsinize"],
+      "category": "reagent",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["trypsin", "trypsinize"],
+      "priority": "high"
+    },
+    {
+      "canonical": "DMEM",
+      "spokenVariants": ["d m e m"],
+      "category": "medium",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["DMEM"],
+      "priority": "high"
+    },
+    {
+      "canonical": "RPMI",
+      "spokenVariants": ["r p m i"],
+      "category": "medium",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["RPMI"],
+      "priority": "high"
+    },
+    {
+      "canonical": "FBS",
+      "spokenVariants": ["f b s", "fetal bovine serum", "serum"],
+      "category": "reagent",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["FBS"],
+      "priority": "high"
+    },
+    {
+      "canonical": "confluence",
+      "spokenVariants": ["confluent", "confluency"],
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["confluence", "confluent"],
+      "priority": "high"
+    },
+    {
+      "canonical": "transfection",
+      "spokenVariants": ["transfect", "transfected"],
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["transfection", "transfect"]
+    },
+    {
+      "canonical": "passage",
+      "spokenVariants": ["passages", "passaging"],
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["passage"]
+    },
+    {
+      "canonical": "split ratio",
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["split ratio"]
+    },
+    {
+      "canonical": "viability",
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["viability"]
+    },
+    {
+      "canonical": "seeding density",
+      "spokenVariants": ["seed", "seeding"],
+      "category": "technique",
+      "toolkits": ["cellCulture"],
+      "biasPhrases": ["seeding density"]
+    },
+    {
+      "canonical": "glycerol stock",
+      "spokenVariants": ["glycerol stocks"],
+      "category": "technique",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["glycerol stock"]
+    },
+    {
+      "canonical": "overnight culture",
+      "spokenVariants": ["overnight", "overnights"],
+      "category": "technique",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["overnight culture"]
+    },
+    {
+      "canonical": "CFU",
+      "spokenVariants": ["c f u", "colony forming unit", "colony forming units"],
+      "category": "technique",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["CFU"],
+      "priority": "high"
+    },
+    {
+      "canonical": "serial dilution",
+      "spokenVariants": ["serial dilutions", "dilution series"],
+      "category": "technique",
+      "toolkits": ["core", "microbialCulture"],
+      "biasPhrases": ["serial dilution"]
+    },
+    {
+      "canonical": "µL",
+      "spokenVariants": ["uL", "microliter", "microliters", "microlitre", "microlitres", "mike", "mikes", "mic", "mics"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["mikes", "microliters"],
+      "priority": "high"
+    },
+    {
+      "canonical": "mL",
+      "spokenVariants": ["milliliter", "milliliters", "millilitre", "millilitres", "mil", "mils", "mill", "mills", "mls"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["mils", "mil"],
+      "priority": "high"
+    },
+    {
+      "canonical": "L",
+      "spokenVariants": ["liter", "liters", "litre", "litres"],
+      "category": "unit",
+      "toolkits": ["core"]
+    },
+    {
+      "canonical": "µg",
+      "spokenVariants": ["ug", "microgram", "micrograms", "mike", "mikes", "mic", "mics"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["micrograms"],
+      "priority": "high"
+    },
+    {
+      "canonical": "ng",
+      "spokenVariants": ["nanogram", "nanograms", "nanos"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["nanograms"]
+    },
+    {
+      "canonical": "mg",
+      "spokenVariants": ["milligram", "milligrams", "migs", "mig"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["migs", "milligrams"],
+      "priority": "high"
+    },
+    {
+      "canonical": "g",
+      "spokenVariants": ["gram", "grams", "gs"],
+      "category": "unit",
+      "toolkits": ["core"]
+    },
+    {
+      "canonical": "M",
+      "spokenVariants": ["molar"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["molar"],
+      "priority": "high"
+    },
+    {
+      "canonical": "mM",
+      "spokenVariants": ["millimolar"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["millimolar"],
+      "priority": "high"
+    },
+    {
+      "canonical": "µM",
+      "spokenVariants": ["uM", "micromolar"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["micromolar"],
+      "priority": "high"
+    },
+    {
+      "canonical": "nM",
+      "spokenVariants": ["nanomolar"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["nanomolar"],
+      "priority": "high"
+    },
+    {
+      "canonical": "mol",
+      "spokenVariants": ["mole", "moles"],
+      "category": "unit",
+      "toolkits": ["core", "synthesis"]
+    },
+    {
+      "canonical": "mmol",
+      "spokenVariants": ["millimole", "millimoles"],
+      "category": "unit",
+      "toolkits": ["core", "synthesis"],
+      "biasPhrases": ["millimoles"],
+      "priority": "low"
+    },
+    {
+      "canonical": "µmol",
+      "spokenVariants": ["umol", "micromole", "micromoles"],
+      "category": "unit",
+      "toolkits": ["core", "synthesis"],
+      "biasPhrases": ["micromoles"],
+      "priority": "low"
+    },
+    {
+      "canonical": "nmol",
+      "spokenVariants": ["nanomole", "nanomoles"],
+      "category": "unit",
+      "toolkits": ["core", "molecular"],
+      "biasPhrases": ["nanomoles"]
+    },
+    {
+      "canonical": "pmol",
+      "spokenVariants": ["picomole", "picomoles", "p mole", "p moles"],
+      "category": "unit",
+      "toolkits": ["core", "molecular"],
+      "biasPhrases": ["picomoles"]
+    },
+    {
+      "canonical": "bp",
+      "spokenVariants": ["base pair", "base pairs"],
+      "category": "unit",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["base pairs"]
+    },
+    {
+      "canonical": "kb",
+      "spokenVariants": ["kilobase", "kilobases", "k b"],
+      "category": "unit",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["kb", "kilobase"]
+    },
+    {
+      "canonical": "X",
+      "spokenVariants": ["ex", "fold"],
+      "category": "unit",
+      "toolkits": ["core"]
+    },
+    {
+      "canonical": "°C",
+      "spokenVariants": ["degrees", "degrees Celsius", "degrees C", "Celsius"],
+      "category": "unit",
+      "toolkits": ["core"]
+    },
+    {
+      "canonical": "OD600",
+      "spokenVariants": ["OD", "o d", "o d six hundred", "optical density"],
+      "category": "unit",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["OD600", "OD"],
+      "priority": "high",
+      "definition": {"text": "Optical density at 600 nm. It comes from light scattered by cells, so it depends on the instrument and on cell size and shape.", "source": "BioNumbers BNID 104831"}
+    },
+    {
+      "canonical": "rpm",
+      "spokenVariants": ["r p m", "revolutions per minute"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["RPM"],
+      "priority": "high"
+    },
+    {
+      "canonical": "rcf",
+      "spokenVariants": ["g-force", "r c f", "times g", "x g", "g", "gs", "relative centrifugal force"],
+      "category": "unit",
+      "toolkits": ["core"],
+      "biasPhrases": ["RCF", "times g"],
+      "priority": "high"
+    },
+    {
+      "canonical": "spin",
+      "spokenVariants": ["spin down", "spun", "spinning", "spins"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "biasPhrases": ["spin down"]
+    },
+    {
+      "canonical": "vortex",
+      "spokenVariants": ["vortexed", "vortexing"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "biasPhrases": ["vortex"],
+      "priority": "low"
+    },
+    {
+      "canonical": "aliquot",
+      "spokenVariants": ["aliquots", "aliquoted", "aliquoting"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "biasPhrases": ["aliquot"],
+      "priority": "high"
+    },
+    {
+      "canonical": "plate",
+      "spokenVariants": ["plated", "plating", "plates"],
+      "category": "verb",
+      "toolkits": ["core", "microbialCulture"],
+      "priority": "low"
+    },
+    {
+      "canonical": "streak",
+      "spokenVariants": ["streaked", "streaking", "streak out"],
+      "category": "verb",
+      "toolkits": ["microbialCulture"],
+      "biasPhrases": ["streak"],
+      "priority": "low"
+    },
+    {
+      "canonical": "induce",
+      "spokenVariants": ["induced", "inducing", "induction"],
+      "category": "verb",
+      "toolkits": ["microbialCulture", "protein"],
+      "biasPhrases": ["induce", "induction"]
+    },
+    {
+      "canonical": "transform",
+      "spokenVariants": ["transformed", "transforming", "transformation"],
+      "category": "verb",
+      "toolkits": ["molecular", "microbialCulture"],
+      "biasPhrases": ["transformation"]
+    },
+    {
+      "canonical": "incubate",
+      "spokenVariants": ["incubated", "incubating", "incubation"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "biasPhrases": ["incubate"],
+      "priority": "low"
+    },
+    {
+      "canonical": "resuspend",
+      "spokenVariants": ["resuspended", "resuspending", "resuspension"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "biasPhrases": ["resuspend"],
+      "priority": "high"
+    },
+    {
+      "canonical": "denature",
+      "spokenVariants": ["denatured", "denaturing", "denaturation"],
+      "category": "verb",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["denature", "denaturation"]
+    },
+    {
+      "canonical": "anneal",
+      "spokenVariants": ["annealed", "annealing"],
+      "category": "verb",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["anneal", "annealing"],
+      "priority": "high"
+    },
+    {
+      "canonical": "extend",
+      "spokenVariants": ["extended", "extending", "extension"],
+      "category": "verb",
+      "toolkits": ["molecular"],
+      "biasPhrases": ["extension"],
+      "priority": "low"
+    },
+    {
+      "canonical": "elute",
+      "spokenVariants": ["eluted", "eluting", "elution"],
+      "category": "verb",
+      "toolkits": ["molecular", "protein"],
+      "biasPhrases": ["elute", "elution"],
+      "priority": "high"
+    },
+    {
+      "canonical": "wash",
+      "spokenVariants": ["washed", "washing", "washes"],
+      "category": "verb",
+      "toolkits": ["core"],
+      "priority": "low"
+    }
+  ]
+}
