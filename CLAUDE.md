@@ -10,11 +10,11 @@ lifecycle, Combine, or Swift concurrency idioms.
 
 ## Non-negotiables
 
-- Phase 1 makes zero network calls. No analytics, no crash reporting, no remote config.
+- Phases 0 and 1 make zero network calls. No analytics, no crash reporting, no remote config.
   If a dependency needs the network, do not add it.
 - Speech recognition is on device only: `requiresOnDeviceRecognition = true`. Never fall
   back to server recognition, even if accuracy is worse.
-- No accounts, no sync, no backend in phase 1.
+- No accounts, no sync, no backend in phases 0 and 1.
 - Nothing in this app gives clinical, diagnostic, or dosing guidance. No patient data.
 - The app is a research and teaching tool. Say so in the About screen.
 
@@ -30,8 +30,34 @@ lifecycle, Combine, or Swift concurrency idioms.
 - `Benchside/Core/Storage` is SwiftData persistence. Models above stay persistence-agnostic.
 - `Benchside/Features/*` holds SwiftUI views and view models, one folder per feature.
 - `Benchside/App` holds the app entry point and navigation.
+- `BenchsideWidgets` is a widget extension target, added in stage 5. It holds the Live
+  Activity views for the Lock Screen and Dynamic Island. It has no timer logic and makes no
+  network calls, including push updates. The app and the extension share only the small
+  activity data type they both need. Scheduled notifications remain the source of the alert.
 
 Dependencies flow one way: Features depend on Core, Core never depends on Features.
+
+`docs/PLAN.md` sets the phases. `docs/FEATURES.md` has the detailed feature list for stages
+1 to 7.
+
+## Design
+
+Details and the main screens are in `docs/DESIGN.md`.
+
+- Follow Apple's Human Interface Guidelines. Use standard SwiftUI components and navigation
+  before building custom ones.
+- Use system text styles with Dynamic Type, semantic system colors and SF Symbols. Support
+  light and dark mode.
+- Let bars and controls take the current system appearance. Anything newer than iOS 17 goes
+  behind an availability check with a plain iOS 17 fallback.
+- Use system haptics and standard animations. Respect Reduce Motion.
+- The listen target is the one deliberate exception: much larger than a normal control,
+  because it is used with gloves.
+- The scientific character comes from the data, not from flask or DNA artwork. Use
+  monospaced digits for timers and results. Put a space between number and unit, use µL and
+  µg on screen, and set species names in italics. VoiceOver and speech use full unit names.
+- Show a calculation like a lab record: inputs, formula, result, and a label on estimates.
+- One restrained accent color. Color is never the only signal.
 
 ## Testing
 
@@ -57,6 +83,8 @@ Plain, direct prose. Short varied sentences, active voice. No em dashes. No hype
 No "powerful", "seamless", "revolutionary", "robust", "crucial", "key", "leverage",
 "showcase", "underscore". Sentence case headings. Straight quotes. Do not pad commit
 messages; say what changed.
+
+All text in the app follows `docs/COPY.md`.
 
 UI copy is terse because it is read with gloves on and sometimes heard rather than read.
 
