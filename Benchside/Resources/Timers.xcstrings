@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It has been very patient."
+            "value": "Ding! Done to perfection."
           }
         }
       }
@@ -73,7 +73,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gloves on."
+            "value": "Your tubes miss you!"
           }
         }
       }
@@ -84,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whatever you were reading can wait."
+            "value": "Run! But not in the lab."
           }
         }
       }
@@ -304,7 +304,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time's up"
+            "value": "Time's up!"
           }
         }
       }
@@ -337,7 +337,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for you"
+            "value": "Ready when you are!"
           }
         }
       }
@@ -403,7 +403,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New timer"
+            "value": "Start a timer!"
           }
         }
       }

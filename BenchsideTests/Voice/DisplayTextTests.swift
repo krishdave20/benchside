@@ -139,10 +139,17 @@ import Testing
             "comprehensive", "all-in-one", "powerful", "seamless", "revolutionary", "robust", "crucial", "leverage",
             "showcase", "underscore", "great job", "you're all set", "let's get started", "oops", "welcome", "i", "we", "key",
         ]
+        let cheerful = [
+            "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
+            "timers.done", "timers.holding",
+        ]
         for (key, text) in strings {
-            for character in ["—", "–", "!", "“", "”", "’"] {
+            for character in ["—", "–", "“", "”", "’"] {
                 #expect(!text.contains(character), "\(key): \(text)")
             }
+            // Friendly lines may cheer, once. Errors, questions and numbers stay plain.
+            let cheers = text.filter { $0 == "!" }.count
+            #expect(cheers <= (cheerful.contains { key.hasPrefix($0) } ? 1 : 0), "\(key): \(text)")
             #expect(!text.unicodeScalars.contains { $0.properties.isEmojiPresentation }, "\(key): \(text)")
             // "where was I" is something the person says, not the app.
             guard !key.hasPrefix("command.") else { continue }

@@ -668,7 +668,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Page one, still blank."
+            "value" : "Shh! The plate is asleep."
           }
         }
       }
@@ -679,7 +679,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Protocols aren't built yet. Hang on to the coffee-stained printout."
+            "value" : "It eats protocols. They aren't built yet, so it's having a nap. Back soon!"
           }
         }
       }
@@ -690,7 +690,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The binder is empty."
+            "value" : "This clipboard is hungry!"
           }
         }
       }
@@ -2054,7 +2054,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suspiciously clean bench."
+            "value" : "This flask believes in you!"
           }
         }
       }
@@ -2065,7 +2065,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gloves stay on. Talk."
+            "value" : "Pipettes at the ready!"
           }
         }
       }
@@ -2076,7 +2076,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The math is trivial until the tube is open."
+            "value" : "Bring the tubes. The math is handled!"
           }
         }
       }
@@ -2637,7 +2637,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listening"
+            "value" : "Listening!"
           }
         }
       }
@@ -2659,7 +2659,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap and talk"
+            "value" : "Tap and talk!"
           }
         }
       }
@@ -2824,7 +2824,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The phone does the listening"
+            "value" : "Your phone has great ears!"
           }
         }
       }
@@ -4727,7 +4727,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They sound like a plate reader. Better ones are a free download from Apple."
+            "value" : "They sound like a robot with a cold. Better ones are a free download from Apple."
           }
         }
       }
@@ -4760,7 +4760,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get a better voice"
+            "value" : "Get a nicer voice!"
           }
         }
       }
