@@ -128,11 +128,12 @@ import Testing
     }
 
     /// The rules in docs/COPY.md that a machine can check.
-    @Test func copyFollowsTheRules() throws {
-        let url = try #require(Bundle.main.url(forResource: "Localizable", withExtension: "strings", subdirectory: "en.lproj")
-            ?? Bundle.main.url(forResource: "Localizable", withExtension: "strings"))
+    @Test(arguments: [("Localizable", 300), ("Timers", 15)])
+    func copyFollowsTheRules(table: String, atLeast: Int) throws {
+        let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: "en.lproj")
+            ?? Bundle.main.url(forResource: table, withExtension: "strings"))
         let strings = try #require(NSDictionary(contentsOf: url) as? [String: String])
-        #expect(strings.count > 300)
+        #expect(strings.count > atLeast)
         let banned = [
             "simply", "easily", "effortlessly", "smart", "unlock", "elevate", "journey", "dive in", "delve", "ensure",
             "comprehensive", "all-in-one", "powerful", "seamless", "revolutionary", "robust", "crucial", "leverage",

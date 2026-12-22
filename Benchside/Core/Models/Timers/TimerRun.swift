@@ -41,17 +41,7 @@ struct TimerRun: Identifiable, Hashable, Codable, Sendable {
     var isPaused = false
 
     init(id: UUID = UUID(), name: String? = nil, program: TimerProgram, start: Date) throws {
-        var count = 0
-        for stage in program.stages {
-            guard stage.repeats > 0 else { throw Problem.badRepeats }
-            let (steps, overflow) = stage.steps.count.multipliedReportingOverflow(by: stage.repeats)
-            guard !overflow, steps <= Self.mostSteps - count else { throw Problem.tooLong }
-            count += steps
-            for case let duration? in stage.steps.map(\.duration) {
-                guard duration.baseValue > 0, duration.baseValue.isFinite else { throw Problem.badDuration }
-            }
-        }
-        guard count > 0 else { throw Problem.noSteps }
+        try Self.check(program)
         self.id = id
         self.name = name
         self.program = program
@@ -62,6 +52,38 @@ struct TimerRun: Identifiable, Hashable, Codable, Sendable {
         let step = TimerProgram.Step(name: name, duration: duration)
         try self.init(
             id: id, name: name, program: TimerProgram(stages: [.init(steps: [step], repeats: 1)]), start: start)
+    }
+
+    /// Checked again when read back, since a damaged file would otherwise crash the app.
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(UUID.self, forKey: .id)
+        name = try values.decodeIfPresent(String.self, forKey: .name)
+        program = try values.decode(TimerProgram.self, forKey: .program)
+        index = try values.decode(Int.self, forKey: .index)
+        elapsed = try values.decode(TimeInterval.self, forKey: .elapsed)
+        anchor = try values.decode(Date.self, forKey: .anchor)
+        isPaused = try values.decode(Bool.self, forKey: .isPaused)
+        let count = try Self.check(program)
+        guard (0...count).contains(index), elapsed >= 0 else {
+            throw DecodingError.dataCorruptedError(forKey: .index, in: values, debugDescription: "not in the program")
+        }
+    }
+
+    /// Returns the number of steps with cycles written out.
+    @discardableResult private static func check(_ program: TimerProgram) throws -> Int {
+        var count = 0
+        for stage in program.stages {
+            guard stage.repeats > 0 else { throw Problem.badRepeats }
+            let (steps, overflow) = stage.steps.count.multipliedReportingOverflow(by: stage.repeats)
+            guard !overflow, steps <= mostSteps - count else { throw Problem.tooLong }
+            count += steps
+            for case let duration? in stage.steps.map(\.duration) {
+                guard duration.baseValue > 0, duration.baseValue.isFinite else { throw Problem.badDuration }
+            }
+        }
+        guard count > 0 else { throw Problem.noSteps }
+        return count
     }
 
     // MARK: Questions
