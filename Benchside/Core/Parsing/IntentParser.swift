@@ -1,0 +1,62 @@
+import Lexicon
+
+/// Turns a transcript into an `Intent`. Make one and keep it. It holds no state, so it can be
+/// used from any thread.
+///
+/// What the app can rely on:
+/// - `parse` always returns a result. If nothing matches, the intent is `.unrecognized`.
+/// - A `.high` result accounts for every number that was said.
+/// - A calculation can run only when `request.inputs` is not nil. Otherwise `request.missing`
+///   says what to ask for, and the confidence is `.low`.
+struct IntentParser: Sendable {
+    let lexicon: LabLexicon
+    private let scanner: Scanner
+
+    init(lexicon: LabLexicon) {
+        self.lexicon = lexicon
+        scanner = Scanner(units: UnitReader(lexicon: lexicon))
+    }
+
+    func parse(_ transcript: String) -> ParsedIntent {
+        let utterance = Utterance(transcript)
+        let result = route(utterance)
+        return ParsedIntent(
+            intent: result?.intent ?? .unrecognized(transcript), issues: result?.issues ?? [],
+            transcript: transcript)
+    }
+
+    /// The order matters. Notes come first, so that nothing inside a note is ever acted on.
+    private func route(_ utterance: Utterance) -> Utterance.Result? {
+        guard !utterance.tokens.isEmpty else { return nil }
+        if let command = CommandRules.parse(utterance) { return command }
+        if let note = NoteRules.note(utterance) { return note }
+        if let correction = NoteRules.correction(utterance, lexicon) { return correction }
+        if let reminder = ReminderRules(scanner: scanner).parse(utterance) { return reminder }
+        // "Don't start the timer" must not start one.
+        let negations: Set = ["don't", "dont", "didn't", "never", "not", "shouldn't", "won't", "can't"]
+        if utterance.words.contains(where: negations.contains) { return nil }
+
+        let elements = scanner.elements(utterance.trimmed)
+        let timers = TimerRules(lexicon: lexicon)
+        return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? repeatCalculation(utterance, elements)
+            ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
+            ?? timers.startProtocol(utterance, elements)
+            ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
+    }
+
+    private func repeatCalculation(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {
+        let openings = [
+            "repeat the last calculation", "repeat last calculation", "repeat that calculation",
+            "repeat the calculation", "same again", "same calculation", "same thing", "do that again", "repeat that",
+        ]
+        guard openings.contains(where: utterance.starts) else { return nil }
+        var draft = CalculationDraft(.dilution, elements)
+        guard let volume = draft.volumes().first else { return nil }
+        draft.setVolume(.finalVolume, volume)
+        let unused = elements.indices.filter { !elements[$0].isWord && $0 != volume.index }
+        return (
+            .repeatCalculation(volume: volume.value),
+            draft.issues + unused.map { .unusedNumber(elements[$0].text) }
+        )
+    }
+}

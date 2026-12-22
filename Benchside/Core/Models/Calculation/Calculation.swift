@@ -59,40 +59,44 @@ enum CalculationKind: String, Codable, Sendable, CaseIterable {
 }
 
 extension RecordedValue {
-    /// Each case holds a different type, so this reads the number through the shared protocol.
-    private var number: Double? {
+    /// The typed quantity inside, or nil for plain numbers and text.
+    var quantity: (any Quantity)? {
         switch self {
-        case .ratio(let value), .percent(let value): value
-        case .count, .text: nil
-        case .volume(let q): q.baseValue
-        case .mass(let q): q.baseValue
-        case .amount(let q): q.baseValue
-        case .time(let q): q.baseValue
-        case .length(let q): q.baseValue
-        case .area(let q): q.baseValue
-        case .massConcentration(let q): q.baseValue
-        case .molarConcentration(let q): q.baseValue
-        case .foldConcentration(let q): q.baseValue
-        case .percentWeightVolume(let q): q.baseValue
-        case .percentVolumeVolume(let q): q.baseValue
-        case .opticalDensity(let q): q.baseValue
-        case .cellDensity(let q): q.baseValue
-        case .activityConcentration(let q): q.baseValue
-        case .speed(let q): q.baseValue
-        case .force(let q): q.baseValue
-        case .molarMass(let q): q.baseValue
-        case .temperature(let q): q.baseValue
-        case .absorbance(let q): q.baseValue
-        case .massExtinction(let q): q.baseValue
-        case .sequenceLength(let q): q.baseValue
-        case .enzymeActivity(let q): q.baseValue
-        case .surfaceDensity(let q): q.baseValue
-        case .colonyDensity(let q): q.baseValue
-        case .coloniesPerMass(let q): q.baseValue
-        case .growthRate(let q): q.baseValue
-        case .dilutionFactor(let q): q.baseValue
+        case .ratio, .percent, .count, .text: nil
+        case .volume(let q): q
+        case .mass(let q): q
+        case .amount(let q): q
+        case .time(let q): q
+        case .length(let q): q
+        case .area(let q): q
+        case .massConcentration(let q): q
+        case .molarConcentration(let q): q
+        case .foldConcentration(let q): q
+        case .percentWeightVolume(let q): q
+        case .percentVolumeVolume(let q): q
+        case .opticalDensity(let q): q
+        case .cellDensity(let q): q
+        case .activityConcentration(let q): q
+        case .speed(let q): q
+        case .force(let q): q
+        case .molarMass(let q): q
+        case .temperature(let q): q
+        case .absorbance(let q): q
+        case .massExtinction(let q): q
+        case .sequenceLength(let q): q
+        case .enzymeActivity(let q): q
+        case .surfaceDensity(let q): q
+        case .colonyDensity(let q): q
+        case .coloniesPerMass(let q): q
+        case .growthRate(let q): q
+        case .dilutionFactor(let q): q
         }
     }
 
-    var isFinite: Bool { number?.isFinite ?? true }
+    var isFinite: Bool {
+        switch self {
+        case .ratio(let value), .percent(let value): value.isFinite
+        default: quantity?.baseValue.isFinite ?? true
+        }
+    }
 }

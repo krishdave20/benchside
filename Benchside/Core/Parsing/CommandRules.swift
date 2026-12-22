@@ -1,0 +1,45 @@
+/// Run commands. Only a whole phrase counts, and it is a single dictionary lookup.
+enum CommandRules {
+    private static let phrases: [RunCommand: [String]] = [
+        .next: ["next", "next step", "next one", "go to the next step", "move on", "go to next"],
+        .back: ["back", "go back", "previous", "previous step", "go back a step", "go back one step", "back up", "back one"],
+        .repeatStep: [
+            "repeat", "repeat that", "repeat it", "repeat this", "repeat step", "repeat that step",
+            "repeat this step", "repeat the step", "say that again", "say it again", "say again",
+            "read that again", "one more time",
+        ],
+        .skip: ["skip", "skip this", "skip that", "skip it", "skip step", "skip this step", "skip that step", "skip this one", "skip the step"],
+        .pause: ["pause", "pause that", "pause it", "hold on"],
+        .resume: ["resume", "continue", "keep going", "carry on", "unpause", "go on"],
+        .redo: ["redo", "redo this step", "redo that step", "redo the step", "redo this", "redo that", "redo step", "do that again", "do it again"],
+        .count: ["count", "count one", "add one", "plus one", "tally"],
+        .undo: ["undo", "undo that", "undo it", "take that back", "scratch that", "delete that"],
+        .whereWasI: ["where was i", "where am i", "where were we", "where are we", "what step am i on", "which step am i on", "what step was i on"],
+        .whatsNext: ["what's next", "whats next", "what is next", "what comes next", "what's the next step", "what is the next step", "what do i do next"],
+        .holdPlace: ["hold my place", "save my place", "keep my place", "remember my place"],
+        .lastEntry: ["what did i just add", "what did i add", "what did i add last", "what did i just do", "what was the last thing i added", "what did i last add"],
+        .finishTime: ["if i start now when am i done", "if i start now when will i be done", "when am i done", "when will i be done", "when will this be done", "when do i finish", "if i start now when do i finish"],
+        .wentWrong: ["something went wrong", "that went wrong", "it went wrong", "i made a mistake", "i messed up"],
+        .confirm: ["yes", "yeah", "yep", "yup", "correct", "confirm", "that's right", "thats right", "that is right", "go ahead"],
+        .reject: ["no", "nope", "wrong", "that's wrong", "thats wrong", "that is wrong", "that's not right", "incorrect"],
+        .cancel: ["cancel", "cancel that", "never mind", "nevermind", "forget it", "forget that"],
+    ]
+
+    private static let lookup = Dictionary(
+        phrases.flatMap { command, phrases in phrases.map { ($0, command) } }, uniquingKeysWith: { a, _ in a })
+
+    static func parse(_ utterance: Utterance) -> Utterance.Result? {
+        let words = utterance.trimmed.map(\.word)
+        if let command = lookup[words.joined(separator: " ")] { return (.command(command), []) }
+        // "Next next" may be one shout and its echo, or two steps. Skipping a step by
+        // accident is worse than asking.
+        for length in 1...3 where words.count > length && words.count.isMultiple(of: length) {
+            let phrase = Array(words.prefix(length))
+            let repeats = words.count / length
+            guard Array(repeatElement(phrase, count: repeats).joined()) == words else { continue }
+            let text = phrase.joined(separator: " ")
+            if let command = lookup[text] { return (.command(command), [.repeatedWord(text)]) }
+        }
+        return nil
+    }
+}
