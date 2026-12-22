@@ -1,0 +1,38 @@
+/// What to say aloud for each phase. Short, because the result is also on the screen.
+struct SpokenText {
+    var intents = IntentText()
+
+    private var calculations: CalculationText { intents.calculations }
+
+    /// Nil when there is nothing worth saying.
+    func line(for phase: Conversation.Phase) -> String? {
+        switch phase {
+        case .idle: return nil
+        case .proposed(let proposal):
+            if proposal.wasUnclear { return Copy.text("confirm.unclear") }
+            let inputs = calculations.spokenInputs(proposal.record, reagent: proposal.request.reagent?.canonical)
+            let assumed = proposal.issues.map(intents.issue)
+            let ending = Copy.text(proposal.needsYes ? "confirm.yesOrNo" : "confirm.sayNo")
+            return ([inputs] + assumed + [ending]).joined(separator: " ")
+        case .asking(let question):
+            let ask = intents.ask(question)
+            if question.wasUnclear, question.kind != .sayAgain { return "\(Copy.text("ask.unclear")) \(ask)" }
+            let reasons = question.kind == .newValue ? [] : question.issues.filter { $0.confidence == .low }
+            return (reasons.map(intents.issue) + [ask]).joined(separator: " ")
+        case .answered(let answer):
+            return calculations.spokenResult(answer.record, reagent: answer.request.reagent?.canonical)
+        case .refused(_, let error): return calculations.error(error)
+        case .notAvailable(let intent): return "\(intents.understood(intent)). \(intents.notBuilt(intent))"
+        case .notice(let notice): return text(notice)
+        }
+    }
+
+    func text(_ notice: Conversation.Notice) -> String {
+        switch notice {
+        case .notUnderstood(let heard): Copy.text("notice.notUnderstood", heard)
+        case .dropped: Copy.text("notice.dropped")
+        case .nothingToCorrect: Copy.text("notice.nothingToCorrect")
+        case .nothingToRepeat: Copy.text("notice.nothingToRepeat")
+        }
+    }
+}

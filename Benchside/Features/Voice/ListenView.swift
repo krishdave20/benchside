@@ -1,0 +1,65 @@
+import SwiftUI
+
+/// The main screen. What was understood is on top, and the thing to press is at the bottom,
+/// where a gloved thumb can reach it.
+struct ListenView: View {
+    let flow: VoiceFlow
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        // The type can be large and the phone small, so the target takes a share of the height
+        // and the rest scrolls.
+        GeometryReader { screen in
+            VStack(spacing: 0) {
+                ScrollView {
+                    PhaseView(flow: flow)
+                        .padding(20)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                // A half-hidden line is easy to miss, so the scroll bar shows itself each time.
+                .scrollIndicatorsFlash(trigger: flow.conversation.phase)
+                VStack(spacing: 12) {
+                    if case .proposed(let proposal) = flow.conversation.phase {
+                        ConfirmBar(flow: flow, proposal: proposal)
+                    }
+                    ListenTarget(flow: flow)
+                        .frame(height: targetHeight(in: screen.size.height))
+                    // With very large text the numbers need the space. Yes and No still work.
+                    if !(isProposed && typeSize.isAccessibilitySize) { TypedEntry(flow: flow) }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
+            }
+        }
+        .background(Color(.systemGroupedBackground))
+        .sheet(isPresented: introIsShown) { PermissionIntro(flow: flow) }
+        .onChange(of: scenePhase) { _, phase in
+            // `.inactive` also happens under a permission prompt, so only the background counts.
+            if phase == .background { flow.leaveScreen() }
+        }
+        .sensoryFeedback(trigger: flow.activity) { old, new in
+            if case .listening = new { if case .listening = old { nil } else { .start } } else { nil }
+        }
+        .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
+            switch new {
+            case .answered: .success
+            case .asking, .refused: .warning
+            default: nil
+            }
+        }
+    }
+
+    private func targetHeight(in height: CGFloat) -> CGFloat {
+        if isProposed { return max(72, height * (typeSize.isAccessibilitySize ? 0.1 : 0.13)) }
+        return max(140, height * (typeSize.isAccessibilitySize ? 0.24 : 0.34))
+    }
+
+    private var isProposed: Bool {
+        if case .proposed = flow.conversation.phase { true } else { false }
+    }
+
+    private var introIsShown: Binding<Bool> {
+        Binding(get: { flow.showsPermissionIntro }, set: { if !$0 { flow.declinePermissionIntro() } })
+    }
+}

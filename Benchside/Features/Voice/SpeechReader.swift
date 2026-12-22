@@ -1,0 +1,50 @@
+import AVFAudio
+
+/// Says text with the system voice.
+@MainActor final class SpeechReader: NSObject, Speaking {
+    private let synthesizer = AVSpeechSynthesizer()
+    private var current: (id: ObjectIdentifier, done: CheckedContinuation<Void, Never>)?
+
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
+
+    func speak(_ text: String) async {
+        stop()
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        // A continuation turns the delegate callback into something that can be awaited. It has
+        // to be resumed exactly once, which is why `finish` clears it first.
+        await withCheckedContinuation { done in
+            current = (ObjectIdentifier(utterance), done)
+            synthesizer.speak(utterance)
+        }
+    }
+
+    func stop() {
+        guard let current else { return }
+        synthesizer.stopSpeaking(at: .immediate)
+        finish(current.id)
+    }
+
+    private func finish(_ id: ObjectIdentifier) {
+        guard let current, current.id == id else { return }
+        self.current = nil
+        current.done.resume()
+    }
+}
+
+extension SpeechReader: AVSpeechSynthesizerDelegate {
+    // The system may call these on any thread, so each one hops to the main actor with only an
+    // identifier, which is safe to pass between threads.
+    nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor in finish(id) }
+    }
+
+    nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor in finish(id) }
+    }
+}
