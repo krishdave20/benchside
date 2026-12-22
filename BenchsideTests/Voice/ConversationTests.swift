@@ -113,6 +113,21 @@ import Testing
             == .massConcentration(MassConcentration(50, .milligramsPerMilliliter)))
     }
 
+    /// The first sentence may have been misread, so a sum finished by an answer never goes
+    /// ahead in silence.
+    @Test(arguments: [
+        ["how much kan for ten mils", "fifty milligrams per milliliter"],
+        ["how much kan for ten mils", "no, fifty milligrams per milliliter"],
+    ])
+    func aSumFinishedByAnAnswerNeedsAYes(phrases: [String]) throws {
+        var conversation = after(phrases[0], phrases[1])
+        #expect(try proposal(conversation).needsYes)
+        conversation.timeToObjectPassed()
+        _ = try proposal(conversation)
+        _ = conversation.hear("yes")
+        _ = try answer(conversation)
+    }
+
     @Test func anAnswerThatDoesNotFitIsAskedAgain() throws {
         let question = try question(after("how much kan for ten mils", "purple"))
         #expect(question.wasUnclear)

@@ -188,7 +188,11 @@ struct Conversation {
 
     // MARK: Building a request
 
-    private mutating func propose(_ request: CalculationRequest, _ issues: [ParseIssue]) {
+    /// `wasAnswered` means a reply to a question filled a gap. If the first sentence put a number
+    /// in the wrong place, the reply completes a wrong sum, so silence must not count as a yes.
+    private mutating func propose(
+        _ request: CalculationRequest, _ issues: [ParseIssue], wasAnswered: Bool = false
+    ) {
         // A master mix needs a list, which cannot be given as one spoken answer.
         if request.missing.contains(.field(.components)) {
             return phase = .notAvailable(.calculate(request))
@@ -212,7 +216,7 @@ struct Conversation {
             // Working it out has no side effects, so it is done before asking. Impossible
             // numbers are then refused without a pointless "yes or no".
             let record = try inputs.run()
-            let needsYes = issues.contains { $0.confidence < .high }
+            let needsYes = wasAnswered || issues.contains { $0.confidence < .high }
             phase = .proposed(Proposal(request: request, record: record, issues: issues, needsYes: needsYes))
         } catch let error as CalculationError {
             phase = .refused(request, error)
@@ -231,7 +235,7 @@ struct Conversation {
         case .missing:
             guard let request = parser.answer(transcript, to: question.request) else { return false }
             let added = request.known.filter { !question.request.known.contains($0) }
-            propose(request, added.reduce(question.issues) { $0.settled(by: $1.value) })
+            propose(request, added.reduce(question.issues) { $0.settled(by: $1.value) }, wasAnswered: true)
         }
         return true
     }

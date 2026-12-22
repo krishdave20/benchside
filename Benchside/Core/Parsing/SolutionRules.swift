@@ -115,6 +115,7 @@ struct SolutionRules: Sendable {
         let before = draft.word(before: item.index)
         let after = draft.word(after: item.index)
         if after == "stock" || ["from", "stock", "using", "with"].contains(before) { return .stock }
+        if describesStock(item.index, draft) { return .stock }
         if let match, match.elements.lowerBound == item.index + 1 {
             let end = match.elements.upperBound
             if end < draft.elements.count, draft.elements[end].text == "stock" { return .stock }
@@ -123,6 +124,16 @@ struct SolutionRules: Sendable {
         // "500 mL of 1X TAE" is what gets made.
         if before == "of", item.index >= 2, draft.elements[item.index - 2].measurement != nil { return .target }
         return nil
+    }
+
+    /// "My stock is 50 mg/mL", "stock concentration is at 50 mg/mL". Needs the "is", because
+    /// "10 mM stock at 100 µM" gives the target.
+    private func describesStock(_ index: Int, _ draft: CalculationDraft) -> Bool {
+        let linking: Set = ["is", "was", "at", "concentration", "solution", "strength"]
+        let skipped = draft.elements[..<index].reversed().prefix { linking.contains($0.text) }
+        guard skipped.contains(where: { ["is", "was"].contains($0.text) }) else { return false }
+        let position = index - skipped.count - 1
+        return position >= 0 && ["stock", "stocks"].contains(draft.elements[position].text)
     }
 
     // MARK: Choosing the calculation
