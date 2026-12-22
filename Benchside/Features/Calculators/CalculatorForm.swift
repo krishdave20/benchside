@@ -1,0 +1,109 @@
+import Foundation
+import Lexicon
+
+/// What has been typed into one calculator, and what it comes to. No views, so tests reach it.
+struct CalculatorForm: Equatable {
+    enum Outcome: Equatable {
+        /// Still to fill in. Nothing is wrong yet.
+        case incomplete
+        case unreadable(Field)
+        case refused(CalculationError)
+        case done(CalculationRecord)
+    }
+
+    /// The part that is remembered between visits.
+    struct Entries: Codable, Equatable {
+        var text: [String: String] = [:]
+        var units: [String: String] = [:]
+        var choice: String?
+    }
+
+    let calculator: Calculator
+    private(set) var entries = Entries()
+
+    init(_ calculator: Calculator, remembering last: Entries? = nil) {
+        self.calculator = calculator
+        // Units carry over, since a lab uses the same ones. Numbers do not, because an old number
+        // in a new calculation is easy to miss.
+        entries.units = last?.units ?? [:]
+        if hasMolecule { entries.choice = NucleicAcid.dsDNA.rawValue }
+    }
+
+    private var hasMolecule: Bool { calculator == .dnaConcentration || calculator == .dnaAmount }
+
+    var lines: [FormLine] { calculator.lines(picked: entries.choice) }
+    var isEmpty: Bool { entries.text.values.allSatisfy(\.isEmpty) }
+
+    // MARK: Filling in
+
+    func text(_ field: Field) -> String { entries.text[field.rawValue] ?? "" }
+    mutating func setText(_ text: String, for field: Field) { entries.text[field.rawValue] = text }
+    mutating func pick(_ choice: String?) { entries.choice = choice }
+    mutating func refill(from last: Entries) { entries = last }
+    mutating func clear() { entries.text = [:] }
+
+    func unit(_ line: FormLine) -> UnitChoice? {
+        line.units.first { $0.symbol == entries.units[line.field.rawValue] } ?? line.units.first
+    }
+
+    mutating func setUnit(_ unit: UnitChoice, for line: FormLine) {
+        entries.units[line.field.rawValue] = unit.symbol
+        guard calculator.matchedFields.contains(line.field) else { return }
+        for other in lines where other.field != line.field && calculator.matchedFields.contains(other.field) {
+            guard self.unit(other)?.kind != unit.kind else { continue }
+            // Its number was meant in the old unit, so it goes too.
+            entries.units[other.field.rawValue] = unit.symbol
+            entries.text[other.field.rawValue] = ""
+        }
+    }
+
+    // MARK: The answer
+
+    func outcome(lexicon: LabLexicon, locale: Locale = .autoupdatingCurrent) -> Outcome {
+        var form = FormValues(choice: entries.choice)
+        var isMissing = false
+        for line in lines {
+            let text = text(line.field).trimmingCharacters(in: .whitespaces)
+            if case .choice = line.entry {
+                isMissing = isMissing || entries.choice == nil
+            } else if text.isEmpty {
+                isMissing = isMissing || !line.isOptional
+            } else if let value = value(line, text, locale) {
+                form.values[line.field] = value
+            } else {
+                return .unreadable(line.field)
+            }
+        }
+        guard !isMissing else { return .incomplete }
+        do {
+            return .done(try calculator.run(form, lexicon: lexicon))
+        } catch let error as CalculationError {
+            return .refused(error)
+        } catch {
+            return .incomplete
+        }
+    }
+
+    private func value(_ line: FormLine, _ text: String, _ locale: Locale) -> RecordedValue? {
+        switch line.entry {
+        case .number: NumberEntry.read(text, locale: locale).flatMap { unit(line)?.value($0) }
+        case .count: NumberEntry.count(text, locale: locale).map { .count($0) }
+        case .ratio: NumberEntry.read(text, locale: locale).map { .ratio($0) }
+        case .choice: nil
+        }
+    }
+
+    // MARK: Last time
+
+    private var storageName: String { "calculator.\(calculator.rawValue)" }
+
+    func save(to defaults: UserDefaults = .standard) {
+        guard let data = try? JSONEncoder().encode(entries) else { return }
+        defaults.set(data, forKey: storageName)
+    }
+
+    static func last(_ calculator: Calculator, in defaults: UserDefaults = .standard) -> Entries? {
+        defaults.data(forKey: "calculator.\(calculator.rawValue)")
+            .flatMap { try? JSONDecoder().decode(Entries.self, from: $0) }
+    }
+}

@@ -1,4 +1,5 @@
 import AVFAudio
+import Lexicon
 import SwiftUI
 
 /// The tabs. Bench comes first because it is the one used with gloves on.
@@ -6,13 +7,14 @@ struct RootView: View {
     let flow: VoiceFlow
     let voices: VoiceCatalog
     let board: TimerBoard
+    let lexicon: LabLexicon
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @State private var tab = 0
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $tab) {
-            ListenView(flow: flow)
+            ListenView(flow: flow, lexicon: lexicon)
                 .tabItem { Label(Copy.text("tab.bench"), systemImage: "flask.fill") }
                 .tag(0)
             TimersView(board: board)

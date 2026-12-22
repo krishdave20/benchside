@@ -8,11 +8,15 @@ struct BenchsideApp: App {
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
+    private let lexicon: LabLexicon?
 
     init() {
+        // Loaded once and shared, because reading the file takes a moment.
+        let lexicon = try? LabLexicon.bundled()
+        self.lexicon = lexicon
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
-        _flow = State(initialValue: Self.makeFlow(voices: voices))
+        _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
         let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
         _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
         Self.useSerifTitles()
@@ -20,17 +24,16 @@ struct BenchsideApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let flow {
-                RootView(flow: flow, voices: voices, board: board)
+            if let flow, let lexicon {
+                RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
         }
     }
 
-    private static func makeFlow(voices: VoiceCatalog) -> VoiceFlow? {
-        guard let lexicon = try? LabLexicon.bundled() else { return nil }
-        return VoiceFlow(
+    private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {
+        VoiceFlow(
             parser: IntentParser(lexicon: lexicon), listener: OnDeviceListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
             phrases: lexicon.contextualStrings(for: [.core, .molecular, .microbialCulture, .cellCulture]),

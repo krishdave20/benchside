@@ -1,22 +1,36 @@
+import Lexicon
 import SwiftUI
 
 /// The main screen. What was understood is on top, and the thing to press is at the bottom,
 /// where a gloved thumb can reach it.
 struct ListenView: View {
     let flow: VoiceFlow
+    let lexicon: LabLexicon
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
 
     var body: some View {
+        NavigationStack {
+            bench
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationTitle(Copy.text("tab.bench"))
+                .calculatorPages(lexicon: lexicon)
+        }
+    }
+
+    private var bench: some View {
         // The type can be large and the phone small, so the target takes a share of the height
         // and the rest scrolls.
         GeometryReader { screen in
             VStack(spacing: 0) {
                 ScrollView {
-                    PhaseView(flow: flow, figure: figure)
-                        .padding(20)
+                    VStack(spacing: 24) {
+                        PhaseView(flow: flow, figure: figure)
+                        if showsCalculators { CalculatorShelf() }
+                    }
+                    .padding(20)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 // A half-hidden line is easy to miss, so the scroll bar shows itself each time.
@@ -63,6 +77,15 @@ struct ListenView: View {
         switch flow.conversation.phase {
         case .answered, .asking, .refused: return max(96, height * 0.17)
         default: return max(140, height * (typeSize.isAccessibilitySize ? 0.24 : 0.34))
+        }
+    }
+
+    /// Out of the way while something is being read back or asked.
+    private var showsCalculators: Bool {
+        guard case .still = flow.activity else { return false }
+        return switch flow.conversation.phase {
+        case .idle, .answered, .notice, .notAvailable: true
+        case .proposed, .asking, .refused: false
         }
     }
 
