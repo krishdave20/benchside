@@ -3,6 +3,7 @@ import SwiftUI
 /// The top of the main screen: what was heard, and what came of it.
 struct PhaseView: View {
     let flow: VoiceFlow
+    let figure: Int
     @Environment(\.openURL) private var openURL
     /// Chosen once, so the line does not change while someone reads it.
     @State private var idleLine = Int.random(in: 1...3)
@@ -19,6 +20,7 @@ struct PhaseView: View {
                 phaseView
             }
         }
+        .foregroundStyle(Look.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -37,10 +39,12 @@ struct PhaseView: View {
             if flow.problem == nil { idle }
         case .proposed(let proposal):
             RecordView(record: proposal.record, reagent: proposal.request.reagent?.canonical, showsResult: false)
+                .sketchCard()
             issueList(proposal.issues)
         case .asking(let question): asking(question)
         case .answered(let answer):
-            RecordView(record: answer.record, reagent: answer.request.reagent?.canonical)
+            RecordView(record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure)
+                .sketchCard()
         case .refused(let request, let error):
             // The reason comes first. The inputs below it carry the calculation's name.
             message(intents.calculations.error(error))
@@ -64,16 +68,15 @@ struct PhaseView: View {
 
     @ViewBuilder private func asking(_ question: Conversation.Question) -> some View {
         if question.wasUnclear, question.kind != .sayAgain {
-            Text(Copy.text("ask.unclear")).foregroundStyle(.secondary)
+            Text(Copy.text("ask.unclear")).foregroundStyle(Look.faintInk)
         }
         Text(intents.ask(question))
-            .font(.title.weight(.semibold))
+            .font(Look.title())
             .accessibilityAddTraits(.isHeader)
         issueList(question.issues)
         known(question.request)
         Button(Copy.text("confirm.cancel")) { flow.cancel() }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .buttonStyle(InkButtonStyle())
     }
 
     /// What the app already has, so nobody repeats it.
@@ -82,7 +85,7 @@ struct PhaseView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(intents.calculations.title(request.kind, reagent: request.reagent?.canonical))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Look.faintInk)
                 ForEach(request.known, id: \.self) { item in
                     LabeledContent(
                         intents.calculations.label(item),
@@ -92,6 +95,7 @@ struct PhaseView: View {
                         .accessibilityLabel(intents.calculations.spoken(item, reagent: nil, precision: .input))
                 }
             }
+            .sketchCard()
         }
     }
 
@@ -104,8 +108,8 @@ struct PhaseView: View {
 
     private func message(_ title: String, detail: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.title.weight(.semibold))
-            if let detail { Text(detail).font(.title3).foregroundStyle(.secondary) }
+            Text(title).font(Look.title())
+            if let detail { Text(detail).font(.title3).foregroundStyle(Look.faintInk) }
         }
         .accessibilityElement(children: .combine)
     }
@@ -118,8 +122,7 @@ struct PhaseView: View {
                 Button(Copy.text("problem.settings")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
+                .buttonStyle(InkButtonStyle())
             }
         }
     }

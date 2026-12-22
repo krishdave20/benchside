@@ -8,10 +8,13 @@ struct TypedEntry: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            TextField(Copy.text("listen.type.placeholder"), text: $text)
+            // The standard placeholder gray is too faint for bright lab light.
+            TextField("", text: $text, prompt: Text(Copy.text("listen.type.placeholder")).foregroundStyle(Look.faintInk))
                 .padding(.horizontal, 16)
                 .frame(minHeight: 52)
-                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+                .foregroundStyle(Look.ink)
+                .background(Look.card, in: SketchBox(corner: 14))
+                .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: 1.5) }
                 .submitLabel(.send)
                 .textInputAutocapitalization(.never)
                 // Autocorrect turns "amp" and "kan" into ordinary words.

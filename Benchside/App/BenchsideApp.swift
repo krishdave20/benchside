@@ -5,22 +5,30 @@ import SwiftUI
 struct BenchsideApp: App {
     /// `@State` keeps one flow alive for as long as the app runs. A plain property would be
     /// rebuilt whenever SwiftUI makes the struct again.
-    @State private var flow = Self.makeFlow()
+    @State private var flow: VoiceFlow?
+    @State private var voices: VoiceCatalog
+
+    init() {
+        let voices = VoiceCatalog()
+        _voices = State(initialValue: voices)
+        _flow = State(initialValue: Self.makeFlow(voices: voices))
+        Self.useSerifTitles()
+    }
 
     var body: some Scene {
         WindowGroup {
             if let flow {
-                ListenView(flow: flow)
+                RootView(flow: flow, voices: voices)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
         }
     }
 
-    private static func makeFlow() -> VoiceFlow? {
+    private static func makeFlow(voices: VoiceCatalog) -> VoiceFlow? {
         guard let lexicon = try? LabLexicon.bundled() else { return nil }
         return VoiceFlow(
-            parser: IntentParser(lexicon: lexicon), listener: OnDeviceListener(), speaker: SpeechReader(),
+            parser: IntentParser(lexicon: lexicon), listener: OnDeviceListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
             phrases: lexicon.contextualStrings(for: [.core, .molecular, .microbialCulture, .cellCulture]),
             alwaysNeedsYes: {
@@ -29,5 +37,16 @@ struct BenchsideApp: App {
                 UIAccessibility.isVoiceOverRunning
                     || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory
             })
+    }
+
+    /// SwiftUI has no setting for the font of a navigation title, so this goes through UIKit.
+    private static func useSerifTitles() {
+        func serif(_ style: UIFont.TextStyle) -> UIFont {
+            let plain = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style)
+            let bold = plain.withDesign(.serif)?.withSymbolicTraits(.traitBold) ?? plain
+            return UIFont(descriptor: bold, size: 0)
+        }
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font: serif(.largeTitle)]
+        UINavigationBar.appearance().titleTextAttributes = [.font: serif(.headline)]
     }
 }

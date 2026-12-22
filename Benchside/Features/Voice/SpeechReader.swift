@@ -1,11 +1,13 @@
 import AVFAudio
 
-/// Says text with the system voice.
+/// Says text with the best voice on the phone, or the one chosen in Settings.
 @MainActor final class SpeechReader: NSObject, Speaking {
     private let synthesizer = AVSpeechSynthesizer()
+    private let voices: VoiceCatalog
     private var current: (id: ObjectIdentifier, done: CheckedContinuation<Void, Never>)?
 
-    override init() {
+    init(voices: VoiceCatalog) {
+        self.voices = voices
         super.init()
         synthesizer.delegate = self
     }
@@ -13,7 +15,11 @@ import AVFAudio
     func speak(_ text: String) async {
         stop()
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        // A voice can be deleted in Settings at any time, so there is always a fallback.
+        utterance.voice = voices.current.flatMap { AVSpeechSynthesisVoice(identifier: $0.id) }
+            ?? AVSpeechSynthesisVoice(language: "en-US")
+        // Numbers need a moment to land, so this is a touch slower than normal.
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.96
         // A continuation turns the delegate callback into something that can be awaited. It has
         // to be resumed exactly once, which is why `finish` clears it first.
         await withCheckedContinuation { done in

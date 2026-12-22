@@ -8,20 +8,19 @@ struct ListenTarget: View {
         Button { flow.tapTarget() } label: {
             ViewThatFits {
                 VStack(spacing: 12) {
-                    icon.font(.system(size: 56, weight: .semibold))
-                    Text(title).font(.title2.weight(.semibold))
+                    flask.frame(minHeight: 84, maxHeight: 170)
+                    label(.title2)
                 }
                 HStack(spacing: 12) {
-                    icon.font(.title.weight(.semibold))
-                    Text(title).font(.title3.weight(.semibold)).minimumScaleFactor(0.5)
+                    flask.frame(maxHeight: 64)
+                    label(.title3).minimumScaleFactor(0.5)
                 }
             }
             .padding(12)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            // The label is black or white, never tinted, so it can be read in bright light.
-            .foregroundStyle(isListening ? Color.white : Color.primary)
-            .background(isListening ? Color.accentColor : Color.accentColor.opacity(0.14))
-            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .foregroundStyle(isListening ? Look.onAccent : Look.ink)
+            .background(isListening ? Look.accent : Look.card, in: SketchBox(corner: 30))
+            .overlay { SketchBox(corner: 30).stroke(Look.ink, lineWidth: Look.line + 0.5) }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -30,9 +29,38 @@ struct ListenTarget: View {
 
     private var icon: some View {
         Image(systemName: symbol)
-            .foregroundStyle(isListening ? Color.white : Color.accentColor)
+            .foregroundStyle(isListening ? Look.onAccent : Look.accent)
             .symbolEffect(.variableColor.iterative, isActive: isListening)
             .accessibilityHidden(true)
+    }
+
+    private func label(_ style: Font.TextStyle) -> some View {
+        HStack(spacing: 10) {
+            icon
+            Text(title)
+        }
+        .font(.system(style, design: .rounded, weight: .bold))
+    }
+
+    private var flask: some View {
+        Labware(kind: .flask, mood: mood)
+    }
+
+    /// The flask shows the state too, but the words and the symbol say it on their own.
+    private var mood: Labware.Mood {
+        switch flow.activity {
+        case .preparing: return .thinking
+        case .listening: return .listening
+        case .speaking: return .talking
+        case .still:
+            if flow.problem != nil { return .unsure }
+            switch flow.conversation.phase {
+            case .answered: return .happy
+            case .asking, .refused: return .unsure
+            case .proposed: return .thinking
+            default: return .calm
+            }
+        }
     }
 
     private var isListening: Bool {
@@ -74,15 +102,15 @@ struct ConfirmBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let window = flow.window {
                 ProgressView(timerInterval: window, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
+                    .tint(Look.accent)
                     .accessibilityHidden(true)
             }
             HStack(spacing: 12) {
                 Button { flow.reject() } label: { label("confirm.no") }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(InkButtonStyle())
                 Button { flow.confirm() } label: { label("confirm.yes") }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(InkButtonStyle(isProminent: true))
             }
-            .buttonBorderShape(.roundedRectangle(radius: 20))
         }
     }
 
@@ -95,7 +123,7 @@ struct ConfirmBar: View {
 
     private func label(_ key: String) -> some View {
         Text(Copy.text(key))
-            .font(.title2.weight(.semibold))
+            .font(.system(.title2, design: .rounded, weight: .bold))
             .frame(maxWidth: .infinity, minHeight: 72)
     }
 }

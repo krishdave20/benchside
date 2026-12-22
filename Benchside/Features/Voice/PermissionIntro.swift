@@ -7,11 +7,12 @@ struct PermissionIntro: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                Labware(kind: .flask, mood: .listening).frame(height: 110)
                 Text(Copy.text("permission.title"))
-                    .font(.title.weight(.bold))
+                    .font(Look.title())
                     .accessibilityAddTraits(.isHeader)
                 Text(Copy.text("permission.body")).font(.title3)
-                Text(Copy.text("permission.system")).foregroundStyle(.secondary)
+                Text(Copy.text("permission.system")).foregroundStyle(Look.faintInk)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(24)
@@ -19,15 +20,17 @@ struct PermissionIntro: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 12) {
                 Button { flow.acceptPermissionIntro() } label: {
-                    Text(Copy.text("permission.continue")).frame(maxWidth: .infinity, minHeight: 44)
+                    Text(Copy.text("permission.continue")).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(InkButtonStyle(isProminent: true))
                 Button(Copy.text("permission.type")) { flow.declinePermissionIntro() }
                     .frame(minHeight: 44)
             }
             .font(.headline)
             .padding(24)
         }
-        .presentationDetents([.medium, .large])
+        .foregroundStyle(Look.ink)
+        .presentationBackground { PageBackground() }
+        .presentationDetents([.large])
     }
 }

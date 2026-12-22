@@ -6,22 +6,37 @@ struct RecordView: View {
     let reagent: String?
     /// False during a read-back, when only the inputs are up for checking.
     var showsResult = true
+    /// The figure number of a result, counted since the app was opened.
+    var figure: Int?
 
     private let text = CalculationText()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text(text.title(record.kind, reagent: reagent))
-                .font(.headline)
-                .foregroundStyle(.secondary)
+            caption
                 .accessibilityAddTraits(.isHeader)
             if showsResult { results }
+            if showsResult { rule }
             inputs
             if showsResult {
-                section("record.formula") { Text(record.formula).font(.callout) }
+                rule
+                section("record.formula") { Text(record.formula).font(.system(.callout, design: .serif)).italic() }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "Fig. 2" in bold and then the name, as under a figure in a paper.
+    private var caption: some View {
+        let title = Text(text.title(record.kind, reagent: reagent))
+        let number = figure.map { Text(Copy.text("record.figure", String($0)) + " ").fontWeight(.heavy) }
+        return (number.map { $0 + title } ?? title).font(.system(.headline, design: .serif, weight: .medium))
+    }
+
+    private var rule: some View {
+        Line().stroke(Look.faintInk.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [1, 5]))
+            .frame(height: 2)
+            .accessibilityHidden(true)
     }
 
     // MARK: Results
@@ -73,7 +88,7 @@ struct RecordView: View {
             if !title.isEmpty {
                 Text(Copy.text(title))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Look.faintInk)
                     .accessibilityAddTraits(.isHeader)
             }
             content()
@@ -81,23 +96,31 @@ struct RecordView: View {
     }
 }
 
+private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { $0.move(to: CGPoint(x: rect.minX, y: rect.midY)); $0.addLine(to: CGPoint(x: rect.maxX, y: rect.midY)) }
+    }
+}
+
 private struct ResultRow: View {
     let item: RecordedItem
     let label: String
     let isLarge: Bool
+    @ScaledMetric(relativeTo: .largeTitle) private var largeSize = 52
     private let quantities = QuantityText()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.subheadline)
             Text(quantities.screen(item.value, field: item.field, precision: .result))
-                .font(isLarge ? .system(.largeTitle, design: .rounded, weight: .bold) : .title2.weight(.semibold))
+                .font(isLarge ? .system(size: largeSize, weight: .heavy, design: .rounded) : Look.number(.title2))
                 .monospacedDigit()
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(0.5)
+                .background { if isLarge { Color.clear.highlighted() } }
             if item.isEstimate {
                 Label(Copy.text("record.estimate"), systemImage: "plusminus")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Look.faintInk)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -129,7 +152,7 @@ private struct ValueRow: View {
             if let source = item.source {
                 Text(Copy.text("record.source", source))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Look.faintInk)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -141,7 +164,8 @@ private struct ValueRow: View {
 
     private var value: some View {
         Text(quantities.screen(item.value, field: item.field, precision: precision))
-            .fontWeight(.medium)
+            .fontDesign(.rounded)
+            .fontWeight(.semibold)
             .monospacedDigit()
     }
 

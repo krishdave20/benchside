@@ -6,6 +6,8 @@ struct ListenView: View {
     let flow: VoiceFlow
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// Numbers the results on this page, the way figures are numbered in a paper.
+    @State private var figure = 0
 
     var body: some View {
         // The type can be large and the phone small, so the target takes a share of the height
@@ -13,7 +15,7 @@ struct ListenView: View {
         GeometryReader { screen in
             VStack(spacing: 0) {
                 ScrollView {
-                    PhaseView(flow: flow)
+                    PhaseView(flow: flow, figure: figure)
                         .padding(20)
                 }
                 .scrollBounceBehavior(.basedOnSize)
@@ -32,11 +34,16 @@ struct ListenView: View {
                 .padding(.bottom, 8)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background { PageBackground() }
         .sheet(isPresented: introIsShown) { PermissionIntro(flow: flow) }
         .onChange(of: scenePhase) { _, phase in
             // `.inactive` also happens under a permission prompt, so only the background counts.
             if phase == .background { flow.leaveScreen() }
+        }
+        // Another tab hides the read-back, so nothing may go ahead there either.
+        .onDisappear { flow.leaveScreen() }
+        .onChange(of: flow.conversation.phase) { _, phase in
+            if case .answered = phase { figure += 1 }
         }
         .sensoryFeedback(trigger: flow.activity) { old, new in
             if case .listening = new { if case .listening = old { nil } else { .start } } else { nil }
