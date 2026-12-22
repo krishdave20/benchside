@@ -3,7 +3,16 @@
 A voice-first bench companion for researchers. You talk, it runs the timer, does the
 math, and writes down what you did.
 
-Status: early. Nothing to install yet.
+Status: early, and not yet tried on a real iPhone. The rest of this page describes where it
+is headed. So far:
+
+- Works: say or type a calculation, hear or see it read back, and get the result with its
+  inputs, formula and warnings. Dilutions, molarity, percent solutions, agarose gels,
+  antibiotics, OD600 and more.
+- Partly built: timers. The logic is there, the screens and alerts are not.
+- Not started: the session record, saved protocols and export.
+
+Check every number before you use it. Some defaults are estimates.
 
 ## Why
 
@@ -26,6 +35,16 @@ dosing guidance.
 
 It captures at the bench and exports into whatever electronic lab notebook your lab
 already uses. It does not try to replace one.
+
+## Building it
+
+Needs Xcode with Swift 6. The app targets iOS 17 and has no outside dependencies. Open
+`Benchside.xcodeproj` and run the `Benchside` scheme. Cmd-U runs the app tests. The lexicon
+has its own:
+
+```bash
+cd Benchside/Core/Lexicon && swift test
+```
 
 ## License
 
