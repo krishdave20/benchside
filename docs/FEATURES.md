@@ -87,10 +87,23 @@ The home screen has two sides, and starting a bench session moves between them.
   calculators, quick notes and photos, and the hands-free switch. Bigger buttons, for gloves.
 - Everything stays reachable from both sides. A session changes what comes first and never
   locks anything. A quick calculation never needs a session.
+- During a session the screen stays awake and Erlen listens for "Hey Erlen" the whole time, on
+  every tab. Starting a session is what turns it on, and the first time explains that. The
+  screen always shows that it is listening, with a one-tap mute. The rules under "Tap free"
+  still apply. iOS pauses it when the phone is locked or another app is open, and it starts again
+  when Erlen is back in front. Measure battery use over a long session, and dim the screen when
+  nothing is happening.
 - Everything done in a session goes into its record. This is the session of stage 6.
 - Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
 - A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
   does not end a session by itself, and timers keep running after one ends.
+
+## About Erlen (asked for by the user, 22 December 2026)
+
+A fun page in Settings. The flask is front and center and does something silly when tapped, with
+a few surprises for people who keep tapping. It says how Erlen got its name from the Erlenmeyer
+flask, that what you say stays on your phone, and which version this is. Reduce Motion gets a
+still version. Any line about who made it is the user's to write.
 
 ## More calculators (stage 2)
 
