@@ -65,7 +65,7 @@ struct QuantityText {
         return with(unit: unit.rawValue, number(quantity.value(in: unit), digits), spoken: spoken)
     }
 
-    private func with(unit: String, _ number: String, spoken: Bool) -> String {
+    func with(unit: String, _ number: String, spoken: Bool) -> String {
         if spoken {
             return "\(number) \(Copy.text("unit.\(unit).\(number == "1" ? "one" : "other")"))"
         }

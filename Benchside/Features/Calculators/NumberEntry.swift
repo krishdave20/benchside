@@ -13,6 +13,12 @@ enum NumberEntry {
         return Double("\(number)e\(power)") ?? number * pow(10, Double(power))
     }
 
+    /// The other way round: text that `read` turns back into the same number. No thousands
+    /// separators, and never "1E-05".
+    static func text(_ number: Double, locale: Locale = .autoupdatingCurrent) -> String {
+        number.formatted(.number.grouping(.never).precision(.significantDigits(1...15)).locale(locale))
+    }
+
     static func count(_ text: String, locale: Locale = .autoupdatingCurrent) -> Int? {
         guard let number = read(text, locale: locale), number.rounded() == number, abs(number) < 1e15 else { return nil }
         return Int(number)

@@ -54,6 +54,14 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 1. **My stocks.** Save your own bottles once: name, concentration, and an optional note such as
    where it is kept. Calculators and voice then use your stock, and always show which one they
    used. With two bottles of the same thing, ask. Never guess a concentration.
+   - Built for touch: a shelf on the Bench tab to add, change and delete bottles, kept on the
+     phone only. Dilution, serial dilution and antibiotic calculators offer them. The person
+     always picks, even from one. The bottle is named next to the field, over the number pad and
+     in the result. Typing over the number, or choosing another antibiotic, lets go of it.
+   - The antibiotic calculator matches names through the lexicon, so "Kan" is kanamycin. Only the
+     whole name counts. A bottle in X or molar units is refused there, with the reason.
+   - Not yet: voice. `StockLookup` in Core is ready for it. Enzyme units and ng/µL are not
+     offered, because no calculator takes them as a stock.
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.

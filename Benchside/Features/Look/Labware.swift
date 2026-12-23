@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The drawn labware. Decoration only: VoiceOver skips it, and nothing depends on seeing it.
 struct Labware: View {
-    enum Kind { case flask, tube, timer, clipboard, plate }
+    enum Kind { case flask, tube, timer, clipboard, plate, bottle }
     enum Mood { case calm, listening, talking, thinking, unsure, happy, asleep }
 
     let kind: Kind
@@ -11,14 +11,17 @@ struct Labware: View {
     var line: Color = Look.ink
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// For small drawings in a list. Twenty of them blinking would be a distraction.
+    var isStill = false
+
     /// Resting drawings only blink, so they redraw less often and save battery.
     private var isLively: Bool { mood == .listening || mood == .talking || mood == .thinking }
 
     var body: some View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
-        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: reduceMotion)) { clock in
-            let time = reduceMotion ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
+        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: reduceMotion || isStill)) { clock in
+            let time = reduceMotion || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
             Canvas { context, size in
                 let scale = min(size.width / 100, size.height / 120)
                 context.translateBy(x: (size.width - 100 * scale) / 2, y: (size.height - 120 * scale) / 2)
@@ -47,6 +50,7 @@ private struct Sketch {
         case .timer: timer()
         case .clipboard: clipboard()
         case .plate: plate()
+        case .bottle: bottle()
         }
     }
 
@@ -139,6 +143,36 @@ private struct Sketch {
             stroke(colony, width: 1.5)
         }
         face(x: 50, y: 64)
+    }
+
+    private func bottle() {
+        let glass = Path { path in
+            path.move(to: CGPoint(x: 37, y: 24))
+            path.addLine(to: CGPoint(x: 37, y: 32))
+            path.addQuadCurve(to: CGPoint(x: 17, y: 52), control: CGPoint(x: 17, y: 35))
+            path.addLine(to: CGPoint(x: 16, y: 106))
+            path.addQuadCurve(to: CGPoint(x: 24, y: 115), control: CGPoint(x: 16, y: 115))
+            path.addLine(to: CGPoint(x: 77, y: 114))
+            path.addQuadCurve(to: CGPoint(x: 84, y: 105), control: CGPoint(x: 85, y: 114))
+            path.addLine(to: CGPoint(x: 83, y: 52))
+            path.addQuadCurve(to: CGPoint(x: 63, y: 32), control: CGPoint(x: 83, y: 36))
+            path.addLine(to: CGPoint(x: 63, y: 24))
+            path.closeSubpath()
+        }
+        context.fill(glass, with: .color(Look.card))
+        liquid(in: glass, top: 50, color: Look.liquid)
+        stroke(glass)
+        let cap = Path(roundedRect: CGRect(x: 32, y: 7, width: 36, height: 17), cornerRadius: 4)
+        context.fill(cap, with: .color(Look.blush))
+        stroke(cap)
+        for x in [41.0, 50, 59] {
+            stroke(Path { $0.move(to: CGPoint(x: x, y: 12)); $0.addLine(to: CGPoint(x: x, y: 19)) }, width: 1.5)
+        }
+        // The label, which is the point of the whole feature.
+        let label = SketchBox(corner: 5).path(in: CGRect(x: 23, y: 60, width: 54, height: 42))
+        context.fill(label, with: .color(Look.card))
+        stroke(label, width: 2)
+        face(x: 50, y: 82)
     }
 
     // MARK: Parts

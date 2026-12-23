@@ -8,6 +8,7 @@ struct BenchsideApp: App {
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
+    @State private var stocks: ItemKeeper<Stock>
     private let lexicon: LabLexicon?
 
     init() {
@@ -19,6 +20,8 @@ struct BenchsideApp: App {
         _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
         let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
         _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
+        let stockStore = (try? ItemFile.stocks.container()).map { ItemStore<Stock>(container: $0) }
+        _stocks = State(initialValue: ItemKeeper(store: stockStore))
         Self.useSerifTitles()
     }
 
@@ -26,6 +29,9 @@ struct BenchsideApp: App {
         WindowGroup {
             if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
+                    // Any screen under this one can ask for the shelf, without each screen in
+                    // between having to pass it on.
+                    .environment(stocks)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }

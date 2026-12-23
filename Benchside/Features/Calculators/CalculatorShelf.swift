@@ -5,6 +5,7 @@ import SwiftUI
 struct CalculatorShelf: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            BenchTools().padding(.bottom, 10)
             Text(Copy.text("calc.bench.title"))
                 .font(Look.title(.title2))
                 .accessibilityAddTraits(.isHeader)
@@ -31,6 +32,7 @@ extension View {
             case .one(let calculator): CalculatorView(calculator: calculator, lexicon: lexicon)
             }
         }
+        .benchToolPages(lexicon: lexicon)
     }
 }
 
