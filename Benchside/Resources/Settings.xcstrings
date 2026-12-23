@@ -914,6 +914,28 @@
         }
       }
     },
+    "news.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as last time"
+          }
+        }
+      }
+    },
+    "news.again.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat a protocol the way you ran it before, with its numbers and timers. If you've edited it since, you see each change first."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
