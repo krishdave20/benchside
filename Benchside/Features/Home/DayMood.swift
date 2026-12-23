@@ -24,6 +24,7 @@ enum DayMood {
 /// while there is an answer or a number to read.
 struct FlaskOfTheDay: View {
     let flow: VoiceFlow
+    var height: CGFloat = 150
     @State private var cheers = 0
     @Environment(TimerBoard.self) private var board
     @Environment(SessionLog.self) private var log
@@ -42,7 +43,7 @@ struct FlaskOfTheDay: View {
             Labware(kind: .flask, mood: mood, isStill: isReading)
                 .onChange(of: mood) { _, new in if new == .happy, !isReading { cheers += 1 } }
         }
-        .frame(height: 150)
+        .frame(height: height)
         .hops(on: cheers)
     }
 }

@@ -33,11 +33,13 @@ struct PlacePicker: View {
         let here = book.list[at]
         NavigationStack {
             VStack(alignment: .leading, spacing: 0) {
-                trail(here)
                 if let here, here.grid != nil {
-                    BoxGrid(location: here, mark: selection.location == here.id ? selection.spot : nil, tapped: { tap($0, in: here) })
-                        .padding(.horizontal, 16)
+                    BoxGrid(location: here, mark: selection.location == here.id ? selection.spot : nil, tapped: { tap($0, in: here) }) {
+                        trail(here)
+                    }
+                    .padding(.horizontal, 16)
                 } else {
+                    trail(here).padding(.horizontal, 20)
                     List { choices(here) }.inkList(drawsPaper: false)
                 }
                 if let here {
@@ -87,13 +89,12 @@ struct PlacePicker: View {
                     step(location.name) { go(to: location.id) }
                 }
             }
-            .padding(.horizontal, 20)
             .padding(.vertical, 4)
         }
     }
 
     private func step(_ words: String, action: @escaping () -> Void) -> some View {
-        Button(words, action: action).font(.headline).frame(minWidth: 44, minHeight: 44)
+        Button(words, action: action).font(.headline).frame(minWidth: 44, minHeight: 44, alignment: .leading)
     }
 
     // MARK: One step

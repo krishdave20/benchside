@@ -40,6 +40,19 @@ extension PictureScreen {
             form.clear()
             return Pushed { CalculatorView(calculator: .dilution, lexicon: world.lexicon, form: form, defaults: world.defaults) }
         },
+        strip("listening-strip"),
+        strip("listening-strip-muted") { $0.setMuted(true) },
+        strip("listening-strip-reply") { $0.submit(typed: "set a timer for 5 minutes") },
+        PictureScreen(name: "listening-intro") { _ in ListeningIntro { _ in }.background { PageBackground() } },
+        PictureScreen(name: "bottle-enzyme") { _ in
+            let strength = try LabelConcentration(20, .unitsPerMicroliter)
+            return StockEditor(draft: StockDraft(Stock(name: "Example enzyme", concentration: strength, expires: CalendarDay.today.adding(12))))
+        },
+        PictureScreen(name: "bench-session-where", atBench: true) { world in
+            world.plates.put(try PictureData.plate(.filling))
+            try world.startTimers()
+            return Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }
+        },
         asking("ask-notebook", "how much stock did I add"),
         asking("ask-notebook-none", "when did I use the microwave"),
         asking("search-notebook", "buffer"),
@@ -53,6 +66,21 @@ extension PictureScreen {
             return Pushed { FunPage(extras: extras) }
         },
     ]
+
+    /// The strip under a page, the way `RootView` puts it there.
+    private static func strip(_ name: String, _ change: @escaping @MainActor @Sendable (VoiceFlow) -> Void = { _ in }) -> PictureScreen {
+        PictureScreen(name: name, atBench: true, wait: .seconds(1)) { world in
+            try world.startTimers()
+            world.flow.setHandsFree(true)
+            change(world.flow)
+            return Tabbed(tab: .timers) {
+                VStack(spacing: 0) {
+                    TimersView(board: world.board)
+                    ListeningStrip(flow: world.flow, showsReply: true) {}
+                }
+            }
+        }
+    }
 
     private static func asking(_ name: String, _ words: String) -> PictureScreen {
         PictureScreen(name: name) { world in

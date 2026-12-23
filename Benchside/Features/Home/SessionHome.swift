@@ -9,6 +9,8 @@ struct SessionHome: View {
     let open: (Pin) -> Void
     let openTools: () -> Void
     @Environment(SessionLog.self) private var log
+    @Environment(ItemKeeper<PlateSheet>.self) private var plates
+    @Environment(ItemKeeper<MixSheet>.self) private var mixes
     private let text = SessionText()
 
     var body: some View {
@@ -22,7 +24,7 @@ struct SessionHome: View {
                 }
             }
             if !board.timers.runs.isEmpty { timers }
-            WhereWasI()
+            if let half = HalfDone.latest(plates: plates.items, mixes: mixes.items) { WhereWasI(half: half) }
             VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }
                 Button(action: write) { large(Copy.text("home.note"), "square.and.pencil") }

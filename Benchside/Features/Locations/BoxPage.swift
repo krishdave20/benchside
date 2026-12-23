@@ -34,11 +34,12 @@ struct BoxPage: View {
     var body: some View {
         let others = book.loose(in: location.id).count + book.list.locations(in: location.id).count
         VStack(alignment: .leading, spacing: 12) {
-            Text(book.list.trail(Place(location.id)))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Look.faintInk)
-                .accessibilityLabel(book.list.label(location.id) ?? location.name)
-            BoxGrid(location: location, tapped: open, dropped: move)
+            BoxGrid(location: location, tapped: open, dropped: move) {
+                Text(book.list.trail(Place(location.id)))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Look.faintInk)
+                    .accessibilityLabel(book.list.label(location.id) ?? location.name)
+            }
             if let next = book.nextFree(in: location.id) {
                 Button { page = .filling(next) } label: {
                     Text(Copy.text("place.spot.next", next.name)).frame(maxWidth: .infinity)
@@ -202,13 +203,20 @@ struct WhereIsIt: View {
     @Environment(LocationBook.self) private var book
     @Environment(\.dismiss) private var dismiss
 
+    private var trail: some View {
+        Text(book.list.trail(place))
+            .font(Look.title(.title2))
+            .accessibilityLabel(book.list.label(place) ?? "")
+    }
+
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 12) {
-                Text(book.list.trail(place))
-                    .font(Look.title(.title2))
-                    .accessibilityLabel(book.list.label(place) ?? "")
-                if let location = book.list[place.location] { BoxGrid(location: location, mark: place.spot) }
+                if let location = book.list[place.location], location.grid != nil {
+                    BoxGrid(location: location, mark: place.spot) { trail }
+                } else {
+                    trail
+                }
             }
             .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

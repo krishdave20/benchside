@@ -3,6 +3,8 @@ import SwiftUI
 /// Before and after the bench: Erlen, one big way in, and a quiet door to the tools.
 struct OutOfLabHome: View {
     let flow: VoiceFlow
+    /// How much of this shows before it has to be scrolled.
+    let room: CGFloat
     let open: (Pin) -> Void
     let openTools: () -> Void
     /// Chosen once, so the line does not change while someone reads it.
@@ -11,25 +13,30 @@ struct OutOfLabHome: View {
     @State private var usesName = Int.random(in: 0..<4) == 0
     @Environment(SessionLog.self) private var log
     @Environment(ProfileKeeper.self) private var keeper
+    @Environment(ItemKeeper<PlateSheet>.self) private var plates
+    @Environment(ItemKeeper<MixSheet>.self) private var mixes
 
     var body: some View {
-        VStack(spacing: 28) {
+        let half = HalfDone.latest(plates: plates.items, mixes: mixes.items)
+        // The flask gives way first, so the start of a session and what was left half done both show.
+        let isShort = room < 420
+        VStack(spacing: isShort ? 18 : half == nil ? 28 : 20) {
             LogNotice()
             VStack(spacing: 14) {
-                FlaskOfTheDay(flow: flow)
+                FlaskOfTheDay(flow: flow, height: isShort ? 64 : half == nil ? 150 : 96)
                 Text(title).font(Look.title(.title2)).multilineTextAlignment(.center)
             }
             Button { log.start() } label: {
                 Text(Copy.text("home.start"))
                     .font(.system(.title2, design: .rounded, weight: .bold))
-                    .frame(maxWidth: .infinity, minHeight: 88)
+                    .frame(maxWidth: .infinity, minHeight: isShort ? 72 : 88)
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
+            if let half { WhereWasI(half: half) }
             NavigationLink(value: HomePage.plan) {
                 Label(Copy.text("plan.title"), systemImage: "calendar.day.timeline.left").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
-            WhereWasI()
             ComingUp()
             ToolsDoor(open: open, openTools: openTools) { title, names in
                 VStack(spacing: 2) {

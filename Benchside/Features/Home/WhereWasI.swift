@@ -58,30 +58,27 @@ enum HalfDone: Equatable {
     }
 }
 
-/// One line on the Bench page while something is half done. With nothing half done it takes no room.
+/// One line on the Bench page while something is half done.
 struct WhereWasI: View {
-    @Environment(ItemKeeper<PlateSheet>.self) private var plates
-    @Environment(ItemKeeper<MixSheet>.self) private var mixes
+    let half: HalfDone
 
     var body: some View {
-        if let half = HalfDone.latest(plates: plates.items, mixes: mixes.items) {
-            NavigationLink(value: half.page) {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(Copy.text("held.title")).font(.system(.body, design: .rounded, weight: .semibold))
-                        Text(half.words()).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(3)
-                    }
-                    .multilineTextAlignment(.leading)
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk)
+        NavigationLink(value: half.page) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Copy.text("held.title")).font(.system(.body, design: .rounded, weight: .semibold))
+                    Text(half.words()).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(3)
                 }
-                .monospacedDigit()
-                .frame(minHeight: 56)
-                .contentShape(Rectangle())
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk)
             }
-            .buttonStyle(.plain)
-            .sketchCard()
-            .accessibilityLabel("\(Copy.text("held.title")) \(half.words(spoken: true))")
+            .monospacedDigit()
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .sketchCard()
+        .accessibilityLabel("\(Copy.text("held.title")) \(half.words(spoken: true))")
     }
 }

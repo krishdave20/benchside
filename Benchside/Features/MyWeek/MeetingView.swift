@@ -36,7 +36,7 @@ struct MeetingView: View {
         }
         .inkList()
         .offersUndo($offer)
-        .navigationTitle(week.meeting(id).map { Copy.text("week.meeting.kind.\($0.kind.rawValue)") } ?? "")
+        .navigationTitle(week.meeting(id).map { Copy.text($0.kind == .presenting ? "week.meeting.presenting" : "week.meeting.kind.\($0.kind.rawValue)") } ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if let meeting = week.meeting(id) { tools(meeting) } }
         .asksForWords($writing)

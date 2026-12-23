@@ -24,9 +24,11 @@ struct ListeningStrip: View {
                 .buttonStyle(PressStyle())
                 .accessibilityHint(flow.micTitle)
                 Button { flow.setMuted(!flow.isMuted) } label: {
-                    Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64, minHeight: 44)
+                    Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64)
                 }
                 .buttonStyle(InkButtonStyle())
+                // It is there on every tab, so it takes no more of the page than it needs.
+                .environment(\.atBench, false)
             }
         }
         .padding(.horizontal, 20)
@@ -83,7 +85,9 @@ struct ListeningIntro: View {
                 Button(Copy.text("ear.intro.no")) { answer(.no) }.frame(minHeight: 44)
             }
             .font(.headline)
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+            .footOfPage()
         }
         .foregroundStyle(Look.ink)
         .presentationBackground { PageBackground() }

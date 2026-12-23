@@ -17,6 +17,8 @@ struct BenchScreen: View {
     @State private var pinned: Pin?
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
+    /// How much of the page shows above the bar. A guess until it has been laid out.
+    @State private var room: CGFloat = 550
     @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -75,6 +77,7 @@ struct BenchScreen: View {
                 // Room to scroll the last thing clear of the fade.
                 .padding(.bottom, Self.fade)
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
             .mask { FadingFoot(height: Self.fade) }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
@@ -107,7 +110,7 @@ struct BenchScreen: View {
                 wrapUp: { wrapUp = $0 }, open: open, openTools: openTools)
                 .transition(.opacity)
         } else {
-            OutOfLabHome(flow: flow, open: open, openTools: openTools).transition(.opacity)
+            OutOfLabHome(flow: flow, room: room, open: open, openTools: openTools).transition(.opacity)
         }
     }
 
