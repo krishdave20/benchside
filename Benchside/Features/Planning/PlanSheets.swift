@@ -107,6 +107,16 @@ struct StepTimesView: View {
             .focused($focus, equals: step.id)
             .inkField(isFocused: focus == step.id)
             .accessibilityLabel(Copy.text("plan.times.minutes"))
+            // Only while there is no answer. It is theirs to take, so it is never filled in.
+            if timing.seconds == nil, typed[step.id].isNilOrBlank, let usual = book.usualTime(step, in: id) {
+                let (from, to) = (String(usual.lowerBound), String(usual.upperBound))
+                Text(from == to ? ProtocolText().counted("plan.usual.same", usual.lowerBound) : Copy.text("plan.usual", from, to))
+                    .foregroundStyle(Look.faintInk)
+                Button { typed[step.id] = to } label: {
+                    Text(Copy.text("plan.usual.use", to)).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle())
+            }
         }
     }
 
@@ -171,4 +181,8 @@ struct MoveSheet: View {
             plan.items[index].notBefore = date
         }
     }
+}
+
+private extension String? {
+    var isNilOrBlank: Bool { self?.isBlank ?? true }
 }

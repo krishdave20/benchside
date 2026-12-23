@@ -397,6 +397,138 @@
         }
       }
     },
+    "past.added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added during this run"
+          }
+        }
+      }
+    },
+    "past.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do it this way again"
+          }
+        }
+      }
+    },
+    "past.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 finished run"
+          }
+        }
+      }
+    },
+    "past.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ finished runs"
+          }
+        }
+      }
+    },
+    "past.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete run"
+          }
+        }
+      }
+    },
+    "past.deleted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run deleted. Its Notebook entries stay."
+          }
+        }
+      }
+    },
+    "past.ended": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended %@"
+          }
+        }
+      }
+    },
+    "past.hasNotes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has notes"
+          }
+        }
+      }
+    },
+    "past.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap one to see each step, with its times and notes."
+          }
+        }
+      }
+    },
+    "past.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No finished runs."
+          }
+        }
+      }
+    },
+    "past.notReached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not reached"
+          }
+        }
+      }
+    },
+    "past.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past runs"
+          }
+        }
+      }
+    },
     "plan.leave": {
       "extractionState": "manual",
       "localizations": {
@@ -426,6 +558,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Runs %@ past when you want to leave."
+          }
+        }
+      }
+    },
+    "plan.usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you %1$@ to %2$@ minutes before."
+          }
+        }
+      }
+    },
+    "plan.usual.same.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you about 1 minute before."
+          }
+        }
+      }
+    },
+    "plan.usual.same.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you about %@ minutes before."
+          }
+        }
+      }
+    },
+    "plan.usual.use": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@ min"
           }
         }
       }

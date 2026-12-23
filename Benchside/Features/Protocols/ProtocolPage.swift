@@ -24,6 +24,7 @@ struct ProtocolPage: View {
                 Text(text.stepCount(item.content.steps.count)).foregroundStyle(Look.faintInk)
                 if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
                 if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
+                PastRunsButton(protocolID: item.id)
                 if !item.content.notes.isBlank { Text(item.content.notes) }
                 if !item.content.materials.isEmpty { MaterialsCard(materials: item.content.materials) }
                 BeforeStartCard(content: item.content)
