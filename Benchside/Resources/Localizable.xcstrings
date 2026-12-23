@@ -2527,7 +2527,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The session log isn't built yet."
+            "value" : "The last entry is in the Notebook tab."
           }
         }
       }
@@ -2549,7 +2549,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notes can't be saved yet. Write this one down."
+            "value" : "That note couldn't be saved. Write this one down."
           }
         }
       }
@@ -2593,7 +2593,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timers aren't built yet. Nothing was started."
+            "value" : "That timer didn't work. Nothing was started."
           }
         }
       }

@@ -74,6 +74,21 @@ This is for stocks only.
 - Bottles saved before this have neither, and the app never guesses them.
 - The date helps tell two bottles apart. The app does not say when something has expired.
 
+## More AI, never for calculations (asked for by the user, 23 December 2026)
+
+Apple's on-device model does more than reword commands. It leads whenever words are the hard part:
+
+- Talking: free questions, follow-ups, and replies in Erlen's own voice that don't repeat.
+- Context: it is told about the session, timers, last result and last topic, and picks which of the
+  app's actions fits.
+- Writing: tidy a brain dump, sum up a session, suggest a title, search the Notebook by meaning.
+
+The calculators do every sum. Amounts, times and units come from them, from saved data or from what
+the person said, and code checks that before anything is shown, spoken or saved. General answers
+about lab work are marked as such and give no amounts. Common commands still skip the model, so they
+stay quick, and everything still works on a phone without it. It stays on the phone: no servers, no
+Private Cloud Compute.
+
 ## Change or remove anything (asked for by the user, 23 December 2026)
 
 Whatever a person makes in Erlen, they can edit and delete: notes, entries, sessions, stocks,

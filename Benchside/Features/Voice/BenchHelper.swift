@@ -1,0 +1,109 @@
+import Foundation
+
+/// Does what was asked for with things the app already has: timers, and notes in the Notebook.
+/// Voice, typing and touch all reach the same timers and the same notes.
+@MainActor final class BenchHelper {
+    private static let startedLines = 4
+
+    private let board: TimerBoard
+    private let log: SessionLog
+    private let now: () -> Date
+    private let pickLine: () -> Int
+    private let intents = IntentText()
+    private let timers = TimerText()
+
+    init(
+        board: TimerBoard, log: SessionLog, now: @escaping () -> Date = { .now },
+        pickLine: @escaping () -> Int = { .random(in: 1...BenchHelper.startedLines) }
+    ) {
+        self.board = board
+        self.log = log
+        self.now = now
+        self.pickLine = pickLine
+    }
+
+    /// Nil if this is not something it can do. The app then says so.
+    func carryOut(_ intent: Intent) -> Conversation.Reply? {
+        switch intent {
+        case .startNamedTimer(let name, let duration?):
+            guard (try? board.start(name: name, duration: duration)) != nil else { return nil }
+            return started(name.map { timers.name($0) }, screen(duration), spoken(duration))
+        case .startTimer(let program):
+            guard (try? board.start(name: nil, program: program)) != nil else { return nil }
+            return .init(intents.understood(intent), spoken: Copy.text("said.program"), warning: warning)
+        case .timeLeft(let name): return about(name) { self.timeLeft($0) }
+        case .stopTimer(let name): return about(name) { self.pause($0) }
+        case .command(.pause): return about(nil) { self.pause($0) }
+        case .command(.resume): return resume()
+        case .note(let text):
+            guard log.addNote(text) else { return nil }
+            return .init(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
+        default: return nil
+        }
+    }
+
+    private func started(_ name: String?, _ screen: String, _ spoken: String) -> Conversation.Reply {
+        let line = Copy.text("said.timer.line.\(pickLine())")
+        func words(_ time: String) -> String {
+            let fact = name.map { Copy.text("said.timer.named", $0, time) } ?? Copy.text("said.timer", time)
+            return "\(fact) \(line)"
+        }
+        return .init(words(screen), spoken: words(spoken), warning: warning)
+    }
+
+    /// A timer that cannot ring or was not saved must not sound as if all is well.
+    private var warning: String? {
+        board.notice.map(timers.notice) ?? board.storageNotice.map(timers.notice)
+    }
+
+    // MARK: Timers that are running
+
+    /// With several to choose from it changes nothing and says how each one stands.
+    private func about(_ name: String?, _ act: (TimerRun) -> Conversation.Reply) -> Conversation.Reply {
+        switch board.timers.find(name, at: now()) {
+        case .none: return .init(name.map { Copy.text("said.none.named", $0) } ?? Copy.text("said.none"))
+        case .one(let id): return board.timers[id].map(act) ?? .init(Copy.text("said.none"))
+        case .several(let ids):
+            let each = ids.compactMap { board.timers[$0] }.map(timeLeft)
+            return .init(
+                ([Copy.text("said.several")] + each.map(\.text)).joined(separator: " "),
+                spoken: ([Copy.text("said.several")] + each.map(\.spoken)).joined(separator: " "))
+        }
+    }
+
+    private func timeLeft(_ run: TimerRun) -> Conversation.Reply {
+        let name = timers.name(run.name)
+        let phase = run.phase(at: now())
+        if phase == .finished { return .init(Copy.text("said.finished", name)) }
+        if phase == .holding { return .init(Copy.text("said.holding", name)) }
+        guard let left = left(run) else { return .init(Copy.text("said.noEnd", name)) }
+        let key = phase == .paused ? "said.left.paused" : "said.left"
+        return .init(Copy.text(key, name, screen(left)), spoken: Copy.text(key, name, spoken(left)))
+    }
+
+    /// "Stop" pauses. Nothing is lost if it was misheard, and "resume" carries on.
+    private func pause(_ run: TimerRun) -> Conversation.Reply {
+        guard board.pause(run.id), let run = board.timers[run.id] else { return timeLeft(run) }
+        let reply = timeLeft(run)
+        let next = Copy.text("said.resume")
+        return .init("\(reply.text) \(next)", spoken: "\(reply.spoken) \(next)", warning: warning)
+    }
+
+    private func resume() -> Conversation.Reply {
+        let paused = board.timers.runs.filter { $0.phase(at: now()) == .paused }
+        guard let run = paused.first else { return .init(Copy.text("said.nonePaused")) }
+        guard paused.count == 1 else { return .init(Copy.text("said.severalPaused")) }
+        guard board.resume(run.id), let run = board.timers[run.id] else { return timeLeft(run) }
+        return timeLeft(run)
+    }
+
+    // MARK: Times
+
+    private func left(_ run: TimerRun) -> TimeSpan? {
+        // Rounded up, so it never says there is no time left while some is.
+        run.estimatedFinish(at: now()).map { TimeSpan(max(1, $0.timeIntervalSince(now()).rounded(.up)), .seconds) }
+    }
+
+    private func screen(_ time: TimeSpan) -> String { intents.calculations.quantities.screen(.time(time), field: .elapsedTime) }
+    private func spoken(_ time: TimeSpan) -> String { intents.calculations.quantities.spoken(.time(time), field: .elapsedTime) }
+}

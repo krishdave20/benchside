@@ -243,6 +243,259 @@
         }
       }
     },
+    "said.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say it once more?"
+          }
+        }
+      }
+    },
+    "said.finished": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is done."
+          }
+        }
+      }
+    },
+    "said.holding": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is waiting for you."
+          }
+        }
+      }
+    },
+    "said.howLong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For how long?"
+          }
+        }
+      }
+    },
+    "said.howLong.unclear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't catch a time. For how long?"
+          }
+        }
+      }
+    },
+    "said.left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ left."
+          }
+        }
+      }
+    },
+    "said.left.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is paused with %2$@ left."
+          }
+        }
+      }
+    },
+    "said.noEnd": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has a step with no set time."
+          }
+        }
+      }
+    },
+    "said.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timers running."
+          }
+        }
+      }
+    },
+    "said.none.named": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer called %@."
+          }
+        }
+      }
+    },
+    "said.nonePaused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is paused."
+          }
+        }
+      }
+    },
+    "said.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted: %@"
+          }
+        }
+      }
+    },
+    "said.note.notSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That note could not be saved: %@"
+          }
+        }
+      }
+    },
+    "said.program": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your program is running."
+          }
+        }
+      }
+    },
+    "said.resume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say resume to carry on."
+          }
+        }
+      }
+    },
+    "said.several": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is more than one."
+          }
+        }
+      }
+    },
+    "said.severalPaused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More than one is paused. Pick one on the Timers tab."
+          }
+        }
+      }
+    },
+    "said.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ on the clock."
+          }
+        }
+      }
+    },
+    "said.timer.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go stretch!"
+          }
+        }
+      }
+    },
+    "said.timer.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen will do the staring."
+          }
+        }
+      }
+    },
+    "said.timer.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snack break? Not at the bench!"
+          }
+        }
+      }
+    },
+    "said.timer.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No peeking."
+          }
+        }
+      }
+    },
+    "said.timer.named": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ on the clock."
+          }
+        }
+      }
+    },
     "timer.unnamed": {
       "extractionState": "manual",
       "localizations": {

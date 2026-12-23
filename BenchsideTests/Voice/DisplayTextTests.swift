@@ -142,7 +142,7 @@ import Testing
         let cheerful = [
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
-            "handsFree.goAhead", "notebook.empty.", "notes.empty.", "wrap.done.line.",
+            "handsFree.goAhead", "said.timer.line.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
             "stock.empty.", "stock.shelf.line.",
         ]
         for (key, text) in strings {

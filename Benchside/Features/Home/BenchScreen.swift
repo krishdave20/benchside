@@ -73,9 +73,7 @@ struct BenchScreen: View {
             // A half-hidden line is easy to miss, so the scroll bar shows itself each time.
             .scrollIndicatorsFlash(trigger: flow.conversation.phase)
             VStack(spacing: 12) {
-                if case .proposed(let proposal) = flow.conversation.phase {
-                    ConfirmBar(flow: flow, proposal: proposal)
-                }
+                if let bar = ConfirmBar(flow: flow) { bar }
                 BenchBar(flow: flow)
             }
             .padding(.horizontal, 16)
@@ -130,8 +128,8 @@ struct BenchScreen: View {
     private var isDone: Bool {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
-        case .answered, .notice, .notAvailable, .refused: true
-        case .idle, .proposed, .asking: false
+        case .answered, .notice, .notAvailable, .refused, .done: true
+        case .idle, .proposed, .asking, .suggested, .askingTime, .ready: false
         }
     }
 
@@ -141,8 +139,8 @@ struct BenchScreen: View {
         if flow.isHandsFree { return true }
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
-        case .idle, .answered, .notice, .notAvailable: true
-        case .proposed, .asking, .refused: false
+        case .idle, .answered, .notice, .notAvailable, .ready, .done: true
+        case .proposed, .asking, .suggested, .askingTime, .refused: false
         }
     }
 
@@ -183,8 +181,8 @@ private struct ListeningHere: ViewModifier {
             }
             .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
                 switch new {
-                case .answered: .success
-                case .asking, .refused: .warning
+                case .answered, .done: .success
+                case .asking, .suggested, .askingTime, .refused: .warning
                 default: nil
                 }
             }
