@@ -1002,13 +1002,13 @@
         }
       }
     },
-    "wrap.loose.none": {
+    "wrap.loose.nothing": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No timers running."
+            "value": "No timers running and no plates left half full."
           }
         }
       }

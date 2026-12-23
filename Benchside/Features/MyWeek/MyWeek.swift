@@ -160,6 +160,7 @@ import Observation
         for meeting in meetingKeeper.items { meetingKeeper.remove(meeting.id) }
         for draft in drafts.items { drafts.remove(draft.id) }
         mentor = .pi
+        catchUpPutAway = nil
         return marks.notice != .notSaved && meetingKeeper.notice != .notSaved && drafts.notice != .notSaved
     }
 

@@ -60,6 +60,11 @@ struct MethodsWriter {
             }.joined(separator: "; ")
         }
         let title = calculations.title(made.record.kind, reagent: made.reagent)
+        // A plate or a count was filled or counted, not worked out from anything.
+        if [.plateMap, .count].contains(made.record.kind) {
+            let name = made.record.inputs.compactMap { if case .text(let name) = $0.value { name } else { nil } }.first
+            return [sentence("counted", name.map { "\(title), \"\($0)\"" } ?? title, list(made.record.results, .result))]
+        }
         var result = [sentence("calculation", title, list(made.record.inputs, .input))]
         if !made.record.results.isEmpty { result.append(sentence("result", list(made.record.results, .result))) }
         // Without a reagent there may be no bottle to name, as for a cell count.

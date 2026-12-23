@@ -29,6 +29,11 @@ import Observation
         return result
     }
 
+    func clear() {
+        (list, isDeclined) = (LeavingList(), false)
+        for key in [Self.listKey, Self.declinedKey] { defaults.removeObject(forKey: key) }
+    }
+
     func decline() {
         isDeclined = true
         defaults.set(true, forKey: Self.declinedKey)
