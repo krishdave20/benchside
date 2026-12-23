@@ -152,7 +152,7 @@ struct Onboarding: View {
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)
-        .background(Look.page)
+        .footOfPage()
     }
 
     private func go(to next: Step) { withAnimation(staysStill ? nil : .snappy) { step = next } }

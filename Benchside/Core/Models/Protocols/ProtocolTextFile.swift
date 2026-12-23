@@ -9,12 +9,16 @@ enum ProtocolTextFile {
         case pdfTooLarge, tooManyPages, locked
         /// Every page is a picture, as in a scan.
         case noTextInPDF
+        /// Made by this app, or by hand in the same format, with something wrong in it.
+        case protocolFile(ProtocolFile.ReadError)
     }
 
     struct Opened: Hashable, Sendable {
         var text: String
         /// Pages with nothing to read, counted from 1. They may be pictures, so the person is told.
         var emptyPages: [Int] = []
+        /// Set for a protocol file, which has its steps already and no text to read.
+        var shared: ProtocolContent?
     }
 
     /// Far more than any protocol, and small enough to never stall the app. Also the limit for
@@ -26,7 +30,7 @@ enum ProtocolTextFile {
 
     /// What the file picker offers. Word files are in it so that picking one gets an answer.
     /// Markdown has no constant of its own, so it is looked up by its file ending.
-    static let types = [.plainText, .pdf, .rtf] + ["md", "docx", "doc"].compactMap { UTType(filenameExtension: $0) }
+    static let types = [.plainText, .pdf, .rtf] + ["md", "docx", "doc", ProtocolFile.ending].compactMap { UTType(filenameExtension: $0) }
 
     static func open(_ url: URL) throws(Problem) -> Opened {
         // A file from outside the app opens only between these two calls.
@@ -39,6 +43,7 @@ enum ProtocolTextFile {
         guard data.starts(with: Data("%PDF-".utf8)) else {
             if isWord(data, name: url.pathExtension) { throw .wordFile }
             guard data.count <= mostBytes else { throw .tooLarge }
+            if isProtocolFile(data, name: url.pathExtension) { return Opened(text: "", shared: try shared(data)) }
             return Opened(text: data.starts(with: Data("{\\rtf".utf8)) ? try richText(data) : try text(data))
         }
         data += try bytes(file, upTo: mostPDFBytes + 1 - data.count)
@@ -75,6 +80,23 @@ enum ProtocolTextFile {
         do {
             // Nil means there is nothing left.
             return try file.read(upToCount: count) ?? Data()
+        } catch {
+            throw .unreadable
+        }
+    }
+
+    /// Some apps change the ending on the way, so the format's own name counts as well.
+    private static func isProtocolFile(_ data: Data, name: String) -> Bool {
+        if name.lowercased() == ProtocolFile.ending { return true }
+        guard let first = data.first(where: { ![0x20, 0x09, 0x0A, 0x0D].contains($0) }), first == UInt8(ascii: "{") else { return false }
+        return data.range(of: Data("\"\(ProtocolFile.format)\"".utf8)) != nil
+    }
+
+    private static func shared(_ data: Data) throws(Problem) -> ProtocolContent {
+        do {
+            return try ProtocolFile.read(data).content
+        } catch let error as ProtocolFile.ReadError {
+            throw .protocolFile(error)
         } catch {
             throw .unreadable
         }

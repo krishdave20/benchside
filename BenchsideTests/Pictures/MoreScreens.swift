@@ -24,6 +24,20 @@ extension PictureScreen {
             return Pushed { PlatesPage() }
         },
         plate(.setup), plate(.painting), plate(.filling),
+        PictureScreen(name: "mastermix-next") { world in
+            world.mixes.put(PictureData.mix())
+            return Pushed { MasterMixView() }
+        },
+        PictureScreen(name: "bottle-expiry") { world in
+            let strength = try LabelConcentration(20, .unitsPerMicroliter)
+            world.stocks.put(Stock(name: "Example enzyme", concentration: strength, expires: CalendarDay.today.adding(12)))
+            return Pushed { StocksView(lexicon: world.lexicon) }
+        },
+        PictureScreen(name: "search-kits") { world in Pushed { NotebookSearch(typed: "example", lexicon: world.lexicon) } },
+        PictureScreen(name: "bench-where") { world in
+            world.plates.put(try PictureData.plate(.filling))
+            return Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }
+        },
     ]
 
     private static func plate(_ stage: PlateSheet.Stage) -> PictureScreen {
@@ -99,12 +113,12 @@ extension PictureScreen {
     static let keeping: [PictureScreen] = [
         PictureScreen(name: "backup") { world in
             world.defaults.set(Date.now.addingTimeInterval(-3 * 24 * 3600).timeIntervalSinceReferenceDate, forKey: "backup.lastSaved")
-            return Pushed { BackupPage() }.environment(world.door)
+            return Pushed { BackupPage() }
         },
-        PictureScreen(name: "backup-never", filling: .empty) { world in Pushed { BackupPage() }.environment(world.door) },
-        PictureScreen(name: "backup-restore") { world in
+        PictureScreen(name: "backup-never", filling: .empty) { _ in Pushed { BackupPage() } },
+        PictureScreen(name: "backup-restore") { _ in
             let (file, here) = try (PictureData.backup("Example"), Backup(app: BackupFixtures.version, made: .now))
-            return RestoreSheet(backup: file, comparison: BackupComparison(file, here: here)).environment(world.door)
+            return RestoreSheet(backup: file, comparison: BackupComparison(file, here: here))
         },
         PictureScreen(name: "calendars-off") { _ in Pushed { CalendarsPage() } },
         PictureScreen(name: "calendars", wait: .seconds(1)) { world in

@@ -32,6 +32,8 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
     var direction = FillDirection.acrossRows
     /// All wells of one sample before the next, to keep the same tip.
     var isBySample = false
+    /// What goes into every well, if the person wrote it down. Nil in plates saved before there was one.
+    var volume: Volume?
 
     init(id: UUID = UUID(), shape: GridShape) {
         self.id = id
@@ -160,9 +162,10 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
             return wells.isEmpty ? nil : RecordedItem(.wells, .text(WellRanges.text(wells)), name: sample.name)
         }
         let label = name.nilIfBlank.map { [RecordedItem(.label, .text($0))] } ?? []
+        let each = volume.map { [RecordedItem(.volumePerWell, $0)] } ?? []
         return CalculationRecord(
             kind: .plateMap,
-            inputs: label + [RecordedItem(.rows, .count(shape.rows)), RecordedItem(.columns, .count(shape.columns))],
+            inputs: label + [RecordedItem(.rows, .count(shape.rows)), RecordedItem(.columns, .count(shape.columns))] + each,
             formula: "", results: [count] + contents, warnings: [])
     }
 }

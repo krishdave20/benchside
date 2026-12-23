@@ -32,6 +32,8 @@ struct PlatePainting: View {
                     .symbolRenderingMode(.multicolor)
             }
             PlateGrid(map: sheet.map, showsProgress: false, isWhole: $isWhole, tapped: paint)
+            // The buttons stay at the foot, where a thumb is.
+            Spacer(minLength: 0)
             HStack(spacing: 10) {
                 Button(Copy.text("plate.undo")) { if let last = before.popLast() { sheet.map = last } }
                     .buttonStyle(InkButtonStyle())

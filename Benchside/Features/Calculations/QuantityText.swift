@@ -52,7 +52,7 @@ struct QuantityText {
     // MARK: Units
 
     /// Units that are correct but are not the ones people write by default.
-    private static let unusual: Set = ["g/L", "µg/µL", "mm²", "U/mL"]
+    private static let unusual: Set = ["g/L", "µg/µL", "mm²"]
 
     private func measured<Q: Quantity>(_ quantity: Q, field: Field, _ digits: Int, spoken: Bool) -> String {
         // The same number is ng/µL for DNA and µg/mL for an antibiotic.
@@ -60,9 +60,10 @@ struct QuantityText {
         let units = Q.Unit.allCases.filter { !avoided.contains($0.rawValue) }.sorted { $0.scale > $1.scale }
         // The largest unit that keeps the number at 1 or more. The margin is for values such
         // as 0.99999999, which are 1 before rounding error.
-        // Pipettes are marked in µL, so 0.5 µL stays 0.5 µL and does not become 500 nL.
+        // Pipettes are marked in µL, so 0.5 µL stays 0.5 µL and does not become 500 nL. An enzyme
+        // at 0.5 U/µL stays that too, and a weaker one is in U/mL.
         let unit = units.first { unit in
-            abs(quantity.value(in: unit)) >= (unit.rawValue == "µL" ? 0.1 : 1) - 1e-9
+            abs(quantity.value(in: unit)) >= (["µL", "U/µL"].contains(unit.rawValue) ? 0.1 : 1) - 1e-9
         } ?? (quantity.baseValue == 0 ? units.first : units.last)
         guard let unit else { return "" }
         return with(unit: unit.rawValue, number(quantity.value(in: unit), digits), spoken: spoken)

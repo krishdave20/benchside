@@ -22,7 +22,7 @@ struct VoicePicker: View {
             } else {
                 if voices.hasOnlyBasicVoices { basicOnly }
                 // The first row has no voice of its own: it means the best one there is.
-                InkSheet(items: [Choice(voice: nil)] + voices.options.map { Choice(voice: $0) }) { row($0.voice) }
+                InkSheet(items: [Choice(voice: nil)] + voices.options.map { Choice(voice: $0) }, hasIcon: false) { row($0.voice) }
                 if !voices.hasOnlyBasicVoices {
                     SettingsSection(title: "voice.more") { Text(Copy.text("voice.steps")).sketchCard() }
                 }

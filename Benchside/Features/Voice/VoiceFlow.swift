@@ -40,6 +40,12 @@ import Observation
     @ObservationIgnored let interpreter: (any Interpreting)?
     /// Does what is asked for that is not a calculation. Nil if it can't, and the app says so.
     @ObservationIgnored var carryOut: (@MainActor (Intent) -> Conversation.Reply?)?
+    /// How to take back what `carryOut` just made. Nil if nothing was made.
+    @ObservationIgnored var takeBackLast: (@MainActor () -> (@MainActor () -> Conversation.Reply)?)?
+    /// Takes back the timer or note that "no, fifteen" would replace.
+    @ObservationIgnored var replaceable: (@MainActor () -> Conversation.Reply)?
+    /// What he last said without being asked, for "say that again".
+    @ObservationIgnored var spokeUp: (text: String, at: Date)?
     /// The features that keep things, such as bottles and locations.
     @ObservationIgnored var things: (any ThingHandler)?
     /// Takes back the last change, for "scratch that". Gone as soon as something else is done.
@@ -231,6 +237,7 @@ import Observation
         doWhatWasAsked()
         if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
         if !isSilent, let line = spokenText.line(for: conversation.phase) {
+            spokeUp = nil
             activity = .speaking
             await speaker.speak(line)
             guard !Task.isCancelled else { return }
@@ -248,7 +255,7 @@ import Observation
             }
         case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
-        case .done(let reply) where reply.offer != nil:
+        case .done(let reply) where reply.offer != nil || !reply.rest.isEmpty:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         default: break
         }
@@ -343,10 +350,14 @@ import Observation
         return windowPassed ? .windowPassed : .nothing
     }
 
+    /// While something waits for an answer, "no" is most likely a no.
+    var canRepair: Bool { !conversation.isWaiting && conversation.offer == nil }
+
     /// A note keeps the likeliest words. The parser would look for a request in them.
     private func pick(from transcript: Transcript) -> IntentParser.Pick? {
-        if conversation.isTakingNote { return .init(text: transcript.text, isContested: false) }
-        return conversation.parser.pick(from: transcript.readings)
+        let pick = conversation.parser.pick(fromEach: transcript.readings, names: things?.names ?? [], canRepair: canRepair)
+        if conversation.isTakingNote { return .init(text: transcript.text, isContested: pick?.isContested ?? false) }
+        return pick
     }
 
     func finishListening() {

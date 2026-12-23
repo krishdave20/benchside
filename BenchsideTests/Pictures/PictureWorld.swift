@@ -35,6 +35,7 @@ import SwiftUI
     let calendar: CalendarBook
     let guide: StepGuide
     let thaw: ThawBook
+    let reminders: ReminderBook
     let voices: VoiceCatalog
     let flow: VoiceFlow
 
@@ -107,6 +108,7 @@ import SwiftUI
         calendar = CalendarBook(reader: PictureData.calendars, week: week, defaults: defaults)
         guide = StepGuide(desk: desk, library: protocols, board: board)
         thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
+        reminders = ReminderBook(alerts: NoAlerts(), defaults: defaults)
         shelf = StarterShelf([], defaults: defaults)
         voices = VoiceCatalog(defaults: defaults)
         // A listener that never opens the microphone, and a speaker that says nothing.
@@ -130,21 +132,20 @@ import SwiftUI
         week.addToDo("Label the new box")
 
         let day = CalendarDay(.now.addingTimeInterval(-6 * 24 * 3600))
-        lab.kits.put(ReagentKit(name: "Example kit", setup: [.init(text: "Buffer B mixed", day: day)]))
+        lab.kits.put(ReagentKit(name: "Example kit", setup: [.init(text: "Buffer B mixed", day: day)], expires: CalendarDay.today.adding(12)))
         lab.kits.put(ReagentKit(name: "Another kit"))
         for name in ["Tips, 200 µL", "Gloves", "Buffer A"] { lab.low.put(LowItem(name: name, day: day)) }
         lab.recipes.put(try PictureData.recipe())
         lab.recipes.put(Recipe(name: "Example mix B", volume: Volume(1, .milliliters), parts: []))
     }
 
-    /// Opened only by the pages that need it. Its folder is never made, because nothing is restored.
-    var door: LabDoor {
+    /// One for all pictures. Its folder is never made, because nothing is backed up or restored.
+    private static let door: LabDoor = {
         let folder = FileManager.default.temporaryDirectory.appending(path: "picture-backup")
         return LabDoor(
             restorer: BackupRestorer(
-                stores: BackupStores(folder: folder, defaults: defaults), folder: folder.appending(path: "Before restore"),
-                version: BackupFixtures.version))
-    }
+                stores: BackupStores(folder: folder), folder: folder.appending(path: "Before restore"), version: BackupFixtures.version))
+    }()
 
     /// One that runs, one that is paused and one that is done.
     func startTimers() throws {
@@ -169,7 +170,8 @@ import SwiftUI
                 .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
-                .environment(thaw).environment(flow).environment(plates).environment(undo)
+                .environment(thaw).environment(reminders).environment(flow).environment(plates).environment(undo)
+                .environment(Self.door)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.
                 .environment(\.littleMovements, false)

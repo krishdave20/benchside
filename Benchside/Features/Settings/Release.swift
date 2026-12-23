@@ -44,7 +44,7 @@ struct Release: Identifiable, Hashable, Sendable {
 
     static let all = [
         Release(version: "0.1.10", stage: .alpha, date: "2026-12-23", news: [
-            .hearsYou, .following, .loading, .boxes, .filing, .writeUp, .ahead, .calendars, .speaking, .kits, .toolbox, .bottles, .backup, .yours, .leaving, .fun,
+            .hearsYou, .outside, .following, .loading, .samples, .boxes, .filing, .writeUp, .passing, .ahead, .calendars, .speaking, .kits, .toolbox, .bottles, .backup, .yours, .leaving, .fun,
         ]),
         Release(version: "0.1.9", stage: .alpha, date: "2026-12-23", news: [.topics, .book]),
         Release(version: "0.1.8", stage: .alpha, date: "2026-12-23", news: [.meetings, .again, .pipettes]),

@@ -150,7 +150,7 @@ struct FollowView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(Look.page)
+        .footOfPage()
         // Past this size the buttons would leave no room for the step.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }

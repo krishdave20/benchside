@@ -21,6 +21,7 @@ struct ProtocolMenu: View {
             let name = ProtocolText().copyName(of: item.content.name)
             if let copy = try? library.duplicate(item.id, name: name) { open(copy) }
         } label: { Label(Copy.text("protocol.duplicate"), systemImage: "plus.square.on.square") }
+        ShareProtocolButton(item: item)
         Button(role: .destructive) { request = .delete } label: { Label(Copy.text("protocol.delete"), systemImage: "trash") }
     }
 }

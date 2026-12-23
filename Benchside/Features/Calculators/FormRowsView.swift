@@ -6,6 +6,10 @@ struct FormRowsView: View {
     @Binding var form: CalculatorForm
     let lexicon: LabLexicon
     var focus: FocusState<FormSpot?>.Binding
+    @Environment(ItemKeeper<Stock>.self) private var shelf
+    @State private var picking: Picking?
+
+    private struct Picking: Identifiable { let id: Int }
 
     var body: some View {
         ForEach(form.rows) { row in
@@ -14,6 +18,7 @@ struct FormRowsView: View {
                     name(row)
                     if form.rows.count > 1 { remove(row) }
                 }
+                if !enzymes.isEmpty, form.text(.stockConcentration, row: row.id).isBlank { pick(row) }
                 ForEach(form.calculator.rowLines) { line in
                     FormLineView(line: line, form: $form, lexicon: lexicon, focus: focus, row: row.id)
                 }
@@ -26,6 +31,19 @@ struct FormRowsView: View {
             if let row = form.rows.last { focus.wrappedValue = .name(row: row.id) }
         } label: {
             Label(Copy.text("calc.row.add.\(form.calculator.rawValue)"), systemImage: "plus").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(InkButtonStyle())
+        .sheet(item: $picking) { row in
+            BottlePicker(lexicon: lexicon, stocks: enzymes) { form.use($0, row: row.id) }
+        }
+    }
+
+    private var enzymes: [Stock] { form.enzymes(among: shelf.items) }
+
+    /// Gone once a strength is there, so it never types over one.
+    private func pick(_ row: CalculatorForm.Row) -> some View {
+        Button { picking = Picking(id: row.id) } label: {
+            Label(Copy.text("stock.offer.pick"), systemImage: "hand.point.up.left.fill").frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle())
     }

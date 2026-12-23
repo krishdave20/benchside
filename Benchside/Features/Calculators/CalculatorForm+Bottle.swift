@@ -24,6 +24,30 @@ extension CalculatorForm {
         return true
     }
 
+    /// Bottles this calculator can start from. A digest starts from DNA in ng/µL, so it lists no others.
+    func usable(_ stocks: [Stock]) -> [Stock] { stocks.filter(canUse) }
+
+    // MARK: Enzymes
+
+    /// Bottles marked in units per volume, for the enzymes in a digest.
+    func enzymes(among stocks: [Stock]) -> [Stock] {
+        guard let line = enzymeLine else { return [] }
+        return stocks.filter { stock in line.units.contains { $0.symbol == stock.concentration.unit.rawValue } }
+    }
+
+    /// Fills in the name and the units per volume, as if they were typed. They can be changed after.
+    mutating func use(_ stock: Stock, row: Int, locale: Locale = .autoupdatingCurrent) {
+        guard let line = enzymeLine, let unit = line.units.first(where: { $0.symbol == stock.concentration.unit.rawValue })
+        else { return }
+        rename(row: row, to: stock.name)
+        setUnit(unit, for: line, row: row)
+        setText(NumberEntry.text(stock.concentration.number, locale: locale), for: line.field, row: row)
+    }
+
+    private var enzymeLine: FormLine? {
+        calculator == .digest ? calculator.rowLines.first { $0.field == .stockConcentration } : nil
+    }
+
     /// Takes the bottle's number out with it.
     mutating func putBottleBack() {
         guard entries.bottle != nil, let field = calculator.stockField else { return }

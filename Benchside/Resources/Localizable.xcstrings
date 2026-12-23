@@ -2967,7 +2967,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders aren't built yet. Nothing was set."
+            "value" : "Repeating reminders don't work yet. Nothing was set."
           }
         }
       }
@@ -2978,7 +2978,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The tally counter isn't built yet."
+            "value" : "Counting doesn't work by voice yet. There's a tally counter to tap."
           }
         }
       }
@@ -5124,6 +5124,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ is %2$@. Under %3$@ is hard to pipette."
+          }
+        }
+      }
+    },
+    "command.gotIt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "got it"
+          }
+        }
+      }
+    },
+    "command.goOn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "go on"
+          }
+        }
+      }
+    },
+    "listen.talk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk to Erlen"
           }
         }
       }

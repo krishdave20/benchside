@@ -5,6 +5,15 @@ import UIKit
 enum PictureLook: String, CaseIterable {
     case light, dark, large, small
 
+    /// Text styles have one size on a Mac, so large text can only be looked at on an iPhone or in a simulator.
+    static var here: [PictureLook] {
+        #if targetEnvironment(macCatalyst)
+        allCases.filter { $0 != .large }
+        #else
+        allCases
+        #endif
+    }
+
     var style: UIUserInterfaceStyle { self == .dark ? .dark : .light }
     /// Two steps into the accessibility sizes, or the usual one whatever the phone is set to.
     var textSize: UIContentSizeCategory { self == .large ? .accessibilityExtraLarge : .large }
@@ -70,15 +79,12 @@ enum PictureLook: String, CaseIterable {
         window.overrideUserInterfaceStyle = look.style
         window.traitOverrides.preferredContentSizeCategory = look.textSize
         #if targetEnvironment(macCatalyst)
-        // A Mac has no text size of its own to override.
-        let page = UIHostingController(rootView: AnyView(view.dynamicTypeSize(DynamicTypeSize(look.textSize) ?? .large)))
         window.tintAdjustmentMode = .normal
         // The idiom stays the Mac's. A stepper crashes there if it is told that it is on a phone.
         window.traitOverrides.horizontalSizeClass = .compact
         window.traitOverrides.verticalSizeClass = .regular
-        #else
-        let page = UIHostingController(rootView: view)
         #endif
+        let page = UIHostingController(rootView: view)
         window.rootViewController = page
         window.isHidden = false
         #if targetEnvironment(macCatalyst)

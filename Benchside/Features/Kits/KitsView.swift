@@ -10,7 +10,7 @@ struct KitsView: View {
     var body: some View {
         List {
             if let notice = lab.kits.notice { KitNotice(notice: notice) }
-            Text(Copy.text("kit.body")).foregroundStyle(Look.faintInk).onPage()
+            ListNote(words: Copy.text("kit.body"), labware: .tube, isEmpty: lab.kits.items.isEmpty).onPage()
             let kits = lab.kits.items.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             ForEach(Array(kits.enumerated()), id: \.element.id) { index, kit in
                 Button { editing = KitDraft(kit) } label: { KitRow(kit: kit) }
@@ -21,7 +21,7 @@ struct KitsView: View {
                             Label(Copy.text("kit.delete"), systemImage: "trash")
                         }
                     }
-                    .onSheet(row: index, of: kits.count)
+                    .onSheet(row: index, of: kits.count, hasIcon: false)
             }
             Button { editing = KitDraft() } label: {
                 Label(Copy.text("kit.add"), systemImage: "plus").frame(maxWidth: .infinity)
@@ -45,12 +45,13 @@ extension LabThings {
     }
 }
 
-private struct KitRow: View {
+struct KitRow: View {
     let kit: ReagentKit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(kit.name).font(Look.title(.headline))
+            NearExpiry(day: kit.expires)
             ForEach(kit.setup) { setup in
                 VStack(alignment: .leading, spacing: 0) {
                     Text(setup.text)
@@ -84,6 +85,12 @@ struct KitEditor: View {
                 VStack(alignment: .leading, spacing: 18) {
                     field("kit.name", .name, $draft.name, hint: "kit.name.example").sketchCard()
                     setup.sketchCard()
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(Copy.text("expiry.title")).font(.headline).accessibilityHidden(true)
+                        DayField(day: $draft.expires, key: "expiry.title", isOnTape: false)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .sketchCard()
                     if let problem {
                         Label(Copy.text("kit.problem.\(problem.rawValue)"), systemImage: "exclamationmark.triangle.fill")
                             .font(.headline)

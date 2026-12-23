@@ -15,6 +15,7 @@ extension VoiceFlow {
         await withCheckedContinuation { done in
             restart(silent: false) { flow in
                 if begin(), !Task.isCancelled {
+                    flow.spokeUp = (text, .now)
                     flow.activity = .speaking
                     await flow.speaker.speak(text)
                     // The end of a sentence can still be in the room when the microphone opens.

@@ -4,6 +4,7 @@ extension VoiceFlow {
     /// to the language model, and in hands-free only words that came after the app's name.
     func understand(_ text: String) async {
         activity = .preparing
+        if repeatSpeakingUp(text) { return }
         var command: String?
         if let interpreter, conversation.needsRewording(text) {
             command = await answer(from: interpreter, to: text)
@@ -11,6 +12,15 @@ extension VoiceFlow {
         }
         _ = conversation.hear(text, reworded: command)
         if isContested { conversation.doubt() }
+    }
+
+    /// "Say that again" is about the last thing he said, also if nobody had asked him.
+    private func repeatSpeakingUp(_ text: String) -> Bool {
+        guard !conversation.isWaiting, let last = spokeUp, last.at.timeIntervalSinceNow > -60,
+            conversation.parser.parse(text).intent == .command(.repeatStep)
+        else { return false }
+        conversation.phase = .done(.init(last.text))
+        return true
     }
 
     func warmUpInterpreter() {

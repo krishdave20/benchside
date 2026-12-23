@@ -583,6 +583,94 @@
           }
         }
       }
+    },
+    "expiry.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry date, optional"
+          }
+        }
+      }
+    },
+    "expiry.title.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the expiry date"
+          }
+        }
+      }
+    },
+    "expiry.title.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the expiry date"
+          }
+        }
+      }
+    },
+    "expiry.on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expiry date %@"
+          }
+        }
+      }
+    },
+    "expiry.in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry date %1$@, in %2$@ days"
+          }
+        }
+      }
+    },
+    "expiry.today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry date %@, today"
+          }
+        }
+      }
+    },
+    "expiry.tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry date %@, tomorrow"
+          }
+        }
+      }
+    },
+    "expiry.was": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiry date was %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

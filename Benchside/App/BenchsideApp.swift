@@ -30,6 +30,8 @@ struct BenchsideApp: View {
     @State private var dayBook: DayBook
     @State private var leaving: LeavingBook
     @State private var thaw: ThawBook
+    @State private var live = LiveTimerBoard(port: LivePort.make())
+    @State private var reminders: ReminderBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -45,9 +47,9 @@ struct BenchsideApp: View {
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
         // Without any alerts in a picture run: its empty board would clear the ones really waiting.
-        let alerts: any AlertScheduling & ThawAlerting = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
-        // One place is kept for the thaw reminder.
-        let board = TimerBoard(alerts: alerts, store: store, reserved: 1)
+        let alerts: any AlertScheduling & ThawAlerting & ReminderAlerting = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
+        // Places are kept for the thaw reminder and the other reminders.
+        let board = TimerBoard(alerts: alerts, store: store, reserved: 1 + ReminderList.mostAlerts)
         _board = State(initialValue: board)
         let log = SessionLog(
             sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
@@ -84,6 +86,7 @@ struct BenchsideApp: View {
         _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
+        flow?.takeBackLast = { helper.takeBack }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
@@ -94,6 +97,7 @@ struct BenchsideApp: View {
         dayBook.calendar = { calendar.planMeetings }
         _dayBook = State(initialValue: dayBook)
         _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
+        _reminders = State(initialValue: ReminderBook(alerts: alerts))
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
         flow?.guide = guide
@@ -145,6 +149,9 @@ struct BenchsideApp: View {
                     .environment(leaving)
                     .environment(thaw)
                     .keepsThawReminder(thaw)
+                    .showsTimersOutside(live, board: board)
+                    .environment(reminders)
+                    .keepsReminders(reminders)
                     .environment(shelf)
                     .environment(board)
                     // After a restore the app is in front already, and the alerts are still the old ones.
@@ -168,7 +175,7 @@ struct BenchsideApp: View {
         VoiceFlow(
             parser: IntentParser(lexicon: lexicon), listener: BestListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
-            phrases: lexicon.contextualStrings(for: [.core, .molecular, .microbialCulture, .cellCulture]),
+            phrases: lexicon.recognizerPhrases(for: [.core, .molecular, .microbialCulture, .cellCulture]),
             interpreter: makeInterpreter(),
             alwaysNeedsYes: {
                 // At the largest text sizes a read-back may need scrolling, so a number could

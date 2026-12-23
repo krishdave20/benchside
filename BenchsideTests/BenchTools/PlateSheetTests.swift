@@ -32,6 +32,46 @@ import Testing
         #expect(sheet.map.filled.isEmpty)
     }
 
+    @Test func theVolumeGoesWithTheReagent() throws {
+        var sheet = PlateSheet(shape: GridShape(rows: 1, columns: 2))
+        sheet.map.addSamples("Control")
+        try sheet.map.layOut(copies: 2)
+        sheet.map.volume = Volume(10, .microliters)
+        let first = try #require(sheet.map.next)
+        #expect(PlateText().contents(of: first, sheet.map) == "Control, 10\u{00A0}µL")
+        #expect(PlateText().contents(of: first, sheet.map, spoken: true) == "Control, 10 microliters")
+        for well in sheet.map.plan { _ = sheet.tap(well) }
+        #expect(try #require(sheet.map.record).inputs.contains(RecordedItem(.volumePerWell, Volume(10, .microliters))))
+        // The next reagent has its own volume, so the old one must not stand there.
+        sheet.startAgain()
+        #expect(sheet.map.volume == nil && sheet.touched == nil)
+    }
+
+    @Test func onlyARealVolumeIsTaken() {
+        let us = Locale(identifier: "en_US")
+        #expect(PlateSheet.volume(typed: "2.5", locale: us) == Volume(2.5, .microliters))
+        for typed in ["", "0", "-3", "ten", "1,25"] { #expect(PlateSheet.volume(typed: typed, locale: us) == nil, "\(typed)") }
+    }
+
+    @Test func backTakesTheLastWellOut() {
+        var sheet = PlateSheet(shape: GridShape(rows: 1, columns: 3))
+        let wells = sheet.map.plan
+        for well in wells.prefix(2) { _ = sheet.tap(well) }
+        let (second, next, first, nothing) = (sheet.back(), sheet.map.next, sheet.back(), sheet.back())
+        #expect(second == wells[1] && next == wells[1])
+        #expect(first == wells[0] && nothing == nil)
+    }
+
+    /// Saved before there was a volume or a time of the last tap.
+    @Test func anOldPlateStillOpens() throws {
+        var sheet = PlateSheet(shape: GridShape(rows: 1, columns: 2))
+        sheet.map.toggle(Well(row: 0, column: 0))
+        let old = try JSONEncoder().encode(sheet)
+        let words = String(decoding: old, as: UTF8.self)
+        #expect(!words.contains("volume") && !words.contains("touched"))
+        #expect(try JSONDecoder().decode(PlateSheet.self, from: old) == sheet)
+    }
+
     @Test func platesAreNamedByTheirWells() {
         for format in PlateFormat.allCases { #expect(PlateFormat(format.shape) == format) }
         #expect(PlateFormat(GridShape(rows: 6, columns: 4)) == nil)

@@ -14,7 +14,7 @@ struct LowListView: View {
         List {
             if let notice = lab.low.notice { KitNotice(notice: notice) }
             VStack(alignment: .leading, spacing: 12) {
-                Text(Copy.text("low.body")).foregroundStyle(Look.faintInk)
+                ListNote(words: Copy.text("low.body"), labware: .bottle, isEmpty: lab.low.items.isEmpty)
                 TextField("", text: $typed, prompt: Text(Copy.text("low.example")).foregroundStyle(Look.faintInk))
                     .submitLabel(.done)
                     .focused($isTyping)
@@ -28,7 +28,7 @@ struct LowListView: View {
             .onPage()
             let items = lab.low.items
             ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                row(item).onSheet(row: index, of: items.count)
+                row(item).onSheet(row: index, of: items.count, hasIcon: false)
             }
         }
         .inkList()

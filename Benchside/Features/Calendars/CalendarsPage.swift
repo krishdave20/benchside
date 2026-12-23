@@ -43,7 +43,7 @@ struct CalendarsPage: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(account.name.nilIfBlank ?? Copy.text("calendar.account.unnamed"))
                         .font(Look.title(.headline)).accessibilityAddTraits(.isHeader)
-                    InkSheet(items: account.calendars) { calendar in
+                    InkSheet(items: account.calendars, hasIcon: false) { calendar in
                         PickRow(title: calendar.name, isPicked: book.ticked.contains(calendar.id)) {
                             Task { await book.toggle(calendar.id) }
                         }

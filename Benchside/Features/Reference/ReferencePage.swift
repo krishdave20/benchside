@@ -119,7 +119,7 @@ struct ReferencePage: View {
     }
 
     private func list(_ entries: [ReferenceEntry]) -> some View {
-        InkSheet(items: entries) { entry in
+        InkSheet(items: entries, hasIcon: false) { entry in
             Button {
                 (picked, isKept) = (entry, false)
                 isTyping = false

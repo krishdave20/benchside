@@ -19,7 +19,7 @@ struct StockText {
     func detail(_ stock: Stock, spoken: Bool = false) -> String {
         [
             concentration(stock.concentration, spoken: spoken), places.label(stock.place),
-            made(stock, spoken: spoken), stock.note,
+            made(stock, spoken: spoken), stock.expires.map { expiry($0, spoken: spoken) }, stock.note,
         ].compactMap(\.self).joined(separator: ", ")
     }
 
@@ -28,6 +28,23 @@ struct StockText {
         let day = stock.made.map { Copy.text("stock.made.on", self.day($0, spoken: spoken)) }
         let parts = [day, stock.initials].compactMap(\.self)
         return parts.isEmpty ? nil : parts.joined(separator: ", ")
+    }
+
+    /// "expiry date Dec 21, 2026"
+    func expiry(_ day: CalendarDay, spoken: Bool = false) -> String { Copy.text("expiry.on", self.day(day, spoken: spoken)) }
+
+    /// The line in a list. Nil while the date is far off. It says where the date is on the calendar,
+    /// and nothing about what is in the bottle.
+    func nearExpiry(_ day: CalendarDay?, today: CalendarDay = .today, spoken: Bool = false) -> String? {
+        guard let day else { return nil }
+        let words = self.day(day, spoken: spoken)
+        return switch ExpiryDate(day, today: today) {
+        case .later: nil
+        case .passed: Copy.text("expiry.was", words)
+        case .near(days: 0): Copy.text("expiry.today", words)
+        case .near(days: 1): Copy.text("expiry.tomorrow", words)
+        case .near(let days): Copy.text("expiry.in", words, String(days))
+        }
     }
 
     func day(_ day: CalendarDay, spoken: Bool = false) -> String {

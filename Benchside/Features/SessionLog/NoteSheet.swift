@@ -109,7 +109,7 @@ struct NoteSheet: View {
 
     private var tagButtons: some View {
         // As many to a line as fit, so there is room left to write.
-        Wrap(spacing: 8, lineSpacing: 8) { ForEach(Self.choices, id: \.self, content: tagButton) }
+        Wrap(spacing: 8, lineSpacing: 8, isCentered: false) { ForEach(Self.choices, id: \.self, content: tagButton) }
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 

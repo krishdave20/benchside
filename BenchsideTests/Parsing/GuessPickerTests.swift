@@ -57,6 +57,52 @@ import Testing
         heard.add(["10 mils"], isSettled: true, to: .speech)
         let transcript = heard.transcript(isFinal: true, hasName: false)
         #expect(transcript.text == "ten meals")
-        #expect(transcript.guesses == ["ten meals", "10 mils", "ten mils"])
+        #expect(transcript.readings == [["ten meals", "ten mils"], ["10 mils"]])
+        #expect(parser.pick(fromEach: transcript.readings) == .init(text: "ten meals", isContested: true))
+    }
+
+    // MARK: Two recognizers
+
+    @Test func whatBothUnderstoodGoesAhead() {
+        let pick = parser.pick(fromEach: [
+            ["how much hundred exam for 10 mils", "how much hundred x amp for 10 mils"], ["how much 100x amp for ten mL"],
+        ])
+        #expect(pick?.isContested == false)
+        #expect(pick.map { parser.parse($0.text).intent } == parser.parse("how much 100x amp for 10 mL").intent)
+    }
+
+    @Test(arguments: [
+        (["start a five minute timer for the spin"], ["start a five minute timer for the skin"]),
+        (["note the pellet was loose"], ["note the pallet was loose"]),
+        (["how much 100x amp for 10 mL"], ["how much hundred extra mils"]),
+        (["next"], ["text"]), (["yes"], ["yet"]),
+    ])
+    func whatOnlyOneUnderstoodIsAsked(first: [String], second: [String]) {
+        #expect(parser.pick(fromEach: [first, second])?.isContested == true)
+    }
+
+    /// Both can make the same mistake.
+    @Test(arguments: ["how much 100x for 60 mL", "start a 90 second timer for the heat shop", "start a one hour timer for the location"])
+    func whatSoundsOffIsAskedEvenIfBothAgree(said: String) {
+        #expect(parser.pick(fromEach: [[said], [said]])?.isContested == true)
+    }
+
+    @Test func theirOwnNamesAreKnown() {
+        let said = "start a ten minute timer for the zebra blot"
+        #expect(parser.pick(fromEach: [[said], [said]])?.isContested == true)
+        #expect(parser.pick(fromEach: [[said], [said]], names: ["Zebra blot"])?.isContested == false)
+        let known = "start a 90 second timer for the heat shock"
+        #expect(parser.pick(fromEach: [[known], [known]])?.isContested == false)
+    }
+
+    @Test func capitalsAndPunctuationAreNoDisagreement() {
+        let pick = parser.pick(fromEach: [["note lane three looks smeared"], ["Note lane 3 looks smeared."]])
+        #expect(pick?.isContested == false)
+    }
+
+    /// Phones with one recognizer, or one that heard nothing.
+    @Test func oneAloneIsJudgedAsBefore() {
+        #expect(parser.pick(fromEach: [["next"], []]) == .init(text: "next", isContested: false))
+        #expect(parser.pick(fromEach: [[], []]) == nil)
     }
 }

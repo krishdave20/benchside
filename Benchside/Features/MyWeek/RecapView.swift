@@ -50,7 +50,7 @@ struct RecapView: View {
         List {
             VStack(alignment: .leading, spacing: 4) {
                 QuietMenu("recap.span", value: $days, choices: [7, 14, 30]) { Copy.text("recap.days", String($0)) }
-                Text(Copy.text(recap.parts.isEmpty ? "recap.empty" : "recap.about")).foregroundStyle(Look.faintInk)
+                ListNote(words: Copy.text(recap.parts.isEmpty ? "recap.empty" : "recap.about"), labware: .clipboard, isEmpty: recap.parts.isEmpty)
             }
             .onPage(.first)
             ForEach(recap.parts) { part in

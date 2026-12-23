@@ -15,6 +15,8 @@ struct SpeaksUpChoice: View {
                     detail: option == .headphones ? Copy.text("speaksUp.headphones.detail") : nil,
                     isPicked: choice == option
                 ) { choice = option }
+                    // The rows bring their own margin, and the card has one already.
+                    .padding(.horizontal, -20)
             }
         }
         .sketchCard()

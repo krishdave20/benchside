@@ -1,3 +1,5 @@
+import Foundation
+
 /// What someone asked for. The app gets one of these inside a `ParsedIntent`.
 enum Intent: Hashable, Sendable {
     /// A program with temperatures and cycles, such as a PCR.
@@ -35,6 +37,10 @@ enum RunCommand: String, Codable, Sendable, CaseIterable {
     case finishRun
     /// "Not now": no more speaking up in this session.
     case quiet
+    /// "Got it": heard, and nothing else to do.
+    case gotIt
+    /// The next part of a long answer. With none left it means `resume`.
+    case goOn
     /// The tally counter: add one, or take the last action back.
     case count, undo
     case whereWasI, whatsNext, holdPlace, lastEntry, finishTime, wentWrong
@@ -57,6 +63,28 @@ struct Reminder: Hashable, Sendable {
     let text: String
     /// Nil if it has to be asked for.
     let when: When?
+
+    /// How long from `now`. Nil if it repeats, has no time, or that time is already over.
+    func duration(from now: Date, calendar: Calendar = .current) -> TimeSpan? {
+        switch when {
+        case .after(let time): return time
+        case .at(let clock, let day):
+            guard let hour = clock.hourOfDay else { return nil }
+            let start = calendar.startOfDay(for: now)
+            func date(daysAhead days: Int) -> Date? {
+                calendar.date(byAdding: .day, value: days, to: start)
+                    .flatMap { calendar.date(bySettingHour: hour, minute: clock.minute, second: 0, of: $0) }
+            }
+            let today = date(daysAhead: 0).flatMap { $0 > now ? $0 : nil }
+            let target = switch day {
+            case .today: today
+            case .tomorrow: date(daysAhead: 1)
+            case nil: today ?? date(daysAhead: 1)
+            }
+            return target.map { TimeSpan($0.timeIntervalSince(now), .seconds) }
+        case .every, nil: return nil
+        }
+    }
 }
 
 struct ClockTime: Hashable, Sendable {
@@ -69,4 +97,11 @@ struct ClockTime: Hashable, Sendable {
     let minute: Int
     /// Nil on a 24 hour time. Also nil with `ambiguousTime`, when it has to be asked for.
     let period: Period?
+
+    /// 0 to 23. Nil if the time makes no sense, such as 15:00 pm.
+    var hourOfDay: Int? {
+        guard let period else { return (0..<24).contains(hour) ? hour : nil }
+        guard (1...12).contains(hour) else { return nil }
+        return hour % 12 + (period == .pm ? 12 : 0)
+    }
 }

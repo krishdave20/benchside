@@ -110,7 +110,7 @@ struct SampleStepper: View {
         Stepper(value: $samples, in: lowest...Stagger.sampleRange.upperBound) {
             Text(Copy.text("stagger.samples", String(samples))).monospacedDigit()
         }
-        .sensoryFeedback(.selection, trigger: samples)
+        .buzzes(.selection, trigger: samples)
     }
 }
 

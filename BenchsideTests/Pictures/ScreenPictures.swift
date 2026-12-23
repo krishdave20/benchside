@@ -17,7 +17,7 @@ import UIKit
     /// Emptied once for the whole run.
     private static let emptied = Result { try ScreenCamera.emptyFolder() }
 
-    @Test(arguments: PictureScreen.all, PictureLook.allCases)
+    @Test(arguments: PictureScreen.all, PictureLook.here)
     func picture(of screen: PictureScreen, look: PictureLook) async throws {
         // The app would have opened its real files if this were false.
         try #require(PictureRun.isOn)

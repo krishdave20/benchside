@@ -51,6 +51,22 @@ import Testing
         #expect(again.underWay.map(\.id) == [id])
     }
 
+    @Test func finishedRunsAreNewestFirstAndCanBeDeleted() throws {
+        let desk = desk()
+        let first = try desk.start(item)
+        try desk.finish(first)
+        clock.now = F.at(100)
+        let second = try desk.start(item)
+        #expect(desk.finished(of: item.id).map(\.id) == [first])
+        try desk.finish(second)
+        #expect(desk.finished(of: item.id).map(\.id) == [second, first])
+        let removed = try #require(desk[second])
+        desk.remove(second)
+        #expect(self.desk().finished(of: item.id).map(\.id) == [first])
+        desk.restore(removed)
+        #expect(self.desk().finished(of: item.id).map(\.id) == [second, first])
+    }
+
     @Test func startingAgainGoesBackToTheRunUnderWay() throws {
         let desk = desk()
         let first = try desk.start(item)

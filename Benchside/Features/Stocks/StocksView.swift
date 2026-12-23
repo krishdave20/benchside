@@ -55,6 +55,7 @@ struct StocksView: View {
             Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
             Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
         }
+        .frame(maxWidth: .infinity, alignment: shelf.items.isEmpty ? .center : .leading)
         .onPage(.first)
     }
 
@@ -147,6 +148,7 @@ struct BottleRow: View {
                     Label(place, systemImage: "mappin.and.ellipse").labelStyle(.tight).font(.subheadline)
                 }
                 if let made = text.made(stock) { Text(made).font(.subheadline).foregroundStyle(Look.faintInk) }
+                NearExpiry(day: stock.expires)
                 if let note = stock.note { Text(note).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if twins > 1 {
                     Label(Copy.text("stock.twins", String(twins)), systemImage: "square.on.square")

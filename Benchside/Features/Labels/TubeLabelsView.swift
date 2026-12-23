@@ -68,7 +68,7 @@ struct TubeLabelsView: View {
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(isDone ? .isSelected : [])
-            .onSheet(row: index, of: caps.count)
+            .onSheet(row: index, of: caps.count, hasIcon: false)
         }
     }
 

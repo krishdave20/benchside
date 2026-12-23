@@ -13,7 +13,7 @@ enum PictureData {
             Material(name: "Buffer B", amount: Volume(1.5, .milliliters).recorded, notes: "From the cold room"),
         ],
         steps: [
-            ProtocolStep(name: "Label the tubes", notes: "Lids and sides."),
+            ProtocolStep(name: "Label the tubes", notes: "Lids and sides.", why: "So nobody has to guess which is which later."),
             ProtocolStep(
                 name: "Add Buffer A and mix", notes: "Keep the tubes on ice.", timer: minutes(5),
                 temperature: Temperature(4, .celsius)),
@@ -111,14 +111,26 @@ enum PictureData {
             ])
     }
 
+    static func mix() -> MixSheet {
+        var sheet = MixSheet()
+        sheet.reagents = [
+            .init(name: "Example mix, 2X", volume: "12.5"), .init(name: "Primer A", volume: "1.25"),
+            .init(name: "Primer B", volume: "1.25"), .init(name: "Water", volume: "9"),
+        ]
+        (sheet.reactions, sheet.extra, sheet.isMixing) = ("10", "10", true)
+        if case .done(let plan) = sheet.outcome(), let first = plan.rows.first { sheet.toggle(first) }
+        return sheet
+    }
+
     static func plate(_ stage: PlateSheet.Stage) throws -> PlateSheet {
         var sheet = PlateSheet(shape: GridShape(rows: 8, columns: 12))
         sheet.stage = stage
         sheet.map.name = "Example plate"
         sheet.map.addSamples("Control, Sample 14, Sample 15, Blank")
+        sheet.map.volume = Volume(10, .microliters)
         guard stage != .setup else { return sheet }
         try sheet.map.layOut(copies: 3)
-        if stage == .filling { for well in sheet.map.plan.prefix(5) { sheet.map.toggle(well) } }
+        if stage == .filling { for well in sheet.map.plan.prefix(5) { _ = sheet.tap(well) } }
         return sheet
     }
 

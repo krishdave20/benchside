@@ -15,17 +15,20 @@ struct WellGrid<Cell: View>: View {
     @ScaledMetric(relativeTo: .headline) private var smallest = 58
     @Environment(\.staysStill) private var staysStill
 
-    private static var margin: CGFloat { 12 }
-    private static var edge: CGFloat { 22 }
+    private var sizes: GridSizes { GridSizes(shape: shape, isWhole: isWhole, smallest: smallest) }
 
     var body: some View {
+        HugHeight(sizes: sizes) { grid }
+    }
+
+    private var grid: some View {
         GeometryReader { box in
-            let size = cellSize(in: box.size)
+            let size = sizes.cellSize(in: box.size)
             let gap = size > 44 ? 8.0 : 3
             ScrollViewReader { scroll in
                 ScrollView([.horizontal, .vertical]) {
                     rows(size, gap)
-                        .padding(Self.margin)
+                        .padding(GridSizes.margin)
                         // A small grid sits in the middle instead of in a corner.
                         .frame(minWidth: box.size.width, minHeight: box.size.height)
                 }
@@ -40,12 +43,12 @@ struct WellGrid<Cell: View>: View {
     private func rows(_ size: CGFloat, _ gap: CGFloat) -> some View {
         VStack(spacing: gap) {
             HStack(spacing: gap) {
-                Color.clear.frame(width: Self.edge, height: Self.edge)
-                ForEach(0..<shape.columns, id: \.self) { edge(String($0 + 1)).frame(width: size, height: Self.edge) }
+                Color.clear.frame(width: GridSizes.edge, height: GridSizes.edge)
+                ForEach(0..<shape.columns, id: \.self) { edge(String($0 + 1)).frame(width: size, height: GridSizes.edge) }
             }
             ForEach(0..<shape.rows, id: \.self) { row in
                 HStack(spacing: gap) {
-                    edge(String(Well(row: row, column: 0).name.prefix(1))).frame(width: Self.edge, height: size)
+                    edge(String(Well(row: row, column: 0).name.prefix(1))).frame(width: GridSizes.edge, height: size)
                     ForEach(0..<shape.columns, id: \.self) { column in
                         let well = Well(row: row, column: column)
                         cell(well, size).frame(width: size, height: size).id(well)
@@ -69,8 +72,25 @@ struct WellGrid<Cell: View>: View {
         guard let focus else { return }
         Task { withAnimation(staysStill ? nil : .smooth) { scroll.scrollTo(focus, anchor: .center) } }
     }
+}
 
-    private func cellSize(in box: CGSize) -> CGFloat {
+/// How big everything is. A plain value, because SwiftUI may lay out away from the main thread.
+private struct GridSizes: Sendable {
+    let shape: GridShape
+    let isWhole: Bool
+    let smallest: CGFloat
+
+    static let margin: CGFloat = 12
+    static let edge: CGFloat = 22
+
+    /// How tall all of it is at this width.
+    func needed(_ width: CGFloat) -> CGFloat {
+        let size = cellSize(in: CGSize(width: width, height: .infinity))
+        let gap = size > 44 ? 8.0 : 3
+        return Self.margin * 2 + Self.edge + CGFloat(shape.rows) * (size + gap)
+    }
+
+    func cellSize(in box: CGSize) -> CGFloat {
         func share(_ length: CGFloat, _ count: Int, _ gap: CGFloat) -> CGFloat {
             (length - Self.margin * 2 - Self.edge - gap * CGFloat(count)) / CGFloat(count)
         }
@@ -78,6 +98,22 @@ struct WellGrid<Cell: View>: View {
         let roomy = fitting(8)
         if roomy >= 44 { return min(roomy, 96) }
         return isWhole ? max(min(fitting(3), 44), 8) : max(min(smallest, 96), 44)
+    }
+}
+
+/// As tall as its content needs at the width there is, and never taller than the room there is. A grid
+/// then has no empty card above and below it.
+private struct HugHeight: Layout {
+    let sizes: GridSizes
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let size = proposal.replacingUnspecifiedDimensions(by: CGSize(width: 320, height: CGFloat.infinity))
+        let width = size.width.isFinite ? size.width : 320
+        return CGSize(width: width, height: max(0, min(size.height, sizes.needed(width))))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews { subview.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size)) }
     }
 }
 

@@ -1,7 +1,8 @@
 # Protocol files
 
 Erlen imports and exports protocols as plain JSON text, in UTF-8. One file holds one
-protocol. You can write one in any text editor.
+protocol. You can write one in any text editor. The app names its files `.erlenprotocol`, and also
+opens the same text under another ending.
 
 This is format version 2. Version 2 added the `why` of a step. Version 1 files still open.
 

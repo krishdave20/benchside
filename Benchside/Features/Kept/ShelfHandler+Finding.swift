@@ -100,7 +100,7 @@ extension ShelfHandler {
             case .stock(let stock): text.label(stock, spoken: spoken)
             case .location(let place): place.name
             // The searches here only ask for bottles and locations.
-            case .topic, .session, .note: thing.name
+            case .topic, .session, .note, .kit, .recipe: thing.name
             }
         }
         let rest = things.count - named.count

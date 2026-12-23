@@ -101,6 +101,25 @@ struct KeptFinderTests {
         #expect(StockFinder(stocks: finder.stocks, lexicon: finder.lexicon).bottles(of: "loading dye") == .none)
     }
 
+    @Test func aSearchFindsKitsAndRecipesByWhatIsInThem() throws {
+        let kit = ReagentKit(name: "Miniprep", setup: [.init(text: "Ethanol added", day: try WeekFixtures.day(2026, 12, 3))])
+        let recipe = Recipe(
+            name: "Lysis mix", volume: Volume(50, .milliliters),
+            parts: [.init(name: "Kan", amount: .volume(Volume(1, .milliliters)))])
+        var all = finder
+        (all.kits, all.recipes) = ([kit], [recipe])
+        #expect(all.search("mini") == [.kit(kit)])
+        #expect(all.search("ethanol") == [.kit(kit)])
+        #expect(all.search("lysis") == [.recipe(recipe)])
+        #expect(all.search("kan") == [.stock(kan), .recipe(recipe)])
+        // Asking by voice where something is stays about bottles and locations.
+        #expect(all.find(KeptQuery(name: "mini")) == .found([]))
+    }
+
+    @Test func everyKindHasATitle() {
+        for kind in KeptThing.Kind.allCases { #expect(Copy.lookup("notebook.found.\(kind.rawValue)") != nil, "\(kind)") }
+    }
+
     @Test func oneSearchLooksThroughEverything() throws {
         let topic = Topic(name: "Kinase work")
         var session = Session(startedAt: Date(timeIntervalSinceReferenceDate: 0))

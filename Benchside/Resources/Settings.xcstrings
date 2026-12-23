@@ -1640,6 +1640,50 @@
         }
       }
     },
+    "news.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers on the Lock Screen"
+          }
+        }
+      }
+    },
+    "news.outside.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running timers show on the Lock Screen and in the Dynamic Island, so the phone can stay shut. You can also set a reminder for tomorrow at nine, or one that comes back every few hours."
+          }
+        }
+      }
+    },
+    "news.passing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass it on"
+          }
+        }
+      }
+    },
+    "news.passing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a protocol to a labmate as a file, or a card that says when your gel comes out. You pick who gets it. A protocol also has a page with its past runs and how long they took."
+          }
+        }
+      }
+    },
     "news.pipettes": {
       "extractionState": "manual",
       "localizations": {
@@ -1702,6 +1746,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste one in and it is split into steps. Check them, then follow along at the bench with a timer on each timed step."
+          }
+        }
+      }
+    },
+    "news.samples": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many samples, one pair of hands"
+          }
+        }
+      }
+    },
+    "news.samples.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers can stagger your samples and say when to start and stop each one. Timers that end too close together are pointed out. While you follow a protocol, a step can say why it is done."
           }
         }
       }

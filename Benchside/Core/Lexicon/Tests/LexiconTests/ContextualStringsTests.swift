@@ -63,6 +63,13 @@ import Testing
         #expect(big.contextualStrings(for: [.core], limit: 500).count == 100)
     }
 
+    @Test func benchPhrasesLeaveRoomForTheTerms() {
+        let phrases = lexicon.recognizerPhrases(for: [.core, .microbialCulture])
+        #expect(phrases.count == 100 && Set(phrases.map { $0.lowercased() }).count == 100)
+        #expect(phrases.contains("supernatant") && phrases.contains("kan"))
+        #expect(lexicon.knows(word: "Shock") && lexicon.knows(word: "ampicillin") && !lexicon.knows(word: "shop"))
+    }
+
     /// Apple asks for one or two words per phrase.
     @Test func phrasesAreShort() {
         for phrase in lexicon.terms.flatMap(\.biasPhrases) {

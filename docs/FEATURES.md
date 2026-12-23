@@ -125,7 +125,9 @@ This is for stocks only.
 - The initials fill in from the person's name and can be changed for each bottle. The name is optional
   and stays on the phone.
 - Bottles saved before this have neither, and the app never guesses them.
-- The date helps tell two bottles apart. The app does not say when something has expired.
+- The date helps tell two bottles apart. An expiry date can be added too, on a bottle
+  or a kit. Lists show it from 30 days before. The app gives the date and never says that a reagent is
+  still good or has gone bad.
 - Built: `CalendarDay`, `Profile` and `ProfileKeeper` in Core. Until Settings can show the name, the
   first initials typed on a bottle are remembered for the next one.
 
@@ -270,8 +272,17 @@ full. It is never the only way to do something.
      for a yes, and the model never does the math.
    - A command heard this way always waits for a yes before it is recorded, since it could
      have come from someone else in the room.
-   - Built so far: calculations on the Bench screen. Not yet: timers and protocol steps by
-     voice, the other tabs, and interrupting the app while it talks.
+   - Built so far: calculations, timers, notes, protocol steps and bottles, on the Bench page and on
+     every tab during a session. "No, fifteen" after a timer changes that timer and "scratch that"
+     takes the last timer or note back. A long step is read in parts, with "go on" for the next.
+     "Say that again" also repeats what he said without being asked. "Okay" is never a yes. "Remind
+     me in 40 minutes to check the plates" sets a timer with that name. Outside a session, a
+     microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. Not yet:
+     interrupting him while he talks, and reminders that repeat.
+   - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
+     tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out
+     right at once or after one yes, and 1 of 320 was wrong without a question. Not tested on real
+     voices yet.
    - Test it next to a running hood and centrifuge. Measure misses, false starts and battery
      use before calling it done. The tap target stays.
 6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all
@@ -291,13 +302,18 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      With no bottles saved, the calculators show nothing about them.
    - The antibiotic calculator matches names through the lexicon, so "Kan" is kanamycin. Only the
      whole name counts. A bottle in X or molar units is refused there, with the reason.
-   - Not yet: voice. `StockLookup` in Core is ready for it. Enzyme units and ng/µL are not
-     offered, because no calculator takes them as a stock.
+   - Not yet: voice. `StockLookup` in Core is ready for it. A label can be in ng/µL, U/µL or
+     U/mL too. A dilution takes all of them, and a digest takes its DNA in ng/µL and its enzymes in
+     units from the bottles.
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
    - Built (23 December 2026), as one tool with the plate map: "Plates and tubes" on the Tools page.
      With no samples painted on, every well counts. Not yet: voice.
+   - The next well is named with its sample and volume, over one large button, and "Back" takes the
+     last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
+     Bench page has one line, "Where you left off", that goes straight back to it. It is gone once everything
+     is in, or a day after the last tap.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
@@ -316,8 +332,9 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      After a step with no time it says to do it when that step starts. Each can be moved or dropped.
      One piece of equipment wanted at two temperatures at once is pointed out.
    - A time to leave by, if they set one. The plan says how far it runs past it.
-   - Not yet: machines that are free or taken, passive time overnight, and offering the person's
-     usual time for a step that has none.
+   - After three finished runs, a step with no time shows how long it took before, from one tap to
+     the next, and offers the longest. It is never filled in unasked.
+   - Not yet: machines that are free or taken, and passive time overnight.
 
 Then:
 
@@ -326,7 +343,8 @@ Then:
   - Built (23 December 2026), with number 2. Any plate from 6 to 384 wells, or a rack of the person's
     own size. Samples are typed or pasted, then placed in order with their replicates, or painted by
     well, row or column. A filled well cannot be painted over. The ticks can be cleared for the next
-    reagent. A plate goes in the Notebook when every well is in. It holds no volume per well.
+    reagent. A plate goes in the Notebook when every well is in. A volume for every well can be typed in,
+    and it goes when the ticks are cleared for the next reagent.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
   - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
@@ -529,7 +547,7 @@ Built so far (23 December 2026):
   three. A note with several tags has one kind: the first of question, to-do, idea, end of day, dump.
 - Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
   from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
-- **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
+- **One search** for topics, sessions, notes, bottles, locations, kits and recipes: `KeptFinder`. Each typed word has
   to begin a word in the text. A result is the saved item, never a copy.
 - A calculation can name the saved bottle it used. The session then lists the bottle, matched by its
   saved id only. Deleting the bottle leaves the session as it was. The other direction,
@@ -770,7 +788,7 @@ At the bench:
 Remembering for you:
 
 - **Kit setup.** *(built: My stocks, Kits)* Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
-- **Expiry and thaw counts.** *(thaw counts built, on each bottle; expiry is not)* Tap a stock each time it is thawed. The person sets the limits, and
+- **Expiry and thaw counts.** *(both built, on each bottle; kits have an expiry date too)* Tap a stock each time it is thawed. The person sets the limits, and
   Erlen never says a reagent is still good.
 - **Monday catch-up.** Where you stopped, and what is still in the incubator.
 
@@ -840,6 +858,8 @@ Saving thinking:
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.
+  - Built: "Send a copy" in a protocol's menu. The steps, the materials and the notes that are part of
+    the protocol go. Notes written during a run, past runs and the star stay.
 
 Extras, just for fun:
 
@@ -980,7 +1000,7 @@ Built so far:
   protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
   the content comes from the user, with sources.
 
-Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+Not built yet: voice for protocols and
 changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 
@@ -1013,7 +1033,9 @@ The plan:
 - Protocol checklists, so a skipped step is visible
 - Preloaded protocols, ready to run on first launch. See "Preloaded protocols" below.
 - PCR view with the temperature steps and the current cycle
-- Time course reminders: "remind me to take an OD every thirty minutes, six times"
+- Time course reminders: "remind me to take an OD every thirty minutes, six times". Built by touch, on
+  the same page as other reminders. iOS holds 64 notifications per app, so the next 15 are set at a
+  time and the page says how many wait until the app is opened again.
 
 ## Preloaded protocols (stage 5)
 
@@ -1069,7 +1091,8 @@ big.
 - Finish time [5]: "if I start now, when am I done?" Uses the step times, and says when
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
-- Tomorrow reminders [5]: "remind me to take the plates out at nine"
+- Tomorrow reminders [5]: "remind me to take the plates out at nine". Built by touch, in Plan my day
+  and Coming up. Not by voice yet.
 - Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set
@@ -1207,6 +1230,13 @@ rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md
 - iOS limits how long a Live Activity can run. Check the current limit in Apple's
   documentation and handle longer runs, such as overnight cultures, with notifications.
 - Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
+- Built, and not seen on a phone yet. One display for all timers, with the three most pressing. Each
+  has a countdown, the time it ends and total cycles. Named steps, such as staggered samples, are
+  listed with their clock times, so the list stays true while the app is suspended.
+- Apple ends a Live Activity after eight hours. A timer that ends later than that is left out until
+  the app is opened within eight hours of its end. Its alert is not affected. Opening the app also
+  renews a display that would run out too early.
+- Swiping the display away keeps it away until another timer starts.
 
 ## Fitting in with a lab's own system
 

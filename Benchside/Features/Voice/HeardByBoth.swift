@@ -21,11 +21,7 @@ struct HeardByBoth: Sendable {
             return Transcript(text: heard.first ?? "", isFinal: false, hasName: hasName, guesses: heard)
         }
         let sentences = settled.map { $0.sentences() }
-        // Turn by turn, so that neither model's unlikely guesses come before the other's best.
-        let guesses = (0..<(sentences.map(\.count).max() ?? 0)).flatMap { index in
-            sentences.compactMap { index < $0.count ? $0[index] : nil }
-        }
-        return Transcript(text: heard.first ?? "", isFinal: true, hasName: hasName, guesses: guesses)
+        return Transcript(text: heard.first ?? "", isFinal: true, hasName: hasName, hearings: sentences.filter { !$0.isEmpty })
     }
 }
 
