@@ -46,6 +46,17 @@ import Testing
         }
     }
 
+    /// The first file that has a key wins, so a key in two files puts one page's words on another.
+    @Test func noTwoFilesShareAKey() throws {
+        var owner: [String: String] = [:]
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps"] {
+            for key in try strings(table).keys {
+                #expect(owner[key] == nil, "\(key) is in \(owner[key] ?? "") and \(table)")
+                owner[key] = table
+            }
+        }
+    }
+
     @Test @MainActor func aNameIsKeptAsTyped() {
         #expect(ProfileLine.saved("Ada ") == "Ada ")
         #expect(ProfileLine.saved("  ") == nil)

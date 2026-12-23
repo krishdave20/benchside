@@ -1497,7 +1497,7 @@
         }
       }
     },
-    "thaw.add": {
+    "thaw.count.add": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1618,7 +1618,7 @@
         }
       }
     },
-    "thaw.remove": {
+    "thaw.count.remove": {
       "extractionState": "manual",
       "localizations": {
         "en": {
