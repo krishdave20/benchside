@@ -424,6 +424,8 @@ protocols exist.
 2. **Printed protocols.** Photograph the page taped above the bench, and Erlen turns it into steps.
    The person checks every step against the photo before the first run. Numbers and units are
    copied as printed, and anything unclear is marked and asked about.
+   - Later. The user put camera features off on 23 December 2026. A first version is parked on the
+     branch `claude/printed-protocols` and is not in the app.
 3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
    what is different. It shows what it copied before starting.
    - Built (23 December 2026), from a protocol's page and from a past session that has steps of a
