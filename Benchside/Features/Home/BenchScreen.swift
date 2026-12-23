@@ -14,6 +14,9 @@ struct BenchScreen: View {
     @State private var path = NavigationPath()
     @State private var wrapUp: WrapUpView.Stage?
     @State private var isWriting = false
+    @State private var isReminding = false
+    /// Where a loose end leads, once the wrap-up has closed.
+    @State private var looseEnd: WrapUpView.Way?
     /// The pinned bottle or note that is open.
     @State private var pinned: Pin?
     /// Numbers the results on this page, the way figures are numbered in a paper.
@@ -21,6 +24,10 @@ struct BenchScreen: View {
     /// How much of the page shows above the bar. A guess until it has been laid out.
     @State private var room: CGFloat = 550
     @Environment(SessionLog.self) private var log
+    @Environment(ProtocolDesk.self) private var desk
+    @Environment(StepGuide.self) private var guide
+    // Missing in previews, where no alert can be tapped.
+    @Environment(AlertDoor.self) private var door: AlertDoor?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -35,10 +42,18 @@ struct BenchScreen: View {
         }
         // Larger buttons during a session, here and on every page opened from here.
         .environment(\.atBench, log.isInSession)
-        .sheet(item: $wrapUp) { stage in
-            WrapUpView(stage: stage, timers: board.timers) { path.append(NotebookPage.session($0)) }
+        // iOS can't open the next screen until this one has gone.
+        .sheet(item: $wrapUp, onDismiss: followLooseEnd) { stage in
+            WrapUpView(stage: stage, timers: board.timers) { looseEnd = $0 }
         }
         .sheet(isPresented: $isWriting) { GlovePad() }
+        .sheet(isPresented: $isReminding) { ReminderSheet() }
+        // `initial`, because the tap may be what started the app.
+        .onChange(of: door?.onBench, initial: true) { _, tap in
+            guard let tap else { return }
+            if tap == .thaw { path = NavigationPath([HomePage.plan]) } else { isReminding = true }
+            door?.onBench = nil
+        }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif
@@ -58,6 +73,18 @@ struct BenchScreen: View {
         }
     }
     #endif
+
+    private func followLooseEnd() {
+        switch looseEnd {
+        case .record(let id): path.append(NotebookPage.session(id))
+        case .run(let id): guide.opening = id
+        case .timer(let id):
+            if let item = desk.step(with: id)?.item { guide.opening = item.id } else { open(.timers) }
+        case .page(let page): path.append(page)
+        case nil: break
+        }
+        looseEnd = nil
+    }
 
     private static let fade: CGFloat = 28
 

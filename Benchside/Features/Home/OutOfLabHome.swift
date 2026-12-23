@@ -17,15 +17,18 @@ struct OutOfLabHome: View {
     @Environment(ProfileKeeper.self) private var keeper
     @Environment(ItemKeeper<PlateSheet>.self) private var plates
     @Environment(ItemKeeper<MixSheet>.self) private var mixes
+    @Environment(ProtocolDesk.self) private var desk
 
     var body: some View {
         let half = HalfDone.latest(plates: plates.items, mixes: mixes.items)
+        let runs = desk.leftOff()
+        let isFresh = half == nil && runs.isEmpty
         // The flask gives way first, so the start of a session and what was left half done both show.
         let isShort = room < 420
-        VStack(spacing: isShort ? 18 : half == nil ? 28 : 20) {
+        VStack(spacing: isShort ? 18 : isFresh ? 28 : 20) {
             LogNotice()
             VStack(spacing: 14) {
-                let flask = FlaskOfTheDay(flow: flow, height: isShort ? 64 : half == nil ? 150 : 96)
+                let flask = FlaskOfTheDay(flow: flow, height: isShort ? 64 : isFresh ? 150 : 96)
                 if hasFun {
                     // VoiceOver has the button in the corner, so this one is not read out as well.
                     NavigationLink(value: HomePage.fun) { flask.contentShape(Rectangle()) }
@@ -42,7 +45,7 @@ struct OutOfLabHome: View {
                     .frame(maxWidth: .infinity, minHeight: isShort ? 72 : 88)
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
-            if let half { WhereWasI(half: half) }
+            if !isFresh { WhereWasI(runs: runs, half: half) }
             NavigationLink(value: HomePage.plan) {
                 Label(Copy.text("plan.title"), systemImage: "calendar.day.timeline.left").frame(maxWidth: .infinity)
             }

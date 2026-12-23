@@ -9,22 +9,29 @@ struct WrapUpView: View {
         var id: Self { self }
     }
 
+    /// Where a tap leads. This closes first, and `leave` hears about it before that.
+    enum Way: Hashable {
+        case record(Session.ID), run(ProtocolRun.ID), timer(TimerRun.ID), page(HomePage)
+    }
+
     let timers: TimerSet
-    let showRecord: (Session.ID) -> Void
+    let leave: (Way) -> Void
     @State private var stage: Stage
     @State private var line = Int.random(in: 1...SessionText.doneLines)
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
     @Environment(ItemKeeper<PlateSheet>.self) private var plates: ItemKeeper<PlateSheet>?
+    @Environment(ItemKeeper<MixSheet>.self) private var mixes: ItemKeeper<MixSheet>?
+    @Environment(ProtocolDesk.self) private var desk
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let text = SessionText()
 
-    init(stage: Stage, timers: TimerSet, showRecord: @escaping (Session.ID) -> Void) {
+    init(stage: Stage, timers: TimerSet, leave: @escaping (Way) -> Void) {
         _stage = State(initialValue: stage)
         self.timers = timers
-        self.showRecord = showRecord
+        self.leave = leave
     }
 
     var body: some View {
@@ -79,40 +86,61 @@ struct WrapUpView: View {
     private var looseEnds: some View {
         let ends = Session.looseEnds(timers, at: .now)
         let started = plates?.items.map(\.map).filter(\.isHalfFull) ?? []
-        return VStack(alignment: .leading, spacing: 12) {
+        let runs = desk.leftOff()
+        let mix = HalfDone.latest(plates: [], mixes: mixes?.items ?? [])
+        return VStack(alignment: .leading, spacing: 4) {
             Text(Copy.text("wrap.loose")).font(Look.title(.title3)).accessibilityAddTraits(.isHeader)
-            if ends.isEmpty, started.isEmpty {
+            if ends.isEmpty, started.isEmpty, runs.isEmpty, mix == nil {
                 Text(Copy.text("wrap.loose.nothing")).foregroundStyle(Look.faintInk)
-            } else {
-                ForEach(ends, id: \.self) { end in
-                    switch end {
-                    case .timer(_, let name, let endsAt):
-                        Label {
-                            VStack(alignment: .leading) {
-                                Text(text.timers.name(name)).font(.headline)
-                                Text(endsAt.map { Copy.text("timers.ends", text.moment($0)) } ?? Copy.text("wrap.loose.waiting"))
-                            }
-                        } icon: {
-                            Image(systemName: "timer").foregroundStyle(Look.accent)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-                ForEach(started) { map in
-                    Label {
-                        VStack(alignment: .leading) {
-                            Text(PlateText().title(map)).font(.headline)
-                            Text(PlateText().progress(map)).monospacedDigit()
-                        }
-                    } icon: {
-                        Image(systemName: "circle.grid.3x3.fill").foregroundStyle(Look.accent)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-                if !ends.isEmpty { Text(Copy.text("wrap.loose.body")).font(.callout).foregroundStyle(Look.faintInk) }
             }
+            ForEach(runs) { item in
+                let step = [RunText().place(item.run), item.run.current?.step.name].compactMap(\.self).joined(separator: ": ")
+                looseEnd(item.name, step, "list.clipboard", .run(item.id))
+            }
+            ForEach(ends, id: \.self) { end in
+                switch end {
+                case .timer(let id, let name, let endsAt):
+                    let detail = endsAt.map { Copy.text("timers.ends", text.moment($0)) } ?? Copy.text("wrap.loose.waiting")
+                    looseEnd(text.timers.name(name), detail, "timer", .timer(id))
+                }
+            }
+            ForEach(started) { map in
+                looseEnd(PlateText().title(map), PlateText().progress(map), "circle.grid.3x3.fill", .page(.plate(map.id)))
+            }
+            if case .mix(_, let next) = mix {
+                looseEnd(Copy.text("mix.title"), Copy.text("protocol.run.upNext", next.name), "testtube.2", .page(.masterMix))
+            }
+            if !ends.isEmpty { Text(Copy.text("wrap.loose.body")).font(.callout).foregroundStyle(Look.faintInk).padding(.top, 4) }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .sketchCard()
+    }
+
+    private func looseEnd(_ name: String, _ detail: String, _ symbol: String, _ way: Way) -> some View {
+        Button { go(way) } label: {
+            HStack(spacing: 8) {
+                Label {
+                    VStack(alignment: .leading) {
+                        Text(name).font(.headline)
+                        Text(detail).monospacedDigit()
+                    }
+                    .multilineTextAlignment(.leading)
+                } icon: {
+                    Image(systemName: symbol).foregroundStyle(Look.accent)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk).accessibilityHidden(true)
+            }
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
+            .accessibilityElement(children: .combine)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func go(_ way: Way) {
+        leave(way)
+        dismiss()
     }
 
     // MARK: Buttons
@@ -136,8 +164,7 @@ struct WrapUpView: View {
             .buttonStyle(InkButtonStyle(isProminent: true))
         case .ended(let session):
             button("session.record") {
-                dismiss()
-                showRecord(session.id)
+                go(.record(session.id))
             }
             .buttonStyle(InkButtonStyle())
             button("wrap.done") { dismiss() }.buttonStyle(InkButtonStyle(isProminent: true))

@@ -11,20 +11,26 @@ struct SessionHome: View {
     @Environment(SessionLog.self) private var log
     @Environment(ItemKeeper<PlateSheet>.self) private var plates
     @Environment(ItemKeeper<MixSheet>.self) private var mixes
+    @Environment(ProtocolDesk.self) private var desk
+    @Environment(StepGuide.self) private var guide
     private let text = SessionText()
 
     var body: some View {
+        let (runs, half) = (desk.leftOff(), HalfDone.latest(plates: plates.items, mixes: mixes.items))
         VStack(spacing: 20) {
             LogNotice()
             // Once a minute is enough for the time since the start.
             TimelineView(.everyMinute) { _ in
                 VStack(spacing: 24) {
-                    status
+                    VStack(alignment: .leading, spacing: 0) {
+                        status
+                        NextTodayLine()
+                    }
                     if log.looksForgotten(board.timers) { quiet }
                 }
             }
             if !board.timers.runs.isEmpty { timers }
-            if let half = HalfDone.latest(plates: plates.items, mixes: mixes.items) { WhereWasI(half: half) }
+            if half != nil || !runs.isEmpty { WhereWasI(runs: runs, half: half) }
             VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }
                 Button(action: write) { large(Copy.text("home.note"), "square.and.pencil") }
@@ -125,7 +131,15 @@ struct SessionHome: View {
         // Redraws once a second. The board keeps dates, so nothing has to count.
         TimelineView(.periodic(from: .now, by: 1)) { moment in
             VStack(spacing: 10) {
-                ForEach(board.timers.inOrder(at: moment.date)) { TimerLine(run: $0, date: moment.date) }
+                ForEach(board.timers.inOrder(at: moment.date)) { run in
+                    let item = desk.step(with: run.id)?.item
+                    // To the protocol it was started for, or to all the timers.
+                    Button { if let item { guide.opening = item.id } else { openTimers() } } label: {
+                        TimerLine(run: run, date: moment.date).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(Copy.text(item == nil ? "timers.all.hint" : "timers.step.hint"))
+                }
             }
         }
     }
@@ -143,6 +157,7 @@ private struct TimerLine: View {
                 name
                 Spacer(minLength: 16)
                 state
+                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk).accessibilityHidden(true)
             }
             VStack(alignment: .leading) {
                 name
@@ -150,6 +165,7 @@ private struct TimerLine: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(minHeight: 44)
         .accessibilityElement(children: .combine)
     }
 

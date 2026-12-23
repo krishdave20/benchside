@@ -683,6 +683,17 @@
         }
       }
     },
+    "week.item.run.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@, %3$@"
+          }
+        }
+      }
+    },
     "week.item.timer": {
       "extractionState": "manual",
       "localizations": {
@@ -932,6 +943,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Before"
+          }
+        }
+      }
+    },
+    "week.meetings.rest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recap and other meetings"
           }
         }
       }
@@ -1530,6 +1552,39 @@
         }
       }
     },
+    "week.pick.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from my week"
+          }
+        }
+      }
+    },
+    "week.pick.all.done.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 point added."
+          }
+        }
+      }
+    },
+    "week.pick.all.done.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ points added."
+          }
+        }
+      }
+    },
     "week.pick.done": {
       "extractionState": "manual",
       "localizations": {
@@ -2054,6 +2109,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "week.today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "week.today.noTime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, today"
           }
         }
       }
