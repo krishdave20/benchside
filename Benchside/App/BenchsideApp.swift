@@ -36,7 +36,9 @@ struct BenchsideApp: App {
         let flow = lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) }
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
-        let board = TimerBoard(alerts: NotificationAlerts(), store: store)
+        // Without any alerts in a picture run: its empty board would clear the ones really waiting.
+        let alerts: any AlertScheduling = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
+        let board = TimerBoard(alerts: alerts, store: store)
         _board = State(initialValue: board)
         let log = SessionLog(
             sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
@@ -81,7 +83,9 @@ struct BenchsideApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let flow, let lexicon {
+            if PictureRun.isOn {
+                Color.clear
+            } else if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
                     // Any screen under this one can ask for the shelf and the log, without each screen in
                     // between having to pass them on.
@@ -111,7 +115,7 @@ struct BenchsideApp: App {
     /// Screenshots start from an empty app and leave nothing behind.
     private static var isForScreenshots: Bool {
         #if DEBUG
-        UserDefaults.standard.bool(forKey: "shot.memory")
+        PictureRun.isOn || UserDefaults.standard.bool(forKey: "shot.memory")
         #else
         false
         #endif
