@@ -35,7 +35,8 @@ import Testing
         #expect(inbox.waiting.first?.content == .failure(.unreadable))
     }
 
-    #if os(iOS)
+    // On the Mac, the temporary folder is outside the home folder.
+    #if os(iOS) && !targetEnvironment(macCatalyst)
     /// iOS leaves its copy in a folder called Inbox. Any other file is someone's own.
     @Test func onlyTheCopyFromTheShareSheetIsRemoved() throws {
         let copy = try file("One.txt", in: "Inbox")

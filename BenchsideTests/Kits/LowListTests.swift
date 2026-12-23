@@ -59,6 +59,9 @@ import Testing
         #expect(lab.runningLow("filter tips ", on: day) == nil, "Nothing is on it twice.")
         #expect(lab.runningLow("  ") == nil)
         lab.runningLow("Agarose", on: day)
+        // The list has changed since, so the old answer no longer counts.
+        #expect(throws: (any Error).self) { try handler.carryOut(ask) }
+        _ = handler.plan(ask)
         #expect(try handler.carryOut(ask).message == Copy.text("low.answer", "Filter tips, Agarose"))
         #expect(lab.lowList.note.hasSuffix("- Filter tips\n- Agarose"))
     }

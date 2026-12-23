@@ -57,6 +57,13 @@ struct StockEditor: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(Copy.text("stock.cancel")) { dismiss() }
                 }
+                if let id = draft.id {
+                    ToolbarItem(placement: .primaryAction) {
+                        Menu { PinButton(.bottle(id)) } label: {
+                            Label(Copy.text("pin.more.bottle"), systemImage: "ellipsis.circle")
+                        }
+                    }
+                }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     if let next = focus?.next { Button(Copy.text("calc.next")) { focus = next } }

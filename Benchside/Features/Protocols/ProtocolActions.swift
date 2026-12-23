@@ -15,6 +15,7 @@ struct ProtocolMenu: View {
                 Copy.text(item.isFavorite ? "protocol.unstar" : "protocol.star"),
                 systemImage: item.isFavorite ? "star.slash" : "star")
         }
+        PinButton(.savedProtocol(item.id))
         Button { request = .rename } label: { Label(Copy.text("protocol.rename"), systemImage: "pencil") }
         Button {
             let name = ProtocolText().copyName(of: item.content.name)
