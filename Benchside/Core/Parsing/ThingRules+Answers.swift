@@ -19,10 +19,10 @@ extension ThingRules {
         case .madeOn:
             guard let (day, _) = days.read(tokens) else { return nil }
             request.details[.madeOn] = day
-        case .count:
+        case .count, .thaws:
             guard let number = NumberReader.read(tokens, at: 0), let count = Int(exactly: number.value), count > 0
             else { return nil }
-            request.details[.count] = .count(count)
+            request.details[field] = .count(count)
         case .name:
             guard let name = Self.reply(tokens) else { return nil }
             request.name = request.action == .make && request.kind == .location ? Self.title(name) : name
@@ -44,7 +44,7 @@ extension ThingRules {
         var request = request
         if let detail = concentration(tokens, in: request), request.details[.concentration] != nil {
             request.details[.concentration] = detail
-        } else if let (day, _) = days.read(tokens), request.action == .make {
+        } else if let (day, _) = days.read(tokens), request.action == .make || request.details[.madeOn] != nil || request.details[.thaws] != nil {
             request.details[.madeOn] = day
         } else if request.details[.location] != nil, let words = Self.reply(tokens),
             Self.isContainer(words) || SpotWords(words) != nil

@@ -584,8 +584,8 @@ At the bench:
 
 Remembering for you:
 
-- **Kit setup.** Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
-- **Expiry and thaw counts.** Tap a stock each time it is thawed. The person sets the limits, and
+- **Kit setup.** *(built: My stocks, Kits)* Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
+- **Expiry and thaw counts.** *(thaw counts built, on each bottle; expiry is not)* Tap a stock each time it is thawed. The person sets the limits, and
   Erlen never says a reagent is still good.
 - **Monday catch-up.** Where you stopped, and what is still in the incubator.
 

@@ -89,6 +89,7 @@ extension ShelfHandler {
     private func change(_ old: Stock, _ request: ThingRequest) -> Decision {
         // "Change the kan" with nothing else said opens the label, to finish by hand.
         guard !request.details.isEmpty || request.picked[.location] != nil else { return open(old) }
+        if request.details[.thaws] != nil { return thaw(old, request) }
         var new = old
         if case .words(let words)? = request.details[.newName], let name = words.nilIfBlank { new.name = name }
         if case .concentration(let concentration)? = request.details[.concentration] { new.concentration = concentration }
@@ -109,6 +110,25 @@ extension ShelfHandler {
                 if words != now { shelf.put(words) }
                 back?()
             }
+        }
+    }
+
+    /// One more thaw. It says the person's own limit if they set one, and nothing about the reagent.
+    private func thaw(_ old: Stock, _ request: ThingRequest) -> Decision {
+        if case .days? = request.details[.madeOn] { return Decision(plan: .missing(.madeOn, question: Copy.text("kit.ask.day"))) }
+        var day = today()
+        if case .day(let said)? = request.details[.madeOn] { day = said }
+        guard day <= today() else { return Decision(plan: .missing(.madeOn, question: Copy.text("kit.ask.day"))) }
+        return ready({ Copy.text("thaw.confirm", text.label(old, spoken: $0), text.day(day, spoken: $0)) }) { [self] in
+            guard let now = shelf[old.id] else { throw Changed() }
+            let thawed = now.thawed(on: day)
+            shelf.put(thawed)
+            return outcome({
+                [thawed.name, ThawText().line(thawed, spoken: $0)].compactMap(\.self).joined(separator: ": ")
+                    + "." + (ThawText().limit(thawed).map { " " + $0 } ?? "")
+            }, undo: { [self] in
+                if let stock = shelf[old.id] { shelf.put(stock.withoutThaw(on: day)) }
+            }, open: { [self] in show([.stock(thawed)]) })
         }
     }
 

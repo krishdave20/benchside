@@ -38,6 +38,7 @@ struct ThingRules: Sendable {
     private static let pronouns: Set = ["it", "that", "this", "them", "these", "those", "one", "everything", "out"]
 
     func parse(_ utterance: Utterance) -> Utterance.Result? {
+        if let request = LabRules(days: days).parse(utterance) { return (.thing(request), []) }
         let all = utterance.trimmed
         guard let (opening, action) = Self.openings.first(where: { utterance.starts(with: $0.0) }) else { return nil }
         let words = all.map(\.word)
@@ -192,7 +193,7 @@ struct ThingRules: Sendable {
 
     /// The words as heard, without articles around them. "Bottle" is not part of a name, unless
     /// the person said that it is, as in "called media bottle".
-    private static func name(_ tokens: [Token], keepsNouns: Bool = false) -> String? {
+    static func name(_ tokens: [Token], keepsNouns: Bool = false) -> String? {
         var words = tokens[...]
         if !keepsNouns { words = words.filter { !bottleWords.contains($0.word) && !locationWords.contains($0.word) }[...] }
         while let first = words.first, articles.contains(first.word) { words = words.dropFirst() }

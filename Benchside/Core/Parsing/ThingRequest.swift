@@ -14,6 +14,7 @@ struct ThingRequest: Hashable, Sendable {
 
     enum Kind: String, Hashable, Sendable, CaseIterable {
         case stock, location, tubes, plate, freezerBox, session, savedProtocol, note
+        case kit
     }
 
     let action: Action
@@ -30,6 +31,8 @@ struct ThingRequest: Hashable, Sendable {
         /// The thing itself. Has no detail, only a pick.
         case name
         case concentration, location, count, newName, madeOn, initials, text
+        /// A count of thaws to add to a bottle. Never asked for.
+        case thaws
     }
 
     enum Detail: Hashable, Sendable {
