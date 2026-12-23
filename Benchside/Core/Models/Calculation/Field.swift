@@ -27,6 +27,7 @@ enum Field: String, Codable, Sendable, CaseIterable {
     case dnaConcentration, dnaVolume, bufferConcentration, bufferVolume, enzymes, enzymeActivity
     case enzymeVolume, waterVolume, totalVolume
     case sequence, strandConcentration, sodium, meltingTemperature
+    case gcContent, reverseComplement
     // Bench tools
     case label, rows, columns, wells, wellsFilled
     case rotorPlaces, tubes, tubePlaces, balanceTubes, balancePlaces

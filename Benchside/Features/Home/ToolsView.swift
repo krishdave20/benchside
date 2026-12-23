@@ -138,7 +138,7 @@ private extension Calculator.Group {
     var labware: Labware.Kind {
         switch self {
         case .solutions: .bottle
-        case .dna, .spins: .tube
+        case .dna, .cloning, .spins: .tube
         case .cultures: .flask
         case .cells: .plate
         }

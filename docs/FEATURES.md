@@ -696,6 +696,10 @@ methods draft and the recap.
 
 ## More calculators (stage 2)
 
+All but the ones marked [phase 1] have a form (23 December 2026). A melting temperature needs the
+strand and sodium concentrations typed in, because the app has no usual values for them. The recipe
+form brings back the last recipe, and does not keep a list of them.
+
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
 - Ligation: insert mass from vector mass, lengths and molar ratio
 - DNA mass to moles and copy number, given length

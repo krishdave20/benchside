@@ -144,6 +144,17 @@
         }
       }
     },
+    "calc.group.line.cloning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digests, ligations and primers."
+          }
+        }
+      }
+    },
     "calc.group.line.cultures": {
       "extractionState": "manual",
       "localizations": {
@@ -161,7 +172,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gels, ligations and primers."
+            "value": "Gels and concentrations."
           }
         }
       }

@@ -118,11 +118,8 @@ private struct ResultRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.subheadline)
-            Text(quantities.screen(item.value, field: item.field, precision: .result))
-                .font(isLarge ? .system(size: largeSize, weight: .heavy, design: .rounded) : Look.number(.title2))
-                .monospacedDigit()
-                .minimumScaleFactor(0.5)
-                .background { if isLarge { Color.clear.highlighted() } }
+            // Copied into an order form more often than read.
+            if item.field == .reverseComplement { number.textSelection(.enabled) } else { number }
             if item.isEstimate {
                 Label(Copy.text("record.estimate"), systemImage: "plusminus")
                     .font(.footnote)
@@ -132,6 +129,14 @@ private struct ResultRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(CalculationText().spoken(item, reagent: nil, precision: .result))
         .accessibilityValue(item.isEstimate ? Copy.text("record.estimate") : "")
+    }
+
+    private var number: some View {
+        Text(quantities.screen(item.value, field: item.field, precision: .result))
+            .font(isLarge ? .system(size: largeSize, weight: .heavy, design: .rounded) : Look.number(.title2))
+            .monospacedDigit()
+            .minimumScaleFactor(0.5)
+            .background { if isLarge { Color.clear.highlighted() } }
     }
 }
 

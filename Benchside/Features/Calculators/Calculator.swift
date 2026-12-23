@@ -1,13 +1,14 @@
 /// The calculators that can be filled in by touch.
 enum Calculator: String, CaseIterable, Identifiable, Hashable {
-    case dilution, antibiotic, molarity, percentWeight, percentVolume, serialDilution
-    case gel, ligation, primer, dnaConcentration, dnaAmount, transformation
+    case dilution, antibiotic, molarity, percentWeight, percentVolume, serialDilution, recipe
+    case gel, dnaConcentration, dnaAmount, protein
+    case digest, ligation, transformation, primer, primerTools
     case opticalDensity, targetOpticalDensity, growth, colonies
     case cellCount, split, seeding
     case force, speed
 
     enum Group: String, CaseIterable, Identifiable {
-        case solutions, dna, cultures, cells, spins
+        case solutions, dna, cloning, cultures, cells, spins
         var id: String { rawValue }
         var members: [Calculator] { Calculator.allCases.filter { $0.group == self } }
 
@@ -15,6 +16,7 @@ enum Calculator: String, CaseIterable, Identifiable, Hashable {
             switch self {
             case .solutions: "drop.fill"
             case .dna: "rectangle.split.3x1.fill"
+            case .cloning: "scissors"
             case .cultures: "chart.line.uptrend.xyaxis"
             case .cells: "circle.grid.2x2.fill"
             case .spins: "arrow.triangle.2.circlepath"
@@ -29,8 +31,9 @@ enum Calculator: String, CaseIterable, Identifiable, Hashable {
 
     var group: Group {
         switch self {
-        case .dilution, .antibiotic, .molarity, .percentWeight, .percentVolume, .serialDilution: .solutions
-        case .gel, .ligation, .primer, .dnaConcentration, .dnaAmount, .transformation: .dna
+        case .dilution, .antibiotic, .molarity, .percentWeight, .percentVolume, .serialDilution, .recipe: .solutions
+        case .gel, .dnaConcentration, .dnaAmount, .protein: .dna
+        case .digest, .ligation, .transformation, .primer, .primerTools: .cloning
         case .opticalDensity, .targetOpticalDensity, .growth, .colonies: .cultures
         case .cellCount, .split, .seeding: .cells
         case .force, .speed: .spins
@@ -45,6 +48,10 @@ enum Calculator: String, CaseIterable, Identifiable, Hashable {
         case .percentWeight, .percentVolume: "percent"
         case .serialDilution: "square.grid.3x3.fill"
         case .gel: "rectangle.split.3x1.fill"
+        case .recipe: "list.bullet.rectangle"
+        case .protein: "waveform.path"
+        case .digest: "scissors"
+        case .primerTools: "character.magnify"
         case .ligation: "link"
         case .primer: "arrow.right.to.line"
         case .dnaConcentration: "waveform.path.ecg"
@@ -68,6 +75,8 @@ struct FormLine: Identifiable, Sendable {
         case number([UnitChoice])
         case count
         case ratio
+        /// Bases, written 5′ to 3′.
+        case sequence
         case choice(FormChoice)
     }
 

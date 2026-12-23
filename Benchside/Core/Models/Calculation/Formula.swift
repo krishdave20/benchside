@@ -33,6 +33,7 @@ enum Formula {
     static let nucleicAcidAmount = "moles = mass / (length × mass per base + ends)"
     static let ligation = "insert = vector mass × insert length / vector length × ratio"
     static let digest = "DNA = mass / concentration, buffer = total / X, enzyme = U / (U/µL)"
+    static let gcContent = "GC = 100 × (G + C) / length"
     static let meltingTemperature = "Tm = 1000 ΔH / (ΔS + 0.368 (n − 1) ln[Na⁺] + R ln(CT/4)) − 273.15"
     static let selfComplementaryMelting = "Tm = 1000 ΔH / (ΔS + 0.368 (n − 1) ln[Na⁺] + R ln CT) − 273.15"
 }
