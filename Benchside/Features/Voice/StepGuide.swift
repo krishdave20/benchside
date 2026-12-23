@@ -18,6 +18,8 @@ import Observation
 
     /// Reads back a reminder with a clock time, or one that repeats.
     var reminders: ReminderHandler?
+    /// A plate or a master mix, which "next" and "back" are about too.
+    var filling: FillHandler?
     /// The run to open, for `RootView`.
     var opening: UUID?
     /// The run in front of the person.
@@ -36,7 +38,10 @@ import Observation
         self.now = now
     }
 
-    func appear(_ id: UUID) { onScreen = id }
+    func appear(_ id: UUID) {
+        onScreen = id
+        filling?.forgetPick()
+    }
     func disappear(_ id: UUID) { if onScreen == id { onScreen = nil } }
 
     private var shown: FollowedRun? { onScreen.flatMap { desk[$0] }.flatMap { $0.run.isEnded ? nil : $0 } }
@@ -49,6 +54,11 @@ import Observation
         case .command(let command):
             guard Self.commands.contains(command) else { return nil }
             if let shown { return carryOut(command, in: shown, isAgreed: isAgreed) }
+            // What is on screen wins. With neither in front and both under way, this asks which.
+            if onScreen == nil, FillHandler.commands.contains(command), let filling, let target = filling.target {
+                return desk.underWay.isEmpty || filling.isSettled(target)
+                    ? filling.carryOut(command, on: target) : .open(FillWords.which)
+            }
             // Without a run these two mean something else.
             if command == .stepTimer || command == .repeatStep { return nil }
             guard !desk.underWay.isEmpty else { return .said(.init(Copy.text("steps.none"))) }

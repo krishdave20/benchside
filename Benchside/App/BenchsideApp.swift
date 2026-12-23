@@ -77,9 +77,11 @@ struct BenchsideApp: View {
         let tubeStore = (try? ItemFile.tubes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Tube>(container: $0) }
         _tubes = State(initialValue: ItemKeeper(store: tubeStore))
         let mixStore = (try? ItemFile.mixes.container(inMemory: Self.isForScreenshots)).map { ItemStore<MixSheet>(container: $0) }
-        _mixes = State(initialValue: ItemKeeper(store: mixStore))
+        let mixes = ItemKeeper(store: mixStore)
+        _mixes = State(initialValue: mixes)
         let plateStore = (try? ItemFile.plates.container(inMemory: Self.isForScreenshots)).map { ItemStore<PlateSheet>(container: $0) }
-        _plates = State(initialValue: ItemKeeper(store: plateStore))
+        let plates = ItemKeeper(store: plateStore)
+        _plates = State(initialValue: plates)
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
         let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
@@ -106,6 +108,9 @@ struct BenchsideApp: View {
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
         guide.reminders = spokenReminders
+        let filling = FillHandler(plates: plates, mixes: mixes)
+        filling.steps = guide
+        guide.filling = filling
         flow?.guide = guide
         let cues = TimerCues(timers: { board.timers })
         _cues = State(initialValue: cues)
@@ -119,7 +124,9 @@ struct BenchsideApp: View {
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
-            flow?.things = ThingDesk([spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
+            flow?.things = ThingDesk([
+                spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling, guide,
+            ])
         }
         Self.useSerifTitles()
     }

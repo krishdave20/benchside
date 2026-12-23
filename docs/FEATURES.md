@@ -315,7 +315,12 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
    - Built (23 December 2026), as one tool with the plate map: "Plates and tubes" on the Tools page.
-     With no samples painted on, every well counts. Not yet: voice.
+     With no samples painted on, every well counts.
+   - By voice, on the page or after leaving it half done: "next" or "it's in" marks the well that was
+     read out and says the next one with its sample and volume. "Back" undoes one, and "where was I?"
+     says it again. The master mix works the same way. A well that was not read out, or that changed
+     since, is read out first and not marked. With a protocol under way too and neither on screen,
+     it asks which. Outside a session the microphone closes after each answer.
    - The next well is named with its sample and volume, over one large button, and "Back" takes the
      last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
      Bench page has one line, "Where you left off", that goes straight back to it. It is gone once everything

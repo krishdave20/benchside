@@ -1320,6 +1320,72 @@
           }
         }
       }
+    },
+    "fill.plate.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every well is in."
+          }
+        }
+      }
+    },
+    "fill.mix.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
+    "fill.mix.look": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is waiting. One amount changed after it went in, so look at the list."
+          }
+        }
+      }
+    },
+    "fill.noSkip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wells and reagents are not skipped by voice. Tap another one to mark it."
+          }
+        }
+      }
+    },
+    "fill.sayNext": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say \"next\" once it is in."
+          }
+        }
+      }
+    },
+    "fill.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plate or master mix is under way."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
