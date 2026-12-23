@@ -117,7 +117,8 @@ import Testing
         book = DayBook(library: library, desk: desk, board: board, defaults: defaults, now: { F.start })
         toast = try library.add(ProtocolContent(name: "Toast", materials: [butter], steps: [ProtocolStep(name: "Brown")]))
         let toast = toast
-        book.change { $0.toggle(toast); $0.startsAt = F.at(3 * 86_400) }
+        book.change { $0.toggle(toast) }
+        _ = book.putOff(toast)
     }
 
     private func thaw() -> ThawBook { ThawBook(book: book, alerts: alerts, defaults: defaults, now: { F.start }) }

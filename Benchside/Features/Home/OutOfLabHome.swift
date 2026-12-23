@@ -43,10 +43,7 @@ struct OutOfLabHome: View {
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
             if let half { WhereWasI(half: half) }
-            NavigationLink(value: HomePage.plan) {
-                Label(Copy.text("plan.title"), systemImage: "calendar.day.timeline.left").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(InkButtonStyle())
+            PlanDoor()
             ComingUp()
             ToolsDoor(open: open, openTools: openTools) { title, names in
                 VStack(spacing: 2) {

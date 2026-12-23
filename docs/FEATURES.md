@@ -35,7 +35,7 @@ the few tools below. None gets its own tab, home screen button or settings page 
 
 | Place | Tools in it | Ideas that are part of those tools |
 |---|---|---|
-| **Bench** | Start or end a session, plan my day, calculators, tubes and plates | Opening ritual, before you leave, fits in the gap, batch it, "that looks off", pipette picker, bench math, plate map, place keeper, master mix, balance the rotor, counting, read it back, tube labels |
+| **Bench** | Start or end a session, plan my day, calculators, tubes and plates | Opening ritual, before you leave, batch it, "that looks off", pipette picker, bench math, plate map, place keeper, master mix, balance the rotor, counting, read it back, tube labels |
 | **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
 | **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
 | **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
@@ -331,26 +331,37 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
      Bench page has one line, "Where you left off", that goes straight back to it. It is gone once everything
      is in, or a day after the last tap.
-3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
-   hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
-   about. It needs saved protocols first.
-   - Built (23 December 2026). One button on the out-of-lab side of the Bench tab. `DayPlanner` in
-     Core places the steps with plain rules and no AI. A protocol that has not begun is moved as a
-     whole, so its waits are never longer than written. One under way stays put. If two need hands
-     at once, the later one waits and the plan says by how long.
-   - A time written in the protocol counts as waiting, and a step without one as hands-on, until the
-     person says otherwise. A protocol with a missing time stays off the timeline and is named. The
-     answers are kept for next time and do not change the protocol.
-   - The times are worked out again every minute, so a late start moves the rest. Starting an item
-     opens it in follow-along. Starting its timers is still a tap there.
+3. **Plan my day.** Today in one list, top to bottom, with clock times and "Now" marked: hands-on
+   work, waits, meetings, lunch, things to get ready, thaws, reminders, running timers and the time to
+   leave. Rebuilt on 23 December 2026, because the first one was confusing and left most days empty.
+   - It opens filled in, with no set-up: protocols under way, meetings from the ticked calendars and
+     My week, today's reminders and up to five open to-dos. Protocols that are likely today (run on
+     this weekday before, pinned or used lately) are offered and never added.
+   - Adding is one field and one button, "What's on today?", with one thing per line, typed or pasted:
+     "PCR at 2", "email 20 min", "gel after PCR", "tea tomorrow". `DayEntryReader` in Core matches saved
+     protocols, plan items and meetings by name. Whatever else there is becomes a task, and a line that
+     could be either asks. What was understood is shown per line, and a tap changes it.
+   - Times: the step's own, then what the person said, then the usual one after three finished runs, then
+     about 5 minutes for a hands-on step and 15 for a task, marked "about". A wait without a time is never
+     given one. It says "Time not set", with one tap to set it, and what follows says "or later".
+   - `DayPlanner` in Core places everything with plain rules and no AI. Waits overlap, tasks go into
+     the waits they fit, and lunch and meetings stay free. A protocol that has not begun is moved as a whole,
+     so its waits are never longer than written. One under way stays put, and if two need hands at once,
+     the later one waits and the plan says by how long.
+   - What cannot be over before the time to leave (or midnight) is named under the list, with one button
+     that would help: start the day now, start it earlier, or move it to tomorrow.
+   - Drag a line, tick it, or pick Later, Tomorrow, Change or Remove. Every one has an undo. What was
+     put off is in the plan the next morning.
+   - The times are worked out again every minute. If the day runs 5 minutes or more behind, one line says so.
+   - A tap on a protocol starts or opens its run, a wait starts its timer, and a ticked to-do is ticked in
+     My week too. The Bench shows what is next, in and out of a session.
+   - Everything else is behind Options: start, lunch, time to leave, meetings, reminders, the leaving
+     list, thaw reminders, how early to get ready, and work that protocols share.
    - Getting ready: ice, preheating and the like get a time before the step that needs them, from the
-     look-ahead in Protocols and the person's own lead times. It goes before hands-on work and not
-     into the middle of it, things close together are done in one go, and a clash gives the choices.
-     After a step with no time it says to do it when that step starts. Each can be moved or dropped.
-     One piece of equipment wanted at two temperatures at once is pointed out.
-   - A time to leave by, if they set one. The plan says how far it runs past it.
-   - After three finished runs, a step with no time shows how long it took before, from one tap to
-     the next, and offers the longest. It is never filled in unasked.
+     look-ahead in Protocols and the person's own lead times. A tap on the line shows each one, to move or drop,
+     and the choices if it clashes. One piece of equipment wanted at two temperatures at once is pointed out.
+   - `DayTalk` answers "what's next today" and adds a spoken line. Each answer has words for the screen
+     and for a voice.
    - Not yet: machines that are free or taken, and passive time overnight.
 
 Then:
@@ -381,7 +392,7 @@ Then:
 
 ## My day and my PI: the priority now (decided by the user, 23 December 2026)
 
-- **My day.** Plan my day, before you leave, leaving the bench, fits in the gap, thaw reminders.
+- **My day.** Plan my day, before you leave, leaving the bench, thaw reminders.
 - **Presenting at lab meeting.** Set the date, gather what is in the record since the last one, and
   put it in order as talking points. Practice them one at a time with a clock. It lists gaps in the
   notes that someone might ask about, and never judges the experiment.
@@ -897,11 +908,10 @@ separate features.
   - Built for touch, in Timers: up to 24 samples. It is one timer, so pausing holds them all. A stop
     and a start less than one gap apart is a collision, and it offers how many fit in one round.
     Timers that end within a minute of each other are pointed out under the timers.
-- **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
-  made twice. Steps with no time set are left out and named.
-  - Built for touch, in Plan my day. It looks at the next wait. A protocol fits if its first stretch
-    of hands-on steps does, up to where it waits by itself. Materials and steps that two protocols
-    share are matched by name, and their amounts are shown as written and never added up.
+- **Fits in the gap, batch it** (plan my day). What fits in a wait, and what is being made twice.
+  - Built for touch, in Plan my day. Fitting things into waits is part of the plan itself now, so the
+    card for it is gone. Materials and steps that two protocols share are behind Options. They are
+    matched by name, and their amounts are shown as written and never added up.
 - **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
   shared stocks, and shows the person's own photos side by side. It never names a cause.
   - Built: two runs of one protocol, opened from a session. It lists steps, outcomes, numbers and notes

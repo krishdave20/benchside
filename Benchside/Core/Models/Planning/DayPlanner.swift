@@ -15,6 +15,10 @@ enum DayPlanner {
         let name: String
         let seconds: Int
         let isHandsOn: Bool
+        /// The time is an estimate.
+        var isAbout = false
+        /// A wait nobody has given a time. It takes up none here, so what follows is the earliest it can be.
+        var isUnset = false
     }
 
     struct Job: Identifiable, Hashable, Sendable {
@@ -23,6 +27,16 @@ enum DayPlanner {
         /// The person moved it here. It begins at the first moment from then that fits.
         var earliest = 0
         var isUnderWay = false
+        /// Waits until this one is over.
+        var after: UUID?
+    }
+
+    /// The part of the day somebody is there for.
+    struct Hours: Hashable, Sendable {
+        /// Seconds after the start of the plan.
+        var end: Int
+        /// The next morning. What an overnight wait leads to is not part of this day.
+        var dawn: Int
     }
 
     struct Placed: Hashable, Sendable {
@@ -38,32 +52,38 @@ enum DayPlanner {
         /// In the order they happen.
         fileprivate(set) var placed: [Placed] = []
         let lunch: Range<Int>?
+        /// Jobs that would keep somebody past the end of the day. They are not in `placed`.
+        fileprivate(set) var left: [UUID] = []
         var end: Int { placed.map(\.end).max() ?? 0 }
 
         func blocks(of job: UUID) -> [Placed] { placed.filter { $0.job == job } }
-
-        /// What to do and when, with steps of one protocol that follow each other in one line.
-        var handsOn: [[Placed]] {
-            placed.filter { $0.block.isHandsOn && $0.block.seconds > 0 }.reduce(into: []) { groups, next in
-                if let last = groups.last?.last, last.job == next.job, last.end == next.start {
-                    groups[groups.count - 1].append(next)
-                } else {
-                    groups.append([next])
-                }
-            }
-        }
     }
 
     /// Jobs earlier in the list get their time first. One the person moved goes before the rest,
-    /// so the others are planned around it.
-    static func plan(_ jobs: [Job], lunch: Range<Int>?, meetings: Meetings = Meetings()) -> Plan {
+    /// so the others are planned around it. With `hours`, whatever cannot be over in time is left out,
+    /// and smaller things after it can have its place.
+    static func plan(_ jobs: [Job], lunch: Range<Int>?, meetings: Meetings = Meetings(), hours: Hours? = nil) -> Plan {
         let lunch = lunch.map { afterCurrentStep($0, jobs) }
         var plan = Plan(lunch: lunch)
         var busy = lunch.map { $0.isEmpty ? [] : [$0] } ?? []
-        let order = jobs.filter(\.isUnderWay) + jobs.filter { !$0.isUnderWay && $0.earliest > 0 }
+        var waiting = jobs.filter(\.isUnderWay) + jobs.filter { !$0.isUnderWay && $0.earliest > 0 }
             + jobs.filter { !$0.isUnderWay && $0.earliest <= 0 }
-        for job in order {
+        let known = Set(jobs.map(\.id))
+        var ends: [UUID: Int] = [:]
+        while !waiting.isEmpty {
+            // Two that wait for each other would never begin, so the first then goes ahead.
+            let next = waiting.firstIndex { job in
+                guard let after = job.after, known.contains(after) else { return true }
+                return ends[after] != nil || plan.left.contains(after)
+            }
+            var job = waiting.remove(at: next ?? 0)
+            if let after = job.after, !job.isUnderWay {
+                if plan.left.contains(after) { plan.left.append(job.id); continue }
+                job.earliest = max(job.earliest, ends[after] ?? 0)
+            }
             let placed = place(job, around: busy, meetings)
+            if let hours, !job.isUnderWay, !fits(placed, in: hours) { plan.left.append(job.id); continue }
+            ends[job.id] = placed.map(\.end).max() ?? 0
             plan.placed += placed
             busy += placed.filter { $0.block.isHandsOn && $0.block.seconds > 0 }.map { $0.start..<$0.end }
         }
@@ -73,6 +93,13 @@ enum DayPlanner {
             ($0.element.start, rank[$0.element.job] ?? 0, $0.offset) < ($1.element.start, rank[$1.element.job] ?? 0, $1.offset)
         }.map(\.element)
         return plan
+    }
+
+    /// Nobody has to stay for a wait at the very end, or for one that lasts until the next morning.
+    private static func fits(_ placed: [Placed], in hours: Hours) -> Bool {
+        placed.allSatisfy { item in
+            (item.block.isHandsOn ? item.end : item.start) <= hours.end || item.start >= hours.dawn
+        }
     }
 
     /// Someone in the middle of a step finishes it first, so lunch moves and the step does not.

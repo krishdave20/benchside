@@ -408,17 +408,6 @@
         }
       }
     },
-    "calendar.plan.legend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Striped is on your calendar."
-          }
-        }
-      }
-    },
     "calendar.plan.out": {
       "extractionState": "manual",
       "localizations": {

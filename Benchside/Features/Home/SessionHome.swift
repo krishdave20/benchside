@@ -24,6 +24,7 @@ struct SessionHome: View {
                 }
             }
             if !board.timers.runs.isEmpty { timers }
+            PlanDoor()
             if let half = HalfDone.latest(plates: plates.items, mixes: mixes.items) { WhereWasI(half: half) }
             VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }

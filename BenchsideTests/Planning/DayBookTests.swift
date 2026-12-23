@@ -55,16 +55,23 @@ import Testing
         book.change { $0.answers[pour.id] = .init(step: "Pour", seconds: 120, isHandsOn: true) }
     }
 
+    private func look(at book: DayBook) -> DayBook.Look { book.look(at: clock.now, leads: ReadyLeads()) }
+
     private func row(_ book: DayBook, _ id: UUID) throws -> DayBook.Row {
         try #require(book.day(at: clock.now).rows.first { $0.id == id })
     }
 
-    @Test func oneWithAMissingTimeIsNamedAndNotPlaced() throws {
+    /// Steep has a time, and Pour gets an estimate. A wait without one is named, and the rest still placed.
+    @Test func aMissingTimeNeverHidesTheDay() throws {
+        let cake = try library.add(ProtocolContent(name: "Cake", steps: [
+            ProtocolStep(name: "Mix"), ProtocolStep(name: "Let it cool"), ProtocolStep(name: "Slice"),
+        ]))
         let book = book()
-        book.change { $0.toggle(tea); $0.toggle(toast) }
-        #expect(try row(book, tea).missing.map(\.name) == ["Pour"])
-        #expect(try row(book, tea).placed.isEmpty)
-        #expect(try row(book, toast).placed.count == 1)
+        book.change { $0.toggle(tea); $0.toggle(cake) }
+        #expect(try row(book, tea).placed.map(\.block.seconds) == [600, 300])
+        #expect(try row(book, cake).unset.map(\.name) == ["Let it cool"])
+        #expect(try row(book, cake).placed.count == 3)
+        #expect(look(at: book).lines.contains { $0.isUnset })
         try answerPour(book)
         #expect(try row(book, tea).placed.map(\.block.seconds) == [600, 120])
     }
@@ -122,11 +129,11 @@ import Testing
         book.change { $0.toggle(toast) }
         let start = book.day(at: clock.now).start
         var meeting = PlanMeeting(id: "a", title: "Seminar", start: start, end: start.addingTimeInterval(1800))
-        book.calendar = { [meeting] in [meeting] }
+        book.sources.meetings = { [meeting] in [meeting] }
         #expect(try row(book, toast).placed.map(\.start) == [1800])
         #expect(book.day(at: clock.now).shownMeetings == [meeting])
         meeting.isLeftOut = true
-        book.calendar = { [meeting] in [meeting] }
+        book.sources.meetings = { [meeting] in [meeting] }
         #expect(try row(book, toast).placed.map(\.start) == [0])
         #expect(book.day(at: clock.now).shownMeetings == [meeting], "It stays in the list, to put it back.")
     }
@@ -136,7 +143,7 @@ import Testing
         let book = book()
         book.change { $0.toggle(toast) }
         let start = book.day(at: clock.now).start
-        book.calendar = { [PlanMeeting(id: "a", title: "Toast", start: start, end: start.addingTimeInterval(300))] }
+        book.sources.meetings = { [PlanMeeting(id: "a", title: "Toast", start: start, end: start.addingTimeInterval(300))] }
         #expect(try row(book, toast).placed.map(\.start) == [0])
         #expect(book.day(at: clock.now).meetings.isEmpty)
     }
@@ -176,20 +183,6 @@ import Testing
         #expect(abs((next?.date ?? .distantPast).timeIntervalSince(F.at(3600))) <= 60)
     }
 
-    // MARK: Fits in the gap
-
-    @Test func aSecondProtocolFitsInTheFirstWait() throws {
-        let book = book()
-        try answerPour(book)
-        book.change { $0.toggle(tea); $0.toggle(toast) }
-        let look = try #require(book.gapLook(book.day(at: clock.now)))
-        #expect(look.gap.step == "Steep")
-        #expect(look.filling.fits.map(\.id) == [toast])
-        // Moved to later on purpose, so it is not offered.
-        book.change { $0.items[1].notBefore = F.at(7200) }
-        #expect(book.gapLook(book.day(at: clock.now)) == nil)
-    }
-
     // MARK: Getting ready
 
     @MainActor private final class Meetings { var all: [PlanMeeting] = [] }
@@ -222,7 +215,7 @@ import Testing
         var meeting = PlanMeeting(id: "m", title: "Tasting", start: F.at(2700), end: F.at(3300))
         let calendar = Meetings()
         calendar.all = [meeting]
-        book.calendar = { calendar.all }
+        book.sources.meetings = { calendar.all }
         // It would be due at 3000, in the middle.
         #expect(prep(book).groups.first?.first?.at == 2700)
         meeting.isLeftOut = true
@@ -231,13 +224,15 @@ import Testing
     }
 
     @Test func aStepWithoutATimeIsNamedInsteadOfGuessed() throws {
-        let bread = try bake([ProtocolStep(name: "Shape"), oven()])
+        let bread = try bake([ProtocolStep(name: "Let it rise"), oven()])
         let book = book()
         book.change { $0.toggle(bread) }
         #expect(prep(book).groups.isEmpty)
-        #expect(prep(book).untimed.first?.after == .init(name: "Shape", isInHand: false))
+        #expect(prep(book).untimed.first?.after == .init(name: "Let it rise", isInHand: false))
+        #expect(!look(at: book).lines.contains { if case .prep = $0.kind { true } else { false } })
         _ = try book.start(bread)
-        #expect(prep(book).untimed.first?.after == .init(name: "Shape", isInHand: true))
+        #expect(prep(book).untimed.first?.after == .init(name: "Let it rise", isInHand: true))
+        #expect(look(at: book).lines.contains { if case .prep = $0.kind { true } else { false } })
     }
 
     @Test func aRunUnderWayKeepsItsTimesIfALaterStepHasNone() throws {
@@ -273,9 +268,9 @@ import Testing
         let book = book()
         book.change { $0.toggle(bread) }
         let id = try #require(prep(book).groups.first?.first?.id)
-        book.move(id, to: F.at(600))
+        book.move(prep: id, to: F.at(600))
         #expect(abs((prep(book).groups.first?.first?.at ?? 0) - 600) <= 60)
-        book.move(id, to: nil)
+        book.move(prep: id, to: nil)
         #expect(prep(book).groups.first?.first?.at == 3000)
     }
 
@@ -299,7 +294,7 @@ import Testing
         clock.now = F.at(180)
         #expect(cues(book, session: session).first?.id == cue.id)
         // Planned for another day.
-        book.change { $0.startsAt = F.at(2 * 86_400) }
+        _ = book.putOff(tea)
         #expect(cues(book, session: session).first?.kind == .wayIn(planned: [], open: ["Toast"]))
     }
 

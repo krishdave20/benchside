@@ -56,7 +56,7 @@ import Foundation
         case .sessions: log.past.count + looseNotes.count
         case .protocols: protocols.items.count
         case .plans:
-            (day?.plan.items.count ?? 0) + (leaving?.list.items.count ?? 0) + (thaw?.list.items.count ?? 0)
+            (day?.plan.items.count ?? 0) + (day?.plan.tasks?.count ?? 0) + (leaving?.list.items.count ?? 0) + (thaw?.list.items.count ?? 0)
                 + (reminders?.list.items.count ?? 0)
         case .sheets: sheets?.count ?? 0
         }

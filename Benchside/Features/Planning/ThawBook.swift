@@ -42,16 +42,17 @@ import Observation
         defaults.removeObject(forKey: Self.key)
     }
 
-    /// The protocols that have not begun, which are the only ones to thaw for.
-    var protocols: [DayBook.Row] { book.rows.filter { $0.state == .waiting } }
+    /// The protocols that have not begun, which are the only ones to thaw for. Today's can be marked too,
+    /// for the plan to say so, and for the next time.
+    var protocols: [DayBook.Row] { book.tomorrow + book.rows.filter { $0.state == .waiting } }
 
     /// Changes with the plan, the protocols and the list, so whoever watches it knows to set it again.
     var reminder: ThawReminder? {
-        list.reminder(for: protocols.map { .init(id: $0.id, materials: $0.materials) }, on: book.plan.startsAt, now: now())
+        list.reminder(for: book.tomorrow.map { .init(id: $0.id, materials: $0.materials) }, on: book.nextDay, now: now())
     }
 
     /// The day the reminder is about, and the evening before it.
-    var evening: Date? { list.evening(before: book.plan.startsAt) }
+    var evening: Date? { list.evening(before: book.nextDay) }
 
     var isTooLate: Bool { evening.map { $0 <= now() } ?? true }
 

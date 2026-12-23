@@ -96,10 +96,12 @@ struct BenchsideApp: View {
         let desk = ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log)
         _desk = State(initialValue: desk)
         let dayBook = DayBook(library: protocols, desk: desk, board: board)
-        dayBook.calendar = { calendar.planMeetings }
         _dayBook = State(initialValue: dayBook)
-        _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
+        let thaw = ThawBook(book: dayBook, alerts: alerts)
+        _thaw = State(initialValue: thaw)
         let reminders = ReminderBook(alerts: alerts)
+        dayBook.sources = DaySources(week: week, calendar: calendar, reminders: reminders, board: board)
+        dayBook.sources.thaws = { [weak thaw] in thaw?.list ?? ThawList() }
         _reminders = State(initialValue: reminders)
         let sound = PhoneSound()
         let spokenReminders = ReminderHandler(book: reminders, isPrivate: { sound.hasHeadphones })

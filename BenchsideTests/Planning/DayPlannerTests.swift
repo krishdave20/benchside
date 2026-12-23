@@ -88,13 +88,6 @@ import Testing
         #expect(minutes(plan, one) == [0, 25])
     }
 
-    @Test func stepsInARowAreOneLine() {
-        let (one, two) = (job("h5 h5 w10 h5"), job("h5"))
-        let groups = P.plan([one, two], lunch: nil).handsOn
-        #expect(groups.map(\.count) == [2, 1, 1])
-        #expect(groups.map { $0[0].start / 60 } == [0, 10, 20])
-    }
-
     @Test func stepsOfNoLengthKeepTheirPlace() {
         let one = job("h0 w0 h5 h0")
         #expect(P.plan([one], lunch: nil).placed.map(\.block.name) == ["h0", "w0", "h5", "h0"])
