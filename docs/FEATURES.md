@@ -10,6 +10,23 @@ network, no accounts, on-device speech, no clinical guidance.
 Each group names the stage it belongs to. Within a stage, build what `docs/PLAN.md` lists
 first, then these.
 
+## Never pushy (asked for by the user, 22 December 2026)
+
+This rule covers every feature in this file and wins over anything written below it.
+
+- **The core is small:** timers, calculators, protocols, bench sessions and their record, by touch
+  or by voice. Everything else is an extra.
+- **Extras wait to be found.** They live in one "Extras" list in Settings, each with a plain
+  sentence and a switch, and are off until the person turns one on. An extra that is off leaves no
+  button, empty card or gap anywhere else.
+- **No selling.** No pop-ups, tours, badges, red dots, "try this" cards, "new" labels or
+  notifications about features. No asking again after a no.
+- **Notifications are only for what the person set,** such as a timer or a reminder.
+- **Easy to drop.** Turning an extra off takes one tap and keeps what was saved with it.
+- **Setup is short and can be skipped.** Fields and extras are never needed to start.
+- The opening ritual, before you leave, thaw reminders, Erlen's shelf, games, bingo and the funeral
+  are all extras. Where the text below says one is "offered", it means only once it is turned on.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
