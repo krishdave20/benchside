@@ -70,3 +70,19 @@ import Testing
         #expect(throws: NaturalSpeechError.badVoiceFile) { try VoiceStyles(data: Data()) }
     }
 }
+
+@Suite struct LongSentenceTests {
+    @Test func aSentenceTooLongForTheModelIsCutAtACommaOrASpace() {
+        let withCommas = String(repeating: "aaaa bbbb, ", count: 100)
+        let pieces = PhonemeTokens.sentences(in: withCommas)
+        #expect(pieces.count == 3)
+        #expect(pieces.allSatisfy { $0.unicodeScalars.count <= PhonemeTokens.limit && $0.hasSuffix(",") })
+        #expect(pieces.joined(separator: " ") == withCommas.trimmingCharacters(in: .whitespaces))
+
+        let words = Array(repeating: "aaaa", count: 200).joined(separator: " ")
+        #expect(PhonemeTokens.sentences(in: words).joined(separator: " ") == words)
+
+        let oneWord = String(repeating: "a", count: 1200)
+        #expect(PhonemeTokens.sentences(in: oneWord).map(\.count) == [510, 510, 180])
+    }
+}
