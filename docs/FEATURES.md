@@ -32,7 +32,7 @@ full. It is never the only way to do something.
    - Nothing leaves the phone.
 4. **Notice things.** What is running, what is next, and two timers that end together.
 5. **Tap free.** A whole session has to work without touching the phone, once hands-free mode
-   is on: say "Hey Benchside", give the command, answer questions, confirm, move through a
+   is on: say "Hey Erlen", give the command, answer questions, confirm, move through a
    protocol, stop a timer. The app hears when a person has finished talking, keeps listening
    for the answer after it asks something, and keeps the screen awake. Rules for it:
    - Off until the user turns it on. It listens only while the app is open, and the screen

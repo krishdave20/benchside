@@ -4870,7 +4870,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listening for \"Hey Benchside\". The screen stays on."
+            "value" : "Listening for \"Hey Erlen\". The screen stays on."
           }
         }
       }
@@ -4881,7 +4881,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say \"Hey Benchside\" instead of tapping."
+            "value" : "Say \"Hey Erlen\" instead of tapping."
           }
         }
       }
@@ -4892,7 +4892,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say \"Hey Benchside\"!"
+            "value" : "Say \"Hey Erlen\"!"
           }
         }
       }
@@ -4903,7 +4903,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say \"Hey Benchside\" to answer"
+            "value" : "Say \"Hey Erlen\" to answer"
           }
         }
       }

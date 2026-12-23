@@ -1,4 +1,4 @@
-# benchside
+# Erlen
 
 A voice-first bench companion for researchers. You talk, it runs the timer, does the
 math, and writes down what you did.
@@ -20,7 +20,7 @@ At the bench your hands are busy and often gloved. Dilution math, protocol timer
 notes all happen on a phone you should not be touching, or they do not happen at all and
 get reconstructed from memory hours later.
 
-benchside listens, confirms what it heard out loud, and keeps a timestamped record of the
+Erlen listens, confirms what it heard out loud, and keeps a timestamped record of the
 session that exports to markdown, CSV, or PDF.
 
 ## Privacy
@@ -30,7 +30,7 @@ Your session data stays on your phone until you export it.
 
 ## Scope
 
-benchside is a research and teaching tool. It does not give clinical, diagnostic, or
+Erlen is a research and teaching tool. It does not give clinical, diagnostic, or
 dosing guidance.
 
 It captures at the bench and exports into whatever electronic lab notebook your lab
@@ -39,7 +39,7 @@ already uses. It does not try to replace one.
 ## Building it
 
 Needs Xcode with Swift 6. The app targets iOS 17 and has no outside dependencies. Open
-`Benchside.xcodeproj` and run the `Benchside` scheme. Cmd-U runs the app tests. The lexicon
+`Benchside.xcodeproj` and run the `Benchside` scheme (Benchside was the first name). Cmd-U runs the app tests. The lexicon
 has its own:
 
 ```bash

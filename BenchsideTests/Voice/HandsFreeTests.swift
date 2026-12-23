@@ -42,7 +42,7 @@ import Testing
     @Test func aWholeCalculationWithoutATap() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Benchside \(phrase)")
+        await hear("Hey Erlen \(phrase)")
         #expect(isProposed(flow))
         #expect(speaker.said.last?.hasSuffix(Copy.text("confirm.yesOrNo")) == true)
         // The yes needs no name, because the app has just asked.
@@ -50,21 +50,21 @@ import Testing
         #expect(isAnswered(flow))
         #expect(speaker.said.last?.contains("100 microliters") == true)
         #expect(flow.activity == .waiting)
-        await hear("hey bench side same again for 20 mL")
+        await hear("hey er len same again for 20 mL")
         #expect(isProposed(flow))
     }
 
     @Test func silenceIsNeverAYes() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Benchside \(phrase)")
+        await hear("Hey Erlen \(phrase)")
         #expect(flow.window == nil)
         await clock.fire(.noSpeech)
         await until { flow.activity == .waiting && listener.isOpen }
         #expect(isProposed(flow))
         #expect(!clock.isWaiting(.sayNo))
         // It can still be answered later, by name.
-        await hear("Hey Benchside yes")
+        await hear("Hey Erlen yes")
         #expect(isAnswered(flow))
     }
 
@@ -84,7 +84,7 @@ import Testing
     @Test func theNameAloneAsksForTheCommand() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Benchside")
+        await hear("Hey Erlen")
         #expect(speaker.said == [Copy.text("handsFree.goAhead")])
         #expect(flow.activity == .listening(""))
         await hear(phrase)
@@ -94,11 +94,11 @@ import Testing
     @Test func aPauseEndsTheCommand() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        listener.hear("hey benchside how much", isFinal: false)
+        listener.hear("hey erlen how much", isFinal: false)
         await until { flow.activity == .listening("how much") }
         await clock.fire(.silence)
         await until { listener.isFinishing }
-        await hear("hey benchside \(phrase)")
+        await hear("hey erlen \(phrase)")
         #expect(isProposed(flow))
     }
 
@@ -179,7 +179,7 @@ import Testing
     @Test func theButtonsStillWork() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Benchside \(phrase)")
+        await hear("Hey Erlen \(phrase)")
         flow.confirm()
         await until { isAnswered(flow) && flow.activity == .waiting }
         #expect(flow.isHandsFree)

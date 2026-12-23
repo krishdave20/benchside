@@ -1,4 +1,4 @@
-/// Hands-free: wait for "Hey Benchside", take the command, talk it through, wait again.
+/// Hands-free: wait for "Hey Erlen", take the command, talk it through, wait again.
 extension VoiceFlow {
     /// A phone call or a headset can stop the microphone. This many tries in a row, then it
     /// says so, because looking as if it listens would be worse.

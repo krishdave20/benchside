@@ -2,7 +2,7 @@ import Foundation
 
 /// Protocols as files, for import and export. docs/PROTOCOL_FILES.md describes the format.
 enum ProtocolFile {
-    static let format = "benchside-protocol"
+    static let format = "erlen-protocol"
     static let formatVersion = 1
 
     /// Why a file was refused, and where. `place` counts from 1, as in "step 2, timer". It is

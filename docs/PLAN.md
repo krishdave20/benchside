@@ -1,4 +1,4 @@
-# benchside: build plan
+# Erlen: build plan
 
 Working name. A voice-first bench companion for researchers, iOS first, Mac second.
 Open source under MIT. Single developer, roughly 8 hours a week.
@@ -15,7 +15,7 @@ things it does during that, not separate apps bolted together.
 ## What it is not
 
 Not an electronic lab notebook replacement. Universities mandate specific ELNs for
-compliance, so a tool that tries to replace theirs loses by default. benchside captures
+compliance, so a tool that tries to replace theirs loses by default. Erlen captures
 at the bench and exports into whatever the lab already uses.
 
 Not a diagnostic tool. Not clinical decision support. No dosing, no patient data.
@@ -212,5 +212,6 @@ Regular lab testing comes later, so phase 0 is validated two ways at first:
 
 ## Open questions
 
-- Name. benchside is a placeholder.
+- Trademarks. The name Erlen, short for Erlenmeyer, was chosen on 22 December 2026. The US
+  App Store had no app called that. Trademarks have not been checked.
 - Whether the lexicon package should be its own repo under germlens from day one.

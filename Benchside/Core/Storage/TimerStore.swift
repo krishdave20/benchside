@@ -41,6 +41,7 @@ struct SavedTimers: Hashable, Sendable {
         return try ModelContainer(
             for: schema,
             configurations: ModelConfiguration(
+                // The app's first name. Changing it would lose the timers people already have.
                 "Benchside", schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
     }
 

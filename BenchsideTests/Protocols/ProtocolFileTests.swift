@@ -12,7 +12,7 @@ import Testing
 
     /// A file with one step, whose fields are given.
     private func file(step: String = #""name": "Step A""#, extra: String = "") -> String {
-        #"{"format": "benchside-protocol", "formatVersion": 1, "name": "Example", \#(extra) "steps": [{\#(step)}]}"#
+        #"{"format": "erlen-protocol", "formatVersion": 1, "name": "Example", \#(extra) "steps": [{\#(step)}]}"#
     }
 
     private func error(_ text: String) -> ProtocolFile.ReadError? {
@@ -89,10 +89,10 @@ import Testing
         #expect(
             error(#"{"format": "other", "formatVersion": 1}"#) == .init(place: "format", problem: .notAProtocolFile))
         #expect(
-            error(#"{"format": "benchside-protocol", "formatVersion": 2, "new": 1}"#)
+            error(#"{"format": "erlen-protocol", "formatVersion": 2, "new": 1}"#)
                 == .init(place: "formatVersion", problem: .newerFormat(2)))
         #expect(
-            error(#"{"format": "benchside-protocol", "formatVersion": 0}"#)
+            error(#"{"format": "erlen-protocol", "formatVersion": 0}"#)
                 == .init(place: "formatVersion", problem: .badNumber("0")))
     }
 

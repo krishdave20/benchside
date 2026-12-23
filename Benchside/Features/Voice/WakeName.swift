@@ -1,15 +1,15 @@
 import Foundation
 
-/// Finds "Hey Benchside" in what the recognizer heard, and returns what came after it.
+/// Finds "Hey Erlen" in what the recognizer heard, and returns what came after it.
 enum WakeName {
     /// Handed to the recognizer, since the name is not in its dictionary.
-    static let phrases = ["Hey Benchside", "Benchside"]
+    static let phrases = ["Hey Erlen", "Erlen"]
 
     private static let greetings: Set<String> = ["hey", "hay", "hi", "ok", "okay"]
-    /// A made-up name comes back as whatever words sound closest. "At the bench side" is
-    /// ordinary lab talk, which is why the greeting has to be there too.
+    /// The name is not in a dictionary, so it comes back as whatever sounds closest. Common
+    /// first names such as Aaron and Ellen stay out, because someone in the lab may have them.
     private static let names: Set<String> = [
-        "benchside", "benchsides", "benchsite", "benchsight", "beachside", "bedside",
+        "erlen", "erlin", "erlan", "erlyn", "ehrlen", "urlen", "earlin", "airlen", "arlen", "arlin", "erlenmeyer",
     ]
 
     /// Nil if nobody called. Empty if the name was all that was said.

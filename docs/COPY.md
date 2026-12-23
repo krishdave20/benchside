@@ -65,4 +65,4 @@ Fun by default. The joke comes from real lab life, never from generic cheer.
 - A test scans that text for the banned words and punctuation above and fails on a match
 - A test cannot hear tone. Read new copy aloud. If a labmate would not say it, rewrite it.
 - The user reads all new copy at the end of each stage
-- If a line could appear in any app, it is not a benchside line
+- If a line could appear in any app, it is not an Erlen line

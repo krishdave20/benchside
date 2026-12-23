@@ -1,6 +1,6 @@
 # Protocol files
 
-Benchside imports and exports protocols as plain JSON text, in UTF-8. One file holds one
+Erlen imports and exports protocols as plain JSON text, in UTF-8. One file holds one
 protocol. You can write one in any text editor.
 
 This is format version 1.
@@ -11,7 +11,7 @@ The names and numbers are placeholders. This is not a real protocol.
 
 ```json
 {
-  "format": "benchside-protocol",
+  "format": "erlen-protocol",
   "formatVersion": 1,
   "name": "Example",
   "notes": "Not a real protocol.",
@@ -44,7 +44,7 @@ The names and numbers are placeholders. This is not a real protocol.
 
 | Field | Needed | Value |
 |---|---|---|
-| `format` | yes | Always `benchside-protocol` |
+| `format` | yes | Always `erlen-protocol` |
 | `formatVersion` | yes | `1` |
 | `name` | yes | Text |
 | `notes` | no | Text |
@@ -77,7 +77,7 @@ A quantity is a number, a space and a unit, in quotes: `"5 mL"`. Use a point for
 
 Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`.
 
-Benchside does not guess units. `"5"`, `"5 m"` and `"5 %"` are errors, because each could
+Erlen does not guess units. `"5"`, `"5 m"` and `"5 %"` are errors, because each could
 mean more than one thing.
 
 ## Errors
@@ -87,7 +87,7 @@ step 2, timer: no unit. Places count from 1.
 
 These are also errors:
 
-- a field Benchside does not know, since it may be a spelling mistake
+- a field Erlen does not know, since it may be a spelling mistake
 - the same field twice in one object
 - a file from a later format version
 
@@ -96,5 +96,5 @@ These are also errors:
 An imported protocol is always a new one, at version 1. It never replaces a saved protocol.
 Export leaves out the version number and the history of past runs.
 
-The numbers in a file are read as written. Benchside does not check that they are right for
+The numbers in a file are read as written. Erlen does not check that they are right for
 your experiment.

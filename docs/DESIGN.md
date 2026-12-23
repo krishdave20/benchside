@@ -29,7 +29,7 @@ Not this: a plain gray settings-style list, a generic gradient, or a children's 
 
 The user loves Flighty, the flight tracking app. Learn from how it works. Do not copy its
 layouts, artwork, icons, colors or wording. It is a reference for the look and the
-glanceable screens only. The voice is benchside's own, in `docs/COPY.md`.
+glanceable screens only. The voice is Erlen's own, in `docs/COPY.md`.
 
 What to take from it:
 
@@ -42,7 +42,7 @@ What to take from it:
 - The Lock Screen and Dynamic Island are treated as main screens, not extras
 - A finished record worth looking back at
 - It looks like Apple could have made it. Standard iOS type, controls and materials, with
-  the personality in the data. For benchside the drawn labware adds to that.
+  the personality in the data. For Erlen the drawn labware adds to that.
 
 ## Main screens
 

@@ -1,4 +1,4 @@
-# benchside
+# Erlen
 
 Bench companion for researchers, by touch or by voice. iOS first, Mac second. MIT licensed.
 

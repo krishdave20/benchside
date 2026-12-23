@@ -5,7 +5,7 @@ struct Utterance: Sendable {
     let transcript: String
     let tokens: [Token]
 
-    private static let openers: Set = ["um", "umm", "uh", "er", "erm", "ok", "okay", "so", "hey", "please", "benchside"]
+    private static let openers: Set = ["um", "umm", "uh", "er", "erm", "ok", "okay", "so", "hey", "please", "erlen"]
     private static let closers: Set = ["please", "thanks", "now", "um", "uh"]
     private static let requests = [["can", "you"], ["could", "you"], ["would", "you"], ["will", "you"], ["thank", "you"]]
 

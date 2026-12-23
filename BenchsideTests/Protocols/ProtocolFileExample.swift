@@ -2,7 +2,7 @@
 enum ProtocolFileExample {
     static let text = """
         {
-          "format": "benchside-protocol",
+          "format": "erlen-protocol",
           "formatVersion": 1,
           "name": "Example",
           "notes": "Not a real protocol.",
