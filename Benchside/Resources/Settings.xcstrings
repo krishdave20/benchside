@@ -1398,6 +1398,28 @@
         }
       }
     },
+    "news.writeUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it up"
+          }
+        }
+      }
+    },
+    "news.writeUp.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn a session into a page for your lab notebook, compare two runs of a protocol, or get the week on one page. Ask the Notebook a question and it shows the entries that match, with their dates."
+          }
+        }
+      }
+    },
     "release.alpha": {
       "extractionState": "manual",
       "localizations": {

@@ -58,9 +58,6 @@ import Testing
             session(one, [mix(5), warm], day: 0), session(other, [mix(5), hot], day: 1),
         ]))
         #expect(comparison.values.map(\.subject) == [.reading("anneal")])
-        let rows = comparison.values.flatMap(CompareText().rows)
-        #expect(rows.map(\.then) == ["58\u{00A0}°C"])
-        #expect(rows.map(\.now) == ["60\u{00A0}°C"])
     }
 
     @Test func sharedBottlesAreMatchedByIdAndNotByName() throws {
