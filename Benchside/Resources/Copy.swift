@@ -11,9 +11,15 @@ enum Copy {
         return String(format: words, arguments: arguments)
     }
 
+    /// The files with the app's words. A new file has to join this list, or its words are not found.
+    static let tables = [
+        "Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account",
+        "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools", "Fun",
+    ]
+
     /// Nil if the files have no such entry.
     static func lookup(_ key: String) -> String? {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools", "Fun"] {
+        for table in tables {
             if let found = find(key, in: table) { return found }
         }
         return nil
