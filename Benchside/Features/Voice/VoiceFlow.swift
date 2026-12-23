@@ -187,6 +187,8 @@ import Observation
     private func startListening() {
         wasCalled = false
         restart(silent: false) { flow in
+            // Stopped before this began, so there is nothing to get ready.
+            guard !Task.isCancelled else { return }
             flow.activity = .preparing
             if let problem = await flow.listener.prepare() {
                 if !Task.isCancelled { flow.stop(with: problem) }

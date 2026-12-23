@@ -9,14 +9,17 @@ struct SpeaksUpChoice: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.text("speaksUp.title")).font(Look.title(.headline)).accessibilityAddTraits(.isHeader)
             Text(Copy.text("speaksUp.body")).font(.subheadline).foregroundStyle(Look.faintInk)
-            ForEach(SpeaksUp.allCases, id: \.self) { option in
-                PickRow(
-                    title: Copy.text("speaksUp.\(option.rawValue)"),
-                    detail: option == .headphones ? Copy.text("speaksUp.headphones.detail") : nil,
-                    isPicked: choice == option
-                ) { choice = option }
-                    // The rows bring their own margin, and the card has one already.
-                    .padding(.horizontal, -20)
+            VStack(spacing: 0) {
+                ForEach(SpeaksUp.allCases, id: \.self) { option in
+                    if option != SpeaksUp.allCases.first { Rectangle().fill(Look.ink.opacity(0.14)).frame(height: 1.5) }
+                    PickRow(
+                        title: Copy.text("speaksUp.\(option.rawValue)"),
+                        detail: option == .headphones ? Copy.text("speaksUp.headphones.detail") : nil,
+                        isPicked: choice == option
+                    ) { choice = option }
+                        // The rows bring their own margin, and the card has one already.
+                        .padding(.horizontal, -20)
+                }
             }
         }
         .sketchCard()

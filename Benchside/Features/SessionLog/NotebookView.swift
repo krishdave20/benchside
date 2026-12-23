@@ -102,12 +102,18 @@ struct QuietMenu<Value: Hashable>: View {
     let choices: [Value]
     /// For a long name, such as a date with a time.
     let canBreak: Bool
+    /// Only the choice, without "Sort by", where there is little room. VoiceOver says both.
+    let isShort: Bool
     let name: (Value) -> String
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(_ key: String, value: Binding<Value>, choices: [Value], canBreak: Bool = false, name: @escaping (Value) -> String) {
+    init(
+        _ key: String, value: Binding<Value>, choices: [Value], canBreak: Bool = false, isShort: Bool = false,
+        name: @escaping (Value) -> String
+    ) {
         title = Copy.text(key)
         self.canBreak = canBreak
+        self.isShort = isShort
         _value = value
         self.choices = choices
         self.name = name
@@ -136,7 +142,7 @@ struct QuietMenu<Value: Hashable>: View {
     }
 
     @ViewBuilder private var words: some View {
-        Text(title).foregroundStyle(Look.faintInk)
+        if !isShort { Text(title).foregroundStyle(Look.faintInk) }
         HStack(spacing: 5) {
             Text(name(value)).fontWeight(.semibold)
             Image(systemName: "chevron.up.chevron.down").imageScale(.small)

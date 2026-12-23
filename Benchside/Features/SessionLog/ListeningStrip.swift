@@ -42,9 +42,11 @@ struct ListeningStrip: View {
 
     private var mute: some View {
         Button { flow.setMuted(!flow.isMuted) } label: {
-            Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64, minHeight: 44)
+            Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64)
         }
         .buttonStyle(InkButtonStyle())
+        // It is there on every tab, so it takes no more of the page than it needs.
+        .environment(\.atBench, false)
     }
 
     @ViewBuilder private var reply: some View {
@@ -95,8 +97,7 @@ struct ListeningIntro: View {
             .font(.headline)
             .padding(.horizontal, 24)
             .padding(.vertical, 12)
-            // Long text scrolls behind the buttons.
-            .background(Look.page)
+            .footOfPage()
         }
         .background { PageBackground() }
         .foregroundStyle(Look.ink)

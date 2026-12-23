@@ -52,6 +52,8 @@ extension VoiceFlow {
 
     func startWaiting() {
         restart(silent: false) { flow in
+            // Muted before this began, so there is nothing to get ready.
+            guard !Task.isCancelled else { return }
             flow.activity = .preparing
             if let problem = await flow.listener.prepare(), !Task.isCancelled { flow.stop(with: problem) }
             // `restart` goes on to `waitForName` once this returns.

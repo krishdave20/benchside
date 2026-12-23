@@ -70,6 +70,16 @@ import Testing
         #expect(!text(try W.session([step(ProtocolStep(name: "Mix"))])).contains("["))
     }
 
+    /// A note often ends in a full stop of its own. The sentence around it must not add a second one.
+    @Test func aSentenceEndsOnce() throws {
+        for (note, end) in [("Took 3 minutes.", "minutes.\""), ("Too cold?", "cold?\""), ("Took 3 minutes", "minutes\"."), ("Set it to 4.5", "4.5\".")] {
+            let words = text(try W.session([W.note(note)]))
+            #expect(words.hasSuffix(end), "\(words)")
+        }
+        let skipped = text(try W.session([step(ProtocolStep(name: "Wash"), .skipped(reason: "Ran out of time.", at: F.start))]))
+        #expect(skipped.hasSuffix("Ran out of time."), "\(skipped)")
+    }
+
     @Test func notesAreQuotedAndPlansAreLeftOut() throws {
         let words = text(try W.session([
             W.note("lane 3 is faint"), W.note("ask about lane 3", [.question]), W.note("order tips", [.toDo]),

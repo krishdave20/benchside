@@ -48,15 +48,21 @@ struct StocksView: View {
 
     /// The order, and the way to the locations.
     private var tools: some View {
-        Wrap(spacing: 18, lineSpacing: 0, isCentered: shelf.items.isEmpty) {
-            if !shelf.items.isEmpty {
-                QuietMenu("stock.order", value: $order, choices: ShelfOrder.allCases) { Copy.text("stock.order.\($0.rawValue)") }
-            }
-            Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
-            Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 18) { toolWords() }
+            HStack(spacing: 18) { toolWords(isShort: true) }
+            Wrap(spacing: 18, lineSpacing: 0, isCentered: shelf.items.isEmpty) { toolWords() }
         }
         .frame(maxWidth: .infinity, alignment: shelf.items.isEmpty ? .center : .leading)
         .onPage(.first)
+    }
+
+    @ViewBuilder private func toolWords(isShort: Bool = false) -> some View {
+        if !shelf.items.isEmpty {
+            QuietMenu("stock.order", value: $order, choices: ShelfOrder.allCases, isShort: isShort) { Copy.text("stock.order.\($0.rawValue)") }
+        }
+        Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
+        Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
     }
 
     /// Only words, like the order next to it, so all three fit on one line.

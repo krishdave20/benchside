@@ -2,13 +2,15 @@ import SwiftUI
 
 /// A box from above, with everything in it. Shown whole, a tap only comes closer, because 81 spots
 /// on a small phone are too small for gloves. Close up, a tap counts.
-struct BoxGrid: View {
+struct BoxGrid<Trail: View>: View {
     let location: Location
     /// Where to look first.
     var mark: Well?
     var tapped: ((Well) -> Void)?
     /// Something was dragged to a spot.
     var dropped: ((UUID, Well) -> Void)?
+    /// Where the box is, on the line above it.
+    @ViewBuilder let trail: Trail
 
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
@@ -19,7 +21,12 @@ struct BoxGrid: View {
     var body: some View {
         if let grid = location.grid {
             let filled = book.filled(in: location.id)
-            VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 4) {
+                // Above the box and not in it, so it covers no spot.
+                HStack(spacing: 8) {
+                    trail.padding(.vertical, 4).frame(maxWidth: .infinity, alignment: .leading)
+                    zoom
+                }
                 WellGrid(shape: grid, focus: focus ?? mark, isWhole: isWhole) { well, size in
                     spot(well, holding: filled[well], size)
                 }
@@ -29,12 +36,10 @@ struct BoxGrid: View {
                         if pinch.magnification < 0.85 { isWhole = true }
                     }
                 )
-                // Below the spots and not over them, so the last ones can be tapped too.
-                zoom.frame(maxWidth: .infinity, alignment: .trailing)
+                .background(Look.card, in: SketchBox())
+                .clipShape(SketchBox())
+                .overlay { SketchBox().stroke(Look.ink, lineWidth: Look.line).allowsHitTesting(false) }
             }
-            .background(Look.card, in: SketchBox())
-            .clipShape(SketchBox())
-            .overlay { SketchBox().stroke(Look.ink, lineWidth: Look.line).allowsHitTesting(false) }
             .onChange(of: mark) { _, new in focus = new }
         }
     }
@@ -43,12 +48,10 @@ struct BoxGrid: View {
         Button { isWhole.toggle() } label: {
             Image(systemName: isWhole ? "plus.magnifyingglass" : "minus.magnifyingglass")
                 .font(.title3.bold())
-                .frame(width: 52, height: 48)
+                .frame(width: 48, height: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, 6)
-        .padding(.bottom, 4)
         // VoiceOver reaches every spot at any size.
         .accessibilityHidden(true)
     }

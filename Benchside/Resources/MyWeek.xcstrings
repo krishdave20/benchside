@@ -859,6 +859,17 @@
         }
       }
     },
+    "week.meeting.presenting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presenting"
+          }
+        }
+      }
+    },
     "week.meeting.since": {
       "extractionState": "manual",
       "localizations": {

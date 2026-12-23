@@ -146,11 +146,22 @@ struct MethodsWriter {
         let mark: Character = "\u{1}"
         func hole(_ number: Int) -> String { "\(mark)\(number)\(mark)" }
         let line = Copy.text("week.methods.\(key)", hole(0), hole(1))
-        let pieces = line.split(separator: mark, omittingEmptySubsequences: false).enumerated().compactMap { index, part -> DraftSentence.Piece? in
+        var pieces: [DraftSentence.Piece] = []
+        for (index, part) in line.split(separator: mark, omittingEmptySubsequences: false).enumerated() {
             // Every other part is the number of a fact.
-            if index % 2 == 1, let number = Int(part), facts.indices.contains(number) { return .fact(facts[number]) }
-            return part.isEmpty ? nil : .words(String(part))
+            if index % 2 == 1, let number = Int(part), facts.indices.contains(number) {
+                pieces.append(.fact(facts[number]))
+                continue
+            }
+            var words = part
+            // Somebody's own words may bring their full stop along, and a sentence needs only one.
+            if words.first == ".", case .fact(let fact) = pieces.last, Self.endsSentence(fact) { words.removeFirst() }
+            if !words.isEmpty { pieces.append(.words(String(words))) }
         }
         return DraftSentence(pieces: pieces)
+    }
+
+    private static func endsSentence(_ fact: String) -> Bool {
+        fact.last { !"\"\u{201D}'\u{2019})".contains($0) }.map { ".!?\u{2026}".contains($0) } ?? false
     }
 }
