@@ -10,6 +10,48 @@ network, no accounts, on-device speech, no clinical guidance.
 Each group names the stage it belongs to. Within a stage, build what `docs/PLAN.md` lists
 first, then these.
 
+## Never pushy (asked for by the user, 22 December 2026)
+
+This rule covers every feature in this file and wins over anything written below it.
+
+- **The core is small:** timers, calculators, protocols, bench sessions and their record, by touch
+  or by voice. Everything else is an extra.
+- **Extras are mentioned once.** The first launch has one step to switch on any that appeal, and it
+  can be skipped. After that they wait on the Features page in Settings, each with a plain sentence
+  and a switch, and are off until the person turns one on. An extra that is off leaves no
+  button, empty card or gap anywhere else.
+- **No selling.** No pop-ups, tours, badges, red dots, "try this" cards, "new" labels or
+  notifications about features. No asking again after a no.
+- **Notifications are only for what the person set,** such as a timer or a reminder.
+- **Easy to drop.** Turning an extra off takes one tap and keeps what was saved with it.
+- **Setup is short and can be skipped.** Fields and extras are never needed to start.
+- The opening ritual, before you leave, thaw reminders, Erlen's shelf, games, bingo and the funeral
+  are all extras. Where the text below says one is "offered", it means only once it is turned on.
+
+## Where everything lives (asked for by the user, 23 December 2026)
+
+Features are lumped together so the app stays uncluttered. The ideas in this file are abilities of
+the few tools below. None gets its own tab, home screen button or settings page unless listed here.
+
+| Place | Tools in it | Ideas that are part of those tools |
+|---|---|---|
+| **Bench** | Start or end a session, plan my day, calculators, tubes and plates | Opening ritual, before you leave, fits in the gap, batch it, "that looks off", pipette picker, bench math, plate map, place keeper, master mix, balance the rotor, counting, read it back, tube labels |
+| **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
+| **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
+| **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
+| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+
+How to keep it that way:
+
+- **One tool per job.** One note tool with tags, one compare screen, one grid for tubes, plates and
+  freezer boxes, one share button. A new idea joins an existing tool first.
+- **It shows up when it applies.** "That looks off" is a line under a result, and staggering appears
+  when a timer has more than one sample. No menu of everything.
+- **Extras come in bundles, not dozens of switches:** Fun with Erlen, Planning helpers, Memory
+  helpers, Smart drafts. Single items can be turned off inside a bundle.
+- **Before adding anything visible,** say what it joins or replaces. If a screen has more than about
+  six choices, group or cut.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
@@ -84,6 +126,241 @@ Then:
   note. Always optional.
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
+
+## Bench sessions: in the lab and out of it (asked for by the user, 22 December 2026)
+
+The home screen has two sides, and starting a bench session moves between them.
+
+- **Out of the lab:** plan my day, my stocks, protocols, past sessions and notes, and one large
+  "Start bench session" button.
+- **In a session:** running timers, the protocol you are on, the tube and plate tracker, common
+  calculators, quick notes and photos, and the hands-free switch. Bigger buttons, for gloves.
+- Everything stays reachable from both sides. A session changes what comes first and never
+  locks anything. A quick calculation never needs a session.
+- During a session the screen stays awake and Erlen listens for "Hey Erlen" the whole time, on
+  every tab. Starting a session is what turns it on, and the first time explains that. The
+  screen always shows that it is listening, with a one-tap mute. The rules under "Tap free"
+  still apply. iOS pauses it when the phone is locked or another app is open, and it starts again
+  when Erlen is back in front. Measure battery use over a long session, and dim the screen when
+  nothing is happening.
+- Everything done in a session goes into its record. This is the session of stage 6.
+- Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
+- A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
+  does not end a session by itself, and timers keep running after one ends.
+
+## About Erlen (asked for by the user, 22 December 2026)
+
+A fun page in Settings. The flask is front and center and does something silly when tapped, with
+a few surprises for people who keep tapping. It says how Erlen got its name from the Erlenmeyer
+flask, that what you say stays on your phone, and which version this is. Reduce Motion gets a
+still version.
+
+It has an "Erlen's parents" bit, about the person who made it. The user asked for no name, so keep
+it playful and anonymous, such as "raised by a scientist who kept losing count of their tubes".
+
+## Get to know Erlen (asked for by the user, 22 December 2026)
+
+The first launch is a short chat with the flask, not a form. Erlen says hello, asks one thing at a
+time and reacts to each answer. About a minute, by tapping or typing.
+
+1. "Hi, I'm Erlen! What should I call you?" First name or nickname.
+2. "What kind of science do you do?" The fields below, as many as fit.
+3. "What do you do most?" Such as PCR, cloning, cell culture or making buffers. This decides which
+   calculators and protocols come first.
+4. "How chatty should I be?" Quiet, friendly or full of jokes, with a sample line for each.
+5. "Pick my color!" The flask changes as you tap.
+
+6. "Want any of these?" A few extras that suit the answers so far, each with a switch, all off, and
+   a way to see the rest. "Not now" is as easy to tap as "Done". This is the only time Erlen brings
+   them up.
+
+It ends on the home screen, already set up, with the flask using the person's name.
+
+- Every question can be skipped, and so can the whole chat. Skipping it all gives good defaults, and
+  Erlen never asks again. "Get to know Erlen" stays in Settings to do or change later.
+- Only extras that are built are shown. There is no tour of the core and no asking for permissions. The microphone is asked about the
+  first time it is needed.
+- Answers stay on the phone. The name is used now and then, such as in a hello or when a long run
+  ends. It is never in warnings, numbers or an export unless the person adds it.
+- This replaces the separate field question in stage 7. The new to research question joins it when
+  that mode is built.
+
+## Features and What's new, in Settings (asked for by the user, 22 December 2026)
+
+- **Features:** everything Erlen can do, core first, each with a plain sentence and a way to open
+  it. Extras have their switches here, so there is one list and not two. Only what is built is
+  listed.
+- **What's new:** what changed in each update, newest first, in a few friendly lines. It ships with
+  the app and needs no network.
+- Neither has a badge, a dot or a pop-up after an update. They are there for people who look.
+
+## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
+
+Settings gets the notebook look, and the flask reacts to each change as a live preview. Every
+choice has a good default, so nobody has to open it.
+
+- **Your flask:** liquid color, outfit (goggles, lab coat, party hat) and its own name. The wake
+  name stays "Hey Erlen", because other names have not been tested with the recognizer.
+- **Your notebook:** paper style (grid, lined, dots, chalkboard), accent color and app icon.
+- **Your home screens:** choose and reorder the tools on each side of a bench session.
+- **Your Erlen:** voice, how chatty it is, jokes (off, some, lots), sounds and haptics.
+- **Your lab:** fields, stocks, usual units and usual values.
+
+Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
+stays easy to read.
+
+## Second batch from the user, 22 December 2026
+
+The user approved all of these. Build the opening ritual, the notebook page and Erlen's shelf
+first, once bench sessions exist.
+
+In a bench session:
+
+- **Opening ritual.** Erlen asks "What are we doing today?" and sets out the protocol, stocks and
+  timers for it. One tap skips it.
+- **Glove mode.** Huge buttons, and a wave over the phone for the next step. Test the wave early,
+  with gloves and under a bright hood. The buttons work without it.
+- **Lab soundtrack.** Your own music dips when a timer ends, then comes back.
+- **Handoff card.** "My gel comes out at 3:15" as a picture to send through the share sheet. The
+  person picks who gets it, and Erlen sends nothing itself.
+
+Out of the lab:
+
+- **Notebook page.** A session as a clean PDF for a lab notebook, with every number as recorded.
+- **Gel detective.** Two gel photos side by side with your notes on each. It does not interpret
+  the bands.
+- **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.
+  It uses the same grid as the place keeper.
+- **Thaw reminders.** A nudge the night before, from what you planned and marked as frozen.
+
+Just for fun:
+
+- **Erlen's shelf.** Little labware friends to unlock, such as a nervous pipette and a dramatic
+  centrifuge. Never lost, never tied to a streak, and never a reason to rush a step.
+- **Incubation games.** About a minute each, such as balancing the centrifuge. A timer that ends
+  always comes first.
+- **Bench bingo.** "Dropped a tip box", "someone took my pipette", "it worked the first time".
+- **Excuse generator.** Silly excuses for when your advisor asks about the data. Obviously jokes,
+  and never saved in a record.
+
+## Third batch from the user, 22 December 2026: fit how labs already work
+
+The user approved all of these. Build the first four first, once bench sessions and saved
+protocols exist.
+
+1. **Voice notes.** "Hey Erlen, remember this" and then just talk. The words go into the session's
+   record with the time and the step you were on. Erlen reads back a short confirmation, and
+   "scratch that" removes it. Keeping the sound as well is a choice, off by default and stored on
+   the phone, so a badly heard word can be checked. Nothing in a note is ever acted on.
+2. **Printed protocols.** Photograph the page taped above the bench, and Erlen turns it into steps.
+   The person checks every step against the photo before the first run. Numbers and units are
+   copied as printed, and anything unclear is marked and asked about.
+3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
+   what is different. It shows what it copied before starting.
+4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
+   in the freezer. Offered when a bench session ends.
+
+At the bench:
+
+- **Glove notes.** One giant scratchpad that opens at once and saves to the session.
+- **Tube labels.** "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
+- **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
+- **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
+- **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
+  notes. Never by color alone.
+
+Remembering for you:
+
+- **Kit setup.** Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
+- **Expiry and thaw counts.** Tap a stock each time it is thawed. The person sets the limits, and
+  Erlen never says a reagent is still good.
+- **Monday catch-up.** Where you stopped, and what is still in the incubator.
+
+Writing it up:
+
+- **Methods draft.** A session as plain sentences, using only what was recorded, with gaps marked.
+- **Lab meeting recap.** The week's sessions, photos and notes on one page.
+
+### Smarter with use (approved by the user, 22 December 2026)
+
+The model handles language, and our own code handles numbers and science.
+
+- **Ask your notebook.** "What annealing temp worked last time?" Search finds matching entries in
+  the person's own sessions first, and the model may only phrase what was found. Every answer shows
+  the entry and date it came from. No match means it says so. It never answers from general
+  knowledge. Without the model, it shows the matching entries.
+- **Follow-ups.** "Now do that for 50 mL" and "what about the other one?" refer to the last thing
+  done in this session. Erlen reads back the full request, and asks if more than one thing fits.
+- **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain
+  counting on the phone, with no model. A suggestion is marked as one, is never filled in silently,
+  and can be cleared or turned off in Settings.
+- **Tidy voice notes.** Pulls out the sample, the problem and what to do next. The exact words stay
+  underneath and are what the record keeps.
+
+### Fourth batch from the user, 22 December 2026
+
+The user approved all of these.
+
+Catching mistakes:
+
+- **"That looks off" (core).** A gentle line next to a result when a volume is too small to pipette
+  well, or the volumes add up to more than the tube holds. It uses the pipette ranges and tube
+  sizes the person entered, and says nothing when it has none. It never blocks a result or
+  changes a number.
+- **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
+  use. If two fit, it says both.
+- **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
+  go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
+  hand, and point to the rotor's manual.
+- **Change one thing.** Two runs side by side, with only the differences shown.
+
+Saving thinking:
+
+- **Bench math line.** Type "3 x 1.5 mL + 10%" and get an answer with its unit. It shows how it read
+  the line, and refuses to add units that do not go together.
+- **What can I make?** Checks a buffer from your own recipes against your stocks, and lists what is
+  missing. Recipes that ship with the app need a cited source.
+- **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
+  person looks it over before saving it. Notes and past runs are not included.
+
+Extras, just for fun:
+
+- **Lab weather.** "Cloudy with a chance of contamination." Always made up, and never a real warning.
+- **Erlen's diary.** One line about your day, written by the flask from what was recorded.
+- **Victory stamp.** "IT WORKED" across a session page. It covers no numbers, and can be taken off.
+
+### Fifth batch from the user, 23 December 2026
+
+The user approved all of these, as parts of the places in "Where everything lives" and not as
+separate features.
+
+- **Stagger my samples** (timers). A start and a stop signal for each of several samples that need
+  the same time, with a gap the person sets. If two moments would collide, it says so first.
+- **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
+  made twice. Steps with no time set are left out and named.
+- **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
+  shared stocks, and shows the person's own photos side by side. It never names a cause.
+- **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
+  Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
+  sound is deleted once the steps are checked unless kept. Anything unclear is marked.
+- **Explain this step** (protocols). The "why" the person or their mentor wrote.
+- **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
+- **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
+  or hear the plate plan one well at a time.
+- **Tip jar, lab horoscope, Erlen's side-eye** (fun). The side-eye is a look, never a message.
+
+### Camera and on-device AI
+
+The user wants these used where they help: printed protocols, snap the label, voice notes, the
+methods draft and the recap.
+
+- Reading text from a photo uses Apple's on-device text recognition. Sorting it into steps, and
+  drafting sentences, uses Apple's on-device model where the phone has it. Nothing is sent
+  anywhere, and Private Cloud Compute is not used.
+- Every number and unit in the result has to be in the photo or the record. Anything else is
+  dropped and asked about.
+- Results are drafts until the person has checked them, and the original photo is kept.
+- Each feature works without the model, with more typing.
 
 ## More calculators (stage 2)
 
@@ -333,8 +610,27 @@ rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md
   documentation and handle longer runs, such as overnight cultures, with notifications.
 - Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
 
+## Fitting in with a lab's own system
+
+Many labs already keep protocols and storage somewhere, such as Notion, Benchling, a shared
+spreadsheet or a binder. Erlen is for the bench and does not replace any of them.
+
+First, files and sharing, which need no network or account:
+
+- Bring a protocol in by pasting, sharing or opening a text or Markdown file, then check the steps.
+  It uses the same checking screen as printed protocols.
+- Bring in a storage list as CSV. The person matches their columns to ours once, because every lab
+  names them differently, and Erlen remembers.
+- Send a finished session out as text to paste, Markdown or PDF.
+- Test it with made-up files in the shapes these systems export. Never put a real lab's protocols
+  or storage list in the repository.
+
 ## Needs a decision before building
 
+- A direct connection to Notion or another system. It would be the first feature to use the network,
+  so it needs the user's yes and a change to the rules in `CLAUDE.md`. If built: off by default, only
+  the pages the person picks, a copy on the phone for offline use, and a question before anything is
+  changed there. Someone using a lab's workspace may need the lab's permission.
 - Siri and Shortcuts. The action would start in Siri, so check what leaves the device
   before promising that nothing does.
 - Apple Watch timers. A second app target.
