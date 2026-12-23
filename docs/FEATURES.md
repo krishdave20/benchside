@@ -232,6 +232,13 @@ Then:
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
 
+## Camera features: later (decided by the user, 23 December 2026)
+
+Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
+On hold: snap the label, printed protocols, and photos in the record. Two ideas to ask the user
+about then: a photo of a box that marks which spots look full, and a code on a box that opens it.
+Whatever is read from a photo is checked by the person before it is saved, and stays on the phone.
+
 ## Bench sessions: in the lab and out of it (asked for by the user, 22 December 2026)
 
 The home screen has two sides, and starting a bench session moves between them.
