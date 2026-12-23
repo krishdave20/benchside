@@ -48,6 +48,8 @@ enum PercentSolution {
 /// Gel percentages are weight per volume.
 enum AgaroseGel {
     static func mass(percent: PercentWeightVolume, volume: Volume) throws -> Calculation<Mass> {
-        try PercentSolution.weigh(percent, volume, as: .agaroseGel)
+        // A thick syrup can pass 100 percent weight per volume. A gel cannot.
+        guard percent.baseValue <= 100 else { throw CalculationError.overOneHundredPercent }
+        return try PercentSolution.weigh(percent, volume, as: .agaroseGel)
     }
 }

@@ -18,6 +18,8 @@ struct Conversation {
         case suggested(Suggestion)
         /// A timer without a time. Holds its name.
         case askingTime(name: String?, wasUnclear: Bool)
+        /// Only "remember this" was said. Whatever comes next is the note.
+        case askingNote
         /// Clear enough to do. `VoiceFlow` does it at once and calls `finish`.
         case ready(Intent)
         case done(Reply)
@@ -123,14 +125,14 @@ struct Conversation {
         switch phase {
         case .proposed(let proposal):
             phase = .asking(Question(kind: .newValue, request: proposal.request, issues: proposal.issues))
-        case .asking, .suggested, .askingTime: phase = .notice(.dropped)
+        case .asking, .suggested, .askingTime, .askingNote: phase = .notice(.dropped)
         default: break
         }
     }
 
     mutating func cancel() {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime: phase = .notice(.dropped)
+        case .proposed, .asking, .suggested, .askingTime, .askingNote: phase = .notice(.dropped)
         default: phase = .idle
         }
     }
@@ -143,12 +145,45 @@ struct Conversation {
         phase = .proposed(proposal)
     }
 
+    /// Another guess at the same words means something else, such as another number, so nothing
+    /// may start without a yes.
+    mutating func doubt() {
+        requireYes()
+        if case .ready(let intent) = phase { phase = .suggested(Suggestion(intent: intent, issues: [])) }
+    }
+
     // MARK: Hearing
 
-    mutating func hear(_ transcript: String) -> Outcome {
+    /// The next words are a note. They are kept as they are and never read as a request.
+    var isTakingNote: Bool { phase == .askingNote }
+
+    /// True if the rules cannot make sense of this, so it is worth asking the language model
+    /// what was meant. Never while something waits for a yes or an answer: there, a wrong guess
+    /// could agree to something.
+    func needsRewording(_ transcript: String) -> Bool {
+        guard !isWaiting else { return false }
         let parsed = parser.parse(transcript)
+        // Only the time is missing, so asking for it is quicker.
+        if case .startNamedTimer = parsed.intent, parsed.issues == [.missingDuration] { return false }
+        return switch parsed.intent {
+        case .command, .note, .correct: false
+        case .calculate(let request): !Self.isSettledByAnswer(request, parsed.issues)
+        default: parsed.confidence == .low
+        }
+    }
+
+    /// `command` is the same request in plainer words, from the language model. It is used only
+    /// if it says nothing the person did not say.
+    mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
+        let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
+        let parsed = reworded ?? parser.parse(transcript)
         if case .command(let command) = parsed.intent {
-            return hear(command, parsed.confidence)
+            // "Next, spin it down" is a note, but "cancel" on its own is not.
+            if !isTakingNote || [.reject, .cancel, .undo].contains(command) { return hear(command, parsed.confidence) }
+        }
+        if isTakingNote {
+            phase = .ready(.note(transcript))
+            return .changed
         }
         if case .correct(let text) = parsed.intent {
             correct(with: text, parsed)
@@ -201,14 +236,14 @@ struct Conversation {
 
     private var isWaiting: Bool {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote: true
         default: false
         }
     }
 
     private var isWaitingToAct: Bool {
         switch phase {
-        case .suggested, .askingTime: true
+        case .suggested, .askingTime, .askingNote: true
         default: false
         }
     }
@@ -250,6 +285,9 @@ struct Conversation {
 
     /// These can be undone, so what was heard clearly needs no yes. Doubt still does.
     private mutating func suggest(_ parsed: ParsedIntent) {
+        if parsed.intent == .note("") { return phase = .askingNote }
+        // Asking for the time changes nothing, so the model's wording is good enough.
+        if case .timeLeft = parsed.intent, parsed.issues == [.reworded] { return phase = .ready(parsed.intent) }
         if case .startNamedTimer(let name, nil) = parsed.intent, parsed.issues == [.missingDuration] {
             return phase = .askingTime(name: name, wasUnclear: false)
         }
@@ -288,13 +326,7 @@ struct Conversation {
         if request.missing.contains(.field(.components)) {
             return phase = .notAvailable(.calculate(request))
         }
-        let settledByAnswer = issues.allSatisfy { issue in
-            switch issue {
-            case .ambiguousUnit, .missingUnit: !request.missing.isEmpty
-            default: issue.confidence != .low
-            }
-        }
-        guard settledByAnswer else {
+        guard Self.isSettledByAnswer(request, issues) else {
             return phase = .asking(Question(kind: .sayAgain, request: request, issues: issues))
         }
         if let missing = request.missing.first {
@@ -313,6 +345,16 @@ struct Conversation {
             phase = .refused(request, error)
         } catch {
             phase = .asking(Question(kind: .sayAgain, request: request, issues: issues))
+        }
+    }
+
+    /// Whether one more answer is enough, or the whole request has to be said again.
+    private static func isSettledByAnswer(_ request: CalculationRequest, _ issues: [ParseIssue]) -> Bool {
+        issues.allSatisfy { issue in
+            switch issue {
+            case .ambiguousUnit, .missingUnit: !request.missing.isEmpty
+            default: issue.confidence != .low
+            }
         }
     }
 

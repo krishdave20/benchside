@@ -38,6 +38,9 @@ struct Measurement: Hashable, Sendable {
 struct Scanner: Sendable {
     let units: UnitReader
 
+    /// What "x amp" turns into after a number: "hundred x amp" comes back as "hundred exam".
+    static let runTogether: Set = ["exam", "exempt", "xm"]
+
     func elements(_ tokens: [Token]) -> [Element] {
         var elements: [Element] = []
         var index = 0
@@ -62,6 +65,11 @@ struct Scanner: Sendable {
         let colloquial = number.isColloquial ? number.value : nil
         if let (measurement, end) = measurement(number, tokens) {
             return (.measurement(measurement), end, colloquial)
+        }
+        if number.end < tokens.count, Self.runTogether.contains(tokens[number.end].word) {
+            let fold = UnitMeaning.fold.value(number.value)
+            let strength = Measurement(number: number.value, candidates: [fold], unit: "X", meant: nil)
+            return (.measurement(strength), number.end, colloquial)
         }
         if number.end < tokens.count, let noun = UnitReader.count(tokens[number.end]) {
             return (.count(number.value, noun), number.end + 1, colloquial)

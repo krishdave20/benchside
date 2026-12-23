@@ -38,8 +38,6 @@ enum ParseIssue: Hashable, Sendable {
 
     /// A unit with several meanings, such as "mikes". The value is not in the request yet.
     case ambiguousUnit(spoken: String, candidates: [RecordedValue])
-    /// The recognizer probably wrote the wrong word. `meant` is the lexicon name.
-    case possibleMishearing(heard: String, meant: String)
     /// A number was said that nothing used, so something was probably misunderstood.
     case unusedNumber(String)
     /// A number that needs a unit. In a timer program, seconds are filled in.
@@ -59,6 +57,9 @@ enum ParseIssue: Hashable, Sendable {
 
     // Medium confidence: read back and wait for a yes.
 
+    /// A word was read as something that sounds like it. The read-back names both words, so the
+    /// person can say yes. Asking them to say it again would only get it misheard again.
+    case possibleMishearing(heard: String, meant: String)
     /// Context settled which unit was meant.
     case assumedUnit(spoken: String, RecordedValue)
     /// "One fifty" was taken as 150.
@@ -76,14 +77,16 @@ enum ParseIssue: Hashable, Sendable {
     /// A clock time without am or pm.
     case ambiguousTime
     case unknownWords([String])
+    /// A language model put it in other words. See `RewriteCheck.swift`.
+    case reworded
 
     var confidence: Confidence {
         switch self {
-        case .ambiguousUnit, .possibleMishearing, .unusedNumber, .missingUnit, .severalReagents, .mismatchedUnits,
+        case .ambiguousUnit, .unusedNumber, .missingUnit, .severalReagents, .mismatchedUnits,
             .missingDuration, .missingTime, .missingCycles, .implausibleTemperature, .repeatedWord:
             .low
-        case .assumedUnit, .assumedNumber, .assumedDilution, .assumedStage, .assumedTimer,
-            .assumedProtocol, .assumedCorrection, .ambiguousTime, .unknownWords:
+        case .possibleMishearing, .assumedUnit, .assumedNumber, .assumedDilution, .assumedStage,
+            .assumedTimer, .assumedProtocol, .assumedCorrection, .ambiguousTime, .unknownWords, .reworded:
             .medium
         }
     }

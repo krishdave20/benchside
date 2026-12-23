@@ -48,6 +48,7 @@ struct RootView: View {
         .task { await voices.refresh() }
         .onOpenURL { url in Task { await inbox.receive(url) } }
         .task(id: inbox.waiting) { await showArrival() }
+        .task { await flow.resumeAfterInterruptions() }
         // Timers go into the session's record from here, whichever screen they were started on.
         .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
         .task(id: board.timers) { await followTimers() }

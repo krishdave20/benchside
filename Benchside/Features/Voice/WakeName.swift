@@ -10,10 +10,12 @@ enum WakeName {
     /// first names such as Aaron and Ellen stay out, because someone in the lab may have them.
     private static let names: Set<String> = [
         "erlen", "erlin", "erlan", "erlyn", "ehrlen", "urlen", "earlin", "airlen", "arlen", "arlin", "erlenmeyer",
+        "erland", "erwin", "irwin", "ireland",
     ]
 
-    /// Nil if nobody called. Empty if the name was all that was said.
-    static func command(in heard: String) -> String? {
+    /// Nil if nobody called. Empty if the name was all that was said. `wasHeard` means the name
+    /// spotter heard the name, so a greeting with an odd word after it, such as "hey girl", counts.
+    static func command(in heard: String, wasHeard: Bool = false) -> String? {
         let words = heard.split { $0.isWhitespace || $0 == "-" }
         let plain = words.map { $0.lowercased().filter(\.isLetter) }
         // The last call counts, because people start again when they trip over a number.
@@ -23,6 +25,11 @@ enum WakeName {
                 return words[(start + length + 1)...].joined(separator: " ")
             }
         }
-        return nil
+        // "Okay so" is too common to count here.
+        guard wasHeard, let start = plain.lastIndex(where: { ["hey", "hay", "hi"].contains($0) }), start + 1 < plain.count
+        else { return nil }
+        // "Hey Erlen how" can come back as "hey girl and how".
+        let isSplit = start + 2 < plain.count && ["and", "in", "on", "an"].contains(plain[start + 2])
+        return words[(start + (isSplit ? 3 : 2))...].joined(separator: " ")
     }
 }

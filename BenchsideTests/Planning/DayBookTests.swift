@@ -1,0 +1,119 @@
+import Foundation
+import Testing
+
+@testable import Benchside
+
+@MainActor @Suite struct DayBookTests {
+    private typealias F = ProtocolFixtures
+
+    private final class Clock { var now = ProtocolFixtures.start }
+    private final class FakeTimers: TimerStarting, TimerLooking {
+        var runs: [TimerRun.ID: TimerRun] = [:]
+        let clock: Clock
+        init(_ clock: Clock) { self.clock = clock }
+
+        func start(name: String?, program: TimerProgram) throws -> TimerRun.ID {
+            let run = try TimerRun(name: name, program: program, start: clock.now)
+            runs[run.id] = run
+            return run.id
+        }
+        func timer(_ id: TimerRun.ID) -> TimerRun? { runs[id] }
+    }
+
+    private let clock: Clock
+    private let timers: FakeTimers
+    private let library = ItemKeeper<SavedProtocol>(store: FakeItemStore<SavedProtocol>())
+    private let desk: ProtocolDesk
+    private let defaults: UserDefaults
+    private let tea: UUID
+    private let toast: UUID
+
+    init() throws {
+        let clock = Clock()
+        let timers = FakeTimers(clock)
+        self.clock = clock
+        self.timers = timers
+        let log = SessionLog(sessions: FakeItemStore<Session>(), notes: FakeItemStore<LogEntry>(), now: { clock.now })
+        desk = ProtocolDesk(
+            runs: FakeItemStore<FollowedRun>(), library: library, timers: timers, log: log, now: { clock.now })
+        defaults = try #require(UserDefaults(suiteName: "DayBookTests.\(UUID())"))
+        tea = try library.add(ProtocolContent(name: "Tea", steps: [
+            ProtocolStep(name: "Steep", timer: F.minutes(10)), ProtocolStep(name: "Pour"),
+        ]))
+        toast = try library.add(ProtocolContent(name: "Toast", steps: [ProtocolStep(name: "Wait", timer: F.minutes(5))]))
+    }
+
+    private func book() -> DayBook {
+        let clock = clock
+        let book = DayBook(library: library, desk: desk, board: timers, defaults: defaults, now: { clock.now })
+        book.change { $0.lunch = nil }
+        return book
+    }
+
+    private func answerPour(_ book: DayBook) throws {
+        let pour = try #require(library[tea]?.content.steps[1])
+        book.change { $0.answers[pour.id] = .init(step: "Pour", seconds: 120, isHandsOn: true) }
+    }
+
+    private func row(_ book: DayBook, _ id: UUID) throws -> DayBook.Row {
+        try #require(book.day(at: clock.now).rows.first { $0.id == id })
+    }
+
+    @Test func oneWithAMissingTimeIsNamedAndNotPlaced() throws {
+        let book = book()
+        book.change { $0.toggle(tea); $0.toggle(toast) }
+        #expect(try row(book, tea).missing.map(\.name) == ["Pour"])
+        #expect(try row(book, tea).placed.isEmpty)
+        #expect(try row(book, toast).placed.count == 1)
+        try answerPour(book)
+        #expect(try row(book, tea).placed.map(\.block.seconds) == [600, 120])
+    }
+
+    @Test func aLateStartMovesTheRest() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        clock.now = F.at(1800)
+        let day = book.day(at: clock.now)
+        #expect(day.date(try #require(day.rows[0].placed.first).start) >= F.at(1740))
+        #expect(day.start <= clock.now)
+    }
+
+    @Test func startingOpensOneRunAndCountsItsTimer() throws {
+        let book = book()
+        try answerPour(book)
+        book.change { $0.toggle(tea) }
+        let run = try #require(try book.start(tea))
+        #expect(try book.start(tea) == run)
+        #expect(try row(book, tea).state == .underWay(run))
+        try desk.startTimer(run)
+        clock.now = F.at(240)
+        #expect(try row(book, tea).placed.map(\.block.seconds) == [360, 120])
+        try desk.next(run)
+        #expect(try row(book, tea).placed.map(\.block.name) == ["Pour"])
+        try desk.finish(run)
+        #expect(try row(book, tea).state == .done)
+        #expect(try row(book, tea).placed.isEmpty)
+    }
+
+    @Test func oneStartedElsewhereCounts() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        let run = try desk.start(try #require(library[toast]))
+        #expect(try row(book, toast).state == .underWay(run))
+    }
+
+    @Test func aDeletedProtocolLeavesThePlan() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        library.remove(toast)
+        #expect(book.day(at: clock.now).rows.isEmpty)
+        #expect(try book.start(toast) == nil)
+    }
+
+    @Test func thePlanIsKeptWhenTheAppCloses() throws {
+        let first = book()
+        try answerPour(first)
+        first.change { $0.toggle(tea) }
+        #expect(book().plan == first.plan)
+    }
+}
