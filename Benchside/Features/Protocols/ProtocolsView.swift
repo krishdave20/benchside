@@ -8,7 +8,6 @@ struct ProtocolsView: View {
     @State private var path: [UUID] = []
     @State private var search = ""
     @State private var isAdding = false
-    @State private var newName = ""
     private let text = ProtocolText()
 
     var body: some View {
@@ -28,15 +27,7 @@ struct ProtocolsView: View {
                 }
             }
         }
-        .alert(Copy.text("protocol.name.title"), isPresented: $isAdding) {
-            TextField(Copy.text("protocol.name"), text: $newName)
-            Button(Copy.text("protocol.cancel"), role: .cancel) {}
-            Button(Copy.text("protocol.create")) {
-                // Only a blank name can be refused, and then nothing is added.
-                if let id = try? library.add(ProtocolContent(name: newName.trimmed)) { path = [id] }
-                newName = ""
-            }
-        }
+        .sheet(isPresented: $isAdding) { QuickAddView { path = [$0] } }
     }
 
     private var empty: some View {
