@@ -62,9 +62,32 @@ extension Calculator {
                 FormLine(field: .moleculeType, entry: .choice(.molecule)),
                 number(.a260, UnitChoice.of(Absorbance.self, .au)),
                 number(.a280, UnitChoice.of(Absorbance.self, .au), usual: ""),
+                number(.a230, UnitChoice.of(Absorbance.self, .au), usual: ""),
                 number(.dilutionFactor, UnitChoice.fold, usual: "1"),
                 number(.pathLength, UnitChoice.of(Length.self, .centimeters), usual: "1"),
             ]
+        case .protein:
+            return [
+                number(.a280, UnitChoice.of(Absorbance.self, .au)),
+                number(.extinctionCoefficient, UnitChoice.of(MassExtinction.self, .milliliterPerMilligramCentimeter)),
+                number(.dilutionFactor, UnitChoice.fold, usual: "1"),
+                number(.pathLength, UnitChoice.of(Length.self, .centimeters), usual: "1"),
+            ]
+        case .primerTools:
+            let strands = UnitChoice.of(MolarConcentration.self, .micromolar, .nanomolar)
+            return [
+                FormLine(field: .sequence, entry: .sequence, label: "calc.label.sequence"),
+                number(.strandConcentration, strands, usual: "", label: "calc.label.strands"),
+                number(.sodium, UnitChoice.of(MolarConcentration.self, .millimolar, .molar), usual: ""),
+            ]
+        case .digest:
+            return [
+                number(.dnaMass, UnitChoice.of(Mass.self, .micrograms, .nanograms)),
+                number(.dnaConcentration, UnitChoice.of(MassConcentration.self, .nanogramsPerMicroliter)),
+                number(.bufferConcentration, UnitChoice.of(FoldConcentration.self, .fold)),
+                number(.totalVolume, UnitChoice.smallVolumes),
+            ]
+        case .recipe: return [number(.recipeVolume, UnitChoice.volumes), number(.finalVolume, UnitChoice.volumes)]
         case .dnaAmount:
             return [
                 FormLine(field: .moleculeType, entry: .choice(.molecule)),
@@ -120,6 +143,23 @@ extension Calculator {
                 number(.force, UnitChoice.of(CentrifugalForce.self, .timesGravity)),
                 number(.rotorRadius, UnitChoice.of(Length.self, .centimeters, .millimeters)),
             ]
+        }
+    }
+
+    /// What each row of a list asks for, next to its name. Empty for a calculator without a list.
+    var rowLines: [FormLine] {
+        switch self {
+        case .digest:
+            [
+                FormLine(field: .enzymeActivity, entry: .number(UnitChoice.of(EnzymeActivity.self, .units))),
+                FormLine(field: .stockConcentration, entry: .number(UnitChoice.of(ActivityConcentration.self, .unitsPerMicroliter, .unitsPerMilliliter))),
+            ]
+        case .recipe:
+            [
+                FormLine(field: .amount, entry: .number(
+                    UnitChoice.of(Mass.self, .grams, .milligrams, .micrograms) + UnitChoice.of(Volume.self, .milliliters, .liters, .microliters))),
+            ]
+        default: []
         }
     }
 

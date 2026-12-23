@@ -293,6 +293,8 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
+   - Built (23 December 2026), as one tool with the plate map: "Plates and tubes" on the Tools page.
+     With no samples painted on, every well counts. Not yet: voice.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
@@ -318,6 +320,10 @@ Then:
 
 - **Plate map you can follow.** Paint samples onto a plate, then go well by well while
   pipetting. It shares its grid with number 2.
+  - Built (23 December 2026), with number 2. Any plate from 6 to 384 wells, or a rack of the person's
+    own size. Samples are typed or pasted, then placed in order with their replicates, or painted by
+    well, row or column. A filled well cannot be painted over. The ticks can be cleared for the next
+    reagent. A plate goes in the Notebook when every well is in. It holds no volume per well.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
   - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
@@ -737,12 +743,18 @@ Catching mistakes:
 - **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
   go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
   hand, and point to the rotor's manual.
+  - Built (23 December 2026), on the Tools page, for one ring of 2 to 48 evenly spaced places. Every
+    layout is checked with whole numbers, not decimals, before it is shown. Every size was compared
+    with a search through all ways to fill it. The app remembers the rotor and never the tubes.
 - **Change one thing.** Two runs side by side, with only the differences shown.
 
 Saving thinking:
 
 - **Bench math line.** Type "3 x 1.5 mL + 10%" and get an answer with its unit. It shows how it read
   the line, and refuses to add units that do not go together.
+  - Built (23 December 2026), at the top of the calculators on the Tools page. Multiplying and
+    dividing go first, and a percent after a plus or minus is of everything before it. The parentheses
+    under the answer show that. "5 m" is refused, because it could be meters, minutes or molar.
 - **What can I make?** *(built, in My stocks)* Checks a buffer from your own recipes against your stocks, and lists what is
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
@@ -775,6 +787,8 @@ separate features.
 - **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
 - **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
   or hear the plate plan one well at a time.
+  - Counting is built (23 December 2026), on the Tools page. The count is saved on every tap, and goes
+    in the Notebook after Finish. Reading the plate plan aloud is not built.
 - **Tip jar, lab horoscope, Erlen's side-eye** (fun). The side-eye is a look, never a message.
 
 ### Camera and on-device AI
@@ -791,6 +805,10 @@ methods draft and the recap.
 - Each feature works without the model, with more typing.
 
 ## More calculators (stage 2)
+
+All but the ones marked [phase 1] have a form (23 December 2026). A melting temperature needs the
+strand and sodium concentrations typed in, because the app has no usual values for them. The recipe
+form brings back the last recipe, and does not keep a list of them.
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
 - Ligation: insert mass from vector mass, lengths and molar ratio

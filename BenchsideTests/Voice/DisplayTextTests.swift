@@ -129,7 +129,7 @@ import Testing
     }
 
     /// The rules in docs/COPY.md that a machine can check.
-    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15), ("Protocols", 60), ("Locations", 40), ("Account", 40), ("MyWeek", 30), ("Reference", 40), ("Planning", 10), ("Calendars", 30), ("Backup", 40), ("Bench", 5)])
+    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15), ("Protocols", 60), ("Locations", 40), ("Account", 40), ("MyWeek", 30), ("Reference", 40), ("Planning", 10), ("Calendars", 30), ("Backup", 40), ("Bench", 5), ("Tools", 40), ("Steps", 13)])
     func copyFollowsTheRules(table: String, atLeast: Int) throws {
         let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: "en.lproj")
             ?? Bundle.main.url(forResource: table, withExtension: "strings"))
@@ -146,7 +146,7 @@ import Testing
             "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
             "stock.empty.", "pipette.empty.title", "mix.done.", "stock.shelf.line.", "welcome.", "calc.group.line.", "meet.",
             "voice.basicOnly.body", "look.loud.detail", "place.empty.title", "about.name.body", "about.parents.body", "about.goodAt.body",
-            "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body", "week.empty.", "week.dump.prompt", "week.catchUp.title", "reference.idle.",
+            "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body", "week.empty.", "week.dump.prompt", "week.catchUp.title", "reference.idle.", "plate.empty.", "plate.done.",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {

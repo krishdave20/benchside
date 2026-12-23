@@ -22,7 +22,10 @@ struct QuantityText {
     private func text(_ value: RecordedValue, field: Field, precision: Precision, spoken: Bool) -> String {
         let digits = precision.digits
         switch value {
-        case .text(let text): return text
+        case .text(let text):
+            // VoiceOver would try to say a sequence as a word.
+            let isSequence = field == .sequence || field == .reverseComplement
+            return spoken && isSequence ? text.map(String.init).joined(separator: " ") : text
         case .count(let count): return count.formatted(.number.locale(locale))
         case .ratio(let ratio): return number(ratio, digits)
         case .percent(let percent): return Copy.text(spoken ? "value.percent.spoken" : "value.percent", number(percent, digits))

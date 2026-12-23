@@ -67,6 +67,17 @@
         }
       }
     },
+    "calc.group.cloning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloning and primers"
+          }
+        }
+      }
+    },
     "calc.group.cultures": {
       "extractionState": "manual",
       "localizations": {
@@ -84,7 +95,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "DNA and gels"
+            "value": "DNA, protein and gels"
           }
         }
       }
@@ -210,6 +221,17 @@
         }
       }
     },
+    "calc.label.sequence": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sequence, 5' to 3'"
+          }
+        }
+      }
+    },
     "calc.label.splitRatio": {
       "extractionState": "manual",
       "localizations": {
@@ -217,6 +239,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Split, 1 to"
+          }
+        }
+      }
+    },
+    "calc.label.strands": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both strands together"
           }
         }
       }
@@ -261,6 +294,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "CFU per mL"
+          }
+        }
+      }
+    },
+    "calc.name.digest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restriction digest"
           }
         }
       }
@@ -397,6 +441,39 @@
         }
       }
     },
+    "calc.name.primerTools": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check a primer"
+          }
+        }
+      }
+    },
+    "calc.name.protein": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein from A280"
+          }
+        }
+      }
+    },
+    "calc.name.recipe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scale a recipe"
+          }
+        }
+      }
+    },
     "calc.name.seeding": {
       "extractionState": "manual",
       "localizations": {
@@ -474,6 +551,39 @@
         }
       }
     },
+    "calc.note.dnaConcentration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A280 and A230 are only for the ratios."
+          }
+        }
+      }
+    },
+    "calc.note.primerTools": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The melting temperature needs the strand and sodium concentrations of your reaction. It counts sodium only, not magnesium."
+          }
+        }
+      }
+    },
+    "calc.note.protein": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The coefficient depends on the protein. This one is for mg/mL, not the molar one."
+          }
+        }
+      }
+    },
     "calc.optional": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +613,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Same as last time"
+          }
+        }
+      }
+    },
+    "calc.row.add.digest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another enzyme"
+          }
+        }
+      }
+    },
+    "calc.row.add.recipe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another ingredient"
+          }
+        }
+      }
+    },
+    "calc.row.name.digest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enzyme"
+          }
+        }
+      }
+    },
+    "calc.row.name.recipe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingredient"
+          }
+        }
+      }
+    },
+    "calc.row.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
           }
         }
       }

@@ -8,7 +8,7 @@ struct CalculatorView: View {
     @State private var form: CalculatorForm
     @State private var kept = NotebookMark()
     @State private var waitingLine = Int.random(in: 1...3)
-    @FocusState private var focus: Field?
+    @FocusState private var focus: FormSpot?
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(ItemKeeper<Pipette>.self) private var rack
     @Environment(ItemKeeper<Tube>.self) private var tubes
@@ -38,6 +38,10 @@ struct CalculatorView: View {
                         FormLineView(line: line, form: $form, lexicon: lexicon, focus: $focus)
                         if line.field == form.calculator.stockField { BottleOffer(form: $form, lexicon: lexicon) }
                     }
+                    if form.hasRows { FormRowsView(form: $form, lexicon: lexicon, focus: $focus) }
+                    if let note = Copy.lookup("calc.note.\(form.calculator.rawValue)") {
+                        Text(note).font(.footnote).foregroundStyle(Look.faintInk)
+                    }
                     if form.isEmpty, let last {
                         Button(Copy.text("calc.refill")) { form.refill(from: last, bottles: shelf.items) }.buttonStyle(InkButtonStyle())
                     }
@@ -50,7 +54,7 @@ struct CalculatorView: View {
         .scrollDismissesKeyboard(.interactively)
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
-        .animation(reduceMotion ? nil : .snappy, value: form.lines.count)
+        .animation(reduceMotion ? nil : .snappy, value: form.lines.count + form.rows.count)
         .animation(reduceMotion ? nil : .bouncy, value: form.bottle)
         .navigationTitle(Copy.text("calc.name.\(form.calculator.rawValue)"))
         .navigationBarTitleDisplayMode(.inline)
@@ -116,7 +120,7 @@ struct CalculatorView: View {
     }
 
     private func name(_ field: Field) -> String {
-        form.lines.first { $0.field == field }?.label.map { Copy.text($0) } ?? text.name(field)
+        (form.lines + form.calculator.rowLines).first { $0.field == field }?.label.map { Copy.text($0) } ?? text.name(field)
     }
 
     private func isDone(_ outcome: CalculatorForm.Outcome) -> Bool {
@@ -134,99 +138,9 @@ struct CalculatorView: View {
         }
     }
 
-    private var nextField: Field? {
-        let typed = form.lines.filter { if case .choice = $0.entry { false } else { true } }.map(\.field)
+    private var nextField: FormSpot? {
+        let typed = form.spots
         guard let focus, let index = typed.firstIndex(of: focus), index + 1 < typed.count else { return nil }
         return typed[index + 1]
-    }
-}
-
-/// A name, a number and a unit, or a name and a menu.
-private struct FormLineView: View {
-    let line: FormLine
-    @Binding var form: CalculatorForm
-    let lexicon: LabLexicon
-    var focus: FocusState<Field?>.Binding
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(name).font(.headline).accessibilityHidden(true)
-            if case .choice(let choice) = line.entry {
-                menu(choice)
-            } else {
-                HStack(spacing: 10) {
-                    entry
-                    unit
-                }
-            }
-        }
-    }
-
-    private var name: String {
-        if case .choice(let choice) = line.entry { return Copy.text("calc.label.choice.\(choice.rawValue)") }
-        return line.label.map { Copy.text($0) } ?? CalculationText().name(line.field)
-    }
-
-    private var entry: some View {
-        let isWhole = if case .count = line.entry { true } else { false }
-        return TextField("", text: typed, prompt: Text(placeholder).foregroundStyle(Look.faintInk))
-            .font(Look.number(.title3))
-            .monospacedDigit()
-            .keyboardType(isWhole ? .numberPad : .decimalPad)
-            .focused(focus, equals: line.field)
-            .inkField(isFocused: focus.wrappedValue == line.field)
-            .accessibilityLabel(name)
-            .accessibilityHint(line.usual.map { $0.isEmpty ? Copy.text("calc.optional") : Copy.text("calc.usual.label", $0) } ?? "")
-    }
-
-    /// Never a bare number, which could pass for something that was typed.
-    private var placeholder: String {
-        guard let usual = line.usual else { return "" }
-        return usual.isEmpty ? Copy.text("calc.optional") : Copy.text("calc.usual", usual)
-    }
-
-    private var typed: Binding<String> {
-        Binding(get: { form.text(line.field) }, set: { form.setText($0, for: line.field) })
-    }
-
-    @ViewBuilder private var unit: some View {
-        if let unit = form.unit(line), !isUnitless(unit) {
-            if line.units.count == 1 {
-                Text(symbol(unit)).font(Look.number(.headline)).frame(minWidth: 72, alignment: .leading)
-            } else {
-                Menu {
-                    ForEach(line.units) { choice in
-                        Button(symbol(choice)) { form.setUnit(choice, for: line) }
-                    }
-                } label: {
-                    MenuLabel(text: symbol(unit))
-                }
-                .accessibilityLabel(Copy.text("calc.unit", name))
-                .accessibilityValue(symbol(unit))
-            }
-        }
-    }
-
-    /// The field name already says OD600, A260 or "Split, 1 to".
-    private func isUnitless(_ unit: UnitChoice) -> Bool {
-        unit.kind == "OpticalDensity" || unit.kind == "Absorbance" || line.field == .splitRatio
-    }
-
-    private func symbol(_ unit: UnitChoice) -> String { unit.symbol.trimmingCharacters(in: ["-"]) }
-
-    private func menu(_ choice: FormChoice) -> some View {
-        Menu {
-            ForEach(Calculator.options(choice, in: lexicon), id: \.self) { option in
-                Button(title(option)) { form.pick(option) }
-            }
-        } label: {
-            MenuLabel(text: form.entries.choice.map(title) ?? Copy.text("calc.choose"), fills: true)
-        }
-        .accessibilityLabel(name)
-        .accessibilityValue(form.entries.choice.map(title) ?? "")
-    }
-
-    private func title(_ option: String) -> String {
-        option == Calculator.otherReagent ? Copy.text("calc.other") : option
     }
 }
