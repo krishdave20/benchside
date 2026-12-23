@@ -41,7 +41,7 @@ struct BenchsideApp: App {
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
         // Without any alerts in a picture run: its empty board would clear the ones really waiting.
-        let alerts: any AlertScheduling = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
+        let alerts: any AlertScheduling & ThawAlerting = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
         // One place is kept for the thaw reminder.
         let board = TimerBoard(alerts: alerts, store: store, reserved: 1)
         _board = State(initialValue: board)

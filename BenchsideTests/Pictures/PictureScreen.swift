@@ -154,8 +154,10 @@ extension PictureScreen {
     ]
 
     fileprivate static let notebook: [PictureScreen] = [
-        PictureScreen(name: "notebook-sessions") { _ in NavigationStack { SessionsPage() } },
-        PictureScreen(name: "notebook-week") { _ in NavigationStack { MyWeekView() } },
+        PictureScreen(name: "notebook") { world in NotebookView(lexicon: world.lexicon) },
+        PictureScreen(name: "notebook-empty", filling: .empty) { world in NotebookView(lexicon: world.lexicon) },
+        PictureScreen(name: "notebook-notes") { _ in NavigationStack { NotesView() } },
+        PictureScreen(name: "notebook-meetings") { _ in NavigationStack { MeetingsView() } },
         PictureScreen(name: "notebook-stocks") { world in NavigationStack { StocksView(lexicon: world.lexicon) } },
         PictureScreen(name: "notebook-stocks-empty", filling: .empty) { world in
             NavigationStack { StocksView(lexicon: world.lexicon) }
