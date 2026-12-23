@@ -835,6 +835,9 @@ separate features.
 
 - **Stagger my samples** (timers). A start and a stop signal for each of several samples that need
   the same time, with a gap the person sets. If two moments would collide, it says so first.
+  - Built for touch, in Timers: up to 24 samples. It is one timer, so pausing holds them all. A stop
+    and a start less than one gap apart is a collision, and it offers how many fit in one round.
+    Timers that end within a minute of each other are pointed out under the timers.
 - **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
   made twice. Steps with no time set are left out and named.
   - Built for touch, in Plan my day. It looks at the next wait. A protocol fits if its first stretch

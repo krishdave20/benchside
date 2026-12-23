@@ -28,7 +28,8 @@ struct TimerText {
                 return (Copy.text("alert.finished", name), Copy.text("alert.finished.line.\(line)"))
             }
             let body = last.temperature.map { Copy.text("alert.finished.hold.temperature", screen(.temperature($0))) }
-            return (Copy.text("alert.finished.hold", name), body ?? Copy.text("alert.finished.hold.body"))
+            let step = last.name.map { Copy.text("alert.step.name", self.name($0)) + " " } ?? ""
+            return (Copy.text("alert.finished.hold", name), step + (body ?? Copy.text("alert.finished.hold.body")))
         case .hold(let place):
             let step = place.step.name.map { Copy.text("alert.step.name", self.name($0)) + " " } ?? ""
             return (Copy.text("alert.hold", name), step + Copy.text("alert.hold.body"))
