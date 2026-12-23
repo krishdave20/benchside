@@ -130,7 +130,8 @@ struct SettingsFooter: View {
             }
             Text(Copy.text("settings.privacy"))
             if Jokes.shared.isOn { Text(Copy.text("settings.foot.\(line)")).font(.system(.footnote, design: .serif).italic()) }
-            Text(Copy.text("about.version", AppFacts.version)).monospacedDigit()
+            Text(Copy.text("release.footer", AppFacts.version ?? "", Copy.text("release.\(Release.current.stage.rawValue)"), AppFacts.build ?? ""))
+                .monospacedDigit()
         }
         .font(.footnote)
         .foregroundStyle(Look.faintInk)

@@ -281,6 +281,10 @@ and one place decides whether to say them. Everything said also shows on screen.
 - **Heading out:** ending a session gives anything still running, then the person's own list.
 - **On the way to the PI:** the open questions, read out before the meeting if they ask for it.
 
+- **Get ready** (added by the user): "Step 6 needs the heat block at 42 °C." He looks ahead for ice,
+  preheating, chilling and thawing, using only what the protocol says, and warns early enough by a
+  lead time the person sets.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
