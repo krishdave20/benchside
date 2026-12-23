@@ -1,31 +1,54 @@
 import Lexicon
 import SwiftUI
 
-/// The shelf of saved bottles. A tap on one opens it for changes.
+/// The shelf of saved bottles. A tap on one opens it for changes, and a swipe deletes it.
 struct StocksView: View {
     let lexicon: LabLexicon
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(ProfileKeeper.self) private var profile
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("stock.order") private var order = ShelfOrder.name
     @State private var editing: StockDraft?
+    @State private var offer: UndoOffer?
+    @State private var showsLocations = false
     @State private var line = Int.random(in: 1...3)
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if let notice = shelf.notice { Text(StockText().notice(notice)).font(.callout).sketchCard() }
-                if shelf.items.isEmpty { empty } else { bottles }
-                Button { editing = StockDraft() } label: {
-                    Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(InkButtonStyle(isProminent: true))
+        List {
+            if let notice = shelf.notice {
+                Text(StockText().notice(notice)).font(.callout).listRowBackground(Look.card)
             }
-            .padding(20)
+            if shelf.items.isEmpty { empty } else { bottles }
+            Button { editing = StockDraft(initials: profile.profile.initials) } label: {
+                Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(InkButtonStyle(isProminent: true))
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets())
         }
+        .scrollContentBackground(.hidden)
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .navigationTitle(Copy.text("tool.stocks"))
-        .animation(reduceMotion ? nil : .bouncy, value: shelf.items)
-        .sheet(item: $editing) { StockEditor(draft: $0) }
+        .animation(reduceMotion ? nil : .snappy, value: shelf.items)
+        .animation(reduceMotion ? nil : .snappy, value: order)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { more } }
+        .navigationDestination(isPresented: $showsLocations) { LocationsView() }
+        .offersUndo($offer)
+        .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+    }
+
+    private var more: some View {
+        Menu {
+            Picker(Copy.text("stock.order"), selection: $order) {
+                ForEach(ShelfOrder.allCases, id: \.self) { Text(Copy.text("stock.order.\($0.rawValue)")).tag($0) }
+            }
+            Button(Copy.text("place.title"), systemImage: "mappin.and.ellipse") { showsLocations = true }
+        } label: {
+            Image(systemName: "ellipsis.circle").frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel(Copy.text("stock.page.more"))
     }
 
     private var empty: some View {
@@ -37,35 +60,60 @@ struct StocksView: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 20)
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
     }
 
-    @ViewBuilder private var bottles: some View {
-        Text(Copy.text("stock.shelf.line.\(line)")).foregroundStyle(Look.faintInk)
-        ForEach(shelf.items.onShelf) { stock in
-            Button { editing = StockDraft(stock) } label: {
-                BottleRow(stock: stock, twins: lexicon.twins(of: stock, in: shelf.items))
-                    .padding(.vertical, 14)
+    private var bottles: some View {
+        Section {
+            ForEach(shelf.items.onShelf(by: order)) { stock in
+                Button { editing = StockDraft(stock) } label: {
+                    BottleRow(stock: stock, twins: lexicon.twins(of: stock, in: shelf.items)).padding(.vertical, 8)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(Copy.text("stock.edit.hint"))
+                .swipeActions {
+                    Button(role: .destructive) { offer = shelf.delete(stock) } label: {
+                        Label(Copy.text("stock.delete"), systemImage: "trash")
+                    }
+                }
             }
-            .buttonStyle(InkButtonStyle())
-            .accessibilityHint(Copy.text("stock.edit.hint"))
-            .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
+        } header: {
+            Text(Copy.text("stock.shelf.line.\(line)"))
+                .font(.subheadline)
+                .foregroundStyle(Look.faintInk)
+                .textCase(nil)
         }
+        .listRowBackground(Look.card)
     }
 }
 
-/// One bottle: name, what the label says, and the note.
+extension ItemKeeper<Stock> {
+    /// Deletes a bottle, and says how to get it back.
+    func delete(_ stock: Stock) -> UndoOffer {
+        remove(stock.id)
+        return UndoOffer(words: Copy.text("stock.deleted", stock.name)) { [self] in put(stock) }
+    }
+}
+
+/// One bottle: name, what the label says, where it is, and the note.
 struct BottleRow: View {
     let stock: Stock
     /// How many bottles of this reagent there are, this one included.
     let twins: Int
-    private let text = StockText()
+    @Environment(LocationBook.self) private var book
 
     var body: some View {
+        let text = StockText(places: book.list)
         HStack(spacing: 14) {
             Labware(kind: .bottle, isStill: true).frame(width: 46, height: 56)
             VStack(alignment: .leading, spacing: 2) {
                 Text(stock.name).font(Look.title(.headline))
                 Text(text.concentration(stock.concentration)).font(Look.number(.title2)).monospacedDigit()
+                if let place = book.list.label(stock.location) {
+                    Label(place, systemImage: "mappin.and.ellipse").font(.subheadline)
+                }
+                if let made = text.made(stock) { Text(made).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if let note = stock.note { Text(note).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if twins > 1 {
                     Label(Copy.text("stock.twins", String(twins)), systemImage: "square.on.square")
@@ -76,28 +124,9 @@ struct BottleRow: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text.label(stock, spoken: true))
         .accessibilityValue(twins > 1 ? Copy.text("stock.twins", String(twins)) : "")
-    }
-}
-
-extension [Stock] {
-    /// By name, so two of the same sit next to each other, and then by strength on the label.
-    /// Capitals do not count, or "kan" would come before "Kan" whatever their strengths.
-    var onShelf: [Stock] {
-        sorted { a, b in
-            switch a.name.lowercased().localizedStandardCompare(b.name.lowercased()) {
-            case .orderedAscending: true
-            case .orderedDescending: false
-            case .orderedSame: StockText().detail(a).localizedStandardCompare(StockText().detail(b)) == .orderedAscending
-            }
-        }
-    }
-}
-
-extension LabLexicon {
-    func twins(of stock: Stock, in stocks: [Stock]) -> Int {
-        stocks.filter { isSameName($0.name, stock.name) }.count
     }
 }

@@ -6,14 +6,17 @@ struct StockEditor: View {
     @State var draft: StockDraft
     /// Gets the bottle after it is saved, so a calculator can use it straight away.
     var saved: (Stock) -> Void = { _ in }
+    /// Gets the way back if the bottle is deleted here, for the screen underneath to show.
+    var deleted: (UndoOffer) -> Void = { _ in }
 
-    private enum Entry { case name, number, note }
+    enum Entry { case name, number, initials, note }
 
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var book
+    @Environment(ProfileKeeper.self) private var profile
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focus: Entry?
     @State private var problem: StockDraft.Problem?
-    @State private var isAskingToDelete = false
     private let text = StockText()
 
     var body: some View {
@@ -32,8 +35,11 @@ struct StockEditor: View {
                     }
                     Button(action: save) { Text(Copy.text("stock.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
-                    if draft.id != nil {
-                        Button { isAskingToDelete = true } label: {
+                    if let bottle = draft.id.flatMap({ shelf[$0] }) {
+                        Button {
+                            deleted(shelf.delete(bottle))
+                            dismiss()
+                        } label: {
                             Label(Copy.text("stock.delete"), systemImage: "trash").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(InkButtonStyle())
@@ -52,7 +58,7 @@ struct StockEditor: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    if focus != .note { Button(Copy.text("calc.next")) { focus = focus == .name ? .number : .note } }
+                    if let next = focus?.next { Button(Copy.text("calc.next")) { focus = next } }
                     Button(Copy.text("calc.done")) { focus = nil }.fontWeight(.bold)
                 }
             }
@@ -60,15 +66,6 @@ struct StockEditor: View {
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
         .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
-        .confirmationDialog(
-            Copy.text("stock.delete.title", draft.name), isPresented: $isAskingToDelete, titleVisibility: .visible
-        ) {
-            Button(Copy.text("stock.delete"), role: .destructive) {
-                if let id = draft.id { shelf.remove(id) }
-                dismiss()
-            }
-            Button(Copy.text("stock.delete.keep"), role: .cancel) {}
-        }
     }
 
     private var isComplete: Bool { (try? draft.stock(among: shelf.items)) != nil }
@@ -76,7 +73,10 @@ struct StockEditor: View {
     private func save() {
         do {
             let stock = try draft.stock(among: shelf.items)
+            let before = shelf[stock.id]?.location
             shelf.put(stock)
+            if let place = stock.location, place != before { book.use(place) }
+            profile.remember(initials: stock.initials)
             saved(stock)
             dismiss()
         } catch {
@@ -110,6 +110,18 @@ struct StockEditor: View {
                     unit
                 }
             }
+            field("place.location") { LocationField(selection: draft.location) { draft.location = $0 } }
+            field("stock.made") { DayField(day: $draft.made, last: draft.lastDay()) }
+            field("stock.initials", hint: "stock.initials.hint") {
+                TextField("", text: $draft.initials)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .submitLabel(.next)
+                    .onSubmit { focus = .note }
+                    .focused($focus, equals: .initials)
+                    .inkField(isFocused: focus == .initials)
+                    .accessibilityLabel(Copy.text("stock.initials"))
+            }
             field("stock.note", hint: "stock.note.hint") {
                 TextField("", text: $draft.note)
                     .submitLabel(.done)
@@ -139,6 +151,48 @@ struct StockEditor: View {
         }
         .accessibilityLabel(Copy.text("calc.unit", Copy.text("stock.concentration")))
         .accessibilityValue(Copy.text("unit.\(draft.unit.rawValue).other"))
+    }
+}
+
+private extension StockEditor.Entry {
+    var next: Self? {
+        switch self {
+        case .name: .number
+        case .number: .initials
+        case .initials: .note
+        case .note: nil
+        }
+    }
+}
+
+/// A date that may be missing. An old bottle shows a button to add one, and never a guess.
+private struct DayField: View {
+    @Binding var day: CalendarDay?
+    let last: CalendarDay
+
+    var body: some View {
+        if let day {
+            HStack {
+                DatePicker(
+                    Copy.text("stock.made"), selection: Binding(get: { day.date() }, set: { self.day = CalendarDay($0) }),
+                    // Up to the end of the last day, because the picker works with moments.
+                    in: ...last.date().addingTimeInterval(11 * 3600), displayedComponents: .date
+                )
+                .labelsHidden()
+                Spacer(minLength: 0)
+                Button { self.day = nil } label: {
+                    Image(systemName: "xmark").font(.headline).frame(width: 48, height: 48).contentShape(Rectangle())
+                }
+                .accessibilityLabel(Copy.text("stock.made.clear"))
+            }
+        } else {
+            Button { day = .today } label: {
+                Label(Copy.text("stock.made.add"), systemImage: "calendar")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .foregroundStyle(Look.accent)
+        }
     }
 }
 
