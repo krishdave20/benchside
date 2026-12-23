@@ -18,10 +18,15 @@ struct CalculatorView: View {
     private let last: CalculatorForm.Entries?
     private let text = CalculationText()
 
-    init(calculator: Calculator, lexicon: LabLexicon) {
+    /// Where last time's numbers are kept.
+    private let defaults: UserDefaults
+
+    /// `form` is for one that is filled in already.
+    init(calculator: Calculator, lexicon: LabLexicon, form: CalculatorForm? = nil, defaults: UserDefaults = .standard) {
         self.lexicon = lexicon
-        last = CalculatorForm.last(calculator)
-        _form = State(initialValue: CalculatorForm(calculator, remembering: last))
+        self.defaults = defaults
+        last = CalculatorForm.last(calculator, in: defaults)
+        _form = State(initialValue: form ?? CalculatorForm(calculator, remembering: last))
     }
 
     var body: some View {
@@ -61,7 +66,7 @@ struct CalculatorView: View {
         }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
         .recordsAnswer(form.logged(outcome), isTyping: focus != nil, kept: $kept)
-        .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
+        .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save(to: defaults) } }
     }
 
     private var kit: BenchKit { BenchKit(pipettes: rack.items, tubes: tubes.items) }

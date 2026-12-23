@@ -129,17 +129,15 @@ private struct SpotFiller: View {
         NavigationStack {
             List {
                 Button(action: isNew) {
-                    Label(Copy.text("stock.add"), systemImage: "plus")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-                        .contentShape(Rectangle())
+                    Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
                 }
-                .listRowBackground(Look.card)
+                .buttonStyle(InkButtonStyle(isProminent: true))
+                .onPage()
                 // The ones that are in this box already, but nobody has said where.
                 section("place.spot.loose", bottles.filter { loose.contains($0.id) })
                 section("place.spot.saved", bottles.filter { !loose.contains($0.id) })
             }
-            .placeList(title: Copy.text("place.spot.fill", spot.name))
+            .placeSheets(title: Copy.text("place.spot.fill", spot.name))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(Copy.text("place.cancel")) { dismiss() } }
             }
@@ -149,16 +147,15 @@ private struct SpotFiller: View {
 
     @ViewBuilder private func section(_ title: String, _ bottles: [Stock]) -> some View {
         if !bottles.isEmpty {
-            Section(Copy.text(title)) {
-                ForEach(bottles) { stock in
-                    Button {
-                        dismiss()
-                        picked(stock.id)
-                    } label: { BottleRow(stock: stock, twins: 1) }
-                        .buttonStyle(.plain)
-                }
+            SheetTitle(title)
+            ForEach(Array(bottles.enumerated()), id: \.element.id) { index, stock in
+                Button {
+                    dismiss()
+                    picked(stock.id)
+                } label: { BottleRow(stock: stock, twins: 1) }
+                    .buttonStyle(.plain)
+                    .onSheet(row: index, of: bottles.count)
             }
-            .listRowBackground(Look.card)
         }
     }
 }
@@ -175,15 +172,18 @@ private struct OtherThings: View {
     var body: some View {
         NavigationStack {
             List {
-                LocationRows(locations: book.list.locations(in: location.id)) { offer = $0 }
-                ForEach(book.loose(in: location.id).compactMap { shelf[$0] }) { stock in
-                    Button { label = StockDraft(stock) } label: { BottleRow(stock: stock, twins: 1) }
-                        .buttonStyle(.plain)
-                        .accessibilityHint(Copy.text("stock.edit.hint"))
+                let inner = book.list.locations(in: location.id)
+                let bottles = book.loose(in: location.id).compactMap { shelf[$0] }
+                if !inner.isEmpty {
+                    SheetTitle("place.inner")
+                    LocationRows(locations: inner) { offer = $0 }
                 }
-                .listRowBackground(Look.card)
+                if !bottles.isEmpty {
+                    SheetTitle("place.stocks")
+                    BottleRows(bottles: bottles) { label = StockDraft($0) }
+                }
             }
-            .placeList(title: location.name)
+            .placeSheets(title: location.name)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(Copy.text("place.done")) { dismiss() } }
             }

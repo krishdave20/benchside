@@ -47,11 +47,9 @@ struct TimersView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(Copy.text("timers.new")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
             TextField("", text: $name, prompt: Text(Copy.text("timers.name")).foregroundStyle(Look.faintInk))
-                .frame(minHeight: 48)
-                .padding(.horizontal, 14)
-                .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: 1.5) }
                 .submitLabel(.done)
                 .focused($isNaming)
+                .inkField(isFocused: isNaming)
                 .accessibilityLabel(Copy.text("timers.name.label"))
             Text(Copy.text("timers.quick")).foregroundStyle(Look.faintInk)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
@@ -99,17 +97,10 @@ struct TimerCard: View {
                 }
                 status(phase)
             }
-            HStack(spacing: 12) {
-                if phase == .running {
-                    Button(Copy.text("timers.pause")) { board.pause(run.id) }
-                } else if phase == .paused {
-                    Button(Copy.text("timers.resume")) { board.resume(run.id) }
-                } else if run.nextWait(at: date) != nil {
-                    Button(Copy.text("timers.next")) { board.skip(run.id) }
-                }
-                Button(Copy.text(phase == .finished ? "timers.clear" : "timers.stop")) {
-                    if phase == .finished { board.remove(run.id) } else { isAskingToStop = true }
-                }
+            // One under the other once the words need the width.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { buttons(phase) }
+                VStack(alignment: .leading, spacing: 12) { buttons(phase) }
             }
             .buttonStyle(InkButtonStyle())
         }
@@ -119,6 +110,19 @@ struct TimerCard: View {
         ) {
             Button(Copy.text("timers.stop"), role: .destructive) { board.remove(run.id) }
             Button(Copy.text("timers.stop.keep"), role: .cancel) {}
+        }
+    }
+
+    @ViewBuilder private func buttons(_ phase: TimerRun.Phase) -> some View {
+        if phase == .running {
+            Button(Copy.text("timers.pause")) { board.pause(run.id) }
+        } else if phase == .paused {
+            Button(Copy.text("timers.resume")) { board.resume(run.id) }
+        } else if run.nextWait(at: date) != nil {
+            Button(Copy.text("timers.next")) { board.skip(run.id) }
+        }
+        Button(Copy.text(phase == .finished ? "timers.clear" : "timers.stop")) {
+            if phase == .finished { board.remove(run.id) } else { isAskingToStop = true }
         }
     }
 
@@ -180,11 +184,13 @@ private struct TimePicker: View {
                 }
                 .buttonStyle(InkButtonStyle(isProminent: true))
                 .disabled(total == 0)
+                .opacity(total == 0 ? 0.5 : 1)
             }
         }
         .padding(20)
         .foregroundStyle(Look.ink)
-        .presentationDetents([.medium])
+        // Taller for the largest text, where the wheels and buttons need more than half the screen.
+        .presentationDetents([.medium, .large])
         .presentationBackground(Look.page)
     }
 

@@ -4,9 +4,9 @@ import SwiftUI
 /// on any screen closes this. A look or voice that was picked is a setting, so it stays.
 struct Onboarding: View {
     /// In order.
-    private enum Step: Int, CaseIterable { case hello, dress, voice, field, tour }
+    enum Step: Int, CaseIterable { case hello, dress, voice, field, tour }
 
-    @State private var step = Step.hello
+    @State private var step: Step
     /// Starts with what is already saved, so a name typed in Settings is not asked for again.
     @State private var draft: Profile
     @AccessibilityFocusState private var isOnTitle: Bool
@@ -14,7 +14,10 @@ struct Onboarding: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.staysStill) private var staysStill
 
-    init(profile: Profile) { _draft = State(initialValue: profile) }
+    init(profile: Profile, step: Step = .hello) {
+        _draft = State(initialValue: profile)
+        _step = State(initialValue: step)
+    }
 
     var body: some View {
         ScrollView {

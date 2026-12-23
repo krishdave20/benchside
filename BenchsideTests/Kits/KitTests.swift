@@ -38,7 +38,7 @@ import Testing
         ("did I add ethanol to the miniprep kit", .find, "miniprep", nil),
         ("is the miniprep kit set up", .find, "miniprep", nil),
         ("delete the miniprep kit", .remove, "miniprep", nil),
-    ])
+    ] as [(String, ThingRequest.Action, String, String?)])
     func hearsKits(said: String, action: ThingRequest.Action, name: String, text: String?) {
         let heard = request(said)
         #expect(heard?.kind == .kit && heard?.action == action && heard?.name == name, "\(said): \(String(describing: heard))")
@@ -77,7 +77,8 @@ import Testing
 
     @Test func theAnswerIsWhatWasWritten() throws {
         lab.kits.put(ReagentKit(name: "Miniprep").adding("Ethanol added", on: day))
-        let answer = try #require(readBack(try #require(request("did I add ethanol to the miniprep kit"))))
+        let asked = try #require(request("did I add ethanol to the miniprep kit"))
+        let answer = try #require(readBack(asked))
         #expect(!answer.needsYes && answer.words.contains("Ethanol added"))
         #expect(handler.plan(ThingRequest(action: .find, kind: .kit, name: "gel")) == .refused(Copy.text("kit.unknown", "gel")))
     }
