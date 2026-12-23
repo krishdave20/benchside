@@ -131,7 +131,11 @@ struct BenchsideApp: View {
         let scene = TalkScene(
             guide: guide, board: board, helper: helper, reminders: reminders, week: week, meetings: { calendar.planMeetings })
         flow?.scene = { scene.lines(about: $0) }
-        flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
+        flow?.didAnswer = {
+            let made = LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical)
+            log.add(.calculation(made))
+            guide.keep(made)
+        }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
             flow?.things = ThingDesk([

@@ -118,8 +118,16 @@ import Testing
     /// When true, the answer never comes.
     var isSlow = false
     private(set) var asked: [String] = []
+    /// Which sentence to point at, by the question.
+    var picks: [String: Int] = [:]
+    private(set) var askedAbout: [String] = []
 
     func warmUp() async {}
+
+    func sentence(answering question: String, among sentences: [String]) async -> Int? {
+        askedAbout.append(question)
+        return picks[question]
+    }
 
     func command(for transcript: String) async -> String? {
         asked.append(transcript)

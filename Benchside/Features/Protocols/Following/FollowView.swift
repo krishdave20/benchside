@@ -38,7 +38,7 @@ struct FollowView: View {
                     if desk.isNotSaved { Text(Copy.text("protocol.notice.notSaved")).font(.callout).sketchCard() }
                     if let step = item.run.current, !item.run.isEnded {
                         if !item.run.steps.contains(where: \.isSettled) { BeforeStartOffer(run: item.run) { sheet = .before } }
-                        StepPage(item: item, step: step, start: { act { try desk.startTimer(id) } }, reopen: { act { try desk.reopenLast(id) } })
+                        StepPage(item: item, step: step, start: { program in act { try desk.startTimer(id, program) } }, reopen: { act { try desk.reopenLast(id) } })
                         Button { sheet = .trouble } label: {
                             Label(Copy.text("protocol.run.trouble"), systemImage: "exclamationmark.bubble").frame(maxWidth: .infinity)
                         }
@@ -186,7 +186,7 @@ private struct OtherTimers: View {
 
     var body: some View {
         let current = item.run.isEnded ? nil : item.run.current.flatMap { item.timers[$0.id] }
-        let mine = Set(item.timers.values)
+        let mine = item.allTimers
         let others = board.timers.runs.filter { mine.contains($0.id) && $0.id != current }
         if !others.isEmpty {
             Text(Copy.text("protocol.run.timers")).font(Look.title(.title3)).accessibilityAddTraits(.isHeader)

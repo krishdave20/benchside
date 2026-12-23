@@ -46,4 +46,6 @@ struct ThingOutcome {
     var undo: (@MainActor () -> Void)?
     /// Opens the same screen or form that touch uses. Nil if there is nothing to open.
     var open: (@MainActor () -> Void)?
+    /// What a "yes" right after this would do.
+    var offer: Intent?
 }

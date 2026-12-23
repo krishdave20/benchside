@@ -160,6 +160,16 @@ extension PictureScreen {
             let run = try world.run(steps: 1)
             return FollowView(id: run)
         },
+        PictureScreen(name: "protocol-page-help") { world in
+            let id = try world.protocols.add(PictureData.wordy)
+            return Pushed { ProtocolPage(id: id, path: .constant([])) { _ in } }
+        },
+        PictureScreen(name: "protocol-follow-help") { world in
+            FollowView(id: try world.wordyRun(steps: 0))
+        },
+        PictureScreen(name: "protocol-follow-range") { world in
+            FollowView(id: try world.wordyRun(steps: 1))
+        },
         PictureScreen(name: "reminders") { world in
             world.reminders.restore(PlannedReminder(words: "Take the plates out", at: PlannedReminder.tomorrowAtNine().at))
             world.reminders.restore(PlannedReminder(words: "Read the OD", at: .now.addingTimeInterval(1800), gap: 1800, times: 6))

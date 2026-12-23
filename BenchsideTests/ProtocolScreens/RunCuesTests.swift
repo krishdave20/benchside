@@ -118,9 +118,9 @@ import Testing
             [ProtocolStep(name: "Wait", timer: F.minutes(65)), ProtocolStep(name: "Keep on ice"), ProtocolStep(name: "Label the tubes")],
             materials: [Material(name: "Material A", amount: .volume(Volume(5, .milliliters)))])
         #expect(cues.beforeStart(run) == [
-            "Material A, 5 milliliters.", "Step 2 needs ice.", "The timed steps add up to 1 hour, 5 minutes.", "2 steps have no set time.",
+            "Material A, 5 milliliters.", "Step 2 needs ice.", "The timed steps add up to 1 hour, 5 minutes.", "2 more steps aren't in that total.",
         ])
-        #expect(said("before")?.text == "Before you start, there are 2 things on the list. The timed steps add up to 1 hour, 5 minutes. 2 steps have no set time.")
+        #expect(said("before")?.text == "Before you start, there are 2 things on the list. The timed steps add up to 1 hour, 5 minutes. 2 more steps aren't in that total.")
         try desk.next(run)
         #expect(said("before") == nil)
     }

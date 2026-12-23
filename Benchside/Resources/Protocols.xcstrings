@@ -386,6 +386,17 @@
         }
       }
     },
+    "command.workOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "work out what this step needs"
+          }
+        }
+      }
+    },
     "plan.lunch": {
       "extractionState": "manual",
       "localizations": {
@@ -723,6 +734,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "The timed steps add up to %@."
+          }
+        }
+      }
+    },
+    "protocol.before.outside.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ more step isn't in that total."
+          }
+        }
+      }
+    },
+    "protocol.before.outside.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ more steps aren't in that total."
           }
         }
       }
@@ -1394,6 +1427,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Word files can't be read here. Save it as a PDF, or copy the steps and paste them."
+          }
+        }
+      }
+    },
+    "protocol.help.calculations.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ calculation"
+          }
+        }
+      }
+    },
+    "protocol.help.calculations.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ calculations"
+          }
+        }
+      }
+    },
+    "protocol.help.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a timer, %@"
+          }
+        }
+      }
+    },
+    "protocol.help.started": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ timer started"
+          }
+        }
+      }
+    },
+    "protocol.help.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a time"
+          }
+        }
+      }
+    },
+    "protocol.help.timers.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ timer"
+          }
+        }
+      }
+    },
+    "protocol.help.timers.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ timers"
           }
         }
       }
@@ -2593,6 +2703,138 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "protocol.say.left.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the last step."
+          }
+        }
+      }
+    },
+    "protocol.say.left.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steps left, with this one."
+          }
+        }
+      }
+    },
+    "protocol.say.math": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is something to work out: %@. Do it now?"
+          }
+        }
+      }
+    },
+    "protocol.say.math.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is nothing to work out in this step."
+          }
+        }
+      }
+    },
+    "protocol.say.math.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is open. Fill in the rest there."
+          }
+        }
+      }
+    },
+    "protocol.say.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The protocol doesn't say that."
+          }
+        }
+      }
+    },
+    "protocol.say.or": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " or "
+          }
+        }
+      }
+    },
+    "protocol.say.overnight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It runs overnight. Want a timer?"
+          }
+        }
+      }
+    },
+    "protocol.say.step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %@. %@"
+          }
+        }
+      }
+    },
+    "protocol.say.wait": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Want the timer?"
+          }
+        }
+      }
+    },
+    "protocol.say.waits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@? Say which one to start."
+          }
+        }
+      }
+    },
+    "protocol.say.waits.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has %@ times in it. Ask how long to hear them."
           }
         }
       }

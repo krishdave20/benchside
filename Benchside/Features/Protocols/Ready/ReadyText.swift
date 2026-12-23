@@ -57,7 +57,7 @@ struct BeforeStart {
     let times: [ProtocolText.Fact]
 
     /// `number` turns a place in `steps` into the number the person sees.
-    init(materials: [Material], steps: [ProtocolStep], number: (Int) -> Int = { $0 + 1 }) {
+    @MainActor init(materials: [Material], steps: [ProtocolStep], number: (Int) -> Int = { $0 + 1 }) {
         let (text, words) = (ProtocolText(), ReadyText())
         self.materials = materials.map { material in
             func line(_ spoken: Bool) -> String {
@@ -76,14 +76,17 @@ struct BeforeStart {
             let known = Copy.text("protocol.before.known", clock)
             times.append(.init(symbol: "timer", screen: known, spoken: known))
         }
-        if !sum.untimed.isEmpty {
-            let untimed = text.counted("protocol.before.untimed", sum.untimed.count)
+        // With a total, every step it leaves out matters. Without one, only those with no time to be found.
+        let hasTotal = !times.isEmpty
+        let left = hasTotal ? sum.untimed.count : steps.count { !$0.isFullyTimed && StepHelps.of($0).timerCount == 0 }
+        if left > 0 {
+            let untimed = text.counted(hasTotal ? "protocol.before.outside" : "protocol.before.untimed", left)
             times.append(.init(symbol: "questionmark.circle", screen: untimed, spoken: untimed))
         }
         self.times = times
     }
 
-    init(_ run: ProtocolRun) {
+    @MainActor init(_ run: ProtocolRun) {
         let steps = run.steps.filter { !$0.isSettled }
         self.init(materials: run.original.materials, steps: steps.map(\.step)) { run.number(of: steps[$0]) }
     }

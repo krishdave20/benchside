@@ -164,6 +164,14 @@ import SwiftUI
         return id
     }
 
+    /// A run whose times and numbers are only in the words.
+    func wordyRun(steps: Int) throws -> UUID {
+        guard let saved = protocols[try protocols.add(PictureData.wordy)] else { throw CocoaError(.fileNoSuchFile) }
+        let id = try desk.start(saved)
+        for _ in 0..<steps { try desk.next(id) }
+        return id
+    }
+
     /// The view with everything it can ask for around it, the way `BenchsideApp` and `RootView` do it.
     func around(_ view: some View) -> AnyView {
         AnyView(
@@ -173,6 +181,7 @@ import SwiftUI
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
                 .environment(thaw).environment(reminders).environment(flow).environment(plates).environment(undo)
+                .environment(\.lexicon, lexicon)
                 .environment(Self.door)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.

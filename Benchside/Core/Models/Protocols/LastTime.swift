@@ -21,7 +21,7 @@ struct LastTime: Hashable, Codable, Sendable {
     init(of item: FollowedRun, in sessions: [Session]) {
         run = item.id
         startedAt = item.run.startedAt
-        let stepTimers = Set(item.timers.values)
+        let stepTimers = item.allTimers
         var calculations: [LoggedCalculation] = []
         var timers: [OwnTimer] = []
         for session in sessions.sorted(by: { $0.startedAt < $1.startedAt }) {

@@ -134,6 +134,8 @@
   {"phrase": "go back, I didn't do that", "intent": "command", "confidence": "high", "expect": {"command": "reopen"}},
   {"phrase": "read me the step", "intent": "command", "confidence": "high", "expect": {"command": "readStep"}},
   {"phrase": "how long is this step?", "intent": "command", "confidence": "high", "expect": {"command": "stepTime"}},
+  {"phrase": "help me with the math", "intent": "command", "confidence": "high", "expect": {"command": "workOut"}},
+  {"phrase": "work it out", "intent": "command", "confidence": "high", "expect": {"command": "workOut"}},
   {"phrase": "start the timer", "intent": "command", "confidence": "high", "expect": {"command": "stepTimer"}},
   {"phrase": "finish the protocol", "intent": "command", "confidence": "high", "expect": {"command": "finishRun"}},
   {"phrase": "something went wrong, half of it spilled", "intent": "note", "confidence": "high", "expect": {"text": "something went wrong, half of it spilled"}},

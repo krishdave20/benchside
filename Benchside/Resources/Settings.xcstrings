@@ -1948,6 +1948,28 @@
         }
       }
     },
+    "news.stepHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your protocols now do the timing and the math"
+          }
+        }
+      }
+    },
+    "news.stepHelp.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A time written in a step is one tap to start, and a step that needs math opens the right calculator with its own numbers filled in. Following by voice? Erlen offers the timer or the math as you arrive. Ask \"how long\" or \"which step has the wash\" any time."
+          }
+        }
+      }
+    },
     "news.planning": {
       "extractionState": "manual",
       "localizations": {

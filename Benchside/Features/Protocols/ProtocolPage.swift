@@ -10,6 +10,8 @@ struct ProtocolPage: View {
     @State private var action: ProtocolActions.Request?
     @State private var isEditing = false
     @State private var again: RunLink?
+    @State private var offer: UndoOffer?
+    @Environment(TimerBoard.self) private var board
     private let text = ProtocolText()
 
     var body: some View {
@@ -21,7 +23,7 @@ struct ProtocolPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text(item.content.name).font(Look.title(.largeTitle)).accessibilityAddTraits(.isHeader)
-                Text(text.stepCount(item.content.steps.count)).foregroundStyle(Look.faintInk)
+                Text(text.overview(item.content.steps)).foregroundStyle(Look.faintInk)
                 if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
                 if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
                 PastRunsButton(protocolID: item.id)
@@ -36,7 +38,13 @@ struct ProtocolPage: View {
                 }
                 if let origin = item.origin { OriginCard(item: item, origin: origin) }
                 ForEach(Array(item.content.steps.enumerated()), id: \.element.id) { index, step in
-                    StepCard(step: step, number: index + 1).sketchCard()
+                    VStack(alignment: .leading, spacing: 6) {
+                        StepCard(step: step, number: index + 1)
+                        StepHelpRow(step: step, offers: StepHelps.of(step).offers, isQuiet: true) { time(step, $0) }
+                            // In line with the words above it.
+                            .padding(.leading, 38)
+                    }
+                    .sketchCard()
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -53,7 +61,14 @@ struct ProtocolPage: View {
         }
         .sheet(isPresented: $isEditing) { ProtocolEditor(id: item.id, content: item.content) }
         .startsAgain($again)
+        .offersUndo($offer)
         .modifier(ProtocolActions(item: item, request: $action) { path = [] })
+    }
+
+    /// Times a step without following the protocol. It is an ordinary timer, named after the step.
+    private func time(_ step: ProtocolStep, _ program: TimerProgram) {
+        guard let timer = try? board.start(name: step.name, program: program) else { return }
+        offer = UndoOffer(words: Copy.text("protocol.help.started", text.timer(program).screen)) { [board] in board.remove(timer) }
     }
 
     /// Starts a run, or goes back to the one under way.

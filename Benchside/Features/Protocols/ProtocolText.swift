@@ -68,6 +68,15 @@ struct ProtocolText {
         count == 0 ? Copy.text("protocol.steps.none") : counted("protocol.steps", count)
     }
 
+    /// "9 steps, 4 timers, 2 calculations", so that people see it before they start.
+    @MainActor func overview(_ steps: [ProtocolStep]) -> String {
+        let helps = steps.map(StepHelps.of)
+        let timers = helps.reduce(0) { $0 + $1.timerCount }
+        let calculations = helps.reduce(0) { $0 + $1.calculations.count }
+        return ([stepCount(steps.count)] + [("protocol.help.timers", timers), ("protocol.help.calculations", calculations)]
+            .filter { $0.1 > 0 }.map { counted($0.0, $0.1) }).joined(separator: ", ")
+    }
+
     func timedSteps(_ timed: Int, of all: Int) -> String {
         timed == 0 ? Copy.text("protocol.check.timed.none") : Copy.text("protocol.check.timed", String(timed), counted("protocol.steps", all))
     }
