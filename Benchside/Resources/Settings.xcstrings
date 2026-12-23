@@ -128,7 +128,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your phone turns speech into text by itself. No account, and nothing gets sent anywhere. What you save is in the phone's own backup, if you make one."
+            "value": "Your phone turns speech into text by itself. An account is only a page on this phone, with no sign-in, and nothing gets sent anywhere. What you save is in the phone's own backup, if you make one."
           }
         }
       }
@@ -892,6 +892,28 @@
         }
       }
     },
+    "news.account": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An account that stays here"
+          }
+        }
+      }
+    },
+    "news.account.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name, initials and field, kept on this phone. No email and no password."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
@@ -914,6 +936,72 @@
         }
       }
     },
+    "news.dressing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress him up"
+          }
+        }
+      }
+    },
+    "news.dressing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag goggles or a hat onto Erlen, and drip a new color in. He has something to say about each one."
+          }
+        }
+      }
+    },
+    "news.hearing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better at listening"
+          }
+        }
+      }
+    },
+    "news.hearing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen catches more lab words and more ways of asking. When it could have been another number, he checks with you first."
+          }
+        }
+      }
+    },
+    "news.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write on the flask"
+          }
+        }
+      }
+    },
+    "news.label.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new bottle in My stocks is filled in on the tape, like a real label."
+          }
+        }
+      }
+    },
     "news.locations": {
       "extractionState": "manual",
       "localizations": {
@@ -932,6 +1020,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make a location once and pick it for any bottle. Labels in My stocks also have the date made and initials now."
+          }
+        }
+      }
+    },
+    "news.planning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day"
+          }
+        }
+      }
+    },
+    "news.planning.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick your protocols and get one timeline, with the waits overlapped and lunch where you want it. It's on the Bench tab, outside a session."
           }
         }
       }
@@ -1024,6 +1134,28 @@
         }
       }
     },
+    "news.versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version numbers"
+          }
+        }
+      }
+    },
+    "news.versions.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every build has its own number now, and this page is sorted by version."
+          }
+        }
+      }
+    },
     "news.voice": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1174,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "Say \"set a timer for five minutes\" or \"note, colonies looked small\" and it is done."
+          }
+        }
+      }
+    },
+    "release.alpha": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alpha"
+          }
+        }
+      }
+    },
+    "release.alpha.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed its tests, and new features are still landing."
+          }
+        }
+      }
+    },
+    "release.beta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta"
+          }
+        }
+      }
+    },
+    "release.beta.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The features are in. Other labs are trying it and finding what is broken."
+          }
+        }
+      }
+    },
+    "release.build": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "build %@"
+          }
+        }
+      }
+    },
+    "release.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$@ %2$@, build %3$@"
+          }
+        }
+      }
+    },
+    "release.main": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main"
+          }
+        }
+      }
+    },
+    "release.main.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The finished version, in the App Store."
+          }
+        }
+      }
+    },
+    "release.stages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the stamps mean"
+          }
+        }
+      }
+    },
+    "release.testing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing"
+          }
+        }
+      }
+    },
+    "release.testing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being tried out. Things may break."
           }
         }
       }
@@ -1163,17 +1416,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look and fun"
-          }
-        }
-      }
-    },
-    "settings.me": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My account"
           }
         }
       }

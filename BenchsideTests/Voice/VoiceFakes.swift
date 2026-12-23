@@ -45,8 +45,8 @@ import Testing
         return stream
     }
 
-    func hear(_ text: String, isFinal: Bool) {
-        stream?.yield(Transcript(text: text, isFinal: isFinal))
+    func hear(_ text: String, isFinal: Bool, hasName: Bool = false, guesses: [String] = []) {
+        stream?.yield(Transcript(text: text, isFinal: isFinal, hasName: hasName, guesses: guesses))
         if isFinal { cancel() }
     }
 
@@ -102,4 +102,19 @@ import Testing
 
     // Swift warns if a continuation is dropped without being resumed.
     isolated deinit { waiting.forEach { $0.done.resume() } }
+}
+
+@MainActor final class FakeInterpreter: Interpreting {
+    var answers: [String: String] = [:]
+    /// When true, the answer never comes.
+    var isSlow = false
+    private(set) var asked: [String] = []
+
+    func warmUp() async {}
+
+    func command(for transcript: String) async -> String? {
+        asked.append(transcript)
+        while isSlow, !Task.isCancelled { await Task.yield() }
+        return answers[transcript]
+    }
 }

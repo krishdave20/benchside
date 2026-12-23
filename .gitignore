@@ -13,3 +13,6 @@ Packages/
 
 # Swift package build output
 .build/
+
+# Python tools
+__pycache__/

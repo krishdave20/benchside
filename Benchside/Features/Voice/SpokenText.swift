@@ -26,6 +26,7 @@ struct SpokenText {
             let parts = ["\(intents.understood(suggestion.intent))."] + suggestion.issues.map(intents.issue)
             return (parts + [Copy.text("confirm.yesOrNo")]).joined(separator: " ")
         case .askingTime(_, let wasUnclear): return Copy.text(wasUnclear ? "said.howLong.unclear" : "said.howLong")
+        case .askingNote: return Copy.text("said.note.ask")
         case .ready: return nil
         case .done(let reply): return reply.spoken
         case .refused(_, let error): return calculations.error(error)

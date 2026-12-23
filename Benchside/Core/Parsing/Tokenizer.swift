@@ -60,15 +60,22 @@ enum Tokenizer {
 
     private static func isDigit(_ c: Character) -> Bool { c.isASCII && c.isNumber }
 
-    /// Adds one word, or two for "threefold", which means the same as "three fold".
+    /// Adds one word, or two for "threefold" and "xTAE", which mean "three fold" and "x TAE".
     private static func addWords(_ rest: Substring, add: (String.Index, Token.Kind) -> Void) {
         let end = rest.firstIndex { !isWordCharacter($0) } ?? rest.endIndex
         let word = rest[..<end].lowercased()
         if word.hasSuffix("fold"), NumberReader.isNumberWord(String(word.dropLast(4))) {
             add(rest.index(end, offsetBy: -4), .word)
         }
+        // Recognizers run a short name into the X before it: "one x TAE" comes back
+        // as "1 XTAE".
+        if word.count > 3, word.hasPrefix("x"), joinedToX.contains(String(word.dropFirst())) {
+            add(rest.index(after: rest.startIndex), .word)
+        }
         add(end, .word)
     }
+
+    private static let joinedToX: Set = ["tae", "tbe", "tbs", "pbs", "amp", "kan", "carb", "spec", "chlor", "tet"]
 
     /// Reads "13,000", "95.5", ".5", "-80", "1e5" or "1:4" from the start of `text`.
     private static func number(
