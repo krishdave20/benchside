@@ -1266,6 +1266,248 @@
         }
       }
     },
+    "remind.said.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was set. Say the whole reminder again, with the day and the time."
+          }
+        }
+      }
+    },
+    "remind.said.allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications when the iPhone asks, or there will be no alert."
+          }
+        }
+      }
+    },
+    "remind.said.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "remind.said.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reminder is set."
+          }
+        }
+      }
+    },
+    "remind.said.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reminders are set."
+          }
+        }
+      }
+    },
+    "remind.said.day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "remind.said.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's with your reminders."
+          }
+        }
+      }
+    },
+    "remind.said.every": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder every %1$@, %2$@ times: %3$@. The first is %4$@ and the last is %5$@."
+          }
+        }
+      }
+    },
+    "remind.said.gap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gap can be 5 minutes to 7 days. Nothing was set."
+          }
+        }
+      }
+    },
+    "remind.said.howMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many times?"
+          }
+        }
+      }
+    },
+    "remind.said.later": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the next %@ alerts are set. Open Erlen later to set the rest."
+          }
+        }
+      }
+    },
+    "remind.said.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@, %1$@."
+          }
+        }
+      }
+    },
+    "remind.said.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rest are on the screen."
+          }
+        }
+      }
+    },
+    "remind.said.noTime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That is not a time on the clock. Nothing was set."
+          }
+        }
+      }
+    },
+    "remind.said.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminders are set."
+          }
+        }
+      }
+    },
+    "remind.said.notAsked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone hasn't been asked to show notifications, so none of these will show up."
+          }
+        }
+      }
+    },
+    "remind.said.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off, so there will be no alert. Turn them on in Settings."
+          }
+        }
+      }
+    },
+    "remind.said.onScreen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the screen."
+          }
+        }
+      }
+    },
+    "remind.said.over": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has passed today."
+          }
+        }
+      }
+    },
+    "remind.said.range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can be 2 to 24 times. How many?"
+          }
+        }
+      }
+    },
+    "remind.said.today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "today at %@"
+          }
+        }
+      }
+    },
+    "remind.said.tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tomorrow, %1$@, at %2$@"
+          }
+        }
+      }
+    },
     "remind.status": {
       "extractionState": "manual",
       "localizations": {

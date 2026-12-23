@@ -11,10 +11,13 @@ import Observation
         case said(Conversation.Reply, undo: (@MainActor () -> Conversation.Reply)? = nil)
         /// It cannot be taken back, or it is doubtful, so it needs a yes first.
         case ask(RunCommand)
-        /// No run is on screen, but there are some under way. This opens one, or asks which.
+        /// Has to be planned and read back first, such as a reminder. With runs under way and none on
+        /// screen, this opens one or asks which.
         case open(ThingRequest)
     }
 
+    /// Reads back a reminder with a clock time, or one that repeats.
+    var reminders: ReminderHandler?
     /// The run to open, for `RootView`.
     var opening: UUID?
     /// The run in front of the person.
@@ -42,6 +45,7 @@ import Observation
     func carryOut(_ intent: Intent, isAgreed: Bool) -> Result? {
         switch intent {
         case .note(let text): return shown.flatMap { note(text, in: $0) }
+        case .remind(let reminder): return reminders?.request(for: reminder).map { .open($0) }
         case .command(let command):
             guard Self.commands.contains(command) else { return nil }
             if let shown { return carryOut(command, in: shown, isAgreed: isAgreed) }

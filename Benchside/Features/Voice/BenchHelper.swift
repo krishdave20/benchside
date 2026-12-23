@@ -60,16 +60,14 @@ import Foundation
 
     var savingWarning: String? { log.isNotSaved ? Copy.text("protocol.notice.notSaved") : nil }
 
-    /// A reminder is a timer with the thing to do as its name, so it rings and shows like any other.
-    /// Nil if it repeats, which timers can't do.
+    /// "In twenty minutes" is a timer with the thing to do as its name, so it rings and shows like any
+    /// other. A clock time and a time course go to `ReminderHandler`, which reads them back first.
     private func remind(_ reminder: Reminder) -> Conversation.Reply? {
-        guard let duration = reminder.duration(from: now()),
-            let id = try? board.start(name: reminder.text, duration: duration)
+        guard case .after(let duration) = reminder.when, let id = try? board.start(name: reminder.text, duration: duration)
         else { return nil }
         takeBack = { [self] in remove(id) }
         let place = Copy.text("said.reminder")
         let heard = "\(intents.understood(.remind(reminder)))."
-        guard case .after = reminder.when else { return .init("\(heard) \(place)", warning: warning) }
         let time = Copy.text("understood.reminder.after", spoken(duration))
         let aloud = Copy.text("understood.remind", reminder.text + Copy.text("understood.join") + time)
         return .init("\(heard) \(place)", spoken: "\(aloud). \(place)", warning: warning)
