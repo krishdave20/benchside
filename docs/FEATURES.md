@@ -511,6 +511,12 @@ protocols exist.
    copied as printed, and anything unclear is marked and asked about.
 3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
    what is different. It shows what it copied before starting.
+   - Built (23 December 2026), from a protocol's page and from a past session that has steps of a
+     finished run. The steps come as they were in the end, with changes made on the way. If the saved
+     protocol is different now, each difference is listed and the person picks which steps to use.
+   - Calculations and separate timers come along to look at and to start. They are not written into
+     the new record, because nobody has worked them out again. A session without a protocol cannot
+     be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
 
