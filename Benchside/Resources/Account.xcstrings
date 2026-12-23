@@ -496,6 +496,17 @@
         }
       }
     },
+    "meet.chat.extras": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last one! Want any of the silly stuff? No is fine... I'll only ask once."
+          }
+        }
+      }
+    },
     "meet.chat.field": {
       "extractionState": "manual",
       "localizations": {
@@ -602,6 +613,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Numbers, errors and your record are always plain."
+          }
+        }
+      }
+    },
+    "welcome.extras.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is all off. Leave it off, or turn it on later on the Features page in Settings."
           }
         }
       }

@@ -5,9 +5,12 @@ import SwiftUI
 /// or how chatty he is are settings, so those stay.
 struct Onboarding: View {
     /// In order.
-    enum Step: Int, CaseIterable { case hello, field, work, experience, chatty, dress, voice }
+    enum Step: Int, CaseIterable { case hello, field, work, experience, chatty, dress, voice, extras }
 
     @State private var step: Step
+    /// Extras are brought up once, ever. This is decided when the chat opens, so the question does not
+    /// vanish while somebody is reading it.
+    @State private var steps = Step.allCases.filter { $0 != .extras || !Extras.shared.wasAsked }
     /// Starts with what is already saved, so a name typed in Settings is not asked for again.
     @State private var draft: Profile
     @AccessibilityFocusState private var isOnTitle: Bool
@@ -37,6 +40,8 @@ struct Onboarding: View {
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .onChange(of: step) { isOnTitle = true }
+        // Skipping the rest is a no to this too.
+        .onDisappear { Extras.shared.markAsked() }
     }
 
     // MARK: Questions
@@ -83,6 +88,10 @@ struct Onboarding: View {
             asks("voice")
             Text(Copy.text("welcome.voice.body"))
             VoiceStep()
+        case .extras:
+            asks("extras")
+            Text(Copy.text("welcome.extras.body"))
+            ExtrasPicker()
         }
     }
 
@@ -98,15 +107,17 @@ struct Onboarding: View {
         case .field: draft.fields.isEmpty
         case .work: draft.work.isEmpty
         case .experience: draft.experience == nil
-        case .chatty, .dress, .voice: false
+        case .chatty, .dress, .voice, .extras: false
         }
     }
 
     // MARK: Getting around
 
+    private var place: Int { steps.firstIndex(of: step) ?? 0 }
+
     private var top: some View {
         HStack {
-            Text(Copy.text("welcome.step", String(step.rawValue + 1), String(Step.allCases.count)))
+            Text(Copy.text("welcome.step", String(place + 1), String(steps.count)))
                 .monospacedDigit()
                 .foregroundStyle(Look.faintInk)
             Spacer()
@@ -124,12 +135,12 @@ struct Onboarding: View {
 
     private var bottom: some View {
         HStack {
-            if let before = Step(rawValue: step.rawValue - 1) {
-                Button(Copy.text("welcome.back")) { go(to: before) }.buttonStyle(InkButtonStyle())
+            if place > 0 {
+                Button(Copy.text("welcome.back")) { go(to: steps[place - 1]) }.buttonStyle(InkButtonStyle())
             }
             Spacer()
-            if let after = Step(rawValue: step.rawValue + 1) {
-                Button(Copy.text(isUnanswered ? "welcome.skipOne" : "welcome.next")) { go(to: after) }
+            if place + 1 < steps.count {
+                Button(Copy.text(isUnanswered ? "welcome.skipOne" : "welcome.next")) { go(to: steps[place + 1]) }
                     .buttonStyle(InkButtonStyle(isProminent: !isUnanswered))
             } else {
                 Button(Copy.text(keeper.profile.isAccount ? "account.save" : "account.create")) {

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The drawn labware. Decoration only: VoiceOver skips it, and nothing depends on seeing it.
 struct Labware: View {
-    enum Kind { case flask, tube, timer, clipboard, plate, bottle }
+    enum Kind { case flask, tube, timer, clipboard, plate, bottle, pipette, centrifuge }
     enum Mood { case calm, listening, talking, thinking, unsure, happy, asleep }
 
     let kind: Kind
@@ -47,7 +47,8 @@ struct Labware: View {
     }
 }
 
-/// Draws on a sheet 100 wide and 120 high. What the flask wears is in `Labware+Outfits.swift`.
+/// Draws on a sheet 100 wide and 120 high. What the flask wears is in
+/// `Labware+Outfits.swift`, and the pipette and the centrifuge are in `Labware+Friends.swift`.
 struct Sketch {
     let context: GraphicsContext
     let line: Color
@@ -76,6 +77,8 @@ struct Sketch {
         case .clipboard: clipboard()
         case .plate: plate()
         case .bottle: bottle()
+        case .pipette: pipette()
+        case .centrifuge: centrifuge()
         }
     }
 
@@ -221,7 +224,7 @@ struct Sketch {
         }
     }
 
-    private func face(x: Double, y: Double) {
+    func face(x: Double, y: Double) {
         let isBlinking = time.truncatingRemainder(dividingBy: 4.3) < 0.14
         for side in [-1.0, 1] {
             let eye = CGPoint(x: x + side * 9, y: y - 4)

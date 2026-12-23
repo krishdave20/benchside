@@ -221,6 +221,39 @@
         }
       }
     },
+    "fun.bingo.won": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingo."
+          }
+        }
+      }
+    },
+    "fun.game.balanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced."
+          }
+        }
+      }
+    },
+    "fun.game.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All five balanced."
+          }
+        }
+      }
+    },
     "handsFree.goAhead": {
       "extractionState": "manual",
       "localizations": {
@@ -430,6 +463,17 @@
         }
       }
     },
+    "meet.chat.extras": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extras, if you want any."
+          }
+        }
+      }
+    },
     "meet.chat.field": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +547,160 @@
           "stringUnit": {
             "state": "translated",
             "value": "Those calculators come first."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing written down today."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@."
+          }
+        }
+      }
+    },
+    "meet.friend.bottle.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glug likes a closed lid."
+          }
+        }
+      }
+    },
+    "meet.friend.centrifuge.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dizzy is a dramatic centrifuge."
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip is a nervous pipette."
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip worries about dripping."
+          }
+        }
+      }
+    },
+    "meet.friend.timer.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick is loud."
           }
         }
       }

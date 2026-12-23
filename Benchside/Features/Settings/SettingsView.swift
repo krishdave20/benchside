@@ -2,15 +2,16 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, units, steps, look, voice, about, features, news
+    case me, locations, units, steps, look, voice, about, fun, features, news
 
     var id: Self { self }
 
-    /// Two of them have their name from their own page.
+    /// Three of them have their name from their own page.
     func title(for profile: Profile) -> String {
         switch self {
         case .me: AccountText().row(profile)
         case .locations: Copy.text("place.title")
+        case .fun: Copy.text("extras.fun")
         default: Copy.text("settings.\(rawValue)")
         }
     }
@@ -24,6 +25,7 @@ enum SettingsPage: String, Identifiable {
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
         case .about: "flask"
+        case .fun: "party.popper"
         case .features: "list.bullet"
         case .news: "newspaper"
         }
@@ -60,7 +62,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                SettingsSection(words: FlaskName.shown(flaskName)) { rows([.about, .look, .voice, .features, .news]) }
+                SettingsSection(words: FlaskName.shown(flaskName)) { rows(erlenRows) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
@@ -73,6 +75,7 @@ struct SettingsView: View {
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()
+                case .fun: FunPage()
                 case .features: FeaturesPage(open: open)
                 case .news: NewsPage()
                 }
@@ -86,6 +89,11 @@ struct SettingsView: View {
             UserDefaults.standard.string(forKey: "shot.page").flatMap(SettingsPage.init(rawValue:)).map { path.append($0) }
         }
         #endif
+    }
+
+    /// No row for the fun unless some of it is on.
+    private var erlenRows: [SettingsPage] {
+        [.about, .look, .voice] + (Extras.shared.shown(in: .fun).isEmpty ? [] : [.fun]) + [.features, .news]
     }
 
     private func rows(_ pages: [SettingsPage]) -> some View { RuledRows(items: pages) { link($0) } }
