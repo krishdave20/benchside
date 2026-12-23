@@ -31,7 +31,7 @@ enum Chattiness: String, CaseIterable, Identifiable {
 struct ChattyPicker: View {
     var body: some View {
         let current = Chattiness.current
-        InkSheet(items: Chattiness.allCases) { choice in
+        InkSheet(items: Chattiness.allCases, hasIcon: false) { choice in
             ChoiceRow(isChosen: choice == current) { Chattiness.current = choice } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Copy.text("chatty.\(choice.rawValue)")).fontWeight(.semibold)

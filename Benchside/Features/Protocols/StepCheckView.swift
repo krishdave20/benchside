@@ -66,7 +66,7 @@ struct StepCheckView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(Look.page)
+        .footOfPage()
     }
 
     /// Found by ID each time. An index would point at the wrong step after one is removed.

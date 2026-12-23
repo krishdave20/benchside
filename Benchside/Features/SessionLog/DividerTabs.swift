@@ -75,7 +75,7 @@ struct DividerRow: View {
             Text(Copy.text("divider.\(divider.rawValue)"))
                 .font(.system(.subheadline, design: .serif, weight: isChosen ? .bold : .semibold))
                 .fixedSize()
-                .padding(.horizontal, 8)
+                .padding(.horizontal, 5)
                 .frame(maxWidth: .infinity, minHeight: isChosen ? 50 : 44)
                 .background { if !isChosen { DividerTab().fill(divider.color.opacity(0.55)) } }
                 .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }

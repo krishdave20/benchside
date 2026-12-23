@@ -51,7 +51,7 @@ struct WorkPicker: View {
     @Binding var work: Set<BenchWork>
 
     var body: some View {
-        InkSheet(items: BenchWork.allCases) { item in
+        InkSheet(items: BenchWork.allCases, hasIcon: false) { item in
             PickRow(title: AccountText().work(item), isPicked: work.contains(item)) {
                 if work.remove(item) == nil { work.insert(item) }
             }

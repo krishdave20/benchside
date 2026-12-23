@@ -83,7 +83,7 @@ struct SharedCheckView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(Look.page)
+        .footOfPage()
     }
 
     private func save() {

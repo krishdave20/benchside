@@ -24,7 +24,8 @@ extension PictureScreen {
                 WhyNote(why: "So nobody has to guess which is which later.")
                 WhyNote(why: "So nobody has to guess which is which later.", isOpen: true)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .foregroundStyle(Look.ink)
             .background { PageBackground() }
         },

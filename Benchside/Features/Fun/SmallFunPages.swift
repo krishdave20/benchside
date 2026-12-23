@@ -23,6 +23,7 @@ struct ExcusePage: View {
             .buttonStyle(InkButtonStyle(isProminent: true))
             .frame(maxWidth: .infinity)
             Text(Copy.text("fun.excuses.note")).font(.subheadline).foregroundStyle(Look.faintInk)
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
         }
     }
 

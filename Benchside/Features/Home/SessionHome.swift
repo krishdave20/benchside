@@ -47,7 +47,7 @@ struct SessionHome: View {
         .multilineTextAlignment(.leading)
         .font(.system(.title2, design: .rounded, weight: .bold))
         // All three fit over the bar with three timers going, and are still easy to hit in gloves.
-        .frame(maxWidth: .infinity, minHeight: 56)
+        .frame(maxWidth: .infinity, minHeight: 60)
     }
 
     // MARK: Status

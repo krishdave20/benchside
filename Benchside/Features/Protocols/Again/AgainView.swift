@@ -78,7 +78,7 @@ struct AgainView: View {
         .buttonStyle(InkButtonStyle(isProminent: true))
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(Look.page)
+        .footOfPage()
     }
 }
 

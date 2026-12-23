@@ -27,7 +27,7 @@ struct UnitsPage: View {
     }
 
     private func choices(_ picked: Binding<String?>, _ symbols: [String]) -> some View {
-        InkSheet(items: [Choice(symbol: nil)] + symbols.map { Choice(symbol: $0) }) { choice in
+        InkSheet(items: [Choice(symbol: nil)] + symbols.map { Choice(symbol: $0) }, hasIcon: false) { choice in
             ChoiceRow(isChosen: choice.symbol == picked.wrappedValue) { picked.wrappedValue = choice.symbol } label: {
                 Text(choice.symbol ?? Copy.text("units.any"))
                     .accessibilityLabel(choice.symbol.map { Copy.text("unit.\($0).other") } ?? Copy.text("units.any"))
