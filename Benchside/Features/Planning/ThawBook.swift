@@ -36,6 +36,12 @@ import Observation
         return result
     }
 
+    /// Whoever watches `reminder` then takes the notification away.
+    func clear() {
+        list = ThawList()
+        defaults.removeObject(forKey: Self.key)
+    }
+
     /// The protocols that have not begun, which are the only ones to thaw for.
     var protocols: [DayBook.Row] { book.rows.filter { $0.state == .waiting } }
 
