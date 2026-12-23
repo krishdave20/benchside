@@ -276,28 +276,6 @@
         }
       }
     },
-    "empty.protocols.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protocols aren't built yet."
-          }
-        }
-      }
-    },
-    "empty.protocols.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No protocols yet."
-          }
-        }
-      }
-    },
     "handsFree.goAhead": {
       "extractionState": "manual",
       "localizations": {

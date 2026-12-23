@@ -651,28 +651,6 @@
         }
       }
     },
-    "empty.timers.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timers aren't built yet. The thermocycler will have to beep for itself."
-          }
-        }
-      }
-    },
-    "empty.timers.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nobody is counting yet."
-          }
-        }
-      }
-    },
     "error.chooseForm" : {
       "extractionState" : "manual",
       "localizations" : {
