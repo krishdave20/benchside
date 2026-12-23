@@ -17,6 +17,7 @@ struct ProtocolsView: View {
     @State private var path: [UUID] = []
     @State private var search = ""
     @State private var adding: AddLink?
+    @State private var guide: GuidePlace?
     @Environment(ProtocolInbox.self) private var inbox
     @State private var following: RunLink?
     private let text = ProtocolText()
@@ -40,6 +41,12 @@ struct ProtocolsView: View {
             }
         }
         .sheet(item: $adding) { link in QuickAddView(arrival: link.arrival) { path = [$0] } }
+        .sheet(item: $guide) { place in
+            GuideView(place) { id in
+                path = [id]
+                guide = nil
+            }
+        }
         // `initial` because a file may have opened the app, before this screen was there.
         .onChange(of: inbox.ready, initial: true) { _, ready in
             if ready != nil { adding = AddLink(arrival: inbox.take()) }
@@ -62,12 +69,17 @@ struct ProtocolsView: View {
                 Text(Copy.text("protocol.empty.body")).font(.title3).foregroundStyle(Look.faintInk)
                 Button { adding = AddLink() } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
                     .buttonStyle(InkButtonStyle(isProminent: true))
+                if shelf.showsGuide { guideCard.multilineTextAlignment(.leading).padding(.top, 10) }
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(28)
         }
         .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var guideCard: some View {
+        GuideCard(search: search) { guide = $0 } openSaved: { path = [$0] }
     }
 
     @ViewBuilder private var notice: some View {
@@ -88,6 +100,8 @@ struct ProtocolsView: View {
                 section("protocol.favorites", found.filter(\.isFavorite))
                 section(found.contains(where: \.isFavorite) ? "protocol.others" : offered.isEmpty ? nil : "protocol.yours", found.filter { !$0.isFavorite })
                 if found.isEmpty, offered.isEmpty, !search.isBlank { nothingFound }
+                // Below their own, so that it never stands between a person and their protocols.
+                if showsGuide { guideCard }
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
@@ -98,6 +112,12 @@ struct ProtocolsView: View {
         .searchable(text: $search, prompt: Copy.text("protocol.search"))
         .animation(reduceMotion ? nil : .default, value: library.items)
         .animation(reduceMotion ? nil : .default, value: shelf.hidden)
+        .animation(reduceMotion ? nil : .default, value: shelf.isGuideHidden)
+    }
+
+    /// During a search only if there is something to find in it, in any field.
+    private var showsGuide: Bool {
+        shelf.showsGuide && (search.isBlank || !shelf.guideFields(for: Set(LabField.allCases), matching: search).isEmpty)
     }
 
     @ViewBuilder private var underWay: some View {

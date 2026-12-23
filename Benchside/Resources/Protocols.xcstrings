@@ -386,6 +386,358 @@
         }
       }
     },
+    "guide.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your lab's version"
+          }
+        }
+      }
+    },
+    "guide.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all fields"
+          }
+        }
+      }
+    },
+    "guide.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ protocol"
+          }
+        }
+      }
+    },
+    "guide.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ protocols"
+          }
+        }
+      }
+    },
+    "guide.field.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folds them away"
+          }
+        }
+      }
+    },
+    "guide.field.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows them"
+          }
+        }
+      }
+    },
+    "guide.hide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide common protocols"
+          }
+        }
+      }
+    },
+    "guide.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each one is for and where it usually comes from. The steps come from your lab."
+          }
+        }
+      }
+    },
+    "guide.link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link it"
+          }
+        }
+      }
+    },
+    "guide.link.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is your protocol \"%@\" this one?"
+          }
+        }
+      }
+    },
+    "guide.linked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked"
+          }
+        }
+      }
+    },
+    "guide.noSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No steps here yet. Add the ones your lab uses."
+          }
+        }
+      }
+    },
+    "guide.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your version"
+          }
+        }
+      }
+    },
+    "guide.options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options for common protocols"
+          }
+        }
+      }
+    },
+    "guide.row.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows its purpose and usual source"
+          }
+        }
+      }
+    },
+    "guide.row.hint.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens your version"
+          }
+        }
+      }
+    },
+    "guide.said.listed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet. %@ is in the list of common protocols, without your lab's version. Add it in Protocols."
+          }
+        }
+      }
+    },
+    "guide.said.listed.several": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet. The list of common protocols has %@, without your lab's versions. Add yours in Protocols."
+          }
+        }
+      }
+    },
+    "guide.said.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ more"
+          }
+        }
+      }
+    },
+    "guide.said.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No protocol for %@ here."
+          }
+        }
+      }
+    },
+    "guide.said.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes. %@, %@."
+          }
+        }
+      }
+    },
+    "guide.said.several": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, %@ of them: %@."
+          }
+        }
+      }
+    },
+    "guide.search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search common protocols"
+          }
+        }
+      }
+    },
+    "guide.search.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here has \"%@\" in it. Try fewer words."
+          }
+        }
+      }
+    },
+    "guide.showAgain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back common protocols"
+          }
+        }
+      }
+    },
+    "guide.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usual source"
+          }
+        }
+      }
+    },
+    "guide.source.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usual source: %@"
+          }
+        }
+      }
+    },
+    "guide.source.unchecked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked. Confirm the title and edition."
+          }
+        }
+      }
+    },
+    "guide.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common protocols"
+          }
+        }
+      }
+    },
+    "guide.unlink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlink from common protocols"
+          }
+        }
+      }
+    },
+    "guide.unlinked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlinked"
+          }
+        }
+      }
+    },
+    "guide.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours: %@"
+          }
+        }
+      }
+    },
     "plan.agenda": {
       "extractionState": "manual",
       "localizations": {

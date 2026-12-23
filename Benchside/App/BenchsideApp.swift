@@ -33,8 +33,7 @@ struct BenchsideApp: View {
     @State private var live = LiveTimerBoard(port: LivePort.make())
     @State private var reminders: ReminderBook
     /// Made once, because it reads every bundled file.
-    @State private var shelf = StarterShelf(
-        Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
+    @State private var shelf: StarterShelf
     private let lexicon: LabLexicon?
 
     init() {
@@ -105,6 +104,10 @@ struct BenchsideApp: View {
         _reminders = State(initialValue: reminders)
         let sound = PhoneSound()
         let spokenReminders = ReminderHandler(book: reminders, isPrivate: { sound.hasHeadphones })
+        let starters = StarterShelf(
+            Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters,
+            guide: .bundled())
+        _shelf = State(initialValue: starters)
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
         guide.reminders = spokenReminders
@@ -125,7 +128,9 @@ struct BenchsideApp: View {
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
             flow?.things = ThingDesk([
-                spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling, guide,
+                spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling,
+                // Before the steps, since it answers one question and leaves the rest to them.
+                GuideHandler(shelf: starters, library: protocols), guide,
             ])
         }
         Self.useSerifTitles()

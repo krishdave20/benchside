@@ -38,7 +38,7 @@ struct ThingRules: Sendable {
     private static let pronouns: Set = ["it", "that", "this", "them", "these", "those", "one", "everything", "out"]
 
     func parse(_ utterance: Utterance) -> Utterance.Result? {
-        if let request = ReminderQuestion.parse(utterance) ?? FillWords.parse(utterance) ?? LabRules(days: days).parse(utterance) { return (.thing(request), []) }
+        if let request = ReminderQuestion.parse(utterance) ?? GuideQuestion.parse(utterance) ?? FillWords.parse(utterance) ?? LabRules(days: days).parse(utterance) { return (.thing(request), []) }
         let all = utterance.trimmed
         guard let (opening, action) = Self.openings.first(where: { utterance.starts(with: $0.0) }) else { return nil }
         let words = all.map(\.word)

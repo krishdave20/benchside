@@ -5,6 +5,8 @@ import SwiftUI
 struct QuickAddView: View {
     /// A file from the share sheet. It goes straight to the check screen.
     var arrival: ProtocolInbox.Arrival?
+    /// The row of the guide this is a version of. Its name, field and source are filled in.
+    var entry: GuideEntry?
     /// Gets the ID of the protocol once it is saved.
     let saved: (UUID) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -20,6 +22,9 @@ struct QuickAddView: View {
     @State private var isAskingToDiscard = false
     @State private var isNaming = false
     @State private var newName = ""
+    @State private var guideName = ""
+    @State private var guideSource = ""
+    @State private var isFilledIn = false
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @Environment(StarterShelf.self) private var shelf
     @Environment(ProfileKeeper.self) private var keeper
@@ -29,6 +34,7 @@ struct QuickAddView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if let entry { filledIn(entry) }
                     Text(Copy.text("protocol.paste.hint")).foregroundStyle(Look.faintInk)
                     editor
                     // Side by side if they fit, and stacked if the text is large.
@@ -41,7 +47,10 @@ struct QuickAddView: View {
                     Button(action: check) { Text(Copy.text("protocol.paste.check")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
                     if source.isBlank {
-                        Button { isNaming = true } label: {
+                        Button {
+                            if newName.isBlank { newName = guideName }
+                            isNaming = true
+                        } label: {
                             Text(Copy.text("protocol.add.blank")).underline().frame(maxWidth: .infinity, minHeight: 44)
                         }
                         if shelf.hasHidden(for: keeper.profile.fields) {
@@ -50,6 +59,14 @@ struct QuickAddView: View {
                                 dismiss()
                             } label: {
                                 Text(Copy.text("protocol.starters.showHidden")).underline().frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                        }
+                        if shelf.isGuideHidden {
+                            Button {
+                                shelf.setGuideHidden(false)
+                                dismiss()
+                            } label: {
+                                Text(Copy.text("guide.showAgain")).underline().frame(maxWidth: .infinity, minHeight: 44)
                             }
                         }
                     }
@@ -71,16 +88,12 @@ struct QuickAddView: View {
                 }
             }
             .navigationDestination(item: $draft) { draft in
-                StepCheckView(draft: draft, name: draft.name ?? fileName ?? "", emptyPages: emptyPages) {
-                    saved($0)
-                    dismiss()
+                StepCheckView(draft: draft, name: guideName.nilIfBlank ?? draft.name ?? fileName ?? "", emptyPages: emptyPages) {
+                    finish($0)
                 }
             }
             .navigationDestination(item: $shared) { content in
-                SharedCheckView(content: content) {
-                    saved($0)
-                    dismiss()
-                }
+                SharedCheckView(content: content, name: guideName.nilIfBlank) { finish($0) }
             }
         }
         .tint(Look.accent)
@@ -97,6 +110,11 @@ struct QuickAddView: View {
             if source.isBlank { emptyPages = [] }
         }
         .onAppear {
+            if let entry, !isFilledIn {
+                isFilledIn = true
+                guideName = entry.name
+                guideSource = entry.sources.joined(separator: "\n")
+            }
             // Also called on the way back from the check screen, and once is enough.
             guard let arrival, !hasArrived else { return }
             hasArrived = true
@@ -121,6 +139,19 @@ struct QuickAddView: View {
             .background(Look.card, in: SketchBox(corner: 14))
             .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: isTyping ? Look.line : 1.5) }
             .accessibilityLabel(Copy.text("protocol.paste.text"))
+    }
+
+    /// What the guide already knows. The steps are still the person's to bring.
+    private func filledIn(_ entry: GuideEntry) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(entry.fields.map(AccountText().field).formatted(.list(type: .and)))
+                .font(.subheadline).foregroundStyle(Look.faintInk)
+            Text(Copy.text("protocol.name")).font(.headline).accessibilityHidden(true)
+            TextField(Copy.text("protocol.name"), text: $guideName, axis: .vertical).inkField()
+            Text(Copy.text("guide.source")).font(.headline).accessibilityHidden(true)
+            TextField(Copy.text("guide.source"), text: $guideSource, axis: .vertical).inkField()
+        }
+        .sketchCard()
     }
 
     @ViewBuilder private var sources: some View {
@@ -185,6 +216,11 @@ struct QuickAddView: View {
     private func createBlank() {
         // Only a blank name can be refused, and then nothing is added.
         guard let id = try? library.add(ProtocolContent(name: newName.trimmed)) else { return }
+        finish(id)
+    }
+
+    private func finish(_ id: UUID) {
+        if let entry { library.link(id, to: entry, source: guideSource) }
         saved(id)
         dismiss()
     }

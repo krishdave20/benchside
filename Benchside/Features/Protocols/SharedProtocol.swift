@@ -41,10 +41,10 @@ struct SharedCheckView: View {
     @State private var hasFailed = false
     @FocusState private var isNaming: Bool
 
-    init(content: ProtocolContent, saved: @escaping (UUID) -> Void) {
+    init(content: ProtocolContent, name: String? = nil, saved: @escaping (UUID) -> Void) {
         self.content = content
         self.saved = saved
-        _name = State(initialValue: content.name)
+        _name = State(initialValue: name ?? content.name)
     }
 
     var body: some View {

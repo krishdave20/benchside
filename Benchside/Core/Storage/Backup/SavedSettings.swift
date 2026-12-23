@@ -21,7 +21,7 @@ enum SavedSettings {
         "voice.speaksUp.settled",
         // What was picked last, hidden or turned down
         "habits", "habitsOff", "recentCalculators", "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder",
-        "starters.hidden", "leaving.declined",
+        "starters.hidden", "guide.hidden", "leaving.declined",
         "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession", "sessionEar",
     ]
 
