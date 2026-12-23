@@ -244,6 +244,20 @@ Then:
 
 They share one "My week" page and one "My day" button, so the app stays uncluttered.
 
+## Erlen speaks up (asked for by the user, 23 December 2026)
+
+One setting, "Erlen speaks up", on the voice page: **Never**, **Headphones only** or **All the time**.
+It is Never until the person picks another. Onboarding asks once, on the step where they pick his voice.
+
+- He speaks up about things the person set up: a timer that is nearly done or done, the next step
+  after a timer, something due in My day, a sample that is due.
+- Short, one thing at a time, and never over the person. Things that come together are said together.
+- Headphones only means silent as soon as they are taken out or disconnect. It never moves to the
+  phone's speaker.
+- "Not now" or "quiet" stops him for the rest of the session. A tap does the same.
+- Never still answers when spoken to, and timers still ring.
+- Numbers and names come from saved data. Nothing is said about how an experiment is going.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
