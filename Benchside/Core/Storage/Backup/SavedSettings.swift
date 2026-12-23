@@ -39,8 +39,12 @@ enum SavedSettings {
     ///
     /// A mute belongs to the session that is running on this phone, and `timers.outside` to what is on its
     /// Lock Screen.
+    ///
+    /// `voice.readings` is what was heard when somebody read lines aloud. It says how they talk, so it
+    /// stays on the phone they read them to.
     static let leftOut: Set<String> = [
         "backup.lastSaved", "sessionMuted", "calendars.on", "calendars.ticked", "calendars.leftOut", "timers.outside",
+        "voice.readings",
     ]
 
     /// For taking screenshots and pictures, from the launch and never saved.

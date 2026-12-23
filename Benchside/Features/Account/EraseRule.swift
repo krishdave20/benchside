@@ -33,6 +33,8 @@ enum EraseRule: Hashable {
             "profile", "calendars.on", "calendars.ticked", "calendars.leftOut",
             // Learned from what they did.
             "habits", "recentCalculators",
+            // How they talk.
+            "voice.readings",
             // They agreed to a microphone that stays open. The next person is asked first.
             "sessionEar", "voice.handsFree", "handsFreeFromSession",
         ],

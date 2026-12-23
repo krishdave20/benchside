@@ -41,9 +41,10 @@ extension VoiceFlow {
     }
 
     /// For a screen that plays its own sound. Nothing starts waiting until it lets go.
-    func setHeld(_ isOn: Bool) {
-        guard isOn != isHeld else { return }
-        isHeld = isOn
+    func setHeld(_ isOn: Bool, by holder: Holder = .voices) {
+        let wasHeld = isHeld
+        if isOn { holders.insert(holder) } else { holders.remove(holder) }
+        guard isHeld != wasHeld else { return }
         if isOn { closeMicrophone() } else { resumeWaiting() }
     }
 

@@ -2014,6 +2014,336 @@
         }
       }
     },
+    "reading.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read it again"
+          }
+        }
+      }
+    },
+    "reading.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read these out loud and see how many Erlen gets right. Once somewhere quiet, then once next to something that hums. Skip any line, and stop whenever you like. For now this only checks his hearing. It doesn't change it."
+          }
+        }
+      }
+    },
+    "reading.done.noisy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's all of them for near equipment."
+          }
+        }
+      }
+    },
+    "reading.done.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's all of them for somewhere quiet. Next to the centrifuge is the hard part."
+          }
+        }
+      }
+    },
+    "reading.finish": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "reading.forget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all readings"
+          }
+        }
+      }
+    },
+    "reading.forget.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete what he heard for every line?"
+          }
+        }
+      }
+    },
+    "reading.heard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He heard: %@"
+          }
+        }
+      }
+    },
+    "reading.link.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a few lines aloud and see how many he gets right."
+          }
+        }
+      }
+    },
+    "reading.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next line"
+          }
+        }
+      }
+    },
+    "reading.number": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "reading.place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you are"
+          }
+        }
+      }
+    },
+    "reading.place.noisy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Near equipment"
+          }
+        }
+      }
+    },
+    "reading.place.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somewhere quiet"
+          }
+        }
+      }
+    },
+    "reading.private": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sound is recorded. The words he heard stay on this phone and out of your backups, and they go if you delete your account."
+          }
+        }
+      }
+    },
+    "reading.read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read it"
+          }
+        }
+      }
+    },
+    "reading.result.asked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right, after one question."
+          }
+        }
+      }
+    },
+    "reading.result.caught": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed it. He would have asked before doing anything."
+          }
+        }
+      }
+    },
+    "reading.result.right": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right the first time."
+          }
+        }
+      }
+    },
+    "reading.result.wrong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong, and he would not have asked."
+          }
+        }
+      }
+    },
+    "reading.score": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How he did"
+          }
+        }
+      }
+    },
+    "reading.score.asked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right after one question"
+          }
+        }
+      }
+    },
+    "reading.score.caught": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed, but asked first"
+          }
+        }
+      }
+    },
+    "reading.score.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "reading.score.right": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right the first time"
+          }
+        }
+      }
+    },
+    "reading.score.wrong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong without asking"
+          }
+        }
+      }
+    },
+    "reading.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "reading.skipped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to the skipped lines"
+          }
+        }
+      }
+    },
+    "reading.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "reading.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teach Erlen my voice"
+          }
+        }
+      }
+    },
     "release.alpha": {
       "extractionState": "manual",
       "localizations": {

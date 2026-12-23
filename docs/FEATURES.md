@@ -295,6 +295,11 @@ full. It is never the only way to do something.
      tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out
      right at once or after one yes, and 1 of 320 was wrong without a question. Not tested on real
      voices yet.
+   - "Teach Erlen my voice" on the voice page has forty lines to read aloud, once somewhere quiet and
+     once near equipment. Each can be read again or skipped, and it can be stopped at any time. It
+     counts what was right the first time, right after one question, missed, and wrong without asking.
+     No sound is recorded. The words that were heard stay on the phone, are never in a backup, can be
+     deleted with one button and go with the account. It measures only. Nothing learns from it yet.
    - Test it next to a running hood and centrifuge. Measure misses, false starts and battery
      use before calling it done. The tap target stays.
 6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all
