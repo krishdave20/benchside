@@ -6,22 +6,27 @@ extension ShelfHandler {
 
     /// "Where's my kan?", "what's in box A?" and "what did I make on Monday?". Only looks.
     func find(_ request: ThingRequest) -> Decision? {
+        if let answer = lookAtSpot(request) { return answer }
         // "What's in box A?" can name the location as the thing or as a detail. Both mean the same.
         if request.kind != .stock, request.details[.location] == nil, request.picked[.location] == nil {
             let bottles = request.kind == nil ? request.name.map { finder.bottles(named: $0) } ?? [] : []
             if bottles.isEmpty, let answer = lookIn(request) { return answer }
         }
         var query = KeptQuery(kinds: request.kind == .location ? [.location] : [.stock], name: request.name)
+        var undated = 0
         switch request.details[.madeOn] {
         case .day(let day)?: query.made = day...day
         case .days(let days)?: query.made = days
         default: break
         }
         switch place(request) {
-        case .notSaid, .nowhere: return answer(finder.things(query, in: nil), to: request)
+        case .notSaid, .nowhere:
+            if query.made != nil { undated = self.undated(query, in: nil) }
+            return answer(finder.things(query, in: nil), to: request, made: query.made, undated)
         case .at(let place):
             if request.name == nil, request.kind != .location { query.kinds = [.stock, .location] }
-            return answer(finder.things(query, in: place.id), to: request)
+            if query.made != nil { undated = self.undated(query, in: place.id) }
+            return answer(finder.things(query, in: place.id), to: request, made: query.made, undated)
         case .ask(let plan): return Decision(plan: plan)
         }
     }
@@ -33,7 +38,7 @@ extension ShelfHandler {
             ?? request.name.map(book.list.matching) ?? []
         guard let place = places.first else {
             guard request.kind == .location, let name = request.name else { return nil }
-            return refused("kept.noPlace", name)
+            return noPlace(name)
         }
         guard places.count == 1 else { return Decision(plan: .which(.name, places.map(choice))) }
         let things = finder.things(KeptQuery(), in: place.id)
@@ -46,7 +51,15 @@ extension ShelfHandler {
         }
     }
 
-    private func answer(_ things: [KeptThing], to request: ThingRequest) -> Decision? {
+    /// Bottles that would fit but for the date. They could be from those days, so the answer says so.
+    private func undated(_ query: KeptQuery, in place: UUID?) -> Int {
+        var query = query
+        query.made = nil
+        return finder.things(query, in: place).count { if case .stock(let stock) = $0 { stock.made == nil } else { false } }
+    }
+
+    private func answer(_ things: [KeptThing], to request: ThingRequest, made: ClosedRange<CalendarDay>?, _ undated: Int) -> Decision? {
+        if let made { return answer(things, made: made, undated) }
         guard !things.isEmpty else {
             // Without a kind, a name that is not here may belong to another feature.
             guard request.kind != nil || request.name == nil else { return nil }
@@ -59,6 +72,25 @@ extension ShelfHandler {
         }
         return ready(words, needsYes: false) { [self] in
             outcome(words, open: { [self] in show(things) })
+        }
+    }
+
+    /// Names the days it looked at, because "last week" can be heard in two ways.
+    private func answer(_ things: [KeptThing], made: ClosedRange<CalendarDay>, _ undated: Int) -> Decision {
+        func words(_ spoken: Bool) -> String {
+            let (first, last) = (text.day(made.lowerBound, spoken: spoken), text.day(made.upperBound, spoken: spoken))
+            let days = first == last ? first : Copy.text("kept.days", first, last)
+            let found = things.isEmpty ? Copy.text("kept.made.none", days) : Copy.text("kept.made", days, list(things, spoken))
+            let rest = switch undated {
+            case 0: ""
+            case 1: " " + Copy.text("kept.undated.one")
+            default: " " + Copy.text("kept.undated.other", String(undated))
+            }
+            return found + rest
+        }
+        return ready(words, needsYes: false) { [self] in
+            guard !things.isEmpty else { return outcome(words) }
+            return outcome(words, open: { [self] in show(things) })
         }
     }
 

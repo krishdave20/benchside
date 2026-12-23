@@ -14,6 +14,7 @@ struct BenchsideApp: App {
     @State private var calendar: CalendarBook
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
+    @State private var lab: LabThings
     @State private var pipettes: ItemKeeper<Pipette>
     @State private var tubes: ItemKeeper<Tube>
     @State private var mixes: ItemKeeper<MixSheet>
@@ -60,6 +61,8 @@ struct BenchsideApp: App {
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
+        let lab = LabThings(inMemory: Self.isForScreenshots)
+        _lab = State(initialValue: lab)
         let pipetteStore = (try? ItemFile.pipettes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Pipette>(container: $0) }
         _pipettes = State(initialValue: ItemKeeper(store: pipetteStore))
         let tubeStore = (try? ItemFile.tubes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Tube>(container: $0) }
@@ -90,7 +93,7 @@ struct BenchsideApp: App {
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
-            flow?.things = ThingDesk([shelf, guide])
+            flow?.things = ThingDesk([shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
         }
         Self.useSerifTitles()
     }
@@ -103,6 +106,7 @@ struct BenchsideApp: App {
                     // between having to pass them on.
                     .environment(stocks)
                     .environment(locations)
+                    .environment(lab)
                     .environment(pipettes)
                     .environment(tubes)
                     .environment(mixes)

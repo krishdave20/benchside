@@ -19,11 +19,13 @@ import Foundation
     /// Turned off along with the account, so no tick or link to an event stays behind.
     let calendar: CalendarBook
     var topics: TopicBook?
+    /// Kits and the like go with the bottles.
+    var lab: LabThings?
 
     /// How many things that would delete, so the question can say it.
     func count(_ extra: Extra) -> Int {
         switch extra {
-        case .bottles: shelf.items.count + places.list.all.count
+        case .bottles: shelf.items.count + places.list.all.count + (lab?.count ?? 0)
         case .sessions: log.past.count + looseNotes.count
         case .protocols: protocols.items.count
         }
@@ -36,7 +38,7 @@ import Foundation
         if extras.contains(.bottles) {
             for stock in shelf.items { shelf.remove(stock.id) }
             for place in places.list.all { places.remove(place.id) }
-            isDone = isDone && shelf.notice != .notSaved && places.keeper.notice != .notSaved
+            isDone = (lab?.eraseEverything() ?? true) && shelf.notice != .notSaved && places.keeper.notice != .notSaved
         }
         if extras.contains(.sessions) {
             let notes = looseNotes

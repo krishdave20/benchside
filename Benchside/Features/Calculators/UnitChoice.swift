@@ -23,7 +23,8 @@ struct UnitChoice: Hashable, Identifiable, Sendable {
     static let smallVolumes = of(Volume.self, .microliters, .milliliters)
     static let smallMasses = of(Mass.self, .nanograms, .micrograms, .picograms)
     static let massConcentrations = of(
-        MassConcentration.self, .milligramsPerMilliliter, .microgramsPerMilliliter, .nanogramsPerMilliliter)
+        MassConcentration.self, .milligramsPerMilliliter, .microgramsPerMilliliter, .nanogramsPerMilliliter,
+        .microgramsPerMicroliter, .nanogramsPerMicroliter, .gramsPerLiter)
     static let molarConcentrations = of(MolarConcentration.self, .millimolar, .molar, .micromolar, .nanomolar)
     static let anyConcentration =
         of(FoldConcentration.self, .fold) + molarConcentrations + massConcentrations

@@ -7,7 +7,7 @@ import Lexicon
     /// ahead. Both come from one place, so what is read back is what happens.
     struct Decision {
         let plan: ThingPlan
-        var act: (@MainActor () -> ThingOutcome)?
+        var act: (@MainActor () throws -> ThingOutcome)?
     }
 
     /// Something changed between the read-back and the yes.
@@ -48,7 +48,7 @@ import Lexicon
         guard let decision = decide(request), let act = decision.act else { throw Changed() }
         // The yes was for the words that were read back. If they would be different now, it is void.
         if let planned, planned.request == request, planned.plan != decision.plan { throw Changed() }
-        return act()
+        return try act()
     }
 
     private func decide(_ request: ThingRequest) -> Decision? {
@@ -92,7 +92,7 @@ import Lexicon
 
     /// `words` is called twice: for the screen, "mg/mL", and for the voice, "milligrams per milliliter".
     func ready(
-        _ words: (_ spoken: Bool) -> String, needsYes: Bool = true, act: @escaping @MainActor () -> ThingOutcome
+        _ words: (_ spoken: Bool) -> String, needsYes: Bool = true, act: @escaping @MainActor () throws -> ThingOutcome
     ) -> Decision {
         Decision(plan: .ready(readBack: words(false), spoken: words(true), needsYes: needsYes), act: act)
     }
@@ -111,21 +111,37 @@ import Lexicon
 
     /// A location that was said with the request. It is optional, so nothing is asked unless the
     /// words do not fit exactly one.
-    enum Place {
+    enum Where {
         case notSaid, nowhere
         case at(Location)
         case ask(ThingPlan)
     }
 
-    func place(_ request: ThingRequest) -> Place {
+    func place(_ request: ThingRequest) -> Where {
         if let picked = book.list[request.picked[.location]] { return .at(picked) }
         guard case .words(let words)? = request.details[.location], let said = words.nilIfBlank else { return .notSaid }
+        return named(said)
+    }
+
+    func named(_ said: String) -> Where {
         let matches = book.list.matching(said)
         if matches.count == 1 { return .at(matches[0]) }
         if matches.count > 1 { return .ask(.which(.location, matches.map(choice))) }
         if Self.nowhere.contains(said.lowercased()) { return .nowhere }
         // Asked again rather than refused, so the rest of what was said is not lost.
-        return .ask(.missing(.location, question: Copy.text("kept.ask.location", said)))
+        return .ask(.missing(.location, question: close(said).map { Copy.text("kept.ask.close", said, $0) }
+            ?? Copy.text("kept.ask.location", said)))
+    }
+
+    /// "Box A or Box B", if a saved name is close to what was heard. The person says which, and
+    /// nothing is made or picked from it.
+    func close(_ said: String) -> String? {
+        let names = Set(book.list.close(to: said).map(\.name)).sorted()
+        return names.isEmpty ? nil : names.formatted(.list(type: .or))
+    }
+
+    func noPlace(_ name: String) -> Decision {
+        Decision(plan: .refused(close(name).map { Copy.text("kept.noPlace.close", name, $0) } ?? Copy.text("kept.noPlace", name)))
     }
 
     private static let nowhere: Set<String> = ["none", "nowhere", "no location", "skip", "skip it", "leave it out"]

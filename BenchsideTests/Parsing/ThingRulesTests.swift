@@ -88,9 +88,32 @@ import Testing
     }
 
     /// 5 µg/µL is the same strength as 5 mg/mL, but it is not what the label says.
-    @Test func neverConvertsAUnit() {
-        #expect(request("add a bottle of 5 µg/µL BSA")?.details[.concentration] == nil)
-        #expect(request("add a bottle of 5 g/L BSA")?.details[.concentration] == nil)
+    @Test(arguments: [
+        ("5 µg/µL", label(5, .microgramsPerMicroliter)), ("5 g/L", label(5, .gramsPerLiter)), ("5 mg/mL", label(5, .milligramsPerMilliliter)),
+        ("50 ng/µL", label(50, .nanogramsPerMicroliter)), ("50 µg/mL", label(50, .microgramsPerMilliliter)),
+        ("fifty nanograms per microliter", label(50, .nanogramsPerMicroliter)), ("5 grams per liter", label(5, .gramsPerLiter)),
+        ("5 mg/L", nil),
+    ] as [(String, ThingRequest.Detail?)])
+    func neverConvertsAUnit(said: String, detail: ThingRequest.Detail?) {
+        #expect(request("add a bottle of \(said) BSA")?.details[.concentration] == detail)
+    }
+
+    @Test(arguments: [
+        ("last month", "2026-11-01", "2026-11-30"), ("this month", "2026-12-01", "2026-12-23"), ("in October", "2026-10-01", "2026-10-31"),
+        ("between Monday and Tuesday", "2026-12-21", "2026-12-22"), ("from Monday to Wednesday", "2026-12-21", "2026-12-23"),
+        ("from December 1 to December 5", "2026-12-01", "2026-12-05"),
+    ])
+    func readsSeveralDays(said: String, first: String, last: String) throws {
+        guard case .days(let days)? = parser.things.days.read(Tokenizer.tokens(in: said))?.detail else {
+            Issue.record("\(said)")
+            return
+        }
+        func text(_ day: CalendarDay) -> String { String(format: "%04d-%02d-%02d", day.year, day.month, day.day) }
+        #expect(text(days.lowerBound) == first && text(days.upperBound) == last)
+    }
+
+    @Test func mayIsNotAlwaysAMonth() {
+        #expect(parser.things.days.read(Tokenizer.tokens(in: "what may be in box a")) == nil)
     }
 
     @Test(arguments: [
