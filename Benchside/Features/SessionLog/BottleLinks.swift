@@ -50,9 +50,24 @@ struct SessionsUsing: View {
                 Text(Copy.text("stock.usedIn")).font(.headline).accessibilityAddTraits(.isHeader)
                 ForEach(sessions) { session in
                     let day = SessionText().moment(session.startedAt)
-                    Text(session.title.map { "\($0), \(day)" } ?? day).font(.subheadline)
+                    NavigationLink(value: NotebookPage.session(session.id)) {
+                        HStack(spacing: 8) {
+                            Text((session.title ?? SessionText().done(in: session)).map { "\($0), \(day)" } ?? day)
+                                .lineLimit(3)
+                                .multilineTextAlignment(.leading)
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk).accessibilityHidden(true)
+                        }
+                        .font(.subheadline)
+                        .monospacedDigit()
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
+            // The bottle's page has a stack of its own, which knows nothing of the Notebook.
+            .notebookPages()
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
