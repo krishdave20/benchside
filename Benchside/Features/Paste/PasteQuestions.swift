@@ -65,7 +65,8 @@ struct PasteQuestions: View {
     }
 }
 
-/// Which column is what. Folded away if every column was known.
+/// Which column is what. Folded away unless there are no titles or a column is left out. One that went
+/// in the notes keeps its title there.
 struct PasteColumns: View {
     @Binding var sheet: PasteSheet
     let text: PasteText
@@ -74,7 +75,7 @@ struct PasteColumns: View {
     init(sheet: Binding<PasteSheet>, text: PasteText) {
         _sheet = sheet
         self.text = text
-        _isOpen = State(initialValue: !sheet.wrappedValue.hasTitles || sheet.wrappedValue.columns.contains { [.note, .leftOut].contains($0.field) })
+        _isOpen = State(initialValue: !sheet.wrappedValue.hasTitles || sheet.wrappedValue.columns.contains { $0.field == .leftOut })
     }
 
     var body: some View {

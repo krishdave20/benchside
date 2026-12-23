@@ -617,6 +617,17 @@
         }
       }
     },
+    "paste.notice.sameName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One with this name is saved already."
+          }
+        }
+      }
+    },
     "paste.notice.saved": {
       "extractionState": "manual",
       "localizations": {

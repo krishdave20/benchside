@@ -86,6 +86,11 @@ struct PastePlanTests {
         ])
     }
 
+    @Test func aWaitingBottleStillShowsWhereItGoes() {
+        let plan = PastePlan(PasteSheet("Name\tConcentration\tLocation\nExample A\t50\tBox A", kind: .stocks), shelf: shelf)
+        #expect(plan.items[0].thing == nil && plan.items[0].rest == ["Location: Box A"])
+    }
+
     @Test func plainLinesWorkToo() throws {
         let plan = PastePlan(PasteSheet("# My list\n- 10X Example A\n- Example B (50 mg/mL), old\n- Example C", kind: .stocks), shelf: shelf)
         #expect(plan.items.map(\.name) == ["My list", "Example A", "Example B", "Example C"])

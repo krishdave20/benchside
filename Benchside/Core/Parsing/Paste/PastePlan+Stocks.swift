@@ -21,7 +21,8 @@ extension PastePlan {
             let (place, placeNotes, placeNotices) = wasSkipped ? (Place(), [], []) : Self.place(sheet, row, shelf, &places, used: used)
             notes += placeNotes
             item.notices += placeNotices
-            item.rest = notes
+            let others = [PasteField.location, .spot, .made, .expires, .initials].compactMap { sheet.labeled(row, $0) }
+            item.rest = notes + others.filter { !notes.contains($0) }
 
             guard let name else { item.need = .name; item.isSkipped = wasSkipped; return item }
             item.need = need(amount)

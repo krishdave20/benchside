@@ -61,7 +61,7 @@ struct PasteText {
         switch notice {
         case .saved: Copy.text("paste.notice.saved")
         case .repeated: Copy.text("paste.notice.repeated")
-        case .similar: Copy.text("paste.notice.similar")
+        case .similar: Copy.text(kind == .stocks ? "paste.notice.similar" : "paste.notice.sameName")
         case .ticked: Copy.text("paste.notice.ticked")
         case .dayOpen(let text): Copy.text("paste.notice.dayOpen", text)
         case .notADay(let text): Copy.text("paste.notice.notADay", text)

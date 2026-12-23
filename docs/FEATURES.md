@@ -1288,7 +1288,8 @@ First, files and sharing, which need no network or account:
 - Asked, never guessed: a date such as 03/04/26, a number without a unit, % without w/v or v/v, and
   numbers such as 1,000 or 5-10. A row for something that is saved already starts skipped.
 - What fits no field goes in the note with its column title, or is listed as not added. New locations
-  are made if the person leaves that on. One Undo takes the whole list back.
+  are made if the person leaves that on. One Undo takes the whole list back, except for to-dos,
+  questions and a recipe that is still being written.
 - At most 300 rows and 100,000 characters at a time. The screen says so if a list is longer.
 - Kits have a list of what is in them and a note. Running low items have a note.
 - The reader is `Core/Parsing/Paste`, with one plan for each kind of list. `Features/Paste` has the screens.

@@ -17,13 +17,13 @@ struct PasteCheckView: View {
                 LazyVStack(alignment: .leading, spacing: 14) {
                     Text(text.summary(plan)).font(Look.title(.title3)).monospacedDigit()
                     if let cut = sheet.table.cut { ProblemLabel(text: text.cut(cut)) }
+                    PasteQuestions(sheet: $sheet, plan: plan, text: text)
                     if !plan.waiting.isEmpty {
                         Button { for item in plan.waiting { sheet.skip(item.id, true) } } label: {
                             Text(Copy.text("paste.waiting.skip")).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(InkButtonStyle())
                     }
-                    PasteQuestions(sheet: $sheet, plan: plan, text: text)
                     if sheet.table.isTable { PasteColumns(sheet: $sheet, text: text) }
                     ForEach(plan.items) { item in PasteCard(sheet: $sheet, item: item, text: text).id(item.id) }
                     leftOut(text)
