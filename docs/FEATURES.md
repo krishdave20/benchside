@@ -249,6 +249,38 @@ Writing it up:
 - **Methods draft.** A session as plain sentences, using only what was recorded, with gaps marked.
 - **Lab meeting recap.** The week's sessions, photos and notes on one page.
 
+### Fourth batch from the user, 22 December 2026
+
+The user approved all of these.
+
+Catching mistakes:
+
+- **"That looks off" (core).** A gentle line next to a result when a volume is too small to pipette
+  well, or the volumes add up to more than the tube holds. It uses the pipette ranges and tube
+  sizes the person entered, and says nothing when it has none. It never blocks a result or
+  changes a number.
+- **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
+  use. If two fit, it says both.
+- **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
+  go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
+  hand, and point to the rotor's manual.
+- **Change one thing.** Two runs side by side, with only the differences shown.
+
+Saving thinking:
+
+- **Bench math line.** Type "3 x 1.5 mL + 10%" and get an answer with its unit. It shows how it read
+  the line, and refuses to add units that do not go together.
+- **What can I make?** Checks a buffer from your own recipes against your stocks, and lists what is
+  missing. Recipes that ship with the app need a cited source.
+- **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
+  person looks it over before saving it. Notes and past runs are not included.
+
+Extras, just for fun:
+
+- **Lab weather.** "Cloudy with a chance of contamination." Always made up, and never a real warning.
+- **Erlen's diary.** One line about your day, written by the flask from what was recorded.
+- **Victory stamp.** "IT WORKED" across a session page. It covers no numbers, and can be taken off.
+
 ### Camera and on-device AI
 
 The user wants these used where they help: printed protocols, snap the label, voice notes, the
