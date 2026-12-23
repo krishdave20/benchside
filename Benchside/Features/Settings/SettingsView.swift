@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, steps, calendars, look, voice, about, features, news
+    case me, backup, locations, steps, calendars, look, voice, tell, about, features, news
 
     var id: Self { self }
 
@@ -18,11 +18,13 @@ enum SettingsPage: String, Identifiable {
     var symbol: String {
         switch self {
         case .me: "person"
+        case .backup: "externaldrive"
         case .locations: "mappin.and.ellipse"
         case .steps: "list.clipboard"
         case .calendars: "calendar"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
+        case .tell: "bubble.left.and.text.bubble.right"
         case .about: "flask"
         case .features: "list.bullet"
         case .news: "newspaper"
@@ -42,6 +44,7 @@ struct SettingsView: View {
         NavigationStack(path: $path) {
             SettingsScroll(title: "tab.settings") {
                 MeetErlen()
+                SettingsSection(title: "settings.you") { rows([.me, .backup]) }
                 SettingsSection(title: "settings.lab") {
                     RuledRows(items: LabRow.all) { row in
                         switch row {
@@ -59,18 +62,20 @@ struct SettingsView: View {
                         }
                     }
                 }
-                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .features, .news]) }
+                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .tell, .features, .news]) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
                 case .me: AccountPage()
+                case .backup: BackupPage()
                 case .locations: LocationsView()
                 case .steps: StepsPage()
                 case .calendars: CalendarsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
+                case .tell: TellPage()
                 case .about: AboutErlen()
                 case .features: FeaturesPage(open: open)
                 case .news: NewsPage()
@@ -98,7 +103,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .page(.calendars), .tool(.reference)]
+    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .page(.calendars), .tool(.reference)]
 
     var id: String {
         switch self {

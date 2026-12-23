@@ -39,7 +39,9 @@ private struct AskToDelete: ViewModifier {
 }
 
 private struct UndoBar: ViewModifier {
+    @State private var bar = UUID()
     @Environment(SessionLog.self) private var log
+    @Environment(UndoDesk.self) private var desk: UndoDesk?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var hasVoiceOver
 
@@ -53,11 +55,14 @@ private struct UndoBar: ViewModifier {
             .animation(reduceMotion ? nil : .snappy, value: log.removed)
             // Starts again for each deletion, so the newest one always gets its full time.
             .task(id: log.removed?.id) {
-                guard let removed = log.removed else { return }
+                guard let removed = log.removed else { desk?.withdraw(from: bar); return }
+                desk?.show(words(removed), from: bar) { log.undoRemove() }
                 AccessibilityNotification.Announcement(words(removed)).post()
                 try? await Task.sleep(for: .seconds(hasVoiceOver ? 20 : 6))
+                await desk?.waitWhileHeld()
                 if !Task.isCancelled { log.forgetRemoved(removed.id) }
             }
+            .onDisappear { desk?.withdraw(from: bar) }
     }
 
     private func bar(_ removed: SessionLog.Removed) -> some View {

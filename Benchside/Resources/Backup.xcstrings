@@ -1,0 +1,721 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "backup.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "backup.copies.account": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies from before a restore stay too. Delete those on the Backup page in Settings."
+          }
+        }
+      }
+    },
+    "backup.copies.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "backup.copies.delete.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't be undone. What's in the app now stays."
+          }
+        }
+      }
+    },
+    "backup.copies.delete.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this copy?"
+          }
+        }
+      }
+    },
+    "backup.copies.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What was on this phone before you restored something. Nothing deletes these except you."
+          }
+        }
+      }
+    },
+    "backup.copies.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it"
+          }
+        }
+      }
+    },
+    "backup.copies.restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore this one"
+          }
+        }
+      }
+    },
+    "backup.copies.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From before a restore"
+          }
+        }
+      }
+    },
+    "backup.counts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in the file, %2$@ on this phone now"
+          }
+        }
+      }
+    },
+    "backup.counts.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is from before these existed. The %@ on this phone stay."
+          }
+        }
+      }
+    },
+    "backup.failed.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something on this phone couldn't be read or written. Check that the phone has free space, then try again."
+          }
+        }
+      }
+    },
+    "backup.failed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No backup was saved"
+          }
+        }
+      }
+    },
+    "backup.file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen backup"
+          }
+        }
+      }
+    },
+    "backup.last": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last saved to Files: %@"
+          }
+        }
+      }
+    },
+    "backup.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved %1$@ with Erlen %2$@"
+          }
+        }
+      }
+    },
+    "backup.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "backup.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is not encrypted. Anyone who gets it can read what's in it."
+          }
+        }
+      }
+    },
+    "backup.part.Benchside": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers"
+          }
+        }
+      }
+    },
+    "backup.part.Locations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locations"
+          }
+        }
+      }
+    },
+    "backup.part.Meetings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meetings"
+          }
+        }
+      }
+    },
+    "backup.part.MethodsDrafts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methods drafts"
+          }
+        }
+      }
+    },
+    "backup.part.Mixes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master mixes"
+          }
+        }
+      }
+    },
+    "backup.part.NoteMarks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers and ticked-off notes"
+          }
+        }
+      }
+    },
+    "backup.part.Notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes outside a session"
+          }
+        }
+      }
+    },
+    "backup.part.Pipettes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pipettes"
+          }
+        }
+      }
+    },
+    "backup.part.ProtocolRuns": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol runs"
+          }
+        }
+      }
+    },
+    "backup.part.Protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "backup.part.Sessions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        }
+      }
+    },
+    "backup.part.Stocks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles"
+          }
+        }
+      }
+    },
+    "backup.part.Topics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topics"
+          }
+        }
+      }
+    },
+    "backup.part.Tubes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tubes"
+          }
+        }
+      }
+    },
+    "backup.problem.damaged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's damaged: part of it is missing or was changed after it was saved. Nothing was changed here. Try another copy of it."
+          }
+        }
+      }
+    },
+    "backup.problem.newer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was made by a newer version of Erlen. Nothing was changed. Update the app, then try again."
+          }
+        }
+      }
+    },
+    "backup.problem.notABackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It isn't an Erlen backup. Nothing was changed. Look for a file that ends in .erlenbackup."
+          }
+        }
+      }
+    },
+    "backup.problem.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file can't be restored"
+          }
+        }
+      }
+    },
+    "backup.problem.unreadable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file couldn't be opened. Nothing was changed. If it's in the cloud, download it first."
+          }
+        }
+      }
+    },
+    "backup.replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace everything"
+          }
+        }
+      }
+    },
+    "backup.replace.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's here now goes into a copy on the Backup page. The copy stays until you delete it."
+          }
+        }
+      }
+    },
+    "backup.replace.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace everything in Erlen?"
+          }
+        }
+      }
+    },
+    "backup.replaces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This replaces everything in the app with what's in the file, including your name, settings and unfinished drafts."
+          }
+        }
+      }
+    },
+    "backup.replaces.session": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A session is running now. It gets replaced too."
+          }
+        }
+      }
+    },
+    "backup.restore.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a backup and see what's in it. Nothing changes until you say so."
+          }
+        }
+      }
+    },
+    "backup.restore.pick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a backup"
+          }
+        }
+      }
+    },
+    "backup.restore.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "backup.restored.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What was here before is in a copy on the Backup page in Settings."
+          }
+        }
+      }
+    },
+    "backup.restored.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your backup is back"
+          }
+        }
+      }
+    },
+    "backup.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a backup"
+          }
+        }
+      }
+    },
+    "backup.saveFirst": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save what's here first"
+          }
+        }
+      }
+    },
+    "backup.share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "backup.stuck.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish the restore"
+          }
+        }
+      }
+    },
+    "backup.stuck.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your files couldn't be written, probably because the phone is full. Nothing is lost: the backup and what was here before are both still on the phone. Free up some space, then pick one."
+          }
+        }
+      }
+    },
+    "backup.stuck.putBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put back what was here"
+          }
+        }
+      }
+    },
+    "backup.stuck.share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share a copy of what was here"
+          }
+        }
+      }
+    },
+    "backup.stuck.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The restore isn't finished"
+          }
+        }
+      }
+    },
+    "backup.unchanged.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is as it was before. The phone may be full. Free up some space, then try again."
+          }
+        }
+      }
+    },
+    "backup.unchanged.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup wasn't restored"
+          }
+        }
+      }
+    },
+    "backup.unreadable.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One thing in the file can't be read by this version. It's kept as it is and stays hidden until a version can read it."
+          }
+        }
+      }
+    },
+    "backup.unreadable.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ things in the file can't be read by this version. They're kept as they are and stay hidden until a version can read them."
+          }
+        }
+      }
+    },
+    "backup.what": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One file with everything you made here: sessions, notes, topics, bottles, locations, protocols, runs, timers, your name and your settings."
+          }
+        }
+      }
+    },
+    "backup.where": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it somewhere other than this phone, such as a computer. If the phone gets lost, that file is your record."
+          }
+        }
+      }
+    },
+    "backup.working": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving your things in"
+          }
+        }
+      }
+    },
+    "backup.working.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the app open. If it closes, it carries on the next time you open it."
+          }
+        }
+      }
+    },
+    "settings.backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        }
+      }
+    },
+    "settings.you": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

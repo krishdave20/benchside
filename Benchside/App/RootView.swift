@@ -15,6 +15,7 @@ struct RootView: View {
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
+    @State private var undo = UndoDesk()
     @Environment(SessionLog.self) private var log
     @Environment(ProtocolInbox.self) private var inbox
     @Environment(StepGuide.self) private var guide
@@ -44,6 +45,8 @@ struct RootView: View {
         .preferredColorScheme(style.colorScheme)
         // Inside the line below, so the first screens follow the Little movements switch too.
         .offersAccount()
+        .opensOnShake(isAsking: tab == .bench && (flow.isListening || flow.conversation.phase.needsAnswer))
+        .environment(undo)
         .environment(\.littleMovements, littleMovements)
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
             Task { await voices.refresh() }

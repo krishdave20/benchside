@@ -31,7 +31,9 @@ struct SavedItems<Item: Sendable>: Sendable {
 
 /// Each kind of item has its own file, apart from the timers. A problem with one cannot lose
 /// the others.
-enum ItemFile: String {
+///
+/// The backup goes through `allCases`, so a file added here is backed up without anything else to do.
+enum ItemFile: String, CaseIterable {
     case stocks = "Stocks"
     case sessions = "Sessions"
     case notes = "Notes"
@@ -50,12 +52,15 @@ enum ItemFile: String {
     case recipes = "Recipes"
 
     /// `cloudKitDatabase: .none` keeps SwiftData from ever syncing, whatever the project allows.
-    func container(inMemory: Bool = false) throws -> ModelContainer {
+    /// Tests name a folder of their own, to stay out of the app's real files.
+    func container(inMemory: Bool = false, in folder: URL? = nil) throws -> ModelContainer {
         let schema = Schema([StoredItem.self])
-        return try ModelContainer(
-            for: schema,
-            configurations: ModelConfiguration(
-                rawValue, schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
+        let place = if let folder {
+            ModelConfiguration(rawValue, schema: schema, url: folder.appending(path: "\(rawValue).store"), cloudKitDatabase: .none)
+        } else {
+            ModelConfiguration(rawValue, schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
+        }
+        return try ModelContainer(for: schema, configurations: place)
     }
 }
 

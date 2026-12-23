@@ -29,6 +29,7 @@ struct EntryRow: View {
         Menu {
             if entry.isNote {
                 Button { isEditing = true } label: { Label(Copy.text("note.edit"), systemImage: "pencil") }
+                PinButton(.note(entry.id))
             }
             // Every note, and a calculation kept outside a session. The rest belongs to its session.
             if entry.isNote || log.session(with: entry.id) == nil {

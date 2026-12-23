@@ -3,6 +3,8 @@ import SwiftUI
 /// Before and after the bench: Erlen, one big way in, and a quiet door to the tools.
 struct OutOfLabHome: View {
     let flow: VoiceFlow
+    let open: (Pin) -> Void
+    let openTools: () -> Void
     /// Chosen once, so the line does not change while someone reads it.
     @State private var line = Int.random(in: 1...8)
     @Environment(SessionLog.self) private var log
@@ -25,13 +27,19 @@ struct OutOfLabHome: View {
             }
             .buttonStyle(InkButtonStyle())
             ComingUp()
-            NavigationLink(value: HomePage.tools) {
-                HStack(spacing: 6) {
-                    Text(Copy.text("home.tools"))
-                    Image(systemName: "chevron.forward").imageScale(.small).accessibilityHidden(true)
+            ToolsDoor(open: open, openTools: openTools) { title, names in
+                VStack(spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                        Image(systemName: names == nil ? "chevron.forward" : "chevron.up.chevron.down")
+                            .imageScale(.small)
+                            .accessibilityHidden(true)
+                    }
+                    .font(.system(.title3, design: .rounded, weight: .semibold))
+                    .foregroundStyle(Look.accent)
+                    if let names { Text(names).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(2) }
                 }
-                .font(.system(.title3, design: .rounded, weight: .semibold))
-                .foregroundStyle(Look.accent)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
                 .frame(minHeight: 48)
                 .contentShape(Rectangle())
