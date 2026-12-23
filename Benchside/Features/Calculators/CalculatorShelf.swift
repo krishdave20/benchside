@@ -21,6 +21,7 @@ struct CalculatorShelf: View {
 
 enum CalculatorPage: Hashable {
     case all
+    case group(Calculator.Group)
     case one(Calculator)
 }
 
@@ -29,6 +30,7 @@ extension View {
         navigationDestination(for: CalculatorPage.self) { page in
             switch page {
             case .all: CalculatorList()
+            case .group(let group): CalculatorGroupPage(group: group)
             case .one(let calculator): CalculatorView(calculator: calculator, lexicon: lexicon)
             }
         }

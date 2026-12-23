@@ -10,6 +10,16 @@ enum Calculator: String, CaseIterable, Identifiable, Hashable {
         case solutions, dna, cultures, cells, spins
         var id: String { rawValue }
         var members: [Calculator] { Calculator.allCases.filter { $0.group == self } }
+
+        var symbol: String {
+            switch self {
+            case .solutions: "drop.fill"
+            case .dna: "rectangle.split.3x1.fill"
+            case .cultures: "chart.line.uptrend.xyaxis"
+            case .cells: "circle.grid.2x2.fill"
+            case .spins: "arrow.triangle.2.circlepath"
+            }
+        }
     }
 
     var id: String { rawValue }

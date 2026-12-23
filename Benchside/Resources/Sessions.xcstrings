@@ -7,7 +7,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hands-free %@"
+            "value": "Hey Erlen: %@"
           }
         }
       }
@@ -52,6 +52,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type"
+          }
+        }
+      }
+    },
+    "bar.wakeName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hey Erlen"
+          }
+        }
+      }
+    },
+    "calc.group.line.cells": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy cells, happy week."
+          }
+        }
+      }
+    },
+    "calc.group.line.cultures": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They grow up so fast."
+          }
+        }
+      }
+    },
+    "calc.group.line.dna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small volumes, big feelings."
+          }
+        }
+      }
+    },
+    "calc.group.line.solutions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure twice, pour once."
+          }
+        }
+      }
+    },
+    "calc.group.line.spins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance your tubes first."
           }
         }
       }

@@ -14,6 +14,8 @@ struct BenchScreen: View {
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
     @AppStorage("voice.handsFree") private var wantsHandsFree = false
+    /// So that ending a session turns off only what starting it turned on.
+    @AppStorage("handsFreeFromSession") private var isFromSession = false
     @Environment(SessionLog.self) private var log
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -77,7 +79,9 @@ struct BenchScreen: View {
                 BenchBar(flow: flow)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .padding(.top, 8)
+            // Clear of the tab bar, so a glove does not press both.
+            .padding(.bottom, 28)
         }
         .foregroundStyle(Look.ink)
         .background { PageBackground() }
@@ -88,6 +92,16 @@ struct BenchScreen: View {
             guard case .answered(let answer) = phase else { return }
             figure += 1
             log.add(.calculation(LoggedCalculation(answer.record, reagent: answer.request.reagent?.canonical)))
+        }
+        // At the bench Erlen listens for its name from the start. The ear button turns that off.
+        .onChange(of: log.isInSession) { _, started in
+            if started {
+                isFromSession = !flow.isHandsFree
+                flow.setHandsFree(true)
+            } else if isFromSession {
+                isFromSession = false
+                flow.setHandsFree(false)
+            }
         }
         .sensoryFeedback(.start, trigger: log.isInSession) { _, started in started }
     }
