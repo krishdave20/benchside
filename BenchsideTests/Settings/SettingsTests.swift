@@ -46,9 +46,9 @@ import Testing
     }
 
     @Test @MainActor func aNameIsKeptAsTyped() {
-        #expect(MyNamePage.saved("Ada ") == "Ada ")
-        #expect(MyNamePage.saved("  ") == nil)
-        #expect(MyNamePage.saved("") == nil)
+        #expect(ProfileLine.saved("Ada ") == "Ada ")
+        #expect(ProfileLine.saved("  ") == nil)
+        #expect(ProfileLine.saved("") == nil)
     }
 
     @Test func anIndoorVoiceKeepsTheJoke() {
