@@ -38,6 +38,15 @@ import Observation
         return suggestion
     }
 
+    /// For a session without a saved protocol. The names are tried first, then Apple's model if the phone
+    /// has one. It is only a suggestion, and nothing is filed by it.
+    func guess(for session: Session, picker: (any TopicPicking)? = OnDeviceWriter.topicPicker()) async -> TopicFiler.Suggestion? {
+        guard let guess = TopicGuess(session, topics: list) else { return nil }
+        if let id = guess.byName { return .topic(id) }
+        guard let picker, let question = guess.question, let answer = await picker.pick(question) else { return nil }
+        return guess.topic(from: answer).map { .topic($0) }
+    }
+
     private func advice(for session: Session) -> TopicFiler.Advice {
         TopicFiler(topics: list, sessions: log.all).advice(for: session)
     }

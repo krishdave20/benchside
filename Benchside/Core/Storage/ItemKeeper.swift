@@ -42,6 +42,12 @@ import Observation
         write(id)
     }
 
+    /// False if one of them is still in the file.
+    func removeAll() -> Bool {
+        for item in items { remove(item.id) }
+        return notice != .notSaved
+    }
+
     private func write(_ id: UUID) {
         unsaved.insert(id)
         for id in unsaved where (try? write(self[id], id)) != nil { unsaved.remove(id) }

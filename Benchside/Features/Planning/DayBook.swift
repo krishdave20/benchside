@@ -35,6 +35,11 @@ import Observation
         defaults.set(try? JSONEncoder().encode(new), forKey: Self.key)
     }
 
+    func clear() {
+        plan = DayPlan(startsAt: now())
+        defaults.removeObject(forKey: Self.key)
+    }
+
     /// Call when the plan comes on screen. A plan from an earlier day becomes today's.
     func refresh() { change { $0.roll(to: now()) } }
 

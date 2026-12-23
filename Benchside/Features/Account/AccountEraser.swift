@@ -5,7 +5,7 @@ import Foundation
 @MainActor struct AccountEraser {
     /// What can go along with the account. Nothing does unless it is picked.
     enum Extra: String, CaseIterable, Identifiable {
-        case bottles, sessions, protocols
+        case bottles, sessions, protocols, plans, sheets
         var id: Self { self }
     }
 
@@ -21,6 +21,30 @@ import Foundation
     var topics: TopicBook?
     /// Kits and the like go with the bottles.
     var lab: LabThings?
+    var desk: ProtocolDesk?
+    var day: DayBook?
+    var leaving: LeavingBook?
+    var thaw: ThawBook?
+    var sheets: Sheets?
+    /// Which sessions got a stamp.
+    var fun: Extras?
+    var defaults = UserDefaults.standard
+
+    /// What somebody filled in at the bench.
+    struct Sheets {
+        let pipettes: ItemKeeper<Pipette>
+        let tubes: ItemKeeper<Tube>
+        let mixes: ItemKeeper<MixSheet>
+        let plates: ItemKeeper<PlateSheet>
+
+        @MainActor var count: Int { pipettes.items.count + tubes.items.count + mixes.items.count + plates.items.count }
+
+        @MainActor func eraseEverything() -> Bool {
+            // A list first, so that all four are emptied even if one of the files refuses.
+            let areGone = [pipettes.removeAll(), tubes.removeAll(), mixes.removeAll(), plates.removeAll()]
+            return areGone.allSatisfy(\.self)
+        }
+    }
 
     /// How many things that would delete, so the question can say it.
     func count(_ extra: Extra) -> Int {
@@ -28,6 +52,8 @@ import Foundation
         case .bottles: shelf.items.count + places.list.all.count + (lab?.count ?? 0)
         case .sessions: log.past.count + looseNotes.count
         case .protocols: protocols.items.count
+        case .plans: (day?.plan.items.count ?? 0) + (leaving?.list.items.count ?? 0) + (thaw?.list.items.count ?? 0)
+        case .sheets: sheets?.count ?? 0
         }
     }
 
@@ -48,12 +74,23 @@ import Foundation
             log.removed.map { log.forgetRemoved($0.id) }
             for topic in topics?.list.all ?? [] { topics?.remove(topic.id) }
             topics?.offer = nil
+            fun?.forgetStamps()
             isDone = week.eraseEverything() && isDone && !log.isNotSaved && topics?.keeper.notice != .notSaved
         }
         if extras.contains(.protocols) {
             for item in protocols.items { protocols.remove(item.id) }
-            isDone = isDone && protocols.notice != .notSaved
+            // The finished ones have the steps in them too.
+            for run in desk?.everyRun ?? [] where run.run.isEnded { desk?.remove(run.id) }
+            isDone = isDone && protocols.notice != .notSaved && desk?.isNotSaved != true
         }
+        if extras.contains(.plans) {
+            day?.clear()
+            leaving?.clear()
+            thaw?.clear()
+        }
+        if extras.contains(.sheets) { isDone = (sheets?.eraseEverything() ?? true) && isDone }
+        // Last, because emptying a list saves it once more.
+        EraseRule.clear(Set([.always] + extras.map(EraseRule.with)), in: defaults)
         return isDone
     }
 
