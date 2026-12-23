@@ -1,20 +1,36 @@
 import Foundation
 
 /// Something the person saved, as it was saved. Search gives these back, so every number and date
-/// in an answer comes from the saved item. Tubes and plates join here later.
+/// in an answer comes from the saved item.
 enum KeptThing: Identifiable, Hashable, Sendable {
-    enum Kind: String, CaseIterable, Sendable { case topic, session, note, stock, location, kit, recipe }
+    enum Kind: String, CaseIterable, Sendable {
+        case savedProtocol, run, topic, session, note, meeting, plate, stock, location, kit, recipe
+    }
 
+    case savedProtocol(SavedProtocol)
+    case run(FollowedRun)
     case topic(Topic)
     case session(Session)
     case note(LogEntry)
+    case meeting(LabMeeting)
+    case plate(PlateMap)
     case stock(Stock)
     case location(Location)
     case kit(ReagentKit)
     case recipe(Recipe)
 
+    /// A plate has no hash of its own, and the id is enough for all of them.
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(kind)
+        hasher.combine(id)
+    }
+
     var id: UUID {
         switch self {
+        case .savedProtocol(let item): item.id
+        case .run(let item): item.id
+        case .meeting(let meeting): meeting.id
+        case .plate(let map): map.id
         case .topic(let topic): topic.id
         case .session(let session): session.id
         case .note(let note): note.id
@@ -27,6 +43,11 @@ enum KeptThing: Identifiable, Hashable, Sendable {
 
     var name: String {
         switch self {
+        case .savedProtocol(let item): item.content.name
+        case .run(let item): item.name
+        // It has only a day and a kind, which the screen puts into words.
+        case .meeting: ""
+        case .plate(let map): map.name
         case .topic(let topic): topic.name
         // Empty if it has no title. The screen then shows the date.
         case .session(let session): session.title ?? ""
@@ -40,6 +61,10 @@ enum KeptThing: Identifiable, Hashable, Sendable {
 
     var kind: Kind {
         switch self {
+        case .savedProtocol: .savedProtocol
+        case .run: .run
+        case .meeting: .meeting
+        case .plate: .plate
         case .topic: .topic
         case .session: .session
         case .note: .note

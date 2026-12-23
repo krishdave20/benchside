@@ -14,6 +14,10 @@ struct NotebookSearch: View {
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(LocationBook.self) private var places
     @Environment(LabThings.self) private var lab
+    @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @Environment(ItemKeeper<PlateSheet>.self) private var plates
+    @Environment(ProtocolDesk.self) private var desk
+    @Environment(MyWeek.self) private var week
 
     var body: some View {
         let found = finder.search(typed)
@@ -41,11 +45,23 @@ struct NotebookSearch: View {
     private var finder: KeptFinder {
         KeptFinder(
             stocks: shelf.items, places: places.list, lexicon: lexicon, sessions: log.all, notes: log.notes, topics: topics.list,
-            kits: lab.kits.items, recipes: lab.recipes.items)
+            kits: lab.kits.items, recipes: lab.recipes.items, protocols: library.items, runs: desk.everyRun,
+            plates: plates.items.map(\.map), meetings: week.comingMeetings + week.pastMeetings)
     }
 
     @ViewBuilder private func row(_ thing: KeptThing) -> some View {
         switch thing {
+        case .savedProtocol(let item):
+            NavigationLink { PinnedProtocolPage(PinnedProtocol(id: item.id)) } label: { name(item.content.name, "list.clipboard") }
+        case .run(let item): RunRow(item: item, offer: $offer)
+        case .meeting(let meeting):
+            NavigationLink { MeetingView(id: meeting.id) } label: {
+                WeekRow(
+                    title: Copy.text("week.meeting.kind.\(meeting.kind.rawValue)"), symbol: "person.2.wave.2",
+                    detail: MyWeekText().when(meeting))
+            }
+        case .plate(let map):
+            NavigationLink { PlatePage(id: map.id) } label: { name(PlateText().title(map), "circle.grid.3x3") }
         case .session(let session): SessionRow(session: session)
         case .note(let note): EntryRow(entry: note, showsDay: true)
         case .topic(let topic):

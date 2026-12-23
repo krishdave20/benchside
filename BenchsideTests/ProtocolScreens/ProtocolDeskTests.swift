@@ -187,6 +187,8 @@ import Testing
         try desk.note(id, "Tube cracked")
         #expect(desk[id]?.run.notes(on: step) == ["Tube cracked"])
         #expect(sessionStore.saved.isEmpty)
+        // It is a note like any other, so the Notebook has it too.
+        #expect(log.notes.compactMap(\.note?.text) == ["Tube cracked"])
     }
 
     @Test func changesStayInTheRunUntilTheyAreSaved() throws {

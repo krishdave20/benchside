@@ -50,10 +50,17 @@ struct MeetingView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(text.when(meeting)).font(Look.title(.title2)).monospacedDigit()
             MeetingCalendarCard(meeting: meeting)
+            let canStart = meeting.points.isEmpty && !week.material(for: meeting, runs: desk.everyRun).items.isEmpty
+            if canStart {
+                Button { offer = week.startFromWeek(id, runs: desk.everyRun) } label: {
+                    Label(Copy.text("week.pick.all"), systemImage: "text.badge.plus").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(isProminent: true))
+            }
             Button { isPicking = true } label: {
                 Label(Copy.text("week.pick.record"), systemImage: "book.closed").frame(maxWidth: .infinity)
             }
-            .buttonStyle(InkButtonStyle(isProminent: meeting.points.isEmpty))
+            .buttonStyle(InkButtonStyle(isProminent: meeting.points.isEmpty && !canStart))
             if !meeting.points.isEmpty {
                 Button { isPracticing = true } label: {
                     Label(Copy.text("week.practice"), systemImage: "play").frame(maxWidth: .infinity)
@@ -225,9 +232,12 @@ struct SourcePage: View {
             }
             if let run {
                 WeekTitle(run.name)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(SessionText().moment(run.run.startedAt)).foregroundStyle(Look.faintInk)
-                    ForEach(RunText().tally(run.run.tally), id: \.self) { Text($0) }
+                NavigationLink(value: NotebookPage.run(run.id)) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(SessionText().moment(run.run.startedAt)).foregroundStyle(Look.faintInk)
+                        ForEach(RunText().tally(run.run.tally), id: \.self) { Text($0) }
+                    }
+                    .frame(minHeight: 44)
                 }
                 .onSheet()
             }

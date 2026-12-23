@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Lab meeting divider: the next meeting, the questions to bring, and all the other meetings.
+/// The Lab meeting divider: the next meeting and the questions to bring. Everything else is behind one row.
 /// It is a page of the Notebook, so it has no title or `NavigationStack` of its own.
 struct MeetingsView: View {
     @State private var draft: LabMeeting?
@@ -9,25 +9,20 @@ struct MeetingsView: View {
     @Environment(MyWeek.self) private var week
 
     var body: some View {
-        let coming = week.comingMeetings
-        let past = week.pastMeetings
         List {
             WeekNotice()
-            if coming.isEmpty {
-                WeekEmpty(name: "meetings", labware: .flask)
-            } else {
+            if let next = week.comingMeetings.first {
                 SheetTitle("week.meetings.next", isFirst: true)
-                rows(Array(coming.prefix(1)))
-            }
-            // Later on, the plus at the top of the Notebook is enough.
-            if coming.isEmpty {
+                MeetingRows(meetings: [next], offer: $offer)
+            } else {
+                WeekEmpty(name: "meetings", labware: .flask)
+                // Later on, the plus at the top of the Notebook is enough.
                 Button { draft = LabMeeting(day: CalendarDay(week.now())) } label: {
                     Label(Copy.text("week.meeting.new"), systemImage: "plus").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(InkButtonStyle(isProminent: true))
                 .onPage()
             }
-            NavigationLink { RecapView() } label: { WeekRow(title: Copy.text("recap.title"), symbol: "doc.text") }.onSheet()
             HStack {
                 Text(Copy.text("week.pi.title", MyWeekText(mentor: week.mentor).mentorName))
                     .font(Look.title(.title2))
@@ -43,22 +38,47 @@ struct MeetingsView: View {
                 Text(Copy.text("week.pi.none")).foregroundStyle(Look.faintInk).onPage()
             }
             QuestionRows(offer: $offer, asking: $asking)
-            if coming.count > 1 {
-                WeekTitle(Copy.text("week.meetings.later"))
-                rows(Array(coming.dropFirst()))
-            }
-            if !past.isEmpty {
-                WeekTitle(Copy.text("week.meetings.past"))
-                rows(past)
-            }
+            NavigationLink { OtherMeetingsView() } label: { WeekRow(title: Copy.text("week.meetings.rest"), symbol: "tray.full") }.onSheet()
         }
         .inkList(drawsPaper: false)
         .offersUndo($offer)
         .modifier(QuestionSheets(shown: $asking))
         .sheet(item: $draft) { MeetingEditor(meeting: $0) }
     }
+}
 
-    private func rows(_ meetings: [LabMeeting]) -> some View {
+/// The recap, the meetings after the next one, and the ones that are over.
+private struct OtherMeetingsView: View {
+    @State private var offer: UndoOffer?
+    @Environment(MyWeek.self) private var week
+
+    var body: some View {
+        let later = Array(week.comingMeetings.dropFirst())
+        let past = week.pastMeetings
+        List {
+            NavigationLink { RecapView() } label: { WeekRow(title: Copy.text("recap.title"), symbol: "doc.text") }.onSheet()
+            if !later.isEmpty {
+                WeekTitle(Copy.text("week.meetings.later"))
+                MeetingRows(meetings: later, offer: $offer)
+            }
+            if !past.isEmpty {
+                WeekTitle(Copy.text("week.meetings.past"))
+                MeetingRows(meetings: past, offer: $offer)
+            }
+        }
+        .inkList()
+        .offersUndo($offer)
+        .navigationTitle(Copy.text("week.meetings.rest"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct MeetingRows: View {
+    let meetings: [LabMeeting]
+    @Binding var offer: UndoOffer?
+    @Environment(MyWeek.self) private var week
+
+    var body: some View {
         ForEach(Array(meetings.enumerated()), id: \.element.id) { index, meeting in
             NavigationLink { MeetingView(id: meeting.id) } label: {
                 VStack(alignment: .leading, spacing: 4) {

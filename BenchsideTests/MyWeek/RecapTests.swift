@@ -29,6 +29,28 @@ import Testing
         #expect(!words.contains("recap.") && !words.contains("week."))
     }
 
+    @Test func aProtocolFinishedWithoutASessionIsInItOnce() throws {
+        var item = FollowedRun(run: try F.run())
+        try item.run.next(at: F.at(10))
+        func words(_ item: FollowedRun, _ sessions: [Session] = [], since: Date = F.at(-86400)) -> String {
+            let material = MeetingMaterial(sessions: sessions, notes: [], runs: [item], since: since, until: F.at(86400)) { NoteMark(id: $0) }
+            return material.items(in: .did).map { MeetingText().words($0) }.joined(separator: "\n")
+        }
+        #expect(words(item) == "")
+        try item.run.end(at: F.at(20))
+        #expect(words(item).hasSuffix("Example, 1 of 3 steps done, 2 steps not done"))
+        #expect(words(item, since: F.at(30)) == "")
+        let session = try W.session([W.step("Step A", run: item.id)])
+        #expect(words(item, [session]).components(separatedBy: "Example").count == 2)
+        // The session was before the days that count, and the end was not.
+        let old = try W.session([W.step("Step A", run: item.id)], start: F.at(-9 * 86400))
+        #expect(words(item, [old]).hasSuffix("2 steps not done"))
+        // Opened and closed again.
+        var empty = FollowedRun(run: try F.run())
+        try empty.run.end(at: F.at(20))
+        #expect(words(empty) == "")
+    }
+
     @Test func gapsAreMarkedAndCanBeLeftOut() throws {
         let recap = recap(try W.session([W.step("Wash", .skipped(reason: nil, at: F.start)), W.note("done early")]))
         let gaps = try #require(recap.parts.first { $0.id == "gaps" })

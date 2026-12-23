@@ -397,7 +397,8 @@ Then:
 Each part is where people look for it (decided by the user, 23 December 2026). There is no page that
 holds them all.
 
-- **Notebook, Lab meeting:** the next meeting, the questions for the PI, then the other meetings.
+- **Notebook, Lab meeting:** the next meeting and the questions for the PI. The recap and the other
+  meetings are behind one row. A new meeting can start from the week, with an undo.
 - **Notebook, Notes:** to-dos and the brain dump, above the notes.
 - **A session that has ended:** a button to write it up.
 - **Notebook, Sessions:** the catch-up card, only after a few days away.
@@ -537,7 +538,11 @@ The home screen has two sides, and starting a bench session moves between them.
   when Erlen is back in front. Measure battery use over a long session, and dim the screen when
   nothing is happening.
 - Everything done in a session goes into its record. This is the session of stage 6.
-- Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
+- Ending one shows a short recap and any loose ends: protocols under way, timers still running, half full
+  plates and a half done mix. A tap opens each one.
+- A protocol followed without a session starts none, so the microphone and the awake screen stay as they are.
+  The run has a page of its own among the sessions, with its steps, notes and timers.
+- A tapped timer alert opens the step it is for, or Timers. Reminders open the reminders, thawing the plan.
 - A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
   does not end a session by itself, and timers keep running after one ends.
 

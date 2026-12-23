@@ -606,6 +606,17 @@
         }
       }
     },
+    "past.deleted.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run deleted."
+          }
+        }
+      }
+    },
     "past.ended": {
       "extractionState": "manual",
       "localizations": {

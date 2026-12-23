@@ -56,6 +56,24 @@ import Testing
         #expect(notes.saved.map(\.id) == [id])
     }
 
+    @Test func aNewMeetingStartsFromTheWeekAndCanBeEmptiedAgain() throws {
+        let week = open()
+        let meeting = LabMeeting(day: CalendarDay(clock.now))
+        week.put(meeting)
+        #expect(week.startFromWeek(meeting.id, runs: []) == nil, "nothing to start from")
+        week.log.addNote("lane 3 looks odd")
+        week.addToDo("run it again")
+        week.addQuestion("which ladder?")
+        let offer = try #require(week.startFromWeek(meeting.id, runs: []))
+        let points = try #require(week.meeting(meeting.id)?.points)
+        #expect(points.map(\.section) == [.saw, .next, .need])
+        #expect(points.allSatisfy { $0.source?.entry != nil })
+        #expect(week.startFromWeek(meeting.id, runs: []) == nil, "never over a plan that is there")
+        week.write("one of my own", in: .did, of: meeting.id)
+        offer.undo()
+        #expect(week.meeting(meeting.id)?.points.map(\.words) == ["one of my own"])
+    }
+
     @Test func aNoteBecomesAQuestionAndBack() throws {
         let week = open()
         week.log.addNote("odd band", tags: [.voice])

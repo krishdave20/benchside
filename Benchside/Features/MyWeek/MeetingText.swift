@@ -10,6 +10,8 @@ struct MeetingText {
     func words(_ item: MeetingMaterial.Item) -> String {
         switch item.what {
         case .entry(let entry): words(entry)
+        case .run(let followed) where followed.run.isEnded:
+            Copy.text("week.item.run.done", day(item.at), followed.name, RunText().tally(followed.run.tally).joined(separator: ", "))
         case .run(let followed): Copy.text("week.item.run", followed.name, RunText().place(followed.run))
         case .session(let session): words(session)
         }

@@ -5,8 +5,12 @@ import UserNotifications
 @MainActor final class NotificationAlerts: NSObject, AlertScheduling {
     private let center = UNUserNotificationCenter.current()
 
-    /// Make this at launch. iOS asks the delegate what to do with alerts while the app is open.
-    override init() {
+    private let door: AlertDoor
+
+    /// Make this at launch. iOS asks the delegate what to do with alerts while the app is open, and tells
+    /// it about a tap, also one that started the app.
+    init(door: AlertDoor) {
+        self.door = door
         super.init()
         center.delegate = self
     }
@@ -59,5 +63,17 @@ extension NotificationAlerts: UNUserNotificationCenterDelegate {
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
         completionHandler([.banner, .list, .sound])
+    }
+
+    /// A tap. `RootView` opens what the alert was about.
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+            let tap = AlertTap(notification: response.notification.request.identifier) {
+            Task { @MainActor in self.door.tapped = tap }
+        }
+        completionHandler()
     }
 }

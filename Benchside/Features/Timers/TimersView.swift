@@ -10,6 +10,9 @@ struct TimersView: View {
     @State private var afterPicker: StaggerRequest?
     @FocusState private var isNaming: Bool
 
+    @Environment(ProtocolDesk.self) private var desk
+    @Environment(StepGuide.self) private var guide
+
     private static let quickMinutes = [1, 5, 10, 15, 30, 60]
     private let text = TimerText()
 
@@ -22,7 +25,11 @@ struct TimersView: View {
                     TimelineView(.periodic(from: .now, by: 1)) { moment in
                         VStack(spacing: 14) {
                             ForEach(board.timers.inOrder(at: moment.date)) { run in
-                                TimerCard(run: run, date: moment.date, board: board)
+                                let found = desk.step(with: run.id)
+                                TimerCard(
+                                    run: run, date: moment.date, board: board,
+                                    leadsTo: found.map { RunText().leads(to: $0.step, of: $0.item) }
+                                ) { guide.opening = found?.item.id }
                             }
                             ForEach(board.timers.clashes(at: moment.date), id: \.self) { clash in
                                 ProblemLabel(text: text.clash(board.timers[clash.first]?.name, board.timers[clash.second]?.name))
@@ -108,6 +115,9 @@ struct TimerCard: View {
     let run: TimerRun
     let date: Date
     let board: TimerBoard
+    /// The step it was started for, in words. Nil on the page of that run, and for a timer of its own.
+    var leadsTo: String?
+    var open: () -> Void = {}
     @State private var isAskingToStop = false
     @Environment(\.dynamicTypeSize) private var typeSize
     private let text = TimerText()
@@ -126,6 +136,21 @@ struct TimerCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 clock(phase)
+            }
+            if let leadsTo {
+                Button(action: open) {
+                    HStack(spacing: 6) {
+                        Text(leadsTo).multilineTextAlignment(.leading)
+                        Image(systemName: "chevron.forward").imageScale(.small).accessibilityHidden(true)
+                    }
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Look.accent)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(Copy.text("timers.step.hint"))
             }
             HStack(alignment: .bottom, spacing: 12) {
                 // One under the other once the words need the width.

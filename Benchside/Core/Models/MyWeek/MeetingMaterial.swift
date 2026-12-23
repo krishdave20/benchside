@@ -7,7 +7,7 @@ struct MeetingMaterial: Hashable, Sendable {
     struct Item: Identifiable, Hashable, Sendable {
         enum What: Hashable, Sendable {
             case session(Session)
-            /// A protocol that is not finished.
+            /// A protocol that is not finished, or one that no session here tells about.
             case run(FollowedRun)
             /// A note or a single value.
             case entry(LogEntry)
@@ -36,8 +36,8 @@ struct MeetingMaterial: Hashable, Sendable {
         }
         func isNew(_ date: Date) -> Bool { since <= date && date <= until }
 
-        var found = sessions.filter { isNew($0.startedAt) && $0.entries.contains { !$0.isNote } }
-            .map { Item(section: .did, what: .session($0), source: .init(session: $0.id), at: $0.startedAt) }
+        let told = sessions.filter { isNew($0.startedAt) && $0.entries.contains { !$0.isNote } }
+        var found = told.map { Item(section: .did, what: .session($0), source: .init(session: $0.id), at: $0.startedAt) }
         for entry in sessions.flatMap(\.entries) where isNew(entry.at) {
             if case .reading = entry.content { found.append(item(.did, entry)) }
         }
@@ -60,6 +60,11 @@ struct MeetingMaterial: Hashable, Sendable {
         }
         found += runs.filter { !$0.run.isEnded }
             .map { Item(section: .next, what: .run($0), source: .init(run: $0.id), at: $0.run.startedAt) }
+        let inside = Set(told.flatMap(\.runs))
+        for item in runs where item.hasRecord && !inside.contains(item.id) {
+            guard let ended = item.run.endedAt, isNew(ended) else { continue }
+            found.append(Item(section: .did, what: .run(item), source: .init(run: item.id), at: ended))
+        }
         items = LabMeeting.Section.allCases.flatMap { section in
             found.filter { $0.section == section }.sorted { $0.at < $1.at }
         }

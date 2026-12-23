@@ -1364,6 +1364,39 @@
           }
         }
       }
+    },
+    "timers.step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, step %2$@ of %3$@"
+          }
+        }
+      }
+    },
+    "timers.step.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens its protocol"
+          }
+        }
+      }
+    },
+    "timers.all.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the timers"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

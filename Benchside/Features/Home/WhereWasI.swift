@@ -58,27 +58,39 @@ enum HalfDone: Equatable {
     }
 }
 
-/// One line on the Bench page while something is half done.
+/// What is half done, on the Bench page: a protocol first, then a plate or mix. One card for all of it.
 struct WhereWasI: View {
-    let half: HalfDone
+    /// The last ones touched. Two at once is common at the bench, and the rest are in Protocols.
+    let runs: [FollowedRun]
+    let half: HalfDone?
+    @Environment(StepGuide.self) private var guide
+
+    static let mostRuns = 2
 
     var body: some View {
-        NavigationLink(value: half.page) {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Copy.text("held.title")).font(.system(.body, design: .rounded, weight: .semibold))
-                    Text(half.words()).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(3)
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 8)
-                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(Copy.text("held.title"))
+                .font(.system(.body, design: .rounded, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
+            ForEach(runs.prefix(Self.mostRuns)) { item in
+                Button { guide.opening = item.id } label: { row(RunText().whereItIs(item)) }
             }
-            .monospacedDigit()
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            if let half {
+                NavigationLink(value: half.page) { row(half.words()) }.accessibilityLabel(half.words(spoken: true))
+            }
         }
         .buttonStyle(.plain)
         .sketchCard()
-        .accessibilityLabel("\(Copy.text("held.title")) \(half.words(spoken: true))")
+    }
+
+    private func row(_ words: String) -> some View {
+        HStack(spacing: 12) {
+            Text(words).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(3).multilineTextAlignment(.leading)
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk).accessibilityHidden(true)
+        }
+        .monospacedDigit()
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }

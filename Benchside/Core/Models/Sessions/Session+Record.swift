@@ -54,7 +54,7 @@ extension [LoggedValue] {
     }
 }
 
-/// The sessions that ran one protocol.
+/// The sessions that ran one protocol, and the runs of it without a session.
 struct ProtocolShelf: Identifiable, Hashable, Sendable {
     enum ID: Hashable, Sendable { case saved(UUID), named(String) }
 
@@ -62,22 +62,29 @@ struct ProtocolShelf: Identifiable, Hashable, Sendable {
     /// As it was called the last time it ran.
     let name: String
     /// Newest first.
-    private(set) var sessions: [Session]
+    private(set) var pages: [RecordPage]
 
-    /// One for each protocol, the one that ran last first. Give the sessions newest first. Old steps
-    /// know only a name, so they join a protocol that ran under exactly that name, if there is one.
-    static func all(from sessions: [Session]) -> [ProtocolShelf] {
-        let marks = sessions.flatMap { session in session.protocolsRun.map { (session, $0) } }
+    var sessions: [Session] { pages.compactMap { if case .session(let session) = $0 { session } else { nil } } }
+
+    /// One for each protocol, the one that ran last first. Old steps know only a name, so they join a
+    /// protocol that ran under exactly that name, if there is one. `runs` are those from `outside`.
+    static func all(from sessions: [Session], runs: [FollowedRun] = []) -> [ProtocolShelf] {
+        let marks = RecordPage.all(sessions, runs).flatMap { page -> [(RecordPage, ProtocolMark)] in
+            switch page {
+            case .session(let session): session.protocolsRun.map { (page, $0) }
+            case .run(let item): [(page, ProtocolMark(id: item.run.protocolID, name: item.name))]
+            }
+        }
         var owners: [String: Set<UUID>] = [:]
         for (_, mark) in marks { if let id = mark.id { owners[mark.name, default: []].insert(id) } }
         return marks.reduce(into: []) { shelves, item in
-            let (session, mark) = item
+            let (page, mark) = item
             let same = owners[mark.name] ?? []
             let id: ID = (mark.id ?? (same.count == 1 ? same.first : nil)).map(ID.saved) ?? .named(mark.name)
             if let index = shelves.firstIndex(where: { $0.id == id }) {
-                if shelves[index].sessions.last?.id != session.id { shelves[index].sessions.append(session) }
+                if shelves[index].pages.last?.id != page.id { shelves[index].pages.append(page) }
             } else {
-                shelves.append(ProtocolShelf(id: id, name: mark.name, sessions: [session]))
+                shelves.append(ProtocolShelf(id: id, name: mark.name, pages: [page]))
             }
         }
     }
