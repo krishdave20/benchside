@@ -29,7 +29,7 @@ enum Field: String, Codable, Sendable, CaseIterable {
     case sequence, strandConcentration, sodium, meltingTemperature
     case gcContent, reverseComplement
     // Bench tools
-    case label, rows, columns, wells, wellsFilled
+    case label, rows, columns, wells, wellsFilled, wellsPlanned, filledSoFar
     case rotorPlaces, tubes, tubePlaces, balanceTubes, balancePlaces
     case typedLine, answer, counted
 }

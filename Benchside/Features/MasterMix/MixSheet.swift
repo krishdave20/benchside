@@ -26,6 +26,12 @@ struct MixSheet: Identifiable, Codable, Equatable, Sendable {
     }
 
     var id = UUID()
+    /// Nil in mixes saved before they had names.
+    var name: String?
+    /// The plate it was made for.
+    var plate: UUID?
+    /// When it was last opened or changed, to put the latest one first. Nil in older mixes.
+    var used: Date?
     var reagents: [Reagent] = []
     var reactions = ""
     var extra = ""
@@ -46,10 +52,8 @@ struct MixSheet: Identifiable, Codable, Equatable, Sendable {
         let before: Added?
     }
 
-    /// One for as long as the app runs, so its id stays the same until it is first saved.
-    static let blank = MixSheet()
-
-    var isBlank: Bool { reagents.allSatisfy(\.isBlank) && reactions.isBlank && extra.isBlank && added.isEmpty }
+    var isBlank: Bool { (name ?? "").isBlank && plate == nil && !hasAmounts }
+    private var hasAmounts: Bool { !(reagents.allSatisfy(\.isBlank) && reactions.isBlank && extra.isBlank && added.isEmpty) }
 
     // MARK: The amounts
 

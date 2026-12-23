@@ -1,83 +1,115 @@
 import SwiftUI
 
-/// The master mix: what one reaction takes, then a list to tick while it goes into the tube.
+/// Every master mix, the one used last at the top. One that was left half ticked opens by itself,
+/// because that is what somebody came back for.
 struct MasterMixView: View {
-    @Environment(ItemKeeper<MixSheet>.self) private var keeper
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var offer: UndoOffer?
-    @State private var isTyping = false
+    private struct Opened: Hashable { let id: UUID }
 
-    /// The one mix there is. Every change is saved at once.
-    private var sheet: Binding<MixSheet> {
-        Binding(
-            get: { keeper.items.first ?? .blank },
-            set: { if $0 != keeper.items.first ?? .blank { keeper.put($0) } })
-    }
+    @Environment(ItemKeeper<MixSheet>.self) private var keeper
+    @Environment(ItemKeeper<PlateSheet>.self) private var plates
+    @State private var hasLooked = false
+    @State private var resumed: UUID?
+    @State private var opened: Opened?
+    @State private var offer: UndoOffer?
+    @State private var line = Int.random(in: 1...2)
 
     var body: some View {
-        let mix = sheet.wrappedValue
-        let outcome = mix.outcome()
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                if keeper.notice != nil {
-                    Label(Copy.text("mix.notSaved"), systemImage: "exclamationmark.triangle.fill")
-                        .symbolRenderingMode(.multicolor)
-                        .font(.callout)
-                }
-                if mix.isMixing, case .done(let plan) = outcome {
-                    MixChecklist(sheet: sheet, plan: plan)
-                } else {
-                    MixForm(sheet: sheet, outcome: outcome, offer: $offer, isTyping: $isTyping)
-                }
+        Group {
+            if let resumed, keeper[resumed] != nil {
+                MixPage(id: resumed) { self.resumed = nil }
+            } else {
+                list
             }
-            .padding(20)
         }
-        .scrollDismissesKeyboard(.interactively)
-        // Counts only while the list to tick is up. `FillState` checks that.
-        .filledByVoice(.mix(mix.id))
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if mix.isMixing, case .done(let plan) = outcome { MixNext(sheet: sheet, plan: plan) }
+        .onAppear {
+            // Only on the way in. Afterwards the page stays where the person put it.
+            guard !hasLooked else { return }
+            hasLooked = true
+            if case .mix(let mix, _) = HalfDone.latest(plates: [], mixes: keeper.items) { resumed = mix.id }
         }
-        .background { PageBackground() }
-        .foregroundStyle(Look.ink)
-        .animation(reduceMotion ? nil : .snappy, value: mix.isMixing)
+    }
+
+    private var list: some View {
+        // An empty one is only a page that nobody wrote on yet.
+        let mixes = keeper.items.latestFirst.filter { !$0.isBlank }
+        return List {
+            VStack(alignment: .leading, spacing: 16) {
+                if keeper.notice != nil { MixNotice() }
+                if mixes.isEmpty {
+                    VStack(spacing: 14) {
+                        Labware(kind: .tube, mood: .happy).frame(height: 104)
+                        Text(Copy.text("mix.empty.\(line)")).font(Look.title(.title3)).multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                Button(action: start) { Label(Copy.text("mix.new"), systemImage: "plus").frame(maxWidth: .infinity) }
+                    .buttonStyle(InkButtonStyle(isProminent: mixes.isEmpty))
+            }
+            .onPage()
+            ForEach(Array(mixes.enumerated()), id: \.element.id) { index, mix in
+                row(mix).onSheet(row: index, of: mixes.count, hasIcon: false)
+            }
+        }
+        .inkList()
         .navigationTitle(Copy.text("mix.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if mix.isMixing { TalkButton() }
-                if !mix.isBlank { more(mix) }
-            }
-        }
+        .navigationDestination(item: $opened) { MixPage(id: $0.id) }
         .offersUndo($offer)
-        .recordsAnswer(answer(mix, outcome), isTyping: isTyping, kept: sheet.kept)
     }
 
-    /// Finished once the list is up. Until then somebody is still writing it down.
-    private func answer(_ mix: MixSheet, _ outcome: MixSheet.Outcome) -> LoggedCalculation? {
-        guard mix.isMixing, case .done(let plan) = outcome else { return nil }
-        return LoggedCalculation(plan.record)
+    private func start() {
+        let new = keeper.items.first(where: \.isBlank) ?? MixSheet()
+        keeper.put(new)
+        opened = Opened(id: new.id)
     }
 
-    private func more(_ mix: MixSheet) -> some View {
-        Menu {
-            if !mix.added.isEmpty {
-                Button(Copy.text("mix.again"), systemImage: "arrow.counterclockwise") {
-                    change(saying: "mix.again.done") { $0.startAgain() }
+    private func delete(_ mix: MixSheet) {
+        keeper.remove(mix.id)
+        offer = UndoOffer(words: Copy.text("plate.deleted", mix.title)) { [keeper] in keeper.put(mix) }
+    }
+
+    private func row(_ mix: MixSheet) -> some View {
+        HStack(spacing: 8) {
+            Button { opened = Opened(id: mix.id) } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(mix.title).font(.headline)
+                    Text(details(mix)).font(.subheadline).monospacedDigit().foregroundStyle(Look.faintInk)
                 }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            Button(Copy.text("mix.clear"), systemImage: "trash", role: .destructive) {
-                change(saying: "mix.clear.done") { $0 = MixSheet(id: $0.id) }
+            .buttonStyle(.borderless)
+            Menu {
+                Button(role: .destructive) { delete(mix) } label: { deleteLabel }
+            } label: {
+                Image(systemName: "ellipsis").foregroundStyle(Look.faintInk).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
-        } label: {
-            Image(systemName: "ellipsis.circle").frame(minWidth: 44, minHeight: 44)
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Copy.text("plate.more", mix.title))
         }
-        .accessibilityLabel(Copy.text("mix.more"))
+        .swipeActions { Button(role: .destructive) { delete(mix) } label: { deleteLabel } }
     }
 
-    private func change(saying key: String, _ body: (inout MixSheet) -> Void) {
-        let before = sheet.wrappedValue
-        body(&sheet.wrappedValue)
-        offer = UndoOffer(words: Copy.text(key)) { [keeper] in keeper.put(before) }
+    private var deleteLabel: some View { Label(Copy.text("plate.delete"), systemImage: "trash") }
+
+    /// "2 of 4 in", or how many reagents it has, and the plate if the title does not say it.
+    private func details(_ mix: MixSheet) -> String {
+        let count: String
+        if mix.isMixing, case .done(let plan) = mix.outcome() {
+            count = plan.progress(of: mix)
+        } else {
+            count = SessionText().count("mix.reagents", mix.reagents.count { !$0.isBlank })
+        }
+        let plate = mix.plate.flatMap { plates[$0] }.map { PlateText().title($0.map) }.flatMap { $0 == mix.title ? nil : $0 }
+        return [count, plate.map { Copy.text("mix.for", $0) }].compactMap(\.self).joined(separator: ". ")
+    }
+}
+
+struct MixNotice: View {
+    var body: some View {
+        Label(Copy.text("mix.notSaved"), systemImage: "exclamationmark.triangle.fill")
+            .symbolRenderingMode(.multicolor)
+            .font(.callout)
     }
 }

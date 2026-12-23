@@ -28,6 +28,21 @@ extension PictureScreen {
             world.mixes.put(PictureData.mix())
             return Pushed { MasterMixView() }
         },
+        PictureScreen(name: "mixes-empty", filling: .empty) { _ in Pushed { MasterMixView() } },
+        PictureScreen(name: "mixes") { world in
+            // Nothing is half ticked, so the list shows.
+            for name in ["Example mix 1", "Example mix 2"] {
+                var mix = PictureData.mix()
+                (mix.name, mix.isMixing) = (name, false)
+                world.mixes.put(mix)
+            }
+            return Pushed { MasterMixView() }
+        },
+        PictureScreen(name: "plate-labels") { world in
+            let sheet = try PictureData.plate(.setup)
+            world.plates.put(sheet)
+            return Pushed { PlateLabelsView(id: sheet.id) }
+        },
         PictureScreen(name: "bottle-expiry") { world in
             let strength = try LabelConcentration(20, .unitsPerMicroliter)
             world.stocks.put(Stock(name: "Example enzyme", concentration: strength, expires: CalendarDay.today.adding(12)))

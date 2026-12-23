@@ -4,6 +4,7 @@ import SwiftUI
 struct PlateSetup: View {
     @Binding var sheet: PlateSheet
     @Binding var offer: UndoOffer?
+    let openMix: (UUID) -> Void
 
     @State private var newSamples = ""
     @State private var copies = 1
@@ -16,11 +17,14 @@ struct PlateSetup: View {
     private enum Entry { case name, volume, samples }
     private let text = PlateText()
 
-    init(sheet: Binding<PlateSheet>, offer: Binding<UndoOffer?>) {
+    init(sheet: Binding<PlateSheet>, offer: Binding<UndoOffer?>, openMix: @escaping (UUID) -> Void) {
         _sheet = sheet
         _offer = offer
-        _volume = State(initialValue: sheet.wrappedValue.map.volume.map { NumberEntry.text($0.value(in: .microliters)) } ?? "")
+        self.openMix = openMix
+        _volume = State(initialValue: Self.typed(sheet.wrappedValue.map.volume))
     }
+
+    private static func typed(_ volume: Volume?) -> String { volume.map { NumberEntry.text($0.value(in: .microliters)) } ?? "" }
 
     var body: some View {
         ScrollView {
@@ -38,10 +42,12 @@ struct PlateSetup: View {
                         .symbolRenderingMode(.multicolor)
                 }
                 order.sketchCard()
+                if sheet.map.marks.isEmpty { PlateMixButton(map: sheet.map, open: openMix) }
                 Button { go(to: .filling) } label: {
                     Text(Copy.text(sheet.map.marks.isEmpty ? "plate.start" : "plate.goOn")).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(InkButtonStyle(isProminent: true))
+                // Samples without wells come first. Until then this one steps back.
+                .buttonStyle(InkButtonStyle(isProminent: sheet.map.unplaced.isEmpty))
                 if sheet.map.painted.isEmpty {
                     Text(Copy.text("plate.everyWell")).font(.footnote).foregroundStyle(Look.faintInk)
                 }
@@ -88,8 +94,11 @@ struct PlateSetup: View {
                     .font(.callout)
                     .symbolRenderingMode(.multicolor)
             }
+            if volume.isBlank { PlateMixVolume(map: sheet.map) { volume = Self.typed($0) } }
         }
         .onChange(of: volume) { sheet.map.volume = PlateSheet.volume(typed: volume) }
+        // It can also change from outside, as when the ticks are cleared for the next reagent.
+        .onChange(of: sheet.map.volume) { _, new in if new != PlateSheet.volume(typed: volume) { volume = Self.typed(new) } }
     }
 
     // MARK: Size
@@ -150,7 +159,7 @@ struct PlateSetup: View {
                 Button { attempt { try $0.layOut(copies: copies) } } label: {
                     Text(Copy.text("plate.layOut")).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(InkButtonStyle())
+                .buttonStyle(InkButtonStyle(isProminent: !sheet.map.unplaced.isEmpty))
                 Button { go(to: .painting) } label: {
                     Text(Copy.text("plate.paint")).frame(maxWidth: .infinity)
                 }

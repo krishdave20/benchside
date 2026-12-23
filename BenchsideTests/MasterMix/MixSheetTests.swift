@@ -141,7 +141,7 @@ import Testing
         let sheet = sheet()
         let old = try JSONEncoder().encode(sheet)
         let words = String(decoding: old, as: UTF8.self)
-        #expect(!words.contains("taps") && !words.contains("touched"))
+        #expect(!words.contains("taps") && !words.contains("touched") && !words.contains("used") && !words.contains("\"plate\""))
         #expect(try JSONDecoder().decode(MixSheet.self, from: old) == sheet)
     }
 

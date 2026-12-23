@@ -68,7 +68,7 @@ import Testing
         sheet.map.toggle(Well(row: 0, column: 0))
         let old = try JSONEncoder().encode(sheet)
         let words = String(decoding: old, as: UTF8.self)
-        #expect(!words.contains("volume") && !words.contains("touched"))
+        #expect(!words.contains("volume") && !words.contains("touched") && !words.contains("capped"))
         #expect(try JSONDecoder().decode(PlateSheet.self, from: old) == sheet)
     }
 

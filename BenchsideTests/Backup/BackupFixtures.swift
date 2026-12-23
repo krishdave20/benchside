@@ -84,6 +84,7 @@ enum BackupFixtures {
         case .mixes:
             var mix = MixSheet()
             mix.reagents = [.init(name: name, volume: "2.5")]
+            (mix.name, mix.plate, mix.used) = (name, mix.id, ProtocolFixtures.start)
             return try saved(mix)
         case .kits:
             var kit = try ReagentKit(name: name).adding("Buffer added", on: WeekFixtures.day(2026, 12, 23))
@@ -97,6 +98,7 @@ enum BackupFixtures {
             plate.map.volume = Volume(10, .microliters)
             _ = plate.tap(Well(row: 0, column: 1), at: ProtocolFixtures.start)
             plate.stage = .filling
+            if let first = plate.map.samples.first { plate.tapCap(first) }
             return try saved(plate)
         case .recipes:
             let parts: [Recipe.Amount] = [

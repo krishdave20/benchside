@@ -4,10 +4,16 @@ import SwiftUI
 /// be tapped too, so this also answers "did I already add that?".
 struct PlateFilling: View {
     @Binding var sheet: PlateSheet
+    let writeDown: () -> Void
     @State private var isWhole = false
     @State private var line = Int.random(in: 1...3)
     @Environment(\.staysStill) private var staysStill
     @ScaledMetric(relativeTo: .largeTitle) private var large = 54
+
+    init(sheet: Binding<PlateSheet>, writeDown: @escaping () -> Void) {
+        _sheet = sheet
+        self.writeDown = writeDown
+    }
 
     var body: some View {
         let next = sheet.map.next
@@ -26,6 +32,11 @@ struct PlateFilling: View {
                 if let next {
                     Button { mark(next) } label: {
                         Text(Copy.text("plate.isIn", next.name)).font(Look.number(.title)).frame(maxWidth: .infinity, minHeight: 88)
+                    }
+                    .buttonStyle(InkButtonStyle(isProminent: true))
+                } else {
+                    Button(action: writeDown) {
+                        Text(Copy.text("plate.saw")).font(Look.number(.title3)).frame(maxWidth: .infinity, minHeight: 88)
                     }
                     .buttonStyle(InkButtonStyle(isProminent: true))
                 }
@@ -71,6 +82,8 @@ struct PlateFilling: View {
                     Labware(kind: .plate, mood: .happy).frame(width: 72, height: 72)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(Copy.text("plate.done.\(line)")).font(Look.title(.headline))
+                            // The plate gives up the room, or the line would be cut off.
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(PlateText().progress(sheet.map)).font(.subheadline).monospacedDigit()
                     }
                 }

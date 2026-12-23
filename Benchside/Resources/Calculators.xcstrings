@@ -1,6 +1,171 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "mix.fill.each": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in each well"
+          }
+        }
+      }
+    },
+    "mix.fill.unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill the plate"
+          }
+        }
+      }
+    },
+    "mix.fill": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill %@"
+          }
+        }
+      }
+    },
+    "mix.wells.differ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wells on the plate: %1$@. Reactions in the mix: %2$@."
+          }
+        }
+      }
+    },
+    "mix.wells.use.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plate has %@ wells. Use that"
+          }
+        }
+      }
+    },
+    "mix.wells.use.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plate has %@ well. Use that"
+          }
+        }
+      }
+    },
+    "mix.wells.same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One for each well on the plate."
+          }
+        }
+      }
+    },
+    "mix.for": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %@"
+          }
+        }
+      }
+    },
+    "mix.reagents.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reagents"
+          }
+        }
+      }
+    },
+    "mix.reagents.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reagent"
+          }
+        }
+      }
+    },
+    "mix.empty.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What goes in? Write it down once and your memory can take a nap!"
+          }
+        }
+      }
+    },
+    "mix.empty.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mixes yet. This tube has room for everybody!"
+          }
+        }
+      }
+    },
+    "mix.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All mixes"
+          }
+        }
+      }
+    },
+    "mix.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New mix"
+          }
+        }
+      }
+    },
+    "mix.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, optional"
+          }
+        }
+      }
+    },
     "calc.all": {
       "extractionState": "manual",
       "localizations": {
