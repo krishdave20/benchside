@@ -66,6 +66,7 @@ struct IntentText {
             return calculations.title(request.kind, reagent: request.reagent?.canonical)
         case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
         case .jot(let kind, let text): return Copy.text("understood.\(kind.rawValue)", text)
+        case .lookUp(let question): return Copy.text("understood.lookUp", question.subject)
         case .readQuestions: return Copy.text("understood.readQuestions")
         case .correct(let text): return text
         case .command(let command):
@@ -89,6 +90,7 @@ struct IntentText {
         switch intent {
         case .note, .jot: Copy.text("later.notes")
         case .readQuestions: Copy.text("later.protocols")
+        case .lookUp: Copy.text("reference.missing")
         case .startProtocol: Copy.text("later.protocols")
         case .remind: Copy.text("later.reminders")
         case .calculate: Copy.text("later.masterMix")

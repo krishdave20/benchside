@@ -88,6 +88,10 @@ struct Summary {
             missing = request.missing.map(\.name)
         case .note(let text): intent = "note"; values["text"] = text
         case .jot(let kind, let text): intent = "jot"; values["for"] = kind.rawValue; values["text"] = text
+        case .lookUp(let question):
+            intent = "lookUp"
+            values["subject"] = question.subject
+            values["wanted"] = question.wanted?.rawValue
         case .readQuestions: intent = "readQuestions"
         case .correct(let text): intent = "correct"; values["text"] = text
         case .command(let command): intent = "command"; values["command"] = command.rawValue

@@ -280,7 +280,9 @@ full. It is never the only way to do something.
      microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. "Ask my
      PI if 30 minutes is enough" and "brain dump" save the words exactly as heard, and nothing in
      them is acted on or answered. "What do I need to ask my PI?" reads the open questions, three
-     at a time. Not yet:
+     at a time. "What's the molecular weight of EDTA?" answers from the science book, with the source
+     on screen. If several things have that name, he lists them and gives no number. "Now do that
+     for 50 mL" repeats the last calculation, unless another reagent is named. Not yet:
      interrupting him while he talks, and reminders that repeat.
    - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
      tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out

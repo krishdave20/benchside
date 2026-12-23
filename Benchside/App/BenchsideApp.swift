@@ -39,6 +39,8 @@ struct BenchsideApp: View {
         // Loaded once and shared, because reading the file takes a moment.
         let lexicon = try? LabLexicon.bundled()
         self.lexicon = lexicon
+        // Ahead of the first question, and off the main thread.
+        Task.detached(priority: .utility) { _ = BundledBook.shared }
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
         let flow = lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) }
@@ -167,7 +169,7 @@ struct BenchsideApp: View {
 
     private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {
         VoiceFlow(
-            parser: IntentParser(lexicon: lexicon), listener: BestListener(), speaker: SpeechReader(voices: voices),
+            parser: IntentParser(lexicon: lexicon, isInBook: BundledBook.has), listener: BestListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
             phrases: lexicon.recognizerPhrases(for: [.core, .molecular, .microbialCulture, .cellCulture]),
             interpreter: makeInterpreter(),

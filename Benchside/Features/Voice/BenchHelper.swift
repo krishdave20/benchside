@@ -49,6 +49,7 @@ import Foundation
             return .init(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
         case .jot(let kind, let text): return jot(kind, text)
         case .readQuestions: return readQuestions()
+        case .lookUp(let question): return BundledBook.shared.map { BookTalk(book: $0).answer(question) }
         default: return nil
         }
     }
