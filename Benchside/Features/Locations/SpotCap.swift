@@ -30,10 +30,18 @@ struct SpotCap: View {
             WobblyCircle().fill(fill)
             WobblyCircle().stroke(isMarked || isTarget ? Look.accent : Look.ink.opacity(name == nil ? 0.45 : 1), lineWidth: line)
             if let name {
-                // Three letters at least stay readable in a box shown whole.
-                Text(size < 44 ? String(CapName.short(name).prefix(3)) : CapName.short(name))
-                    .font(.system(size: max(size * (size < 44 ? 0.34 : 0.26), 8), weight: .bold, design: .rounded))
-                    .foregroundStyle(Look.ink)
+                Group {
+                    if size < 44 {
+                        Text(CapName.tiny(name)).font(.system(size: max(size * 0.38, 9), weight: .bold, design: .rounded))
+                    } else {
+                        VStack(spacing: -1) {
+                            ForEach(Array(CapName.lines(name).enumerated()), id: \.offset) { Text($1) }
+                        }
+                        .font(.system(size: size * 0.23, weight: .bold, design: .rounded))
+                        .padding(.horizontal, size * 0.1)
+                    }
+                }
+                .foregroundStyle(Look.ink)
             } else if size >= 44 {
                 Text(spot).font(.system(size: size * 0.24, weight: .semibold, design: .rounded)).foregroundStyle(Look.faintInk)
             }
