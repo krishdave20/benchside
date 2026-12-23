@@ -14,6 +14,9 @@ struct BenchsideApp: App {
     @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
+    /// Made once, because it reads every bundled file.
+    @State private var shelf = StarterShelf(
+        Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
     private let lexicon: LabLexicon?
 
     init() {
@@ -56,9 +59,11 @@ struct BenchsideApp: App {
                     .environment(stocks)
                     .environment(locations)
                     .environment(profile)
+                    .environment(voices)
                     .environment(log)
                     .environment(protocols)
                     .environment(desk)
+                    .environment(shelf)
                     .environment(board)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")

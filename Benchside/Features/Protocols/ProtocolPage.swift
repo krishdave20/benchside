@@ -31,6 +31,7 @@ struct ProtocolPage: View {
                     }
                     .buttonStyle(InkButtonStyle(isProminent: true))
                 }
+                if let origin = item.origin { OriginCard(item: item, origin: origin) }
                 ForEach(Array(item.content.steps.enumerated()), id: \.element.id) { index, step in
                     StepCard(step: step, number: index + 1).sketchCard()
                 }
