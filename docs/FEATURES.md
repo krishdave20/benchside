@@ -269,6 +269,9 @@ Built so far (23 December 2026):
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
 - A calculation can name the saved bottle it used, for the compare screen later.
+- **Calculations by touch.** A finished answer goes into the session by itself. It is finished when
+  the number pad is away and it has stood for three seconds, or when it is cleared or its page is
+  left. Outside a session a "Keep this" button puts it with the loose notes.
 - **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
   entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
   entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
@@ -277,8 +280,6 @@ Built so far (23 December 2026):
 
 Not yet:
 
-- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
-  have to call `SessionLog.add`.
 - Notes and timers by voice, photos and tubes in the record
 - Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session

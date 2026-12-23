@@ -111,6 +111,28 @@
         }
       }
     },
+    "calc.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this"
+          }
+        }
+      }
+    },
+    "calc.kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In your Notebook"
+          }
+        }
+      }
+    },
     "calc.label.areaPerWell": {
       "extractionState": "manual",
       "localizations": {
