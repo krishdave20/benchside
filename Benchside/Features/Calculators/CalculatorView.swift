@@ -10,6 +10,7 @@ struct CalculatorView: View {
     @State private var waitingLine = Int.random(in: 1...3)
     @FocusState private var focus: Field?
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(ItemKeeper<Pipette>.self) private var rack
     @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -77,7 +78,7 @@ struct CalculatorView: View {
         case .refused(let error):
             problem(text.error(error))
         case .done(let record):
-            RecordView(record: record, reagent: form.reagent)
+            RecordView(record: record, reagent: form.reagent, kit: BenchKit(pipettes: rack.items))
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
             if let answer = form.logged(outcome) { KeepLine(answer: answer, kept: $kept) }

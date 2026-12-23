@@ -8,6 +8,8 @@ struct RecordView: View {
     var showsResult = true
     /// The figure number of a result, counted since the app was opened.
     var figure: Int?
+    /// Names the pipette for each volume. Left out for an old record, which shows what was saved.
+    var kit = BenchKit()
 
     private let text = CalculationText()
 
@@ -53,6 +55,7 @@ struct RecordView: View {
     @ViewBuilder private var results: some View {
         ForEach(headline.indices, id: \.self) { index in
             ResultRow(item: headline[index], label: text.label(headline[index], reagent: reagent), isLarge: index == 0)
+            PipetteHint(item: headline[index], label: text.label(headline[index], reagent: reagent), kit: kit)
             // Straight under the main number, where it is seen without scrolling.
             if index == 0 {
                 ForEach(record.warnings, id: \.self) { warning in

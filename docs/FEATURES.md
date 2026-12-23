@@ -469,6 +469,9 @@ Catching mistakes:
   changes a number.
 - **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
   use. If two fit, it says both.
+  - Built: a page to enter them, with an optional name and plunger color. The color is only ever the
+    one the person picked, since codes differ between makers and labs. Its name is always written out.
+    An old record in the Notebook does not name a pipette.
 - **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
   go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
   hand, and point to the rotor's manual.

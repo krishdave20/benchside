@@ -4,6 +4,7 @@ import SwiftUI
 struct PhaseView: View {
     let flow: VoiceFlow
     let figure: Int
+    @Environment(ItemKeeper<Pipette>.self) private var rack
     @Environment(\.openURL) private var openURL
     /// Chosen once, so the line does not change while someone reads it.
     @State private var idleLine = Int.random(in: 1...3)
@@ -43,7 +44,9 @@ struct PhaseView: View {
             issueList(proposal.issues)
         case .asking(let question): asking(question)
         case .answered(let answer):
-            RecordView(record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure)
+            RecordView(
+                record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure,
+                kit: BenchKit(pipettes: rack.items))
                 .sketchCard()
         case .refused(let request, let error):
             // The reason comes first. The inputs below it carry the calculation's name.
