@@ -991,6 +991,17 @@
         }
       }
     },
+    "week.catchUp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you stopped"
+          }
+        }
+      }
+    },
     "week.empty.meetings.title": {
       "extractionState": "manual",
       "localizations": {

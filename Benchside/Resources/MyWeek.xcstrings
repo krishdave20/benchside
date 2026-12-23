@@ -111,6 +111,116 @@
         }
       }
     },
+    "week.catchUp.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put this away"
+          }
+        }
+      }
+    },
+    "week.catchUp.last": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last thing in it: %@."
+          }
+        }
+      }
+    },
+    "week.catchUp.questions.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 question for %2$@ is open."
+          }
+        }
+      }
+    },
+    "week.catchUp.questions.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ questions for %2$@ are open."
+          }
+        }
+      }
+    },
+    "week.catchUp.session": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last session: %@."
+          }
+        }
+      }
+    },
+    "week.catchUp.session.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session still open, started %@."
+          }
+        }
+      }
+    },
+    "week.catchUp.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ends %2$@."
+          }
+        }
+      }
+    },
+    "week.catchUp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pipettes kept your spot!"
+          }
+        }
+      }
+    },
+    "week.catchUp.toDos.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 to-do is open."
+          }
+        }
+      }
+    },
+    "week.catchUp.toDos.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to-dos are open."
+          }
+        }
+      }
+    },
     "week.dump": {
       "extractionState": "manual",
       "localizations": {

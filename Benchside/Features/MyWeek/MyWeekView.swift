@@ -15,6 +15,7 @@ struct MyWeekView: View {
         let text = MyWeekText(mentor: week.mentor)
         List {
             WeekNotice()
+            CatchUpCard().onPage()
             NavigationLink { MeetingsView() } label: {
                 WeekRow(
                     title: Copy.text("week.meetings"), symbol: "person.2.wave.2", detail: week.comingMeetings.first.map(text.when))

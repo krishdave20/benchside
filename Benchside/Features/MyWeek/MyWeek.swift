@@ -12,6 +12,7 @@ import Observation
     @ObservationIgnored let now: () -> Date
     @ObservationIgnored private let defaults: UserDefaults
     private static let mentorKey = "week.mentor"
+    private static let putAwayKey = "week.catchUp.putAway"
 
     /// Pass nil for a file that could not be opened. It still works, and says it can't save.
     init(
@@ -24,6 +25,7 @@ import Observation
         self.defaults = defaults
         self.now = now
         mentor = Mentor(saved: defaults.string(forKey: Self.mentorKey))
+        catchUpPutAway = defaults.object(forKey: Self.putAwayKey) as? Date
         dropLeftovers()
     }
 
@@ -31,6 +33,24 @@ import Observation
     var mentor: Mentor {
         didSet { defaults.set(mentor.saved, forKey: Self.mentorKey) }
     }
+
+    /// The last thing in the record when somebody closed the catch-up. Something newer brings it back
+    /// after the next break.
+    private(set) var catchUpPutAway: Date? {
+        didSet { defaults.set(catchUpPutAway, forKey: Self.putAwayKey) }
+    }
+
+    func putAway(_ catchUp: CatchUp) { catchUpPutAway = catchUp.lastActivity }
+
+    /// Nil unless someone has been away for a few days and has not closed it.
+    func catchUp(runs: [FollowedRun], timers: TimerSet) -> CatchUp? {
+        CatchUp(
+            sessions: sessions, notes: log.notes, toDos: openToDos.count, questions: openQuestions.count, runs: runs,
+            timers: timers, putAway: catchUpPutAway, now: now())
+    }
+
+    /// The running one too.
+    var sessions: [Session] { log.past + [log.current].compactMap(\.self) }
 
     var isNotSaved: Bool { log.isNotSaved || marks.notice == .notSaved || meetingKeeper.notice == .notSaved }
 

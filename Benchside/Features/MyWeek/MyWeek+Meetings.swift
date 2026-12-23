@@ -43,8 +43,6 @@ extension MyWeek {
 
     // MARK: From the record
 
-    private var sessions: [Session] { log.past + [log.current].compactMap(\.self) }
-
     func gatheringStart(of meeting: LabMeeting) -> Date { meeting.gatheringStart(among: meetingKeeper.items, now: now()) }
 
     func material(for meeting: LabMeeting, runs: [FollowedRun]) -> MeetingMaterial {
