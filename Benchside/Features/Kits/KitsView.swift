@@ -45,7 +45,7 @@ extension LabThings {
     }
 }
 
-private struct KitRow: View {
+struct KitRow: View {
     let kit: ReagentKit
 
     var body: some View {
