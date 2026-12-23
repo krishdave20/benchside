@@ -56,11 +56,14 @@ import Testing
         keeper.profile.name = "Ada Test"
         let before = files
         #expect(keeper.offersAccount)
-        keeper.turnDownAccount()
+        var draft = keeper.profile
+        draft.fields = [.chemistry]
+        keeper.turnDownAccount(keeping: draft)
         #expect(files == before)
         let reopened = ProfileKeeper(defaults: defaults)
         #expect(!reopened.offersAccount && !reopened.profile.isAccount)
         #expect(reopened.profile.name == "Ada Test", "A name typed in Settings stays.")
+        #expect(reopened.profile.fields == [.chemistry], "So does what was picked before the skip.")
     }
 
     @Test func deletingTheAccountClearsOnlyTheProfile() {

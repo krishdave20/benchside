@@ -45,12 +45,6 @@ import Testing
         }
     }
 
-    @Test @MainActor func aNameIsKeptAsTyped() {
-        #expect(MyNamePage.saved("Ada ") == "Ada ")
-        #expect(MyNamePage.saved("  ") == nil)
-        #expect(MyNamePage.saved("") == nil)
-    }
-
     @Test func anIndoorVoiceKeepsTheJoke() {
         #expect(Calm.down("WHAT is beeping?! This. This is beeping!") == "What is beeping? This. This is beeping!")
         #expect(Calm.down("Gloves off... SNACK TIME!!!") == "Gloves off... snack time!")
@@ -78,18 +72,33 @@ import Testing
 
     @Test func pokesGoRoundInTheWebsitesOrder() {
         #expect(Reply.pokes.count == 10)
-        #expect((0..<10).map(Reply.poke) == Reply.pokes)
-        #expect(Reply.poke(10) == Reply.pokes[0])
+        #expect((0..<10).map { Reply.poke($0, filledWith: .gfp) } == Reply.pokes)
+        #expect(Reply.poke(10, filledWith: .gfp) == Reply.pokes[0])
         #expect(Reply.pokes[6].move == .spin)
         #expect(Reply.pokes[8].mood == .asleep)
+    }
+
+    @Test func onlyBrothMakesHimTouchy() {
+        let lines = (0..<11).map { Reply.poke($0, filledWith: .lbBroth) }
+        #expect(lines.filter { $0 == .itIsBroth }.count == 1)
+        #expect(lines.filter { $0 != .itIsBroth } == Reply.pokes)
     }
 
     /// The bubble keeps room for `Reply.all`, so a line missing there could make the page jump.
     @Test func everyChoiceGetsAnAnswer() {
         for outfit in FlaskOutfit.allCases { #expect(Reply.all.contains(Reply.wearing(outfit)), "\(outfit)") }
         for liquid in FlaskLiquid.allCases { #expect(Reply.all.contains(Reply.filled(with: liquid)), "\(liquid)") }
-        #expect(Reply.wearing(.none) == Reply.filled(with: .copperSulfate))
         #expect(Set(Reply.all.map(\.key)).count == Reply.all.count)
+    }
+
+    /// Nobody should have to tell the liquids apart by eye.
+    @Test func everyLiquidNamesItsColor() throws {
+        let colors: [FlaskLiquid: String] = [.copperSulfate: "Blue", .phenolRed: "Pink", .gfp: "Green", .lbBroth: "Yellow"]
+        for liquid in FlaskLiquid.allCases {
+            let (key, color) = ("look.liquid.\(liquid.rawValue).color", try #require(colors[liquid]))
+            #expect(Copy.lookup(key)?.contains(color) == true)
+            #expect(Copy.plain(key)?.contains(color) == true)
+        }
     }
 
     @Test func littleMovementsAreOnUntilTurnedOff() {

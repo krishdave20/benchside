@@ -15,6 +15,8 @@ struct Labware: View {
     var isStill = false
     /// Nil wears what was chosen in Settings. Only the flask dresses up.
     var outfit: FlaskOutfit?
+    /// Set while somebody swirls the flask or drops a color in.
+    var stir = Stir()
     @AppStorage(FlaskOutfit.key) private var chosenOutfit = FlaskOutfit.none
     @AppStorage(FlaskLiquid.key) private var liquid = FlaskLiquid.copperSulfate
 
@@ -25,13 +27,14 @@ struct Labware: View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
         let (wearing, color) = (outfit ?? chosenOutfit, liquid.color)
-        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: staysStill || isStill)) { clock in
+        TimelineView(.animation(minimumInterval: stir.isMoving ? 1 / 60 : isLively ? 1 / 20 : 1 / 8, paused: staysStill || isStill)) { clock in
             let time = staysStill || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
+            let moment = StirMoment(slope: stir.slope(at: clock.date), spread: stir.spread(at: clock.date), oldColor: stir.oldColor)
             Canvas { context, size in
                 let scale = min(size.width / 100, size.height / 120)
                 context.translateBy(x: (size.width - 100 * scale) / 2, y: (size.height - 120 * scale) / 2)
                 context.scaleBy(x: scale, y: scale)
-                Sketch(context: context, line: line, mood: mood, time: time, outfit: wearing, flaskLiquid: color)
+                Sketch(context: context, line: line, mood: mood, time: time, outfit: wearing, flaskLiquid: color, stir: moment)
                     .draw(kind)
             }
         }
@@ -50,6 +53,7 @@ struct Sketch {
     let time: Double
     let outfit: FlaskOutfit
     let flaskLiquid: Color
+    var stir = StirMoment()
 
     func draw(_ kind: Labware.Kind) {
         switch kind {
@@ -60,7 +64,8 @@ struct Sketch {
             smaller.scaleBy(x: 0.72, y: 0.72)
             smaller.translateBy(x: -50, y: -120)
             let sketch = Sketch(
-                context: smaller, line: line, mood: mood, time: time, outfit: outfit, flaskLiquid: flaskLiquid)
+                context: smaller, line: line, mood: mood, time: time, outfit: outfit, flaskLiquid: flaskLiquid,
+                stir: stir)
             sketch.flask()
             sketch.partyHat()
         case .flask: flask()
@@ -86,7 +91,7 @@ struct Sketch {
         glass.addLine(to: CGPoint(x: 62, y: 12))
         glass.closeSubpath()
         context.fill(glass, with: .color(Look.card))
-        liquid(in: glass, top: 64, color: flaskLiquid)
+        liquid(in: glass, top: 64, color: flaskLiquid, stir: stir)
         stroke(glass)
         rim(CGRect(x: 32, y: 5, width: 36, height: 9))
         ticks([(67, 60), (72, 70)])
@@ -210,29 +215,6 @@ struct Sketch {
     private func ticks(_ marks: [(Double, Double)]) {
         for (x, y) in marks {
             stroke(Path { $0.move(to: CGPoint(x: x - 7, y: y)); $0.addLine(to: CGPoint(x: x, y: y)) }, width: 2)
-        }
-    }
-
-    private func liquid(in glass: Path, top: Double, color: Color) {
-        var inside = context
-        inside.clip(to: glass)
-        let height = mood == .listening ? 3.0 : 1.2
-        let speed = mood == .listening ? 6.0 : 1.5
-        let surface = Path { path in
-            path.move(to: CGPoint(x: 0, y: 120))
-            for x in stride(from: 0.0, through: 100, by: 4) {
-                path.addLine(to: CGPoint(x: x, y: top + height * sin(x / 9 + time * speed)))
-            }
-            path.addLine(to: CGPoint(x: 100, y: 120))
-            path.closeSubpath()
-        }
-        inside.fill(surface, with: .color(color))
-        guard mood == .listening || mood == .thinking || mood == .happy else { return }
-        for (index, x) in [22.0, 77, 70].enumerated() {
-            let rise = (time * 0.6 + Double(index) / 3).truncatingRemainder(dividingBy: 1)
-            let size = 3.0 + Double(index)
-            let bubble = Path(ellipseIn: CGRect(x: x, y: 112 - rise * (112 - top), width: size, height: size))
-            inside.stroke(bubble, with: .color(line.opacity(0.7)), lineWidth: 1.5)
         }
     }
 
