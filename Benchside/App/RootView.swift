@@ -12,6 +12,8 @@ struct RootView: View {
     let voices: VoiceCatalog
     let board: TimerBoard
     let lexicon: LabLexicon
+    let speaking: SpeakingUp
+    let cues: TimerCues
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
@@ -52,6 +54,7 @@ struct RootView: View {
         .onOpenURL { url in Task { await inbox.receive(url) } }
         .task(id: inbox.waiting) { await showArrival() }
         .task { await flow.resumeAfterInterruptions() }
+        .modifier(SpeakingUpHere(speaking: speaking, cues: cues))
         // Timers go into the session's record from here, whichever screen they were started on.
         .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
         .task(id: board.timers) { await followTimers() }

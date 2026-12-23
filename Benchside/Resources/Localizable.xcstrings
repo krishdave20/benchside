@@ -475,6 +475,17 @@
         }
       }
     },
+    "command.quiet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "quiet"
+          }
+        }
+      }
+    },
     "command.redo" : {
       "extractionState" : "manual",
       "localizations" : {

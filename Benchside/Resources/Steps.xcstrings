@@ -1,6 +1,94 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "speaksUp.always": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All the time"
+          }
+        }
+      }
+    },
+    "speaksUp.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He can say when a timer is nearly done, and what comes next. He always answers when you talk to him, and timers still ring."
+          }
+        }
+      }
+    },
+    "speaksUp.headphones": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Headphones only"
+          }
+        }
+      }
+    },
+    "speaksUp.headphones.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth speakers count too. iPhone can't tell them apart."
+          }
+        }
+      }
+    },
+    "speaksUp.never": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never"
+          }
+        }
+      }
+    },
+    "speaksUp.notNow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "speaksUp.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, quiet until the next session."
+          }
+        }
+      }
+    },
+    "speaksUp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Erlen speaks up"
+          }
+        }
+      }
+    },
     "steps.closeFirst": {
       "extractionState": "manual",
       "localizations": {
@@ -206,6 +294,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "No protocol called %@ is saved."
+          }
+        }
+      }
+    },
+    "update.timer.away": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you were gone, these ended: %@."
+          }
+        }
+      }
+    },
+    "update.timer.clash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@ end at almost the same time."
+          }
+        }
+      }
+    },
+    "update.timer.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: time's up."
+          }
+        }
+      }
+    },
+    "update.timer.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right on time, as always."
+          }
+        }
+      }
+    },
+    "update.timer.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bench is calling."
+          }
+        }
+      }
+    },
+    "update.timer.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gloves on, off you go."
+          }
+        }
+      }
+    },
+    "update.timer.soon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: two minutes left."
+          }
+        }
+      }
+    },
+    "update.timer.still": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still there? %@ ended five minutes ago."
           }
         }
       }

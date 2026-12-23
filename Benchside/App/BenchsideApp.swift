@@ -20,6 +20,8 @@ struct BenchsideApp: App {
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
     @State private var guide: StepGuide
+    @State private var speaking: SpeakingUp?
+    @State private var cues: TimerCues
     @State private var inbox = ProtocolInbox()
     @State private var dayBook: DayBook
     @State private var leaving = LeavingBook()
@@ -45,11 +47,12 @@ struct BenchsideApp: App {
         _log = State(initialValue: log)
         let topicStore = (try? ItemFile.topics.container(inMemory: Self.isForScreenshots)).map { ItemStore<Topic>(container: $0) }
         _topics = State(initialValue: TopicBook(keeper: ItemKeeper(store: topicStore), log: log))
-        _week = State(initialValue: MyWeek(
+        let week = MyWeek(
             log: log,
             marks: (try? ItemFile.noteMarks.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
             meetings: (try? ItemFile.meetings.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
-            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
+            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
+        _week = State(initialValue: week)
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
@@ -76,6 +79,12 @@ struct BenchsideApp: App {
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
         flow?.guide = guide
+        let cues = TimerCues(timers: { board.timers })
+        _cues = State(initialValue: cues)
+        let runCues = RunCues(desk: desk, board: board)
+        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, week], flow: $0, sound: PhoneSound()) }
+        _speaking = State(initialValue: speaking)
+        flow?.quiet = { speaking?.quiet() }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
@@ -87,8 +96,8 @@ struct BenchsideApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let flow, let lexicon {
-                RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
+            if let flow, let lexicon, let speaking {
+                RootView(flow: flow, voices: voices, board: board, lexicon: lexicon, speaking: speaking, cues: cues)
                     // Any screen under this one can ask for the shelf and the log, without each screen in
                     // between having to pass them on.
                     .environment(stocks)
@@ -103,6 +112,7 @@ struct BenchsideApp: App {
                     .environment(week)
                     .environment(protocols)
                     .environment(guide)
+                    .environment(speaking)
                     .environment(flow)
                     .environment(desk)
                     .environment(inbox)
