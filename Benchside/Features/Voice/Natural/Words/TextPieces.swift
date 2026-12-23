@@ -100,7 +100,8 @@ struct TextCutter {
 
     private static let same: [Character: String] = [
         "\u{2018}": "'", "\u{2019}": "'", "\u{02BC}": "'", "\u{2032}": "'", "\u{2033}": "\"", "\u{2212}": "-", "\u{2010}": "-",
-        "\u{2011}": "-", "\u{03BC}": "µ", "\u{2126}": "Ω", "\u{2044}": "/", "\u{2215}": "/", "½": " 1/2", "¼": " 1/4", "¾": " 3/4",
+        "\u{2011}": "-", "\u{03BC}": "µ", "\u{2126}": "Ω", "\u{2044}": "/", "\u{2215}": "/", "½": " 1/2", "¼": " 1/4",
+        "¾": " 3/4",
         "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
     ]
 
@@ -137,11 +138,15 @@ struct TextCutter {
 /// How symbols are said.
 enum SpokenSymbols {
     static let names: [Character: String] = [
-        "%": "percent", "&": "and", "+": "plus", "=": "equals", "×": "times", "/": "slash", "°": "degrees", "±": "plus or minus",
-        "~": "about", "≈": "about", "<": "less than", ">": "more than", "≤": "at most", "≥": "at least", "#": "number", "@": "at",
-        "→": "to", "÷": "divided by", "µ": "micro", "$": "dollars", "€": "euros", "£": "pounds", "·": "dot", "•": "", "*": "star",
+        "%": "percent", "&": "and", "+": "plus", "=": "equals", "×": "times", "/": "slash", "°": "degrees",
+        "±": "plus or minus",
+        "~": "about", "≈": "about", "<": "less than", ">": "more than", "≤": "at most", "≥": "at least", "#": "number",
+        "@": "at",
+        "→": "to", "÷": "divided by", "µ": "micro", "$": "dollars", "€": "euros", "£": "pounds", "·": "dot", "•": "",
+        "*": "star",
         "^": "to the", "_": "", "-": "", "–": "", "|": "", "\\": "backslash", "`": "", "'": "", "™": "", "®": "", "©": "",
-        "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "Δ": "delta", "ε": "epsilon", "κ": "kappa", "λ": "lambda", "π": "pi",
+        "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "Δ": "delta", "ε": "epsilon", "κ": "kappa", "λ": "lambda",
+        "π": "pi",
         "σ": "sigma", "τ": "tau", "φ": "phi", "ψ": "psi", "ω": "omega", "Ω": "ohms", "θ": "theta", "ρ": "rho", "χ": "kai",
         "∞": "infinity", "√": "root", "≠": "is not",
     ]

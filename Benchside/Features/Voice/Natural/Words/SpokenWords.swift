@@ -13,14 +13,14 @@ struct SpokenWords: Sendable {
         let guesses: [GuessedWord]
     }
 
-    let accent: Accent
+    let accent: SpokenAccent
     let hand: HandWords
     private let book: any WordBook
     private let units: UnitWords
     private let decimalMark: Character
 
     init(
-        accent: Accent, book: any WordBook, hand: HandWords, units: UnitWords = UnitWords(),
+        accent: SpokenAccent, book: any WordBook, hand: HandWords, units: UnitWords = UnitWords(),
         decimalMark: Character = Locale.autoupdatingCurrent.decimalSeparator?.first ?? "."
     ) {
         self.accent = accent
@@ -32,7 +32,7 @@ struct SpokenWords: Sendable {
 
     /// Opens the files in the app. Takes a few milliseconds, so call it when a natural voice is
     /// about to speak for the first time, keep the result, and never call it at launch.
-    init(accent: Accent, bundle: Bundle = .main) throws {
+    init(accent: SpokenAccent, bundle: Bundle = .main) throws {
         let name = accent == .british ? "WordBook-British" : "WordBook-American"
         guard let book = bundle.url(forResource: name, withExtension: "words") else { throw WordBookError.missingFile(name) }
         guard let hand = bundle.url(forResource: "HandWords", withExtension: "tsv") else { throw WordBookError.missingFile("HandWords") }
@@ -216,7 +216,8 @@ struct SpokenWords: Sendable {
         for cut in stride(from: letters.count - 3, through: 3, by: -1) {
             let first = String(letters[..<cut])
             let second = String(letters[cut...])
-            guard first.count > 3 || second.count > 3, let start = listed(first, as: []), let end = listed(second, as: []) else { continue }
+            guard first.count > 3 || second.count > 3,
+                let start = listed(first, as: []), let end = listed(second, as: []) else { continue }
             return Sounds.stressed(start, loud: true) + Sounds.softened(end)
         }
         for (start, american, british) in WordParts.starts where word.hasPrefix(start) {

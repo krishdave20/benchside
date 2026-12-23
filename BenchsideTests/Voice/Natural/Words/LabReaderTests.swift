@@ -4,7 +4,7 @@ import Testing
 
 /// What gets said, as words. Letters that are named one by one are in capitals and run together.
 @Suite struct LabReaderTests {
-    private func read(_ text: String, _ accent: Accent = .american, decimalMark: Character = ".") -> String {
+    private func read(_ text: String, _ accent: SpokenAccent = .american, decimalMark: Character = ".") -> String {
         let known: Set = ["well", "plate", "cherry", "top", "wells", "sample", "buffer", "rep"]
         let hand = "HEK\thˈɛk\thˈɛk\nDpnI\t= D P N one\ne.g.\t= for example\npET\tpˈɛt\tpˈɛt\nHCl\t= H C L"
         var reader = LabReader(
@@ -24,8 +24,10 @@ import Testing
         ("1000000", "one million"), ("0.05", "zero point zero five"), (".5", "point five"), ("-20", "minus twenty"),
         ("1st 2nd 23rd 40th", "first second twenty third fortieth"), ("007", "zero zero seven"),
         ("1/2 and 3/4", "one half and three quarters"), ("7/13", "seven over thirteen"),
-        ("5-10", "five to ten"), ("5–10", "five to ten"), ("10-5", "ten dash five"), ("0.5-1.5", "zero point five to one point five"),
-        ("8 × 10⁸", "eight times ten to the eight"), ("10^-5", "ten to the minus five"), ("1.5e6", "one point five times ten to the six"),
+        ("5-10", "five to ten"), ("5–10", "five to ten"), ("10-5", "ten dash five"),
+        ("0.5-1.5", "zero point five to one point five"),
+        ("8 × 10⁸", "eight times ten to the eight"), ("10^-5", "ten to the minus five"),
+        ("1.5e6", "one point five times ten to the six"),
         ("1,2,3", "one, two, three"), ("1.2.3", "one point two point three"), ("wells 1, 2", "wells one, two"),
         ("99999999999999999999", Array(repeating: "nine", count: 20).joined(separator: " ")),
     ])
@@ -47,7 +49,8 @@ import Testing
     }
 
     @Test(arguments: [
-        ("at 9:30", "at nine thirty"), ("9:05 AM", "nine oh five AM"), ("9:00", "nine o'clock"), ("5 p.m. today", "five PM today"),
+        ("at 9:30", "at nine thirty"), ("9:05 AM", "nine oh five AM"), ("9:00", "nine o'clock"),
+        ("5 p.m. today", "five PM today"),
         ("split 1:10", "split one to ten"), ("1:1000 dilution", "one to one thousand dilution"), ("for 1:30", "for one thirty"),
         ("1:30:00", "one hour thirty minutes"), ("2026-12-23", "December twenty third, twenty twenty six"),
         ("December 23, 2026", "December twenty three, twenty twenty six"), ("in 1995", "in nineteen ninety five"),

@@ -2,7 +2,7 @@
 /// sample. The rules are our own. They lean on the endings of chemistry and biology, because that
 /// is where unknown words at a bench come from.
 struct LetterSounds {
-    let accent: Accent
+    let accent: SpokenAccent
 
     /// Sounds are written in one form for both accents: "ɒ" is the o of "hot" and an "ɹ" is always
     /// written. `localized` turns them into the accent at the end.
@@ -11,7 +11,8 @@ struct LetterSounds {
         guard !letters.isEmpty else { return "" }
         var ending = ""
         var weight = Weight.byLength
-        for (spelling, sounds, place) in Self.endings where letters.count > spelling.count + 1 && letters.suffix(spelling.count) == Array(spelling)[...] {
+        for (spelling, sounds, place) in Self.endings 
+        where letters.count > spelling.count + 1 && letters.suffix(spelling.count) == Array(spelling)[...] {
             let stem = letters.dropLast(spelling.count)
             guard stem.contains(where: Self.isVowel) || place == .onEnding else { continue }
             letters = Array(stem)
@@ -90,7 +91,8 @@ struct LetterSounds {
             if let group = groups.first(where: { letters[place...].starts(with: $0.0) }) {
                 // The r of "ar" starts the next syllable in "para", and "ng" is two sounds in "ange".
                 let follower = letter(place + group.0.count)
-                let isBroken = group.0.count == 2 && group.0.hasSuffix("r") && isVowel(group.0.first ?? "r") && follower.map(isVowel) == true
+                let isWithR = group.0.count == 2 && group.0.hasSuffix("r") && isVowel(group.0.first ?? "r")
+                let isBroken = isWithR && follower.map(isVowel) == true
                     || group.0 == "ng" && follower.map { "eiaouy".contains($0) } == true
                 if !isBroken {
                     sounds.append(group.1)
@@ -106,7 +108,8 @@ struct LetterSounds {
             case "x": sounds += place == 0 ? ["z"] : ["k", "s"]
             case "s" where place > 0 && letter(place - 1).map(isVowel) == true && after.map(isVowel) == true: sounds.append("z")
             case "y" where place == 0 && after.map(isVowel) == true: sounds.append("j")
-            case "e" where place == letters.count - 1 && !hasEnding && sounds.count > 1 && letters.dropLast().contains(where: isVowel): break
+            case "e" where place == letters.count - 1 && !hasEnding && sounds.count > 1
+                && letters.dropLast().contains(where: isVowel): break
             case _ where isVowel(next):
                 // "tape", "tapas" and "tap": long before one consonant and a last e, or at the end.
                 let isBeforeLastE = !hasEnding && place == letters.count - 3 && letter(place + 2) == "e" && after.map(isVowel) == false
@@ -127,7 +130,10 @@ struct LetterSounds {
         var stem = stem
         let vowels = stem.indices.filter { hasVowel(stem[$0]) }
         let after = ending.unicodeScalars.count { Sounds.vowels.contains($0) }
-        guard !vowels.isEmpty else { return stem.joined() + (after > 0 && !ending.contains("ˈ") ? Sounds.stressed(Sounds.unstressed(ending), loud: true) : ending) }
+        guard !vowels.isEmpty else {
+            let needsStress = after > 0 && !ending.contains("ˈ")
+            return stem.joined() + (needsStress ? Sounds.stressed(Sounds.unstressed(ending), loud: true) : ending)
+        }
         let strong: Int? = switch weight {
         case .onEnding: nil
         case .beforeEnding: vowels.last
@@ -156,7 +162,8 @@ struct LetterSounds {
         for (index, scalar) in scalars.enumerated() {
             if accent == .american {
                 // The quick t of "water", never before a stressed vowel.
-                let isQuick = scalar == "t" && index > 0 && (isVowel(scalars[index - 1]) || scalars[index - 1] == "ɹ") && isVowel(next(index + 1))
+                let isAfterVowel = index > 0 && (isVowel(scalars[index - 1]) || scalars[index - 1] == "ɹ")
+                let isQuick = scalar == "t" && isAfterVowel && isVowel(next(index + 1))
                 result.append(isQuick ? "ɾ" : scalar == "ɒ" ? "ɑ" : scalar)
                 continue
             }
@@ -165,8 +172,11 @@ struct LetterSounds {
             case "æ": result.append("a")
             case "O": result.append("Q")
             case "ɹ" where !isBeforeVowel && index > 0 && isVowel(scalars[index - 1]):
-                if "ɑɔɜɛ".unicodeScalars.contains(scalars[index - 1]) { result.append("ː") } else if scalars[index - 1] == "ɪ" { result.append("ə") }
-            case "i" where index < scalars.count - 1 && next(index + 1) != "ə", "u", "ɔ" where next(index + 1) != "ɹ":
+                if "ɑɔɜɛ".unicodeScalars.contains(scalars[index - 1]) { result.append("ː") }
+                if scalars[index - 1] == "ɪ" { result.append("ə") }
+            case "i" where index < scalars.count - 1 && next(index + 1) != "ə",
+                "ɔ" where next(index + 1) != "ɹ",
+                "u":
                 result.append(scalar)
                 result.append("ː")
             default: result.append(scalar)

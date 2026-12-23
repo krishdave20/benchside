@@ -41,14 +41,14 @@ enum Sounds {
 
     // MARK: Endings
 
-    static func plural(_ stem: String, _ accent: Accent) -> String {
+    static func plural(_ stem: String, _ accent: SpokenAccent) -> String {
         guard let last = stem.unicodeScalars.last else { return stem }
         if "ptkfθ".unicodeScalars.contains(last) { return stem + "s" }
         if "szʃʒʧʤ".unicodeScalars.contains(last) { return stem + (accent == .british ? "ɪz" : "ᵻz") }
         return stem + "z"
     }
 
-    static func past(_ stem: String, _ accent: Accent) -> String {
+    static func past(_ stem: String, _ accent: SpokenAccent) -> String {
         guard let last = stem.unicodeScalars.last else { return stem }
         if "pkfθʃsʧ".unicodeScalars.contains(last) { return stem + "t" }
         if last == "d" { return stem + (accent == .british ? "ɪd" : "ᵻd") }
@@ -57,7 +57,7 @@ enum Sounds {
     }
 
     /// `endsInR` is about the spelling. The British say the r of "measure" only before a vowel.
-    static func ongoing(_ stem: String, _ accent: Accent, endsInR: Bool) -> String {
+    static func ongoing(_ stem: String, _ accent: SpokenAccent, endsInR: Bool) -> String {
         if accent == .british, endsInR, let last = stem.unicodeScalars.last, "əː".unicodeScalars.contains(last) {
             return stem + "ɹɪŋ"
         }
@@ -65,7 +65,7 @@ enum Sounds {
     }
 
     /// The American t between vowels: "plate", "plated".
-    private static func flapped(_ stem: String, _ accent: Accent) -> String {
+    private static func flapped(_ stem: String, _ accent: SpokenAccent) -> String {
         let end = Array(stem.unicodeScalars.suffix(2))
         guard accent == .american, end.count == 2, end[1] == "t", vowels.contains(end[0]) || end[0] == "ɹ" else { return stem }
         return String(stem.dropLast()) + "ɾ"

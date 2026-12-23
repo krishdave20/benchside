@@ -1,7 +1,7 @@
 import Foundation
 
 /// The two kinds of English the natural voices speak.
-enum Accent: String, Sendable, CaseIterable {
+enum SpokenAccent: String, Sendable, CaseIterable {
     case american, british
 
     /// The names of Kokoro's voices start with a letter for the accent: af_heart, bm_george.

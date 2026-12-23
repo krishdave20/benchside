@@ -122,7 +122,8 @@ extension LabReader {
         }
         let isRow = touching(place + 1)?.text == "-" && self.digits(touching(place + 2)) != nil
             && touching(place + 3)?.text == "-" && self.digits(touching(place + 4)) != nil
-        if let next = touching(place + 1), isLetters(next), !isUnit(at: place + 1), !["st", "nd", "rd", "th", "e", "x"].contains(next.text) {
+        if let next = touching(place + 1), isLetters(next), !isUnit(at: place + 1),
+            !["st", "nd", "rd", "th", "e", "x"].contains(next.text) {
             isCode = isCode || next.text.count < 3 || !isKnown(next.text)
         }
         guard isCode || isRow else { return false }
@@ -230,10 +231,12 @@ extension LabReader {
     /// The longest unit that starts at `index`, and where it ends.
     private func unit(at index: Int, isOne: Bool) -> (words: [String], end: Int)? {
         guard let first = piece(index) else { return nil }
-        if ["x", "×"].contains(first.text), piece(index + 1)?.text == "g", isEnd(index + 2), let words = units.words(for: "× g", isOne: isOne) {
+        if ["x", "×"].contains(first.text), piece(index + 1)?.text == "g", isEnd(index + 2),
+            let words = units.words(for: "× g", isOne: isOne) {
             return (words, index + 2)
         }
-        if first.text == "%", ["w", "v"].contains(piece(index + 1)?.text), touching(index + 2)?.text == "/", touching(index + 3)?.text == "v",
+        if first.text == "%", ["w", "v"].contains(piece(index + 1)?.text),
+            touching(index + 2)?.text == "/", touching(index + 3)?.text == "v",
             let words = units.words(for: "% " + text(index + 1..<index + 4), isOne: isOne) {
             return (words, index + 4)
         }

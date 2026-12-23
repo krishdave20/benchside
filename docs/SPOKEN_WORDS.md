@@ -4,7 +4,7 @@ The natural voices read phonemes, not letters. `SpokenWords` makes them from a l
 phone. The code is in `Benchside/Features/Voice/Natural/Words`. Nothing in the app uses it yet.
 
 ```swift
-let words = try SpokenWords(accent: Accent(voice: "af_heart"))
+let words = try SpokenWords(accent: SpokenAccent(voice: "af_heart"))
 let line = words.line(for: "Add 5 µL of Taq.")
 line.phonemes  // "ˈæd fˈIv mˈIkɹəlˌiɾəɹz ʌv tˈæk."
 line.guesses   // words that are in no list, and how they were read

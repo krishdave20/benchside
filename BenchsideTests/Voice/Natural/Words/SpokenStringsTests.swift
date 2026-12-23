@@ -22,7 +22,7 @@ import Testing
         }
     }
 
-    @Test(arguments: Accent.allCases) func everyStringCanBeSaid(accent: Accent) throws {
+    @Test(arguments: SpokenAccent.allCases) func everyStringCanBeSaid(accent: SpokenAccent) throws {
         let words = try Spoken.words(accent)
         let tokens = try Spoken.tokens()
         let strings = try Self.strings()
@@ -39,7 +39,7 @@ import Testing
     }
 
     /// The app's own words are all known. A new one that is not belongs in `HandWords.tsv`.
-    @Test(arguments: Accent.allCases) func noWordOfTheAppIsGuessed(accent: Accent) throws {
+    @Test(arguments: SpokenAccent.allCases) func noWordOfTheAppIsGuessed(accent: SpokenAccent) throws {
         let words = try Spoken.words(accent)
         let allowed: Set = ["Scratchpad", "WHEEEEEEE", "Wheeeeeee", "erlenbackup"]
         let guessed = try Self.strings().flatMap { string in
@@ -48,7 +48,7 @@ import Testing
         #expect(Set(guessed).subtracting(allowed).isEmpty)
     }
 
-    @Test(arguments: Accent.allCases) func noWordOfTheLabIsGuessed(accent: Accent) throws {
+    @Test(arguments: SpokenAccent.allCases) func noWordOfTheLabIsGuessed(accent: SpokenAccent) throws {
         let words = try Spoken.words(accent)
         let tokens = try Spoken.tokens()
         var guessed: Set<String> = []

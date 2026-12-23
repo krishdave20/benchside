@@ -13,7 +13,7 @@ struct HandWords: Sendable {
     /// Words with a question mark in the file. Someone who says them should check them.
     let unsure: [String]
 
-    init(text: String, accent: Accent) {
+    init(text: String, accent: SpokenAccent) {
         var entries: [String: Entry] = [:]
         var unsure: [String] = []
         for line in text.split(whereSeparator: \.isNewline) where !line.hasPrefix("#") {

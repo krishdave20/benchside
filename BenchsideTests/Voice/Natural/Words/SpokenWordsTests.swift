@@ -43,7 +43,7 @@ import Testing
         ("The record", "ɹˈɛkəɹd"), ("Record the volume", "ɹəkˈɔɹd"), ("to record", "ɹəkˈɔɹd"),
         ("Read the step", "ɹˈid"), ("I have read it", "ɹˈɛd"), ("Have you read it?", "ɹˈɛd"),
         ("What did you use?", "jˈuz"), ("the use of it", "jˈus"),
-        ("the restriction digest", "dˈIʤˌɛst"), ("Digest the plasmid", "dIʤˈɛst"),
+        ("the restriction digest", "dˈIʤˌɛst"), ("Digest the plasmid", "dIʤˈɛst"), ("Digest 1 µg", "dIʤˈɛst"),
         ("Close the lid", "klˈOz"), ("close to done", "klˈOs"),
     ])
     func oneSpellingWithTwoSounds(text: String, sounds: String) throws {
@@ -70,7 +70,7 @@ import Testing
 
     @Test(arguments: ["glorbizyme", "zorbinol", "phosphotase", "strnad", "Xochitl", "bleomycin's", "rhythmb", "aeiou", "yyyy", "eee"])
     func aNewWordGetsSoundsInBothAccents(word: String) throws {
-        for accent in Accent.allCases {
+        for accent in SpokenAccent.allCases {
             let line = try Spoken.words(accent).line(for: word)
             #expect(Sounds.hasVowel(line.phonemes), "\(line)")
             #expect(Sounds.hasStress(line.phonemes), "\(line)")
@@ -88,7 +88,7 @@ import Testing
 
     @Test func everyHandWrittenWordIsReadable() throws {
         let tokens = try Spoken.tokens()
-        for accent in Accent.allCases {
+        for accent in SpokenAccent.allCases {
             let words = try Spoken.words(accent)
             #expect(words.hand.words.count > 200)
             for word in words.hand.words {
@@ -100,8 +100,8 @@ import Testing
     }
 
     @Test func aVoiceNameTellsTheAccent() {
-        #expect(Accent(voice: "af_heart") == .american)
-        #expect(Accent(voice: "bm_george") == .british)
+        #expect(SpokenAccent(voice: "af_heart") == .american)
+        #expect(SpokenAccent(voice: "bm_george") == .british)
     }
 
     @Test func aMissingFileIsAnError() {
