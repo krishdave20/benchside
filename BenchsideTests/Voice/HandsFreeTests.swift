@@ -222,6 +222,17 @@ import Testing
         await until { flow.activity == .waiting && listener.isOpen }
     }
 
+    /// Muted in the moment it was turned on. It must not say "One moment" for the rest of the session.
+    @Test func muteBeforeItBeganStaysMuted() async throws {
+        let flow = try makeFlow()
+        flow.setHandsFree(true)
+        flow.setMuted(true)
+        await settle()
+        #expect(flow.activity == .still)
+        #expect(EarState(flow) == .muted)
+        #expect(!listener.isOpen)
+    }
+
     @Test func muteStopsAnExchangeAtOnce() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
