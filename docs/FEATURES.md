@@ -215,6 +215,16 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
+   - Built (23 December 2026). One button on the out-of-lab side of the Bench tab. `DayPlanner` in
+     Core places the steps with plain rules and no AI. A protocol that has not begun is moved as a
+     whole, so its waits are never longer than written. One under way stays put. If two need hands
+     at once, the later one waits and the plan says by how long.
+   - A time written in the protocol counts as waiting, and a step without one as hands-on, until the
+     person says otherwise. A protocol with a missing time stays off the timeline and is named. The
+     answers are kept for next time and do not change the protocol.
+   - The times are worked out again every minute, so a late start moves the rest. Starting an item
+     opens it in follow-along. Starting its timers is still a tap there.
+   - Not yet: machines that are free or taken, passive time overnight, and "fits in the gap".
 
 Then:
 

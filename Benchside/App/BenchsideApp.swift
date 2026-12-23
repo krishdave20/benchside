@@ -14,6 +14,7 @@ struct BenchsideApp: App {
     @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
+    @State private var dayBook: DayBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -46,7 +47,9 @@ struct BenchsideApp: App {
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
         let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
-        _desk = State(initialValue: ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log))
+        let desk = ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log)
+        _desk = State(initialValue: desk)
+        _dayBook = State(initialValue: DayBook(library: protocols, desk: desk, board: board))
         Self.useSerifTitles()
     }
 
@@ -63,6 +66,7 @@ struct BenchsideApp: App {
                     .environment(log)
                     .environment(protocols)
                     .environment(desk)
+                    .environment(dayBook)
                     .environment(shelf)
                     .environment(board)
             } else {
