@@ -56,7 +56,7 @@ struct WrapUpView: View {
     private func goodbye(_ session: Session) -> some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 16) {
-                Labware(kind: .flask, mood: .happy).frame(width: 90, height: 108)
+                Labware(kind: .flask, mood: .happy).frame(width: 90, height: 108).lands()
                 VStack(alignment: .leading, spacing: 8) {
                     title(Copy.text("wrap.done.title", text.duration(session.duration(at: .now))))
                         .accessibilityLabel(

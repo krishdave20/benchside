@@ -39,8 +39,9 @@ extension Session {
         }
     }
 
-    /// Started in this session, with no end written down yet.
+    /// Started in this session, with no end written down yet, and nothing about it deleted.
     private func isFollowing(_ id: TimerRun.ID) -> Bool {
+        if forgottenTimers?.contains(id) == true { return false }
         let events = entries.compactMap { if case .timer(let event) = $0.content, event.timer == id { event } else { nil } }
         return !events.isEmpty && events.allSatisfy { if case .started = $0.kind { true } else { false } }
     }

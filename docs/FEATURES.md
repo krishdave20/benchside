@@ -229,13 +229,18 @@ Built so far (23 December 2026):
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
 - A calculation can name the saved bottle it used, for the compare screen later.
+- **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
+  entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
+  entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
+  entry about a timer leaves the timer running, and the entry is not written down again. Notes can
+  be edited, which keeps what they said before, and a session can have a name.
 
 Not yet:
 
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
 - Notes and timers by voice, protocol steps, photos and tubes in the record
-- Search, sharing, corrections and adding a note to a past session, on screen
+- Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)

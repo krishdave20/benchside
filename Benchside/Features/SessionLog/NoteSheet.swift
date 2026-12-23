@@ -6,15 +6,24 @@ struct NoteSheet: View {
     /// The tags someone picks. `voice` is set by the app.
     private static let choices: [Note.Tag] = [.question, .dayEnd]
 
-    @AppStorage("note.draft") private var text = ""
+    /// Nil writes a new note.
+    var editing: LogEntry?
+    @AppStorage("note.draft") private var draft = ""
+    @State private var edited = ""
     @State private var tags: Set<Note.Tag> = []
     @FocusState private var isFocused: Bool
     @Environment(SessionLog.self) private var log
     @Environment(\.dismiss) private var dismiss
 
+    /// A change to an old note stays out of the draft, which may hold another one.
+    private var words: Binding<String> { editing == nil ? $draft : $edited }
+
+    private var isChanged: Bool { editing?.note.map { $0.text != edited || $0.tags != tags } ?? false }
+
     var body: some View {
+        let text = words.wrappedValue
         NavigationStack {
-            TextEditor(text: $text)
+            TextEditor(text: words)
                 .font(.title2)
                 .scrollContentBackground(.hidden)
                 .focused($isFocused)
@@ -25,7 +34,7 @@ struct NoteSheet: View {
                 .padding(16)
                 .background { PageBackground() }
                 .foregroundStyle(Look.ink)
-                .navigationTitle(Copy.text("note.title"))
+                .navigationTitle(Copy.text(editing == nil ? "note.title" : "note.edit"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -36,7 +45,7 @@ struct NoteSheet: View {
                     VStack(spacing: 12) {
                         tagButtons
                         Button {
-                            if log.addNote(text, tags: tags) { text = "" }
+                            save()
                             dismiss()
                         } label: {
                             Text(Copy.text("note.save")).frame(maxWidth: .infinity)
@@ -50,7 +59,20 @@ struct NoteSheet: View {
                 }
         }
         .tint(Look.accent)
-        .onAppear { isFocused = true }
+        // A swipe must not throw away a change. Close still does.
+        .interactiveDismissDisabled(isChanged)
+        .onAppear {
+            if let note = editing?.note { (edited, tags) = (note.text, note.tags) }
+            isFocused = true
+        }
+    }
+
+    private func save() {
+        if let editing {
+            log.editNote(editing.id, text: edited, tags: tags)
+        } else if log.addNote(draft, tags: tags) {
+            draft = ""
+        }
     }
 
     private var tagButtons: some View {
