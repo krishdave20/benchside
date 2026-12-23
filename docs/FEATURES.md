@@ -52,6 +52,22 @@ How to keep it that way:
 - **Before adding anything visible,** say what it joins or replaces. If a screen has more than about
   six choices, group or cut.
 
+## One list of locations (asked for by the user, 23 December 2026)
+
+Anything that can be stored has an optional location: stocks first, then tubes, plates, freezer
+boxes, kits and thaw counts. The person makes a location once and picks the same one everywhere.
+
+- One saved list and one picker for the whole app. Things keep the location's id, not a copy of its
+  name, so a rename shows everywhere. A location can be inside another, such as a box in a freezer.
+- A new one can be added from the picker. A name that is nearly the same offers the existing one.
+- Deleting a location never deletes what is in it.
+- Locations are managed in Settings, My lab.
+
+## A calmer Bench screen (asked for by the user, 23 December 2026)
+
+The user found the home screen cluttered. Each side has one main thing and at most six things to
+press, not counting the tab bar. Calculators, My stocks, and tubes and plates share one Tools page.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
