@@ -57,9 +57,12 @@ struct EntryRow: View {
             Image(systemName: text.symbol(entry.content)).foregroundStyle(Look.accent).iconColumn(24)
             VStack(alignment: .leading, spacing: 3) {
                 Text(text.title(entry.content)).font(.body.weight(entry.isNote ? .regular : .semibold))
-                if let detail = text.detail(entry.content) { Text(detail) }
+                if let detail = text.detail(entry.content) {
+                    // On a note it is only the tag. On anything else it is the numbers.
+                    Text(detail).font(entry.isNote ? .subheadline : .body).foregroundStyle(entry.isNote ? Look.faintInk : Look.ink)
+                }
                 Text(time).font(.footnote).foregroundStyle(Look.faintInk)
-                if let topic { Label(topic, systemImage: "bookmark.fill").font(.footnote).foregroundStyle(Look.faintInk) }
+                if let topic { Label(topic, systemImage: "bookmark.fill").labelStyle(.tight).font(.footnote).foregroundStyle(Look.faintInk) }
             }
             .monospacedDigit()
         }

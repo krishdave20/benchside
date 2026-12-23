@@ -3,8 +3,10 @@ import SwiftUI
 /// The look of `InkSheet` for rows in a `List`. Only a real list can be swiped, so the rows that can
 /// be deleted that way each draw their own slice of the sheet.
 extension View {
-    func onSheet(row index: Int = 0, of count: Int = 1) -> some View {
-        modifier(SheetSlice(isFirst: index == 0, isLast: index == count - 1))
+    ///
+    /// The line under a row starts at its words. Pass false if there is no icon in front of them.
+    func onSheet(row index: Int = 0, of count: Int = 1, hasIcon: Bool = true) -> some View {
+        modifier(SheetSlice(isFirst: index == 0, isLast: index == count - 1, hasIcon: hasIcon))
     }
 
     /// For a title or a drawing that sits on the page itself.
@@ -37,6 +39,7 @@ enum RoomAbove: CGFloat {
 private struct SheetSlice: ViewModifier {
     let isFirst: Bool
     let isLast: Bool
+    let hasIcon: Bool
     /// From this sheet up to whatever is above it.
     private let gap: CGFloat = 12
 
@@ -55,7 +58,7 @@ private struct SheetSlice: ViewModifier {
             .padding(.bottom, isLast ? 2 : 0)
             .padding(.horizontal, 20)
             .overlay(alignment: .bottom) {
-                if !isLast { Look.ink.opacity(0.14).frame(height: 1.5).padding(.leading, 74).padding(.trailing, 38) }
+                if !isLast { Look.ink.opacity(0.14).frame(height: 1.5).padding(.leading, hasIcon ? 74 : 38).padding(.trailing, 38) }
             }
     }
 }

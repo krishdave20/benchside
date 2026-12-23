@@ -4,10 +4,12 @@ import SwiftUI
 struct RotorView: View {
     /// The rotor stays the same from day to day. The number of tubes does not, so it is never kept.
     @AppStorage("rotorPlaces") private var places = ""
-    @State private var tubes = ""
+    @State private var tubes: String
     @State private var kept = NotebookMark()
     @State private var line = Int.random(in: 1...2)
     @FocusState private var focus: Field?
+
+    init(tubes: String = "") { _tubes = State(initialValue: tubes) }
 
     enum Outcome: Equatable {
         case incomplete

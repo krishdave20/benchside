@@ -2,15 +2,21 @@ import Foundation
 
 /// What fits on a cap.
 enum CapName {
-    /// Up to about seven letters. A number at the end stays, because it is often all that tells two apart.
-    static func short(_ name: String) -> String {
-        let name = name.trimmingCharacters(in: .whitespaces)
-        guard name.count > 7 else { return name }
-        let words = name.split(separator: " ")
-        guard let first = words.first, let last = words.last, words.count > 1, last.contains(where: \.isNumber) else {
-            return String(name.prefix(6)).trimmingCharacters(in: .whitespaces)
-        }
-        return "\(first.prefix(3)) \(last.suffix(4))"
+    /// The first word, and the last one below it, because "A" or "14" is often all that tells two apart.
+    static func lines(_ name: String) -> [String] {
+        let words = name.split(whereSeparator: \.isWhitespace)
+        guard let first = words.first else { return [] }
+        guard words.count > 1, let last = words.last else { return [String(first.prefix(7))] }
+        return [String(first.prefix(7)), String(last.suffix(6))]
+    }
+
+    /// Three letters for a box shown whole. "Sample 14" is S14 there, and "Kanamycin" is Kan.
+    static func tiny(_ name: String) -> String {
+        let words = name.split(whereSeparator: \.isWhitespace)
+        guard words.count > 1, let first = words.first, let last = words.last,
+            last.count < 3 || last.contains(where: \.isNumber)
+        else { return String(words.first?.prefix(3) ?? "") }
+        return "\(first.prefix(1))\(last.suffix(2))"
     }
 
     /// The same name always gets the same color, also after a restart. `hashValue` would not.

@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Puts things side by side in centered rows, and starts a new row when one is full. Large text
+/// Puts things side by side in rows, centered unless told otherwise, and starts a new row when one is full. Large text
 /// then wraps the buttons, and none of them has to shrink.
 struct Wrap: Layout {
     var spacing: CGFloat = 10
     var lineSpacing: CGFloat = 12
+    var isCentered = true
 
     private struct Row {
         var items: [(index: Int, size: CGSize)] = []
@@ -21,7 +22,7 @@ struct Wrap: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var y = bounds.minY
         for row in rows(within: bounds.width, subviews) {
-            var x = bounds.midX - row.width / 2
+            var x = isCentered ? bounds.midX - row.width / 2 : bounds.minX
             for (index, size) in row.items {
                 subviews[index].place(
                     at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: ProposedViewSize(size))

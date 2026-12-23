@@ -7,15 +7,21 @@ import SwiftUI
 /// list. All pages that have been opened stay in place, so each keeps its scroll position.
 struct NotebookView: View {
     let lexicon: LabLexicon
-    @State private var divider = NotebookDivider.sessions
+    @State private var divider: NotebookDivider
     /// A page is made the first time someone goes there.
-    @State private var opened: Set<NotebookDivider> = [.sessions]
+    @State private var opened: Set<NotebookDivider>
     @State private var typed = ""
     @State private var isWriting = false
     @State private var meeting: LabMeeting?
     @State private var bottle: StockDraft?
     @Environment(MyWeek.self) private var week
     @Environment(ProfileKeeper.self) private var profile
+
+    init(lexicon: LabLexicon, divider: NotebookDivider = .sessions) {
+        self.lexicon = lexicon
+        _divider = State(initialValue: divider)
+        _opened = State(initialValue: [divider])
+    }
 
     private var isSearching: Bool { !typed.isBlank }
 
@@ -45,7 +51,13 @@ struct NotebookView: View {
             // At the top on every version. Left alone, newer ones put it at the bottom, over the Undo bar.
             .searchable(
                 text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(Copy.text("notebook.search")))
-            .toolbar { ToolbarItem(placement: .primaryAction) { addButton } }
+            .toolbar {
+                // Without a background, the bar forgets the serif titles of the other pages.
+                ToolbarItem(placement: .principal) {
+                    Text(Copy.text("tab.notebook")).font(Look.title(.headline)).foregroundStyle(Look.ink).accessibilityAddTraits(.isHeader)
+                }
+                ToolbarItem(placement: .primaryAction) { addButton }
+            }
             .notebookPages()
         }
         .onChange(of: divider) { _, new in opened.insert(new) }

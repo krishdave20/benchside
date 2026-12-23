@@ -19,11 +19,11 @@ struct PictureScreen: Sendable, CustomTestStringConvertible {
         return world.around(AnyView(try view(world)).environment(\.atBench, atBench))
     }
 
-    static let all = tabs + tools + protocols + notebook + places + settings
+    static let all = tabs + tools + protocols + notebook + places + settings + newTools + shelf + records + keeping
 }
 
 /// A page the way it looks when it was opened from another one.
-private struct Pushed<Page: View>: View {
+struct Pushed<Page: View>: View {
     @ViewBuilder let page: Page
     // Any kind of link can go on it. With a path of numbers, the page's own links would look switched off.
     @State private var path = NavigationPath([0])
@@ -36,7 +36,7 @@ private struct Pushed<Page: View>: View {
 }
 
 /// The tab bar with one real tab, so a page has the room it has in the app.
-private struct Tabbed<Page: View>: View {
+struct Tabbed<Page: View>: View {
     @State var tab: AppTab
     @ViewBuilder let page: Page
     private static var tabs: [(AppTab, String, String)] {
@@ -76,14 +76,20 @@ extension PictureScreen {
         },
         PictureScreen(name: "protocols") { _ in Tabbed(tab: .protocols) { ProtocolsView() } },
         PictureScreen(name: "protocols-empty", filling: .empty) { _ in Tabbed(tab: .protocols) { ProtocolsView() } },
-        PictureScreen(name: "notebook") { world in Tabbed(tab: .notebook) { NotebookView(lexicon: world.lexicon) } },
-        PictureScreen(name: "notebook-empty", filling: .empty) { world in
-            Tabbed(tab: .notebook) { NotebookView(lexicon: world.lexicon) }
-        },
+        notebook("notebook", .sessions), notebook("notebook-empty", .sessions, .empty),
+        notebook("notebook-notes", .notes), notebook("notebook-notes-empty", .notes, .empty),
+        notebook("notebook-meetings", .meetings), notebook("notebook-meetings-empty", .meetings, .empty),
+        notebook("notebook-stocks", .stocks), notebook("notebook-stocks-empty", .stocks, .empty),
         PictureScreen(name: "settings") { world in
             Tabbed(tab: .settings) { SettingsView(voices: world.voices, lexicon: world.lexicon) { _ in } }
         },
     ]
+
+    private static func notebook(_ name: String, _ divider: NotebookDivider, _ filling: PictureWorld.Filling = .full) -> PictureScreen {
+        PictureScreen(name: name, filling: filling) { world in
+            Tabbed(tab: .notebook) { NotebookView(lexicon: world.lexicon, divider: divider) }
+        }
+    }
 
     fileprivate static let tools: [PictureScreen] = [
         PictureScreen(name: "tools") { world in NavigationStack { ToolsView().homePages(lexicon: world.lexicon) } },
@@ -154,15 +160,6 @@ extension PictureScreen {
     ]
 
     fileprivate static let notebook: [PictureScreen] = [
-        PictureScreen(name: "notebook") { world in NotebookView(lexicon: world.lexicon) },
-        PictureScreen(name: "notebook-empty", filling: .empty) { world in NotebookView(lexicon: world.lexicon) },
-        PictureScreen(name: "notebook-notes") { _ in NavigationStack { NotesView() } },
-        PictureScreen(name: "notebook-meetings") { _ in NavigationStack { MeetingsView() } },
-        PictureScreen(name: "notebook-sessions") { _ in NavigationStack { SessionsPage() } },
-        PictureScreen(name: "notebook-stocks") { world in NavigationStack { StocksView(lexicon: world.lexicon) } },
-        PictureScreen(name: "notebook-stocks-empty", filling: .empty) { world in
-            NavigationStack { StocksView(lexicon: world.lexicon) }
-        },
         PictureScreen(name: "session-page") { world in Pushed { SessionView(id: world.pastSession.id) } },
         PictureScreen(name: "note") { _ in NoteSheet() },
         PictureScreen(name: "wrap-up", atBench: true) { world in

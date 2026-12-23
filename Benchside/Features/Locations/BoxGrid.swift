@@ -19,19 +19,22 @@ struct BoxGrid: View {
     var body: some View {
         if let grid = location.grid {
             let filled = book.filled(in: location.id)
-            WellGrid(shape: grid, focus: focus ?? mark, isWhole: isWhole) { well, size in
-                spot(well, holding: filled[well], size)
-            }
-            .simultaneousGesture(
-                MagnifyGesture().onEnded { pinch in
-                    if pinch.magnification > 1.15 { isWhole = false }
-                    if pinch.magnification < 0.85 { isWhole = true }
+            VStack(spacing: 0) {
+                WellGrid(shape: grid, focus: focus ?? mark, isWhole: isWhole) { well, size in
+                    spot(well, holding: filled[well], size)
                 }
-            )
+                .simultaneousGesture(
+                    MagnifyGesture().onEnded { pinch in
+                        if pinch.magnification > 1.15 { isWhole = false }
+                        if pinch.magnification < 0.85 { isWhole = true }
+                    }
+                )
+                // Below the spots and not over them, so the last ones can be tapped too.
+                zoom.frame(maxWidth: .infinity, alignment: .trailing)
+            }
             .background(Look.card, in: SketchBox())
             .clipShape(SketchBox())
             .overlay { SketchBox().stroke(Look.ink, lineWidth: Look.line).allowsHitTesting(false) }
-            .overlay(alignment: .bottomTrailing) { zoom }
             .onChange(of: mark) { _, new in focus = new }
         }
     }
@@ -40,12 +43,12 @@ struct BoxGrid: View {
         Button { isWhole.toggle() } label: {
             Image(systemName: isWhole ? "plus.magnifyingglass" : "minus.magnifyingglass")
                 .font(.title3.bold())
-                .frame(width: 52, height: 52)
-                .background(Look.card, in: Circle())
-                .overlay { Circle().stroke(Look.ink, lineWidth: Look.line) }
+                .frame(width: 52, height: 48)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .padding(8)
+        .padding(.horizontal, 6)
+        .padding(.bottom, 4)
         // VoiceOver reaches every spot at any size.
         .accessibilityHidden(true)
     }
