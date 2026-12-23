@@ -45,8 +45,8 @@ import Testing
         return stream
     }
 
-    func hear(_ text: String, isFinal: Bool, hasName: Bool = false, guesses: [String] = []) {
-        stream?.yield(Transcript(text: text, isFinal: isFinal, hasName: hasName, guesses: guesses))
+    func hear(_ text: String, isFinal: Bool, hasName: Bool = false, guesses: [String] = [], hearings: [[String]] = []) {
+        stream?.yield(Transcript(text: text, isFinal: isFinal, hasName: hasName, guesses: guesses, hearings: hearings))
         if isFinal { cancel() }
     }
 

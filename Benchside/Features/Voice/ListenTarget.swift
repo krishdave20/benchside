@@ -67,7 +67,7 @@ struct ListenTarget: View {
 
     private var isAsked: Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: true
         default: false
         }
     }
@@ -100,7 +100,7 @@ struct ListenTarget: View {
         case .waiting: return Copy.text(isAsked ? "handsFree.reply" : "handsFree.waiting")
         case .still:
             switch flow.conversation.phase {
-            case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: return Copy.text("listen.tapAnswer")
+            case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: return Copy.text("listen.tapAnswer")
             default: return Copy.text("listen.tap")
             }
         }

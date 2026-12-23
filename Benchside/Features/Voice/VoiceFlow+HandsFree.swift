@@ -96,6 +96,7 @@ extension VoiceFlow {
     private func listenForName() async -> Call {
         var command: String?
         isContested = false
+        rival = nil
         ending = nil
         activity = .waiting
         let stream = listener.listen(for: WakeName.phrases + phrases + (things?.names ?? []), isHandsFree: true)
@@ -119,6 +120,7 @@ extension VoiceFlow {
                 if let pick = conversation.parser.pick(fromEach: commands, names: things?.names ?? [], canRepair: canRepair) {
                     // Also when the words are the same, because other guesses may have joined them.
                     isContested = pick.isContested
+                    rival = pick.rival
                     if pick.text != command {
                         if command == nil {
                             // The time spent waiting for the name is not theirs.

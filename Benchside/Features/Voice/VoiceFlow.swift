@@ -78,6 +78,8 @@ import Observation
     @ObservationIgnored var wasCalled = false
     /// The sound could just as well have meant something else, such as another number.
     @ObservationIgnored var isContested = false
+    /// What else it could have been. Offered next to what was picked.
+    @ObservationIgnored var rival: String?
 
     @ObservationIgnored var ending: Ending?
     /// A dump with something missing, and what.
@@ -135,6 +137,7 @@ import Observation
         guard !text.isEmpty else { return }
         wasCalled = false
         isContested = false
+        rival = nil
         restart(silent: true) { flow in
             await flow.understand(text)
             guard !Task.isCancelled else { return }
@@ -261,7 +264,7 @@ import Observation
             } else {
                 await takeTurn(canGoAhead: true, turnsLeft: turnsLeft)
             }
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing:
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         case .done(let reply) where reply.offer != nil || !reply.rest.isEmpty:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
@@ -313,6 +316,7 @@ import Observation
     private func listen(canGoAhead: Bool) async -> Heard {
         var text = ""
         isContested = false
+        rival = nil
         ending = nil
         windowPassed = false
         activity = .listening("")
@@ -334,6 +338,7 @@ import Observation
                 if transcript.isFinal, let pick = pick(from: transcript), !pick.text.isEmpty {
                     text = pick.text
                     isContested = pick.isContested
+                    rival = pick.rival
                     conversation.requireYes()
                     break
                 }

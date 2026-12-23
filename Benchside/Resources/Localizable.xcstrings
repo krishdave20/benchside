@@ -5259,6 +5259,39 @@
           }
         }
       }
+    },
+    "choose.which" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which did you say?"
+          }
+        }
+      }
+    },
+    "choose.unclear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first or the second?"
+          }
+        }
+      }
+    },
+    "choose.neither" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neither"
+          }
+        }
+      }
     }
   }
 }

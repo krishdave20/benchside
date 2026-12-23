@@ -20,6 +20,8 @@ struct Conversation {
         case askingTime(name: String?, wasUnclear: Bool)
         /// Only "remember this" was said. Whatever comes next is the note.
         case askingNote
+        /// It could have been either of two things. See `Conversation+Choosing.swift`.
+        case choosing(Readings)
         /// Something the person keeps, such as a bottle. See `ThingStep`.
         case thing(ThingStep)
         /// Clear enough to do. `VoiceFlow` does it at once and calls `finish`.
@@ -163,6 +165,8 @@ struct Conversation {
 
     mutating func reject() {
         switch phase {
+        // Neither of them, so it takes another try.
+        case .choosing: phase = .notice(.sayAgain([]))
         case .proposed(let proposal):
             phase = .asking(Question(kind: .newValue, request: proposal.request, issues: proposal.issues))
         case .asking, .suggested, .askingTime, .askingNote, .thing: phase = .notice(.dropped)
@@ -172,7 +176,7 @@ struct Conversation {
 
     mutating func cancel() {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: phase = .notice(.dropped)
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: phase = .notice(.dropped)
         default: phase = .idle
         }
     }
@@ -225,6 +229,10 @@ struct Conversation {
         let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
         let parsed = reworded ?? parser.parse(transcript)
         if hearReply(transcript, parsed) { return .changed }
+        if case .choosing(let readings) = phase, let index = Self.choice(in: transcript, from: readings.options) {
+            choose(index)
+            return .changed
+        }
         if let offer {
             if parsed.intent == .command(.confirm), parsed.confidence == .high {
                 agree(to: offer)
@@ -309,7 +317,7 @@ struct Conversation {
 
     var isWaiting: Bool {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: true
         default: false
         }
     }
@@ -318,7 +326,7 @@ struct Conversation {
 
     private var isWaitingToAct: Bool {
         switch phase {
-        case .suggested, .askingTime, .askingNote, .thing: true
+        case .suggested, .askingTime, .askingNote, .choosing, .thing: true
         default: false
         }
     }
@@ -336,6 +344,9 @@ struct Conversation {
             suggestion.wasUnclear = true
             phase = .suggested(suggestion)
         case .askingTime(let name, _): phase = .askingTime(name: name, wasUnclear: true)
+        case .choosing(var readings):
+            readings.wasUnclear = true
+            phase = .choosing(readings)
         case .thing(.ask(var question)):
             question.wasUnclear = true
             phase = .thing(.ask(question))

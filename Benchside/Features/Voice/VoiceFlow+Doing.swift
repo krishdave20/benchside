@@ -80,6 +80,12 @@ extension VoiceFlow {
         }
     }
 
+    /// One of the buttons for what it could have been. A tap is the person's own.
+    func choose(_ index: Int) {
+        wasCalled = false
+        press { $0.choose(index) }
+    }
+
     /// One of the buttons under "which one?".
     func pick(_ choice: ThingRequest.Choice) { press { $0.pick(choice) } }
 }

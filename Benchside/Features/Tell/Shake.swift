@@ -4,7 +4,7 @@ extension Conversation.Phase {
     /// Something is read back, asked or wrong. The person deals with that first.
     var needsAnswer: Bool {
         switch self {
-        case .proposed, .asking, .refused, .suggested, .askingTime, .askingNote, .thing, .ready: true
+        case .proposed, .asking, .refused, .suggested, .askingTime, .askingNote, .choosing, .thing, .ready: true
         case .idle, .answered, .done, .notAvailable, .notice: false
         }
     }
