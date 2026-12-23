@@ -143,15 +143,17 @@ import Testing
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
             "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
-            "stock.empty.", "stock.shelf.line.", "about.tap.", "about.poke",
+            "stock.empty.", "stock.shelf.line.", "about.tap.", "about.poke", "calc.group.line.",
+            "voice.basicOnly.body",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {
                 #expect(!text.contains(character), "\(key): \(text)")
             }
-            // Friendly lines may cheer, once. Errors, questions and numbers stay plain.
-            let cheers = text.filter { $0 == "!" }.count
-            #expect(cheers <= (cheerful.contains { key.hasPrefix($0) } ? 1 : 0), "\(key): \(text)")
+            // Friendly lines may be as loud as the website. Errors, questions and numbers stay plain.
+            if !cheerful.contains(where: { key.hasPrefix($0) }) {
+                #expect(!text.contains("!") && !text.contains("..."), "\(key): \(text)")
+            }
             #expect(!text.unicodeScalars.contains { $0.properties.isEmojiPresentation }, "\(key): \(text)")
             // "where was I" is something the person says, not the app.
             guard !key.hasPrefix("command.") else { continue }

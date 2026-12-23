@@ -4,7 +4,7 @@ import SwiftUI
 struct OutOfLabHome: View {
     let flow: VoiceFlow
     /// Chosen once, so the line does not change while someone reads it.
-    @State private var line = Int.random(in: 1...3)
+    @State private var line = Int.random(in: 1...8)
     @Environment(SessionLog.self) private var log
 
     var body: some View {

@@ -3,7 +3,7 @@ import Foundation
 /// Does what was asked for with things the app already has: timers, and notes in the Notebook.
 /// Voice, typing and touch all reach the same timers and the same notes.
 @MainActor final class BenchHelper {
-    private static let startedLines = 4
+    private static let startedLines = 8
 
     private let board: TimerBoard
     private let log: SessionLog

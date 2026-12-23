@@ -2,7 +2,7 @@ import Foundation
 
 /// Words for alerts and for what can go wrong with timers.
 struct TimerText {
-    private static let finishedLines = 3
+    private static let finishedLines = 6
     var quantities = QuantityText()
 
     func name(_ name: String?) -> String {

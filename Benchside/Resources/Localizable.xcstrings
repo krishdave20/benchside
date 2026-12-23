@@ -1960,6 +1960,83 @@
         }
       }
     },
+    "handsFree.goAhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go ahead!"
+          }
+        }
+      }
+    },
+    "handsFree.off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\" instead of tapping."
+          }
+        }
+      }
+    },
+    "handsFree.on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening for \"Hey Erlen\". The screen stays on."
+          }
+        }
+      }
+    },
+    "handsFree.paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not listening right now. Tap the flask to start again."
+          }
+        }
+      }
+    },
+    "handsFree.reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\" to answer"
+          }
+        }
+      }
+    },
+    "handsFree.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hands-free"
+          }
+        }
+      }
+    },
+    "handsFree.waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\"!"
+          }
+        }
+      }
+    },
     "idle.example" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2010,7 +2087,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This flask believes in you!"
+            "value" : "This flask believes in you!!!"
           }
         }
       }
@@ -2033,6 +2110,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bring the tubes. The math is handled!"
+          }
+        }
+      }
+    },
+    "idle.title.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gloves on... here goes!"
+          }
+        }
+      }
+    },
+    "idle.title.5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fifteen or FIFTY?! Erlen will check."
+          }
+        }
+      }
+    },
+    "idle.title.6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who took the good pipette?!"
+          }
+        }
+      }
+    },
+    "idle.title.7" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today it works the FIRST TIME?!?!"
+          }
+        }
+      }
+    },
+    "idle.title.8" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hands... but SO much enthusiasm!"
           }
         }
       }
@@ -2780,7 +2912,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your phone has great ears!"
+            "value" : "Your phone has GREAT ears!"
           }
         }
       }
@@ -4595,7 +4727,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They sound like a robot with a cold. Better ones are a free download from Apple."
+            "value" : "They sound like a robot with a cold... Better ones are a free download from Apple."
           }
         }
       }
@@ -4628,7 +4760,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get a nicer voice!"
+            "value" : "Get a nicer voice!!!"
           }
         }
       }
@@ -4717,83 +4849,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ is %2$@. Under %3$@ is hard to pipette."
-          }
-        }
-      }
-    },
-    "handsFree.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hands-free"
-          }
-        }
-      }
-    },
-    "handsFree.on" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listening for \"Hey Erlen\". The screen stays on."
-          }
-        }
-      }
-    },
-    "handsFree.off" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\" instead of tapping."
-          }
-        }
-      }
-    },
-    "handsFree.waiting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\"!"
-          }
-        }
-      }
-    },
-    "handsFree.reply" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\" to answer"
-          }
-        }
-      }
-    },
-    "handsFree.goAhead" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go ahead!"
-          }
-        }
-      }
-    },
-    "handsFree.paused" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not listening right now. Tap the flask to start again."
           }
         }
       }

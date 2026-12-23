@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ding! Done to perfection."
+            "value": "DING!!! Done to perfection."
           }
         }
       }
@@ -84,7 +84,40 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run! But not in the lab."
+            "value": "Run!!! But not in the lab..."
+          }
+        }
+      }
+    },
+    "alert.finished.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHAT is beeping?! This. This is beeping!"
+          }
+        }
+      }
+    },
+    "alert.finished.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The waiting part is over!!!"
+          }
+        }
+      }
+    },
+    "alert.finished.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go go go! (At walking speed.)"
           }
         }
       }
@@ -458,7 +491,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlen will do the staring."
+            "value": "Erlen will do the staring!"
           }
         }
       }
@@ -480,7 +513,51 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No peeking."
+            "value": "No peeking..."
+          }
+        }
+      }
+    },
+    "said.timer.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go label those tubes!"
+          }
+        }
+      }
+    },
+    "said.timer.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He's counting... very seriously."
+          }
+        }
+      }
+    },
+    "said.timer.line.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somebody find the good pipette!"
+          }
+        }
+      }
+    },
+    "said.timer.line.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't go far!"
           }
         }
       }
@@ -557,7 +634,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time's up!"
+            "value": "Time's up!!!"
           }
         }
       }

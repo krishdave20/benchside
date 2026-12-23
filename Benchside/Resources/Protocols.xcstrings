@@ -337,7 +337,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feed it a protocol. Paste the steps, or write them out one at a time."
+            "value": "Feed it a protocol! Paste the steps, or write them out one at a time."
           }
         }
       }
@@ -348,7 +348,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This clipboard is hungry!"
+            "value": "This clipboard is HUNGRY!!!"
           }
         }
       }
