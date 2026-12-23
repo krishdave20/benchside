@@ -29,6 +29,8 @@ extension View {
                 }
                 .background { PageBackground() }
                 .foregroundStyle(Look.ink)
+                .navigationTitle(SessionText().title(.calculation(made)))
+                .navigationBarTitleDisplayMode(.inline)
             }
         }
     }
