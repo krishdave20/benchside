@@ -99,6 +99,7 @@ struct Summary {
             intent = "remind"
             values["text"] = reminder.text
             values["when"] = reminder.when.map(describe)
+        case .thing(let request): intent = "thing"; values["name"] = request.name
         case .unrecognized: intent = "unrecognized"
         }
     }

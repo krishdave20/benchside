@@ -17,6 +17,8 @@ enum Intent: Hashable, Sendable {
     case timeLeft(name: String?)
     case stopTimer(name: String?)
     case remind(Reminder)
+    /// Something the person keeps, such as a bottle or a location.
+    case thing(ThingRequest)
     /// Run the last calculation again for a different volume.
     case repeatCalculation(volume: Volume)
     /// Nothing matched. Holds the original text.

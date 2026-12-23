@@ -67,7 +67,7 @@ struct ListenTarget: View {
 
     private var isAsked: Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: true
         default: false
         }
     }
@@ -100,7 +100,7 @@ struct ListenTarget: View {
         case .waiting: return Copy.text(isAsked ? "handsFree.reply" : "handsFree.waiting")
         case .still:
             switch flow.conversation.phase {
-            case .proposed, .asking, .suggested, .askingTime, .askingNote: return Copy.text("listen.tapAnswer")
+            case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: return Copy.text("listen.tapAnswer")
             default: return Copy.text("listen.tap")
             }
         }
@@ -113,6 +113,7 @@ extension ConfirmBar {
     init?(flow: VoiceFlow) {
         switch flow.conversation.phase {
         case .proposed(let proposal): self.init(flow: flow, needsYes: proposal.needsYes, wasUnclear: proposal.wasUnclear)
+        case .thing(.confirm(let proposal)): self.init(flow: flow, needsYes: true, wasUnclear: proposal.wasUnclear)
         case .suggested(let suggestion): self.init(flow: flow, needsYes: true, wasUnclear: suggestion.wasUnclear)
         default: return nil
         }
