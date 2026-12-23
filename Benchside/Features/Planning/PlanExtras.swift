@@ -14,7 +14,7 @@ struct PlanExtras: View {
             detail: count == 0 ? Copy.text("leave.count.none") : ProtocolText().counted("leave.count", count)
         ) { isLeaving = true }
             .sheet(isPresented: $isLeaving) { LeavingEditor() }
-        PlanLink(title: Copy.text("thaw.title"), detail: ThawText().status(thaw)) { isThawing = true }
+        PlanLink(title: Copy.text("thaw.title"), detail: ThawReminderText().status(thaw)) { isThawing = true }
             .sheet(isPresented: $isThawing) { ThawSheet() }
     }
 }

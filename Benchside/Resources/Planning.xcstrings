@@ -496,6 +496,17 @@
         }
       }
     },
+    "prep.clash.meeting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's during a meeting: %@"
+          }
+        }
+      }
+    },
     "prep.during": {
       "extractionState": "manual",
       "localizations": {
@@ -513,7 +524,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A little early, because your hands are busy after that."
+            "value": "A little early, because you're busy after that."
           }
         }
       }

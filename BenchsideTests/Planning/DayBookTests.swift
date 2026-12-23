@@ -192,6 +192,8 @@ import Testing
 
     // MARK: Getting ready
 
+    @MainActor private final class Meetings { var all: [PlanMeeting] = [] }
+
     private let ten = ReadyLeads()
 
     private func bake(_ steps: [ProtocolStep]) throws -> UUID { try library.add(ProtocolContent(name: "Bread", steps: steps)) }
@@ -211,6 +213,21 @@ import Testing
         clock.now = F.at(1800)
         let day = book.day(at: clock.now)
         #expect(day.date(try #require(prep(book).groups.first?.first).at) >= F.at(1800 + 3000 - 60))
+    }
+
+    @Test func prepStaysOutOfAMeeting() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        var meeting = PlanMeeting(id: "m", title: "Tasting", start: F.at(2700), end: F.at(3300))
+        let calendar = Meetings()
+        calendar.all = [meeting]
+        book.calendar = { calendar.all }
+        // It would be due at 3000, in the middle.
+        #expect(prep(book).groups.first?.first?.at == 2700)
+        meeting.isLeftOut = true
+        calendar.all = [meeting]
+        #expect(prep(book).groups.first?.first?.at == 3000)
     }
 
     @Test func aStepWithoutATimeIsNamedInsteadOfGuessed() throws {

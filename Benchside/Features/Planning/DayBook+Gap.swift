@@ -10,6 +10,7 @@ extension DayBook {
     func gapLook(_ day: Day) -> GapLook? {
         var waits = day.plan.placed
         var busy = [day.plan.lunch].compactMap(\.self)
+            + day.meetings.filter { !$0.isLeftOut }.map { $0.range(from: day.start) }
         for row in day.rows {
             guard case .underWay = row.state else { continue }
             busy += row.placed.filter { $0.block.isHandsOn && $0.block.seconds > 0 }.map { $0.start..<$0.end }

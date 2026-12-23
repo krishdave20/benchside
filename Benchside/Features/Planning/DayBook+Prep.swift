@@ -5,8 +5,9 @@ extension DayBook {
     /// times move with it.
     func prep(_ day: Day, at date: Date, leads: ReadyLeads = .saved()) -> PrepPlanner.Plan {
         var busy = day.plan.placed.filter { $0.block.isHandsOn && $0.block.seconds > 0 }
-            .map { PrepPlanner.Busy(range: $0.start..<$0.end, step: $0.block.name) }
-        if let lunch = day.plan.lunch, !lunch.isEmpty { busy.append(.init(range: lunch, step: nil)) }
+            .map { PrepPlanner.Busy(range: $0.start..<$0.end, what: .work($0.block.name)) }
+        if let lunch = day.plan.lunch, !lunch.isEmpty { busy.append(.init(range: lunch, what: .lunch)) }
+        busy += day.meetings.filter { !$0.isLeftOut }.map { .init(range: $0.range(from: day.start), what: .meeting($0.title)) }
         return PrepPlanner.plan(day.rows.flatMap { needs($0, in: day, at: date, leads) }, around: busy)
     }
 
