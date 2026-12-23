@@ -39,6 +39,7 @@ enum ItemFile: String {
     case protocols = "Protocols"
     case runs = "ProtocolRuns"
     case noteMarks = "NoteMarks"
+    case meetings = "Meetings"
 
     /// `cloudKitDatabase: .none` keeps SwiftData from ever syncing, whatever the project allows.
     func container(inMemory: Bool = false) throws -> ModelContainer {

@@ -991,6 +991,17 @@
         }
       }
     },
+    "week.empty.meetings.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No meetings coming up"
+          }
+        }
+      }
+    },
     "week.empty.pi.title": {
       "extractionState": "manual",
       "localizations": {
@@ -998,6 +1009,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "No open questions"
+          }
+        }
+      }
+    },
+    "week.empty.toDos.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add one below."
+          }
+        }
+      }
+    },
+    "week.empty.toDos.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No to-dos"
           }
         }
       }

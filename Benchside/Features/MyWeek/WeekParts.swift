@@ -15,10 +15,14 @@ struct WeekRow: View {
     let title: String
     let symbol: String
     var count = 0
+    var detail: String?
 
     var body: some View {
         Label {
-            Text(title).font(.system(.title3, design: .rounded, weight: .semibold))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.system(.title3, design: .rounded, weight: .semibold))
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(Look.faintInk) }
+            }
         } icon: {
             Image(systemName: symbol).foregroundStyle(Look.accent)
         }

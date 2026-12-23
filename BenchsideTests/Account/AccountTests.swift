@@ -13,6 +13,7 @@ import Testing
     private let notes = FakeItemStore<LogEntry>()
     private let protocols = FakeItemStore<SavedProtocol>()
     private let marks = FakeItemStore<NoteMark>()
+    private let meetings = FakeItemStore<LabMeeting>()
     private let log: SessionLog
     private let eraser: AccountEraser
 
@@ -32,7 +33,7 @@ import Testing
         eraser = AccountEraser(
             keeper: keeper, shelf: shelf, places: LocationBook(keeper: ItemKeeper(store: locations), holders: [shelf]),
             log: log, protocols: ItemKeeper(store: protocols),
-            week: MyWeek(log: log, marks: marks, defaults: defaults))
+            week: MyWeek(log: log, marks: marks, meetings: meetings, defaults: defaults))
     }
 
     /// Everything in the files, as saved.

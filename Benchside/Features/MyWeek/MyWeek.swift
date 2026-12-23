@@ -1,23 +1,26 @@
 import Foundation
 import Observation
 
-/// Questions for the PI, and what became of them. Nothing in here is ever sent to anyone.
+/// Questions for the PI, meetings and to-dos. Nothing in here is ever sent to anyone.
 ///
 /// The notes stay in `SessionLog`. This adds what a note cannot say itself, such as an answer.
 @MainActor @Observable final class MyWeek {
     let log: SessionLog
     private let marks: ItemKeeper<NoteMark>
+    /// Used by `MyWeek+Meetings.swift`.
+    let meetingKeeper: ItemKeeper<LabMeeting>
     @ObservationIgnored let now: () -> Date
     @ObservationIgnored private let defaults: UserDefaults
     private static let mentorKey = "week.mentor"
 
     /// Pass nil for a file that could not be opened. It still works, and says it can't save.
     init(
-        log: SessionLog, marks: (any ItemStoring<NoteMark>)?, defaults: UserDefaults = .standard,
-        now: @escaping () -> Date = { .now }
+        log: SessionLog, marks: (any ItemStoring<NoteMark>)?, meetings: (any ItemStoring<LabMeeting>)?,
+        defaults: UserDefaults = .standard, now: @escaping () -> Date = { .now }
     ) {
         self.log = log
         self.marks = ItemKeeper(store: marks)
+        meetingKeeper = ItemKeeper(store: meetings)
         self.defaults = defaults
         self.now = now
         mentor = Mentor(saved: defaults.string(forKey: Self.mentorKey))
@@ -29,7 +32,7 @@ import Observation
         didSet { defaults.set(mentor.saved, forKey: Self.mentorKey) }
     }
 
-    var isNotSaved: Bool { log.isNotSaved || marks.notice == .notSaved }
+    var isNotSaved: Bool { log.isNotSaved || marks.notice == .notSaved || meetingKeeper.notice == .notSaved }
 
     // MARK: Questions
 
@@ -47,7 +50,7 @@ import Observation
     }
 
     /// Notes that could become a question with one tap, newest first.
-    var plainNotes: [LogEntry] { log.notes.filter { $0.note?.tags.contains(.question) == false } }
+    var plainNotes: [LogEntry] { log.notes.filter { $0.note?.tags.isDisjoint(with: [.question, .toDo]) == true } }
 
     /// The one function for voice and touch alike. It saves the exact words in the session they are
     /// about, which is the running one unless another is named. Without a session it is a note on
@@ -61,6 +64,29 @@ import Observation
         guard let note = log.entry(id)?.note else { return }
         log.editNote(id, text: note.text, tags: isQuestion ? note.tags.union([.question]) : note.tags.subtracting([.question]))
     }
+
+    // MARK: To-dos
+
+    /// Oldest first.
+    var openToDos: [LogEntry] { toDos.filter { !mark($0.id).isDone } }
+
+    /// The one done last comes first.
+    var doneToDos: [LogEntry] {
+        toDos.filter { mark($0.id).isDone }
+            .sorted { (mark($0.id).doneAt ?? .distantPast) > (mark($1.id).doneAt ?? .distantPast) }
+    }
+
+    /// `origin` is what it was made from, if anything. Nil only if the words are blank.
+    @discardableResult func addToDo(_ words: String, from origin: NoteMark.Origin? = nil) -> LogEntry.ID? {
+        let id = log.writeNote(words, tags: [.toDo])
+        if let id, let origin { change(id) { $0.origin = origin } }
+        return id
+    }
+
+    /// The to-dos made from a question or a meeting.
+    func toDos(from id: UUID) -> [LogEntry] { toDos.filter { mark($0.id).origin?.id == id } }
+
+    private var toDos: [LogEntry] { log.notes.reversed().filter { $0.note?.tags.contains(.toDo) == true } }
 
     // MARK: Ticking off
 
@@ -94,8 +120,9 @@ import Observation
     /// For someone who deletes their notes along with their account. False if a file refused.
     func eraseEverything() -> Bool {
         for mark in marks.items { marks.remove(mark.id) }
+        for meeting in meetingKeeper.items { meetingKeeper.remove(meeting.id) }
         mentor = .pi
-        return marks.notice != .notSaved
+        return marks.notice != .notSaved && meetingKeeper.notice != .notSaved
     }
 
     /// An answer goes for good at the next launch after its question was deleted. Until then Undo can

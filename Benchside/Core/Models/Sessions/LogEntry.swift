@@ -55,6 +55,8 @@ struct Note: Hashable, Codable, Sendable {
         case dayEnd
         /// Spoken, so a word may have been misheard.
         case voice
+        /// Something to do. `NoteMark` says if it is done.
+        case toDo
     }
 
     var text: String

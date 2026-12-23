@@ -11,6 +11,7 @@ import Testing
     private let sessions = FakeItemStore<Session>()
     private let notes = FakeItemStore<LogEntry>()
     private let marks = FakeItemStore<NoteMark>()
+    private let meetings = FakeItemStore<LabMeeting>()
     private let defaults: UserDefaults
 
     init() throws { defaults = try #require(UserDefaults(suiteName: "week.\(UUID())")) }
@@ -18,8 +19,8 @@ import Testing
     private func open() -> MyWeek {
         let clock = clock
         return MyWeek(
-            log: SessionLog(sessions: sessions, notes: notes, now: { clock.now }), marks: marks, defaults: defaults,
-            now: { clock.now })
+            log: SessionLog(sessions: sessions, notes: notes, now: { clock.now }), marks: marks,
+            meetings: meetings, defaults: defaults, now: { clock.now })
     }
 
     @Test func aQuestionKeepsTheExactWordsAndWhatItWasAbout() throws {

@@ -30,6 +30,9 @@ import Observation
 
     subscript(id: UUID) -> FollowedRun? { runs[id] }
 
+    /// Finished ones too, for looking back.
+    var everyRun: [FollowedRun] { runs.items }
+
     /// Newest first.
     var underWay: [FollowedRun] {
         runs.items.filter { !$0.run.isEnded }.sorted { $0.run.startedAt > $1.run.startedAt }

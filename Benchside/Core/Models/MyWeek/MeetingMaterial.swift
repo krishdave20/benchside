@@ -1,0 +1,66 @@
+import Foundation
+
+/// Everything in the record that could go into a meeting. The person picks. Nothing here is sorted
+/// into good or bad: what was seen is every plain note, in the words it was written in.
+struct MeetingMaterial: Hashable, Sendable {
+    struct Item: Identifiable, Hashable, Sendable {
+        enum What: Hashable, Sendable {
+            case session(Session)
+            /// A protocol that is not finished.
+            case run(FollowedRun)
+            /// A note or a single value.
+            case entry(LogEntry)
+        }
+
+        let section: LabMeeting.Section
+        let what: What
+        let source: LabMeeting.Source
+        let at: Date
+
+        var id: LabMeeting.Source { source }
+    }
+
+    /// By section, oldest first.
+    let items: [Item]
+
+    /// Sessions, notes and values count from `since`. Whatever is still open counts however old it is.
+    init(
+        sessions: [Session], notes: [LogEntry], runs: [FollowedRun], since: Date, until: Date,
+        mark: (LogEntry.ID) -> NoteMark
+    ) {
+        var home: [LogEntry.ID: Session.ID] = [:]
+        for session in sessions { for entry in session.entries { home[entry.id] = session.id } }
+        func item(_ section: LabMeeting.Section, _ entry: LogEntry, at date: Date? = nil) -> Item {
+            Item(section: section, what: .entry(entry), source: .init(entry: entry.id, session: home[entry.id]), at: date ?? entry.at)
+        }
+        func isNew(_ date: Date) -> Bool { since <= date && date <= until }
+
+        var found = sessions.filter { isNew($0.startedAt) && $0.entries.contains { !$0.isNote } }
+            .map { Item(section: .did, what: .session($0), source: .init(session: $0.id), at: $0.startedAt) }
+        for entry in sessions.flatMap(\.entries) where isNew(entry.at) {
+            if case .reading = entry.content { found.append(item(.did, entry)) }
+        }
+        for entry in notes {
+            guard let tags = entry.note?.tags else { continue }
+            let mark = mark(entry.id)
+            if tags.contains(.question) {
+                if !mark.isDone { found.append(item(.need, entry)) }
+            } else if tags.contains(.toDo) {
+                if let done = mark.doneAt {
+                    if isNew(done) { found.append(item(.did, entry, at: done)) }
+                } else {
+                    found.append(item(.next, entry))
+                }
+            } else if isNew(entry.at) {
+                found.append(item(.saw, entry))
+            }
+        }
+        found += runs.filter { !$0.run.isEnded }
+            .map { Item(section: .next, what: .run($0), source: .init(run: $0.id), at: $0.run.startedAt) }
+        items = LabMeeting.Section.allCases.flatMap { section in
+            found.filter { $0.section == section }.sorted { $0.at < $1.at }
+        }
+    }
+
+    func items(in section: LabMeeting.Section) -> [Item] { items.filter { $0.section == section } }
+}

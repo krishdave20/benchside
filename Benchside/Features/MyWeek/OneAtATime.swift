@@ -8,6 +8,7 @@ struct OneAtATime<Page: View, Extra: View>: View {
     @ViewBuilder let page: (Int) -> Page
     /// Buttons above Back and Next.
     @ViewBuilder let extra: (Int) -> Extra
+    @State private var stayedOnBefore = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -32,6 +33,12 @@ struct OneAtATime<Page: View, Extra: View>: View {
             }
         }
         .tint(Look.accent)
+        // Nobody wants the screen to go dark in the middle of a sentence.
+        .onAppear {
+            stayedOnBefore = UIApplication.shared.isIdleTimerDisabled
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = stayedOnBefore }
     }
 
     private var controls: some View {
