@@ -1002,6 +1002,28 @@
         }
       }
     },
+    "news.calendars": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans that know about seminar"
+          }
+        }
+      }
+    },
+    "news.calendars.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on calendars in Settings, My lab, and Plan my day works around your meetings. Lab meetings can come from a calendar too. Erlen reads the ones you tick, on this phone only."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {

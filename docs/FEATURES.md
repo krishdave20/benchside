@@ -39,7 +39,7 @@ the few tools below. None gets its own tab, home screen button or settings page 
 | **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
 | **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
 | **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
-| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, calendars, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
 
 How to keep it that way:
 
@@ -344,9 +344,37 @@ Built so far (23 December 2026):
 - **One call for voice:** `answer(about:)` gives one entry, a list to choose from, or nothing. Salts and
   hydrates, close spellings, and letters such as PBS that also read as a formula are always asked about.
 - **A page to look things up by touch,** with Copy and Keep for later. A question with no answer can be
-  kept as a note to ask someone. The page still has to be linked from Tools.
+  kept as a note to ask someone. It is on the Tools page and in Settings.
 - Not yet: a larger list of chemicals, a glossary and explanations. The sources are in
   `docs/REFERENCE_SOURCES.md`, and nothing is downloaded before the user says yes.
+
+## Calendars (asked for by the user, 23 December 2026)
+
+Lab meetings and Plan my day can use the calendars on the iPhone: Apple, Google, Outlook and any other
+account added in the iPhone's Settings. Apple's EventKit reads them all, so there is no Google or
+Microsoft code, no sign-in and no network call in the app.
+
+- One row in Settings, My lab. It is off until the person turns it on, and only then does the iPhone ask.
+  Every calendar is listed under its account, and none is ticked for them. The page says how to add an
+  account, and that a work account may be blocked by its IT department.
+- **Lab meetings:** "Pick from my calendar" in the form for a meeting fills the day and time. If the event
+  moves, the page of the meeting offers the new time, and nothing changes without a tap. For a repeating
+  event the link is to one of its times. If the event is gone, the meeting and its points stay. Titles
+  that say "lab meeting" and the like come first in the list, as a hint.
+- **Plan my day:** timed events block hands-on steps, the start of a protocol, and the end of a wait that
+  another step follows. Other waits run through them. All-day, declined, canceled and free events do not
+  block. If a clash would push a protocol past midnight, it stays and the plan names the clash. One tap
+  leaves an event out.
+- **Adding:** a lab meeting or a protocol in the plan can be added to a calendar, only in Apple's own
+  sheet, where the person confirms it. The app never writes, moves or deletes an event itself.
+- **Erlen speaks up:** `CalendarBook` gives a line ten minutes before, with the kind and time and never the
+  title. Nothing says it until that setting is built.
+- **Privacy:** events stay in memory. Saved are the ticks, which events were left out of the plan, and for
+  a linked meeting its identifiers and last known start. Guests, notes, places and links are not read.
+  The one exception is the person's own reply, which EventKit keeps in the list of guests. Turning
+  calendars off, or deleting the account, removes all of it.
+- `CalendarReading` is the only way in, so tests use a made-up calendar. `DayPlanner+Meetings` has the rules.
+- Not yet: moving lunch around a meeting, and events more than 60 days ahead.
 
 ## Camera features: later (decided by the user, 23 December 2026)
 

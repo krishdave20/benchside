@@ -35,6 +35,7 @@ struct MeetingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Copy.text("week.meeting.kind.\(meeting.kind.rawValue)")).font(.system(.headline, design: .serif))
                     Text(MyWeekText().when(meeting)).font(.subheadline).foregroundStyle(Look.faintInk)
+                    MeetingMovedLine(meeting: meeting)
                 }
                 .frame(minHeight: 44)
             }
@@ -58,6 +59,7 @@ struct MeetingEditor: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
+                    MeetingFromCalendar(meeting: $meeting)
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(LabMeeting.Kind.allCases, id: \.self, content: kindButton)
                     }

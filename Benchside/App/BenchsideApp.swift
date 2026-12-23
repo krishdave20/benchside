@@ -11,6 +11,7 @@ struct BenchsideApp: App {
     @State private var log: SessionLog
     @State private var topics: TopicBook
     @State private var week: MyWeek
+    @State private var calendar: CalendarBook
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
     @State private var pipettes: ItemKeeper<Pipette>
@@ -44,11 +45,14 @@ struct BenchsideApp: App {
         _log = State(initialValue: log)
         let topicStore = (try? ItemFile.topics.container(inMemory: Self.isForScreenshots)).map { ItemStore<Topic>(container: $0) }
         _topics = State(initialValue: TopicBook(keeper: ItemKeeper(store: topicStore), log: log))
-        _week = State(initialValue: MyWeek(
+        let week = MyWeek(
             log: log,
             marks: (try? ItemFile.noteMarks.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
             meetings: (try? ItemFile.meetings.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
-            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
+            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
+        _week = State(initialValue: week)
+        let calendar = CalendarBook(reader: EventKitReader(), week: week)
+        _calendar = State(initialValue: calendar)
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
@@ -75,7 +79,9 @@ struct BenchsideApp: App {
         let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
         let desk = ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log)
         _desk = State(initialValue: desk)
-        _dayBook = State(initialValue: DayBook(library: protocols, desk: desk, board: board))
+        let dayBook = DayBook(library: protocols, desk: desk, board: board)
+        dayBook.calendar = { calendar.planMeetings }
+        _dayBook = State(initialValue: dayBook)
         Self.useSerifTitles()
     }
 
@@ -95,6 +101,7 @@ struct BenchsideApp: App {
                     .environment(log)
                     .environment(topics)
                     .environment(week)
+                    .environment(calendar)
                     .environment(protocols)
                     .environment(desk)
                     .environment(inbox)

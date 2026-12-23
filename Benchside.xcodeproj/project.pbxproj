@@ -314,6 +314,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Benchside/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Erlen;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To show meetings from the calendars you tick, and plan your day around them. What is in them stays on this phone.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To hear what you say at the bench. The audio stays on this phone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To turn speech into text on this phone. This app never sends audio or text anywhere.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -339,6 +340,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Benchside/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Erlen;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To show meetings from the calendars you tick, and plan your day around them. What is in them stays on this phone.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To hear what you say at the bench. The audio stays on this phone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To turn speech into text on this phone. This app never sends audio or text anywhere.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

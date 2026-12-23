@@ -66,11 +66,12 @@ struct DeleteAccountPage: View {
     @Environment(TopicBook.self) private var topics
     @Environment(MyWeek.self) private var week
     @Environment(ItemKeeper<SavedProtocol>.self) private var protocols
+    @Environment(CalendarBook.self) private var calendar
 
     private var eraser: AccountEraser {
         AccountEraser(
             keeper: keeper, shelf: shelf, places: places, log: log, protocols: protocols, week: week,
-            topics: topics)
+            calendar: calendar, topics: topics)
     }
     private let text = AccountText()
 

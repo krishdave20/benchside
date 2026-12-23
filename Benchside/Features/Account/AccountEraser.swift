@@ -16,6 +16,8 @@ import Foundation
     let protocols: ItemKeeper<SavedProtocol>
     /// Answers and meetings go with the notes they are about.
     let week: MyWeek
+    /// Turned off along with the account, so no tick or link to an event stays behind.
+    let calendar: CalendarBook
     var topics: TopicBook?
 
     /// How many things that would delete, so the question can say it.
@@ -30,7 +32,7 @@ import Foundation
     /// False if something picked could not be deleted from its file. The app then says so.
     func delete(alongWith extras: Set<Extra> = []) -> Bool {
         keeper.deleteAccount()
-        var isDone = true
+        var isDone = calendar.turnOff()
         if extras.contains(.bottles) {
             for stock in shelf.items { shelf.remove(stock.id) }
             for place in places.list.all { places.remove(place.id) }
