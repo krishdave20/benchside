@@ -15,14 +15,16 @@ struct IntentParser: Sendable {
     /// "Yesterday" depends on the day, so the caller supplies it. Everything else stays pure.
     private let today: @Sendable () -> CalendarDay
     private let firstWeekday: Int
+    private let lookUps: LookUpRules
 
     init(
         lexicon: LabLexicon, today: @escaping @Sendable () -> CalendarDay = { .today },
-        firstWeekday: Int = Calendar.current.firstWeekday
+        firstWeekday: Int = Calendar.current.firstWeekday, isInBook: @escaping @Sendable (String) -> Bool = { _ in false }
     ) {
         self.lexicon = lexicon
         self.today = today
         self.firstWeekday = firstWeekday
+        lookUps = LookUpRules(isInBook: isInBook)
         scanner = Scanner(units: UnitReader(lexicon: lexicon))
     }
 
@@ -46,12 +48,14 @@ struct IntentParser: Sendable {
         let negations: Set = ["don't", "dont", "didn't", "never", "not", "shouldn't", "won't", "can't"]
         if utterance.words.contains(where: negations.contains) { return nil }
 
+        if let fact = lookUps.fact(utterance) { return fact }
         let elements = scanner.elements(utterance.trimmed)
         let timers = TimerRules(lexicon: lexicon)
         return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? repeatCalculation(utterance, elements)
             ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
             ?? timers.startProtocol(utterance, elements)
             ?? things.parse(utterance) ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
+            ?? lookUps.general(utterance)
     }
 
     var things: ThingRules {
@@ -62,10 +66,14 @@ struct IntentParser: Sendable {
         let openings = [
             "repeat the last calculation", "repeat last calculation", "repeat that calculation",
             "repeat the calculation", "same again", "same calculation", "same thing", "do that again", "repeat that",
+            "now do that for", "do that for", "do the same for", "now do it for", "same for", "and for", "now for", "what about", "how about",
         ]
-        guard openings.contains(where: utterance.starts) else { return nil }
+        guard let opening = openings.first(where: utterance.starts) else { return nil }
         var draft = CalculationDraft(.dilution, elements)
         guard let volume = draft.volumes().first else { return nil }
+        // "What about 50 mL of EDTA" is about something else than the last answer.
+        let expected = Set(opening.split(separator: " ").map(String.init) + ["for", "of", "that", "it", "with", "in", "a", "now", "instead", "then"])
+        guard elements.indices.allSatisfy({ $0 == volume.index || !elements[$0].isWord || expected.contains(elements[$0].text) }) else { return nil }
         draft.setVolume(.finalVolume, volume)
         let unused = elements.indices.filter { !elements[$0].isWord && $0 != volume.index }
         return (

@@ -5193,6 +5193,17 @@
           }
         }
       }
+    },
+    "understood.lookUp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look up %@"
+          }
+        }
+      }
     }
   }
 }

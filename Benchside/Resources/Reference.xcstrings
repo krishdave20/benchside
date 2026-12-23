@@ -594,6 +594,50 @@
           }
         }
       }
+    },
+    "said.book.which": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is more than one: %@. Ask again with the full name."
+          }
+        }
+      }
+    },
+    "said.book.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing by that exact name. The book does have %@."
+          }
+        }
+      }
+    },
+    "said.book.shortName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" could be a formula or a short name. Ask again with the full name."
+          }
+        }
+      }
+    },
+    "said.book.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The book has %@, but not that about it."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

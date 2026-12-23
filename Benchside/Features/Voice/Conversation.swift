@@ -356,7 +356,7 @@ struct Conversation {
         case .jot(let kind, let text):
             guard text.isEmpty else { return phase = .ready(parsed.intent) }
             ask(for: kind)
-        case .readQuestions: phase = .ready(parsed.intent)
+        case .readQuestions, .lookUp: phase = .ready(parsed.intent)
         // Always read back before anything changes, so nothing has to be asked first.
         case .thing(let request): phase = .thing(.plan(request))
         case .startProtocol(let name):

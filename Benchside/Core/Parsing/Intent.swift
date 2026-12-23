@@ -12,6 +12,8 @@ enum Intent: Hashable, Sendable {
     case note(String)
     /// A question for the PI or a brain dump, word for word. Empty like a note.
     case jot(Jot, String)
+    /// A question for the science book.
+    case lookUp(LookUp)
     /// "What do I need to ask my PI?"
     case readQuestions
     /// The words after "no, make that". The app applies them to the last entry.
