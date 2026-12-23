@@ -43,7 +43,7 @@ struct WrapUpView: View {
             .padding(20)
             .padding(.top, 12)
         }
-        .safeAreaInset(edge: .bottom) { buttons.padding(16).background(Look.page) }
+        .safeAreaInset(edge: .bottom) { buttons.padding(16).footOfPage() }
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .presentationBackground(Look.page)

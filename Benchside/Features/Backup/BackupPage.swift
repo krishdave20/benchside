@@ -53,7 +53,7 @@ struct BackupPage: View {
             if !copies.isEmpty {
                 SettingsSection(title: "backup.copies.title") {
                     Text(Copy.text("backup.copies.hint"))
-                    InkSheet(items: copies, row: row)
+                    InkSheet(items: copies, hasIcon: false, row: row)
                 }
             }
         }

@@ -6,6 +6,7 @@ struct StocksView: View {
     let lexicon: LabLexicon
     /// The Notebook brings its own title and paper. From Tools this is a page of its own.
     var isDivider = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(ProfileKeeper.self) private var profile
     @Environment(LocationBook.self) private var book
@@ -51,6 +52,8 @@ struct StocksView: View {
         Wrap(spacing: 18, lineSpacing: 0, isCentered: shelf.items.isEmpty) {
             if !shelf.items.isEmpty {
                 QuietMenu("stock.order", value: $order, choices: ShelfOrder.allCases) { Copy.text("stock.order.\($0.rawValue)") }
+                    // A menu asks for a little less room than its words need, and then breaks them in two.
+                    .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
             }
             Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
             Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
