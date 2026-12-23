@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This clears your name, initials, fields and how new you are to research from this phone. It also turns calendars off and forgets which ones you ticked."
+            "value": "This clears your name, initials, fields, what you do most and how new you are to research from this phone. It also turns calendars off and forgets which ones you ticked."
           }
         }
       }
@@ -287,6 +287,61 @@
         }
       }
     },
+    "account.work": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you do most"
+          }
+        }
+      }
+    },
+    "account.work.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a few. Their calculators come first in Tools, and nothing gets hidden."
+          }
+        }
+      }
+    },
+    "chatty.friendly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friendly"
+          }
+        }
+      }
+    },
+    "chatty.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full of jokes"
+          }
+        }
+      }
+    },
+    "chatty.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet"
+          }
+        }
+      }
+    },
     "experience.experienced": {
       "extractionState": "manual",
       "localizations": {
@@ -408,6 +463,138 @@
         }
       }
     },
+    "meet.chat.chatty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How chatty should I be? Be honest... I'm glass, I can take it!"
+          }
+        }
+      }
+    },
+    "meet.chat.experience": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long have you been at it?"
+          }
+        }
+      }
+    },
+    "meet.chat.experience.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nice! I used to be sand."
+          }
+        }
+      }
+    },
+    "meet.chat.extras": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last one! Want any of the silly stuff? No is fine... I'll only ask once."
+          }
+        }
+      }
+    },
+    "meet.chat.field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So what kind of science happens on your bench?"
+          }
+        }
+      }
+    },
+    "meet.chat.field.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ooh... I've held some of that!"
+          }
+        }
+      }
+    },
+    "meet.chat.hello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi, I'm %@! What should I call you?"
+          }
+        }
+      }
+    },
+    "meet.chat.hello.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@! Okay... writing that on my neck, in marker!"
+          }
+        }
+      }
+    },
+    "meet.chat.sample": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel's running!!! 30 minutes... SNACK TIME!!!"
+          }
+        }
+      }
+    },
+    "meet.chat.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And what do I sound like?"
+          }
+        }
+      }
+    },
+    "meet.chat.work": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And what do you do the MOST?"
+          }
+        }
+      }
+    },
+    "meet.chat.work.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it! Those calculators go first."
+          }
+        }
+      }
+    },
     "welcome.back": {
       "extractionState": "manual",
       "localizations": {
@@ -415,6 +602,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "welcome.chatty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers, errors and your record are always plain."
+          }
+        }
+      }
+    },
+    "welcome.extras.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is all off. Leave it off, or turn it on later on the Features page in Settings."
           }
         }
       }
@@ -430,17 +639,6 @@
         }
       }
     },
-    "welcome.field.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's on your bench?"
-          }
-        }
-      }
-    },
     "welcome.hello.body": {
       "extractionState": "manual",
       "localizations": {
@@ -452,46 +650,13 @@
         }
       }
     },
-    "welcome.hello.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meet Erlen!"
-          }
-        }
-      }
-    },
-    "welcome.math.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dilutions, molarity, master mixes and more, with the working shown."
-          }
-        }
-      }
-    },
-    "welcome.math.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench math"
-          }
-        }
-      }
-    },
     "welcome.name": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What should he call you?"
+            "value": "Your name"
           }
         }
       }
@@ -518,35 +683,24 @@
         }
       }
     },
-    "welcome.protocols.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write your own and follow them step by step."
-          }
-        }
-      }
-    },
-    "welcome.protocols.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protocols"
-          }
-        }
-      }
-    },
     "welcome.skip": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skip"
+            "value": "Skip the rest"
+          }
+        }
+      }
+    },
+    "welcome.skipOne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip this one"
           }
         }
       }
@@ -558,72 +712,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ of %2$@"
-          }
-        }
-      }
-    },
-    "welcome.stocks.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your bottles: what's in them, when they were made and where they are."
-          }
-        }
-      }
-    },
-    "welcome.stocks.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My stocks"
-          }
-        }
-      }
-    },
-    "welcome.timers.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Several at once, each with a name. They ring with the phone locked."
-          }
-        }
-      }
-    },
-    "welcome.timers.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timers"
-          }
-        }
-      }
-    },
-    "welcome.tour.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More than you'd expect from glassware!"
-          }
-        }
-      }
-    },
-    "welcome.tour.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Things a flask can do"
           }
         }
       }
@@ -661,17 +749,6 @@
         }
       }
     },
-    "welcome.voice.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick his voice"
-          }
-        }
-      }
-    },
     "welcome.dress.title": {
       "extractionState": "manual",
       "localizations": {
@@ -690,6 +767,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goggles? A party hat?! It's your bench. He'll look like this all over the app."
+          }
+        }
+      }
+    },
+    "work.bacteria": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growing bacteria"
+          }
+        }
+      }
+    },
+    "work.buffers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Making buffers"
+          }
+        }
+      }
+    },
+    "work.cellCulture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cell culture"
+          }
+        }
+      }
+    },
+    "work.cloning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloning"
+          }
+        }
+      }
+    },
+    "work.gels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gels"
+          }
+        }
+      }
+    },
+    "work.pcr": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PCR"
+          }
+        }
+      }
+    },
+    "work.proteins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein work"
           }
         }
       }

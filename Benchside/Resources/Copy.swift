@@ -13,7 +13,7 @@ enum Copy {
 
     /// Nil if the files have no such entry.
     static func lookup(_ key: String) -> String? {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools", "Fun"] {
             if let found = find(key, in: table) { return found }
         }
         return nil

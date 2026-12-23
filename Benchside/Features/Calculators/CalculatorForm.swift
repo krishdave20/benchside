@@ -14,7 +14,11 @@ struct CalculatorForm: Equatable {
     /// The part that is remembered between visits.
     struct Entries: Codable, Equatable {
         var text: [String: String] = [:]
+        /// Only the ones picked by hand.
         var units: [String: String] = [:]
+        /// Every unit as it stood, if a usual one was in use. The numbers mean nothing without it, and
+        /// the usual ones may have changed by the next visit.
+        var shown: [String: String]?
         var choice: String?
         /// The saved bottle that the stock concentration came from.
         var bottle: Stock?
@@ -34,9 +38,12 @@ struct CalculatorForm: Equatable {
 
     let calculator: Calculator
     var entries = Entries()
+    /// Where the calculator would otherwise start with its own.
+    private let usual: UsualUnits
 
-    init(_ calculator: Calculator, remembering last: Entries? = nil) {
+    init(_ calculator: Calculator, remembering last: Entries? = nil, usual: UsualUnits = UsualUnits()) {
         self.calculator = calculator
+        self.usual = usual
         // Units carry over, since a lab uses the same ones. Numbers do not, because an old number
         // in a new calculation is easy to miss.
         entries.units = last?.units ?? [:]
@@ -69,7 +76,29 @@ struct CalculatorForm: Equatable {
     }
 
     func unit(_ line: FormLine) -> UnitChoice? {
-        line.units.first { $0.symbol == entries.units[line.field.rawValue] } ?? line.units.first
+        picked(line) ?? usualUnit(line) ?? line.units.first
+    }
+
+    private func picked(_ line: FormLine) -> UnitChoice? {
+        line.units.first { $0.symbol == entries.units[line.field.rawValue] }
+    }
+
+    /// Stock and target must never start as two kinds of concentration, so it is both or neither.
+    private func usualUnit(_ line: FormLine) -> UnitChoice? {
+        guard let unit = line.units.first(where: { usual.has($0.symbol) }) else { return nil }
+        guard calculator.matchedFields.contains(line.field) else { return unit }
+        let others = lines.filter { $0.field != line.field && calculator.matchedFields.contains($0.field) }
+        return others.allSatisfy { picked($0).map { $0.kind == unit.kind } ?? $0.units.contains(unit) } ? unit : nil
+    }
+
+    /// Puts back the units that last time's numbers were typed in.
+    mutating func restoreUnits(from last: Entries) {
+        for line in lines {
+            let field = line.field.rawValue
+            let then = last.units[field] ?? last.shown?[field] ?? line.units.first?.symbol
+            if let then, unit(line)?.symbol != then { entries.units[field] = then }
+        }
+        entries.shown = nil
     }
 
     mutating func setUnit(_ unit: UnitChoice, for line: FormLine) {
@@ -142,6 +171,10 @@ struct CalculatorForm: Equatable {
     private var storageName: String { "calculator.\(calculator.rawValue)" }
 
     func save(to defaults: UserDefaults = .standard) {
+        var entries = entries
+        let units = lines.compactMap { line in unit(line).map { (line.field.rawValue, $0.symbol) } }
+        let hasUsual = lines.contains { picked($0) == nil && usualUnit($0) != nil }
+        entries.shown = hasUsual ? Dictionary(units) { first, _ in first } : nil
         guard let data = try? JSONEncoder().encode(entries) else { return }
         defaults.set(data, forKey: storageName)
     }

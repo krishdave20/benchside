@@ -119,7 +119,7 @@ struct KitEditor: View {
         }
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private var setup: some View {

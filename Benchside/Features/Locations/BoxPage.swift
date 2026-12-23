@@ -55,7 +55,7 @@ struct BoxPage: View {
             }
         }
         .padding(16)
-        .sensoryFeedback(.success, trigger: moves)
+        .buzzes(.success, trigger: moves)
         .sheet(item: $page) { page in
             switch page {
             case .filling(let well): SpotFiller(location: location, spot: well, isNew: { add(at: well) }, picked: { move($0, to: well) })

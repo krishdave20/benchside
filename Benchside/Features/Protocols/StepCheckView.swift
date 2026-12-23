@@ -52,7 +52,7 @@ struct StepCheckView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: name) { problem = nil }
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private var prompt: Text { Text(Copy.text("protocol.name")).foregroundStyle(Look.faintInk) }

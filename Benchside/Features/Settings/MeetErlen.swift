@@ -7,36 +7,44 @@ import SwiftUI
 /// the bench runs past it to the edges of the screen.
 struct MeetErlen: View {
     @AppStorage(FlaskLiquid.key) private var liquid = FlaskLiquid.copperSulfate
+    @AppStorage(FlaskName.key) private var name = ""
     @State private var said = Reply.hello
     /// Counts every reaction, so the same move can play twice in a row.
     @State private var reactions = 0
 
     var body: some View {
         VStack(spacing: 14) {
-            SpeechBubble(key: said.key)
+            SpeechBubble(words: words(said), others: Reply.all.map(words))
             ErlenScene(said: said, reactions: reactions, react: react)
             LiquidName(liquid: liquid)
         }
         .frame(maxWidth: .infinity)
-        .sensoryFeedback(.impact(weight: .light), trigger: reactions)
+        .buzzes(.impact(weight: .light), trigger: reactions)
     }
+
+    /// Only the hello has his name in it. The other lines ignore it.
+    private func words(_ reply: Reply) -> String { Copy.text(reply.key, FlaskName.shown(name)) }
 
     private func react(_ reply: Reply) {
         said = reply
+        (FlaskLiquid.allCases.map(Reply.filled).contains(reply) ? LittleSounds.plink : .pop).play()
         reactions += 1
         // Said aloud without the capitals, which VoiceOver may spell out.
-        AccessibilityNotification.Announcement(Calm.down(Copy.text(reply.key))).post()
+        AccessibilityNotification.Announcement(Calm.down(words(reply))).post()
     }
 }
 
 /// What he says in the bubble. It is always as high as his longest line, so nothing under it moves.
-private struct SpeechBubble: View {
-    let key: String
+struct SpeechBubble: View {
+    let words: String
+    /// Everything else he may say here.
+    var others: [String] = []
 
     var body: some View {
         ZStack {
-            ForEach(Reply.all, id: \.key) { Text(Copy.text($0.key)).hidden() }
-            Text(Copy.text(key))
+            // By place, because two plain lines can be the same.
+            ForEach(Array(others.enumerated()), id: \.offset) { Text($0.element).hidden() }
+            Text(words)
         }
         .font(.system(.title3, design: .serif, weight: .medium))
         .multilineTextAlignment(.center)

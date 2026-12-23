@@ -38,7 +38,7 @@ import Foundation
         if extras.contains(.bottles) {
             for stock in shelf.items { shelf.remove(stock.id) }
             for place in places.list.all { places.remove(place.id) }
-            isDone = (lab?.eraseEverything() ?? true) && shelf.notice != .notSaved && places.keeper.notice != .notSaved
+            isDone = (lab?.eraseEverything() ?? true) && shelf.notice != .notSaved && places.keeper.notice != .notSaved && isDone
         }
         if extras.contains(.sessions) {
             let notes = looseNotes

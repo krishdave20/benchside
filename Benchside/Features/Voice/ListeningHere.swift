@@ -30,12 +30,12 @@ struct ListeningHere: ViewModifier {
             .onChange(of: flow.isHandsFree && flow.activity != .still, initial: true) { _, staysOn in
                 UIApplication.shared.isIdleTimerDisabled = staysOn
             }
-            .sensoryFeedback(trigger: flow.activity) { old, new in
+            .buzzes(trigger: flow.activity) { old, new in
                 guard isInFront, case .listening = new else { return nil }
                 if case .listening = old { return nil }
                 return .start
             }
-            .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
+            .buzzes(trigger: flow.conversation.phase) { _, new in
                 guard isInFront else { return nil }
                 switch new {
                 case .answered, .done: return .success

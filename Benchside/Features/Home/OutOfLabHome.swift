@@ -7,14 +7,17 @@ struct OutOfLabHome: View {
     let openTools: () -> Void
     /// Chosen once, so the line does not change while someone reads it.
     @State private var line = Int.random(in: 1...8)
+    /// Now and then he uses the person's name.
+    @State private var usesName = Int.random(in: 0..<4) == 0
     @Environment(SessionLog.self) private var log
+    @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
         VStack(spacing: 28) {
             LogNotice()
             VStack(spacing: 14) {
-                Labware(kind: .flask, mood: flow.mood).frame(height: 150)
-                Text(Copy.text("idle.title.\(line)")).font(Look.title(.title2)).multilineTextAlignment(.center)
+                FlaskOfTheDay(flow: flow)
+                Text(title).font(Look.title(.title2)).multilineTextAlignment(.center)
             }
             Button { log.start() } label: {
                 Text(Copy.text("home.start"))
@@ -47,5 +50,12 @@ struct OutOfLabHome: View {
             .buttonStyle(.plain)
         }
         .padding(.top, 12)
+        // The first thing they see after telling him.
+        .onChange(of: keeper.profile.isAccount) { _, isAccount in if isAccount { usesName = true } }
+    }
+
+    private var title: String {
+        guard usesName, let name = keeper.profile.callName else { return Copy.text("idle.title.\(line)") }
+        return Copy.text("idle.title.named", name)
     }
 }

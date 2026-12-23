@@ -38,8 +38,8 @@ struct PlateFilling: View {
         // The grid needs the room. The header is large at any setting.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .animation(staysStill ? nil : .snappy, value: next)
-        .sensoryFeedback(.selection, trigger: sheet.map.marks.count)
-        .sensoryFeedback(.success, trigger: sheet.map.isDone) { _, isDone in isDone }
+        .buzzes(.selection, trigger: sheet.map.marks.count)
+        .buzzes(.success, trigger: sheet.map.isDone) { _, isDone in isDone }
     }
 
     @ViewBuilder private func header(_ next: Well?) -> some View {

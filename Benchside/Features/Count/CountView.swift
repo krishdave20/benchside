@@ -34,7 +34,7 @@ struct CountView: View {
             }
         }
         .onChange(of: tally) { saved = tally.saved }
-        .sensoryFeedback(trigger: tally.count) { old, new in
+        .buzzes(trigger: tally.count) { old, new in
             Tally.isTen(from: old, to: new) ? .success : .impact(weight: .light)
         }
         .recordsAnswer(answer, isTyping: isNaming, kept: $tally.kept)
