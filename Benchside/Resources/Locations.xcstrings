@@ -1265,6 +1265,17 @@
           }
         }
       }
+    },
+    "place.kind.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is this a box, rack or plate?"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

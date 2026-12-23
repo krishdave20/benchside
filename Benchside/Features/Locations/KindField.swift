@@ -43,23 +43,34 @@ private struct KindPicker: View {
     }
 
     private func row(_ choice: LocationKind?) -> some View {
-        Button {
+        KindRow(choice: choice, isPicked: kind == choice) {
             kind = choice
             dismiss()
-        } label: {
+        }
+        .listRowBackground(Look.card)
+    }
+}
+
+/// One kind to pick, with its drawing.
+struct KindRow: View {
+    let choice: LocationKind?
+    let isPicked: Bool
+    let pick: () -> Void
+
+    var body: some View {
+        Button(action: pick) {
             HStack(spacing: 16) {
                 if let choice { KindDrawing(kind: choice).frame(width: 46, height: 46) }
                 Text(Copy.text("place.kind.\(choice?.rawValue ?? "none")"))
                     .font(.system(.title3, design: .rounded, weight: .semibold))
                 Spacer(minLength: 8)
-                if kind == choice { Image(systemName: "checkmark").font(.headline).foregroundStyle(Look.accent) }
+                if isPicked { Image(systemName: "checkmark").font(.headline).foregroundStyle(Look.accent) }
             }
             .frame(minHeight: 60)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .listRowBackground(Look.card)
-        .accessibilityAddTraits(kind == choice ? .isSelected : [])
+        .accessibilityAddTraits(isPicked ? .isSelected : [])
     }
 }
 
