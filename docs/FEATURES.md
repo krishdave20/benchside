@@ -532,6 +532,28 @@ methods draft and the recap.
 
 ## Timers and protocols (stage 5)
 
+Built so far:
+
+- **The library.** Search looks in names, notes and steps. Favorites come first. One "Add a
+  protocol" button leads to paste, type or open a file, or writing it step by step. Rename,
+  duplicate, delete and favorite are in one menu, the same on the list and on the page.
+- **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
+  Markdown heading becomes the name, later headings and lines under a list item become notes. The
+  line itself is kept word for word.
+- **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
+  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+- **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
+  an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
+  seconds. One save is one new version. rpm and × g are never turned
+  into each other.
+
+Not built yet: running a protocol, sending and opening protocol files, recently run, and changing a
+timer that has several parts.
+
+The plan:
+
 - Follow-along mode for any saved protocol. It reads each step aloud, starts that step's
   timer if it has one, and waits for "next".
 - While following: "repeat that", "go back", "skip this", "pause", "where am I?" and "what's

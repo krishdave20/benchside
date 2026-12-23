@@ -2,7 +2,7 @@ import SwiftUI
 
 /// What changed, newest first. A new entry goes at the top, once the change has landed.
 enum News: String, CaseIterable, Identifiable {
-    case settings, sessions, stocks
+    case protocols, voice, settings, sessions, stocks
 
     var id: String { rawValue }
 }

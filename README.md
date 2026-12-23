@@ -10,7 +10,9 @@ is headed. So far:
   inputs, formula and warnings. Dilutions, molarity, percent solutions, agarose gels,
   antibiotics, OD600 and more.
 - Partly built: timers. The logic is there, the screens and alerts are not.
-- Not started: the session record, saved protocols and export.
+- Under way: saved protocols. The library, adding from text and the editor are built. Following one
+  step by step is not.
+- Not started: the session record and export.
 
 Check every number before you use it. Some defaults are estimates.
 

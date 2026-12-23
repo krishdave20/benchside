@@ -287,6 +287,28 @@
         }
       }
     },
+    "feature.protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "feature.protocols.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a protocol or write it step by step, with the time, temperature and speed for each step."
+          }
+        }
+      }
+    },
     "feature.sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -370,7 +392,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask for a calculation out loud. Tap the microphone, or turn on \"Hey Erlen\" and start with those two words."
+            "value": "Ask for a calculation, set a timer or keep a note out loud. Tap the microphone, or turn on \"Hey Erlen\" and start with those two words."
           }
         }
       }
@@ -639,6 +661,28 @@
         }
       }
     },
+    "news.protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "news.protocols.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste one in and it is split into steps. Check them, fix them, and keep it on the Protocols tab."
+          }
+        }
+      }
+    },
     "news.sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -701,6 +745,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save a bottle once, and the dilution calculators can use what its label says."
+          }
+        }
+      }
+    },
+    "news.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers and notes by voice"
+          }
+        }
+      }
+    },
+    "news.voice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say \"set a timer for five minutes\" or \"note, colonies looked small\" and it is done."
           }
         }
       }

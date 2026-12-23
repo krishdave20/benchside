@@ -320,6 +320,61 @@
         }
       }
     },
+    "protocol.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No protocols yet"
+          }
+        }
+      }
+    },
+    "said.timer.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
     "stock.empty.title": {
       "extractionState": "manual",
       "localizations": {

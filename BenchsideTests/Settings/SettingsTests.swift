@@ -33,7 +33,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols"] {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
