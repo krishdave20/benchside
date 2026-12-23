@@ -86,10 +86,7 @@ private struct TypeField: View {
 
     var body: some View {
         TextField("", text: $text, prompt: Text(Copy.text("bar.type.prompt")).foregroundStyle(Look.faintInk))
-            .padding(.horizontal, 16)
-            .frame(minHeight: 52)
-            .background(Look.card, in: SketchBox(corner: 14))
-            .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: 1.5) }
+            .inkField(isFocused: isFocused)
             .submitLabel(.send)
             .textInputAutocapitalization(.never)
             // Autocorrect turns "amp" and "kan" into ordinary words.

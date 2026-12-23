@@ -1,7 +1,7 @@
 import Foundation
 
 /// Text from the string files. All words the app shows or says live in them, so one test can
-/// check them against `docs/COPY.md`. Timers and calculator forms have files of their own.
+/// check them against `docs/COPY.md`. Most features have a file of their own.
 enum Copy {
     static func text(_ key: String, _ arguments: String...) -> String {
         let format = lookup(key) ?? key

@@ -126,6 +126,15 @@ extension Calculator {
     /// Fields that have to hold the same kind of concentration.
     var matchedFields: [Field] { self == .dilution ? [.stockConcentration, .targetConcentration] : [] }
 
+    /// The field that says how strong the bottle is, in the calculators that start from one.
+    var stockField: Field? {
+        switch self {
+        case .dilution, .antibiotic: .stockConcentration
+        case .serialDilution: .startConcentration
+        default: nil
+        }
+    }
+
     // MARK: Menus
 
     static let otherReagent = "other"

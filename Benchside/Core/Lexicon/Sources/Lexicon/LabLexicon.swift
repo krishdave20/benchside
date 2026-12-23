@@ -53,6 +53,14 @@ public struct LabLexicon: Sendable {
     public func terms(matching spoken: String) -> [Term] {
         (index[normalizedKey(spoken)] ?? []).map { terms[$0] }
     }
+
+    /// True when both are the same word, or two ways to say one term: "Kan" and "kanamycin".
+    /// Works for words that are not in the vocabulary too.
+    public func isSameName(_ a: String, _ b: String) -> Bool {
+        let (a, b) = (normalizedKey(a), normalizedKey(b))
+        guard !a.isEmpty, !b.isEmpty else { return false }
+        return a == b || !Set(index[a] ?? []).isDisjoint(with: index[b] ?? [])
+    }
 }
 
 private struct SchemaHeader: Decodable {

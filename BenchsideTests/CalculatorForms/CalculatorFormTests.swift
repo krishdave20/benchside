@@ -208,7 +208,7 @@ struct CalculatorFormTests {
         var next = CalculatorForm(.gel, remembering: last)
         #expect(next.isEmpty)
         #expect(next.unit(next.lines[1])?.symbol == "L")
-        next.refill(from: last)
+        next.refill(from: last, bottles: [])
         #expect(next == first)
     }
 

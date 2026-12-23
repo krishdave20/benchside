@@ -13,7 +13,7 @@ struct ToolsView: View {
         let recent = RecentCalculators.read(saved)
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                // My stocks, and tubes and plates, go here: `BenchTools()`.
+                BenchTools()
                 if !recent.isEmpty { section("tools.recent", recent) }
                 ForEach(Calculator.Group.allCases) { group in
                     let rest = group.members.filter { !recent.contains($0) }
@@ -50,5 +50,6 @@ extension View {
                     }
                 }
             }
+            .benchToolPages(lexicon: lexicon)
     }
 }
