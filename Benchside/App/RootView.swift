@@ -16,6 +16,7 @@ struct RootView: View {
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
     @Environment(SessionLog.self) private var log
+    @Environment(StepGuide.self) private var guide
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -37,6 +38,8 @@ struct RootView: View {
                 .tag(AppTab.settings)
         }
         .tint(Look.accent)
+        // "Start my miniprep" opens it from any screen that listens.
+        .fullScreenCover(item: openedRun) { FollowView(id: $0.id) }
         .preferredColorScheme(style.colorScheme)
         // Inside the line below, so the first screens follow the Little movements switch too.
         .offersAccount()
@@ -58,6 +61,10 @@ struct RootView: View {
             board.refresh()
             Task { await voices.refresh() }
         }
+    }
+
+    private var openedRun: Binding<RunLink?> {
+        Binding(get: { guide.opening.map(RunLink.init) }, set: { guide.opening = $0?.id })
     }
 
     /// Writes down each timer as it runs out. It starts again whenever the timers change.

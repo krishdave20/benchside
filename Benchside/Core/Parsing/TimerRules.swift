@@ -82,6 +82,8 @@ struct TimerRules: Sendable {
     func startProtocol(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {
         let tokens = utterance.trimmed
         guard let first = tokens.first, ["start", "run", "begin", "open", "load"].contains(first.word),
+            // Bottles and sessions are started and opened too, and are not protocols.
+            !tokens.contains(where: { ["bottle", "stock", "tube", "box", "rack", "session", "timer"].contains($0.word) }),
             tokens.count > 1, !["of", "out", "over", "up", "to"].contains(tokens[1].word),
             let name = Utterance.name(tokens.dropFirst(), dropping: ["protocol"])
         else { return nil }

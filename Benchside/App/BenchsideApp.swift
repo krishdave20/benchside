@@ -18,6 +18,7 @@ struct BenchsideApp: App {
     @State private var profile: ProfileKeeper
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
+    @State private var guide: StepGuide
     @State private var dayBook: DayBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
@@ -61,15 +62,20 @@ struct BenchsideApp: App {
         _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
-        if let lexicon {
-            flow?.things = ThingDesk([ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)])
-        }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
         let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
         let desk = ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log)
         _desk = State(initialValue: desk)
+        let guide = StepGuide(desk: desk, library: protocols, board: board)
+        _guide = State(initialValue: guide)
+        flow?.guide = guide
+        flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
+        if let lexicon {
+            let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
+            flow?.things = ThingDesk([shelf, guide])
+        }
         _dayBook = State(initialValue: DayBook(library: protocols, desk: desk, board: board))
         Self.useSerifTitles()
     }
@@ -90,6 +96,8 @@ struct BenchsideApp: App {
                     .environment(log)
                     .environment(week)
                     .environment(protocols)
+                    .environment(guide)
+                    .environment(flow)
                     .environment(desk)
                     .environment(dayBook)
                     .environment(shelf)
