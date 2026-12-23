@@ -68,6 +68,28 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 The user found the home screen cluttered. Each side has one main thing and at most six things to
 press, not counting the tab bar. Calculators, My stocks, and tubes and plates share one Tools page.
 
+## Everything works by voice too (asked for by the user, 23 December 2026)
+
+Whatever can be made, found, changed or finished by touch can also be done by saying it. Touch
+stays complete on its own, so voice is never the only way.
+
+- **Make things:** "Add a bottle of kan, 50 mg per mL, in the door of the 4 degree fridge." "New
+  location, box A in freezer 2." "Start a rack of 12 tubes." "New protocol called miniprep."
+- **Find things:** "Where's my kan?" "What's in box A?" "Which wells are left?"
+- **Use things:** "Dilute my kan to 50 micrograms per mL in 250 mL." "Next step." "Start a session."
+- **Change things:** "Move the kan to freezer 2." "Rename box A to primers." "Scratch that."
+
+Rules:
+
+- Before anything is saved, Erlen shows and says what it heard, and waits for a yes. A plain note
+  or a timer can go ahead with an undo.
+- If something is missing, it asks for that one thing. Optional things, such as a location, are not
+  asked for. It never fills in a concentration, amount or unit that nobody said.
+- If two things match, it asks which one. It never picks between two bottles.
+- Deleting always needs a yes, and the read-back says what will be deleted.
+- It uses the names the person gave their own bottles, locations and protocols.
+- What it made by voice opens in the same form as by touch, to check or finish by hand.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
