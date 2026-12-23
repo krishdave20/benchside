@@ -17,6 +17,11 @@ import Observation
     var activity: Activity = .still
     var problem: ListenProblem?
     var isHandsFree = false
+    /// Hands-free stays on, but the microphone is off until this is undone.
+    var isMuted = false
+    /// Another screen is using the sound, such as the voice previews. Separate from mute, so that
+    /// closing that screen cannot undo what the person chose.
+    var isHeld = false
     /// When the calculation goes ahead by itself. The screen draws this as a shrinking line.
     private(set) var window: ClosedRange<Date>?
     var showsPermissionIntro = false
@@ -24,6 +29,8 @@ import Observation
     @ObservationIgnored let listener: any SpeechListening
     @ObservationIgnored let speaker: any Speaking
     @ObservationIgnored let phrases: [String]
+    /// Nil on phones without Apple's language model. The rules then work alone.
+    @ObservationIgnored let interpreter: (any Interpreting)?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -36,12 +43,15 @@ import Observation
     @ObservationIgnored private var isSilent = false
     /// The last command came by name, so anyone in the room could have said it. It needs a yes.
     @ObservationIgnored var wasCalled = false
+    /// The sound could just as well have meant something else, such as another number.
+    @ObservationIgnored var isContested = false
 
     /// Background talk could keep the microphone reopening. After this many it waits for a tap.
     static let mostTurnsPerTap = 4
 
     init(
         parser: IntentParser, listener: any SpeechListening, speaker: any Speaking, phrases: [String],
+        interpreter: (any Interpreting)? = nil,
         alwaysNeedsYes: @escaping @MainActor () -> Bool = { false },
         wait: @escaping @MainActor (Wait) async -> Void = { try? await Task.sleep(for: $0.duration) }
     ) {
@@ -49,6 +59,7 @@ import Observation
         self.listener = listener
         self.speaker = speaker
         self.phrases = phrases
+        self.interpreter = interpreter
         self.alwaysNeedsYes = alwaysNeedsYes
         self.wait = wait
     }
@@ -86,8 +97,10 @@ import Observation
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         wasCalled = false
+        isContested = false
         restart(silent: true) { flow in
-            _ = flow.conversation.hear(text)
+            await flow.understand(text)
+            guard !Task.isCancelled else { return }
             await flow.present(turnsLeft: 0)
         }
     }
@@ -97,7 +110,7 @@ import Observation
         guard case .proposed = conversation.phase else { return }
         stopEverything()
         conversation.requireYes()
-        if isHandsFree { startWaiting() }
+        resumeWaiting()
     }
 
     func confirm() { press { $0.confirm() } }
@@ -113,7 +126,7 @@ import Observation
     private func press(_ change: @escaping (inout Conversation) -> Void) {
         restart(silent: isSilent) { flow in
             change(&flow.conversation)
-            await flow.present(turnsLeft: flow.isSilent ? 0 : Self.mostTurnsPerTap)
+            await flow.present(turnsLeft: flow.isSilent || flow.isMuted ? 0 : Self.mostTurnsPerTap)
         }
     }
 
@@ -141,7 +154,7 @@ import Observation
             await body(self)
             // A cancelled task has been replaced, and its successor owns the state now.
             guard !Task.isCancelled else { return }
-            if self.isHandsFree { await self.waitForName() }
+            if self.isHandsFree, !self.isMuted, !self.isHeld { await self.waitForName() }
             guard !Task.isCancelled else { return }
             self.activity = .still
             self.listener.release()
@@ -208,8 +221,8 @@ import Observation
         window = nil
         switch heard {
         case .words(let text):
-            activity = .preparing
-            _ = conversation.hear(text)
+            await understand(text)
+            guard !Task.isCancelled else { return }
             await present(turnsLeft: turnsLeft - 1)
         case .windowPassed: await goAhead()
         case .nothing:
@@ -231,8 +244,10 @@ import Observation
 
     private func listen(canGoAhead: Bool) async -> Heard {
         var text = ""
+        isContested = false
         windowPassed = false
         activity = .listening("")
+        warmUpInterpreter()
         if canGoAhead { openWindow() }
         let stream = listener.listen(for: phrases, isHandsFree: isHandsFree)
         startTimer(canGoAhead ? .sayNo : .noSpeech) { flow in
@@ -250,6 +265,12 @@ import Observation
         do {
             for try await transcript in stream {
                 guard !Task.isCancelled else { return .nothing }
+                if transcript.isFinal, let pick = conversation.parser.pick(from: transcript.readings), !pick.text.isEmpty {
+                    text = pick.text
+                    isContested = pick.isContested
+                    conversation.requireYes()
+                    break
+                }
                 if !transcript.text.isEmpty, transcript.text != text {
                     text = transcript.text
                     activity = .listening(text)

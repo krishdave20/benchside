@@ -139,10 +139,15 @@ import Testing
         #expect(conversation.phase == .notAvailable(.note("50 mL looked cloudy")))
     }
 
-    @Test func aMishearingCannotBeWavedThrough() throws {
-        let question = try question(after("how much 1000x can for 500 mils", "yes"))
-        #expect(question.kind == .sayAgain)
-        #expect(question.wasUnclear)
+    /// It says what it heard and what it took that for, and silence never agrees to it.
+    @Test func aMishearingIsReadBackAndNeedsAYes() throws {
+        var conversation = after("how much 1000x can for 500 mils")
+        #expect(try proposal(conversation).needsYes)
+        #expect(try proposal(conversation).issues.contains(.possibleMishearing(heard: "can", meant: "kanamycin")))
+        conversation.timeToObjectPassed()
+        _ = try proposal(conversation)
+        _ = conversation.hear("yes")
+        _ = try answer(conversation)
     }
 
     // MARK: Numbers that cannot work

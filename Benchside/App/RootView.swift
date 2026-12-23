@@ -36,6 +36,7 @@ struct RootView: View {
             Task { await voices.refresh() }
         }
         .task { await voices.refresh() }
+        .task { await flow.resumeAfterInterruptions() }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif

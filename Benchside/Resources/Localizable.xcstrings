@@ -2279,6 +2279,17 @@
         }
       }
     },
+    "issue.reworded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is what I think you meant."
+          }
+        }
+      }
+    },
     "issue.unknownWords" : {
       "extractionState" : "manual",
       "localizations" : {

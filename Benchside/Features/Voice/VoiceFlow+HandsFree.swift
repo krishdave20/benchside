@@ -23,6 +23,28 @@ extension VoiceFlow {
     func returnToScreen(handsFree isOn: Bool) {
         guard isOn, !listener.hasToAskPermission, activity == .still else { return }
         isHandsFree = true
+        resumeWaiting()
+    }
+
+    /// The one-tap mute. The microphone closes at once, even in the middle of an exchange. What
+    /// was on screen stays there and needs a yes. Tapping the target still works, because that is
+    /// a clear request to listen.
+    func setMuted(_ isOn: Bool) {
+        guard isOn != isMuted else { return }
+        isMuted = isOn
+        if isOn { leaveScreen() } else { resumeWaiting() }
+    }
+
+    /// For a screen that plays its own sound. Nothing starts waiting until it lets go.
+    func setHeld(_ isOn: Bool) {
+        guard isOn != isHeld else { return }
+        isHeld = isOn
+        if isOn { leaveScreen() } else { resumeWaiting() }
+    }
+
+    /// Waits for the name again if it should be doing that and is not. Safe to call at any time.
+    func resumeWaiting() {
+        guard isHandsFree, !isMuted, !isHeld, !listener.hasToAskPermission, activity == .still else { return }
         startWaiting()
     }
 
@@ -41,7 +63,7 @@ extension VoiceFlow {
         // These two are about the last attempt, and waiting is a new one.
         if problem == .stopped || problem == .noSpeech { problem = nil }
         var failures = 0
-        while isHandsFree, problem == nil, !Task.isCancelled {
+        while isHandsFree, !isMuted, !isHeld, problem == nil, !Task.isCancelled {
             // Whatever is still on screen was left there. Only a yes may finish it.
             conversation.requireYes()
             switch await listenForName() {
@@ -82,7 +104,12 @@ extension VoiceFlow {
             for try await transcript in stream {
                 guard !Task.isCancelled else { return .nobody }
                 // Later guesses can lose the name again. The last one that had it stands.
-                if let words = WakeName.command(in: transcript.text), words != command {
+                let commands = transcript.readings.compactMap {
+                    WakeName.command(in: $0, wasHeard: transcript.hasName)
+                }
+                if let pick = conversation.parser.pick(from: commands), pick.text != command {
+                    let words = pick.text
+                    isContested = pick.isContested
                     command = words
                     activity = .listening(words)
                     startTimer(.silence) { $0.finishListening() }
@@ -105,8 +132,8 @@ extension VoiceFlow {
             guard !Task.isCancelled else { return }
             return await takeTurn(canGoAhead: false, turnsLeft: Self.mostTurnsPerTap)
         }
-        activity = .preparing
-        _ = conversation.hear(command)
+        await understand(command)
+        guard !Task.isCancelled else { return }
         await present(turnsLeft: Self.mostTurnsPerTap)
     }
 }

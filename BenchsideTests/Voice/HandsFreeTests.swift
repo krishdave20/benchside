@@ -201,4 +201,85 @@ import Testing
         await clock.fire(.sayNo)
         await until { isAnswered(flow) }
     }
+
+    @Test func muteClosesTheMicrophoneUntilItIsUndone() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        flow.setMuted(true)
+        #expect(flow.activity == .still)
+        #expect(!listener.isOpen)
+        #expect(flow.isHandsFree)
+        let openings = listener.openings
+        // Coming back to the app or typing must not undo it.
+        flow.returnToScreen(handsFree: true)
+        flow.submit(typed: phrase)
+        await until { isProposed(flow) }
+        await settle()
+        #expect(listener.openings == openings)
+        flow.cancel()
+        await settle()
+        flow.setMuted(false)
+        await until { flow.activity == .waiting && listener.isOpen }
+    }
+
+    @Test func muteStopsAnExchangeAtOnce() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        await hear("Hey Erlen \(phrase)")
+        flow.setMuted(true)
+        #expect(!listener.isOpen)
+        #expect(flow.activity == .still)
+        let openings = listener.openings
+        // It is still on screen, and a button answers it without opening the microphone.
+        #expect(isProposed(flow))
+        flow.reject()
+        await settle()
+        #expect(listener.openings == openings)
+    }
+
+    @Test func aHoldKeepsTheMicrophoneOffAndLeavesMuteAlone() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        flow.setHeld(true)
+        let openings = listener.openings
+        flow.returnToScreen(handsFree: true)
+        flow.resumeWaiting()
+        await settle()
+        #expect(listener.openings == openings)
+        flow.setMuted(true)
+        flow.setHeld(false)
+        await settle()
+        #expect(listener.openings == openings)
+        flow.setMuted(false)
+        await until { flow.activity == .waiting && listener.isOpen }
+    }
+
+    @Test func waitsAgainOnceTheMicrophoneIsBack() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        for _ in 0..<2 {
+            let openings = listener.openings
+            listener.fail(.stopped)
+            await clock.fire(.reopen)
+            await until { listener.openings == openings + 1 }
+        }
+        listener.fail(.stopped)
+        await until { flow.activity == .still }
+        #expect(flow.problem == .stopped)
+        flow.resumeWaiting()
+        await until { flow.activity == .waiting && listener.isOpen }
+        #expect(flow.problem == nil)
+    }
+
+    /// An hour of talk that never says the name leaves nothing behind.
+    @Test func waitsForHoursAndKeepsNothing() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        for _ in 0..<70 { await hear("did you see the gel from yesterday") }
+        #expect(flow.activity == .waiting)
+        #expect(flow.conversation.phase == .idle)
+        #expect(speaker.said.isEmpty)
+        await hear("Hey Erlen \(phrase)")
+        #expect(isProposed(flow))
+    }
 }

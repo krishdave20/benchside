@@ -111,8 +111,24 @@ struct Conversation {
 
     // MARK: Hearing
 
-    mutating func hear(_ transcript: String) -> Outcome {
+    /// True if the rules cannot make sense of this, so it is worth asking the language model
+    /// what was meant. Never while something waits for a yes or an answer: there, a wrong guess
+    /// could agree to something.
+    func needsRewording(_ transcript: String) -> Bool {
+        guard !isWaiting else { return false }
         let parsed = parser.parse(transcript)
+        return switch parsed.intent {
+        case .command, .note, .correct: false
+        case .calculate(let request): !Self.isSettledByAnswer(request, parsed.issues)
+        default: parsed.confidence == .low
+        }
+    }
+
+    /// `command` is the same request in plainer words, from the language model. It is used only
+    /// if it says nothing the person did not say.
+    mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
+        let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
+        let parsed = reworded ?? parser.parse(transcript)
         if case .command(let command) = parsed.intent {
             return hear(command, parsed.confidence)
         }
@@ -197,13 +213,7 @@ struct Conversation {
         if request.missing.contains(.field(.components)) {
             return phase = .notAvailable(.calculate(request))
         }
-        let settledByAnswer = issues.allSatisfy { issue in
-            switch issue {
-            case .ambiguousUnit, .missingUnit: !request.missing.isEmpty
-            default: issue.confidence != .low
-            }
-        }
-        guard settledByAnswer else {
+        guard Self.isSettledByAnswer(request, issues) else {
             return phase = .asking(Question(kind: .sayAgain, request: request, issues: issues))
         }
         if let missing = request.missing.first {
@@ -222,6 +232,16 @@ struct Conversation {
             phase = .refused(request, error)
         } catch {
             phase = .asking(Question(kind: .sayAgain, request: request, issues: issues))
+        }
+    }
+
+    /// Whether one more answer is enough, or the whole request has to be said again.
+    private static func isSettledByAnswer(_ request: CalculationRequest, _ issues: [ParseIssue]) -> Bool {
+        issues.allSatisfy { issue in
+            switch issue {
+            case .ambiguousUnit, .missingUnit: !request.missing.isEmpty
+            default: issue.confidence != .low
+            }
         }
     }
 
