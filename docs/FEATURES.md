@@ -123,6 +123,40 @@ choice has a good default, so nobody has to open it.
 Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
 stays easy to read.
 
+## Second batch from the user, 22 December 2026
+
+The user approved all of these. Build the opening ritual, the notebook page and Erlen's shelf
+first, once bench sessions exist.
+
+In a bench session:
+
+- **Opening ritual.** Erlen asks "What are we doing today?" and sets out the protocol, stocks and
+  timers for it. One tap skips it.
+- **Glove mode.** Huge buttons, and a wave over the phone for the next step. Test the wave early,
+  with gloves and under a bright hood. The buttons work without it.
+- **Lab soundtrack.** Your own music dips when a timer ends, then comes back.
+- **Handoff card.** "My gel comes out at 3:15" as a picture to send through the share sheet. The
+  person picks who gets it, and Erlen sends nothing itself.
+
+Out of the lab:
+
+- **Notebook page.** A session as a clean PDF for a lab notebook, with every number as recorded.
+- **Gel detective.** Two gel photos side by side with your notes on each. It does not interpret
+  the bands.
+- **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.
+  It uses the same grid as the place keeper.
+- **Thaw reminders.** A nudge the night before, from what you planned and marked as frozen.
+
+Just for fun:
+
+- **Erlen's shelf.** Little labware friends to unlock, such as a nervous pipette and a dramatic
+  centrifuge. Never lost, never tied to a streak, and never a reason to rush a step.
+- **Incubation games.** About a minute each, such as balancing the centrifuge. A timer that ends
+  always comes first.
+- **Bench bingo.** "Dropped a tip box", "someone took my pipette", "it worked the first time".
+- **Excuse generator.** Silly excuses for when your advisor asks about the data. Obviously jokes,
+  and never saved in a record.
+
 ## More calculators (stage 2)
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
