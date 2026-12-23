@@ -109,7 +109,8 @@ import Testing
     /// What was waited before the name must not shorten the dump.
     @Test func theLimitStartsOverAtTheName() async {
         await startWaiting()
-        #expect(clock.count(.longest) == 1)
+        // The clock starts in a task of its own, a moment after the microphone opens.
+        await until { clock.count(.longest) == 1 }
         listener.hear("hey erlen brain dump, order tips", isFinal: false)
         await until { clock.count(.longest) == 2 }
         await clock.fireFirst(.longest)

@@ -101,8 +101,12 @@ import Testing
         var states: [TimerActivityState] = []
         var staleAt: Date?
         var starts = 0, ends = 0
+        /// True while a start is under way, and `isHeld` keeps it there.
+        var isStarting = false, isHeld = false
         func start(_ state: TimerActivityState, staleAt: Date?, now: Date) async {
-            await Task.yield()
+            isStarting = true
+            repeat { await Task.yield() } while isHeld
+            isStarting = false
             if refuses { return }
             (status, self.staleAt) = (.shown(since: now), staleAt)
             states.append(state)
@@ -246,9 +250,15 @@ import Testing
         let port = FakeLive(), clock = Clock()
         let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
         let one = try run("One", [step(nil, 60)]), two = try run("Two", [step(nil, 90)])
-        async let first: Void = board.show([one])
-        async let second: Void = board.show([two])
-        _ = await (first, second)
+        // The second comes while the first is still on its way. Two `async let` promise no order.
+        port.isHeld = true
+        let first = Task { await board.show([one]) }
+        await until { port.isStarting }
+        let second = Task { await board.show([two]) }
+        await settle()
+        port.isHeld = false
+        await first.value
+        await second.value
         #expect(port.states.last?.rows.map(\.name) == ["Two"])
     }
 }
