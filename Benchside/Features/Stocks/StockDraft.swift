@@ -13,7 +13,7 @@ struct StockDraft: Equatable {
     var number = ""
     var unit = LabelConcentration.Unit.milligramsPerMilliliter
     var note = ""
-    var location: UUID?
+    var place = Place()
     /// Starts as today for a new bottle. An old one without a date stays without.
     var made: CalendarDay?
     var initials = ""
@@ -37,7 +37,7 @@ struct StockDraft: Equatable {
         number = NumberEntry.text(stock.concentration.number, locale: locale)
         unit = stock.concentration.unit
         note = stock.note ?? ""
-        location = stock.location
+        place = stock.place
         made = stock.made
         initials = stock.initials ?? ""
         id = stock.id
@@ -62,8 +62,8 @@ struct StockDraft: Equatable {
         }
         if let made, made > lastDay(today: today) { throw Problem.madeInTheFuture }
         let stock = Stock(
-            id: id ?? UUID(), name: name, concentration: concentration, note: note.nilIfBlank, location: location,
-            made: made, initials: initials.nilIfBlank)
+            id: id ?? UUID(), name: name, concentration: concentration, note: note.nilIfBlank, location: place.location,
+            spot: place.location == nil ? nil : place.spot, made: made, initials: initials.nilIfBlank)
         guard !others.contains(where: { $0.id != stock.id && $0.looksLike(stock) }) else { throw Problem.twin }
         return stock
     }

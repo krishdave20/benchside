@@ -18,7 +18,7 @@ struct StockText {
     /// What tells it apart once the name is known.
     func detail(_ stock: Stock, spoken: Bool = false) -> String {
         [
-            concentration(stock.concentration, spoken: spoken), places.label(stock.location),
+            concentration(stock.concentration, spoken: spoken), places.label(stock.place),
             made(stock, spoken: spoken), stock.note,
         ].compactMap(\.self).joined(separator: ", ")
     }

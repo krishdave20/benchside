@@ -9,20 +9,26 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     var note: String?
     // Bottles saved before these three existed have none of them. Reading a missing optional gives
     // nil, and the app shows nothing for it. It never fills one in for an old bottle.
-    var location: UUID?
+    var location: UUID? {
+        // Runs for every later change, but not while the bottle is made or read from the file.
+        didSet { if location != oldValue { spot = nil } }
+    }
+    /// The spot in the box, such as C4.
+    var spot: Well?
     var made: CalendarDay?
     /// Kept as text, so a new name in the profile leaves old labels as they were.
     var initials: String?
 
     init(
         id: UUID = UUID(), name: String, concentration: LabelConcentration, note: String? = nil,
-        location: UUID? = nil, made: CalendarDay? = nil, initials: String? = nil
+        location: UUID? = nil, spot: Well? = nil, made: CalendarDay? = nil, initials: String? = nil
     ) {
         self.id = id
         self.name = name
         self.concentration = concentration
         self.note = note
         self.location = location
+        self.spot = spot
         self.made = made
         self.initials = initials
     }
@@ -30,7 +36,7 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     /// True when nothing on the two labels, or where they are kept, tells them apart.
     func looksLike(_ other: Stock) -> Bool {
         name.lowercased() == other.name.lowercased() && concentration == other.concentration
-            && note?.lowercased() == other.note?.lowercased() && location == other.location && made == other.made
+            && note?.lowercased() == other.note?.lowercased() && place == other.place && made == other.made
             && initials?.lowercased() == other.initials?.lowercased()
     }
 }

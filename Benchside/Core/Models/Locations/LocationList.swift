@@ -33,6 +33,21 @@ struct LocationList: Hashable, Sendable {
         return names.isEmpty ? nil : names.joined(separator: ", ")
     }
 
+    /// "C4, Box A, Freezer 2". A spot that the location does not have is left out.
+    func label(_ place: Place) -> String? {
+        label(place.location).map { name in spot(of: place).map { "\($0.name), \(name)" } ?? name }
+    }
+
+    /// "Freezer 2 > Box A > C4", from the outside in. For reading, not for VoiceOver.
+    func trail(_ place: Place) -> String {
+        (path(to: place.location).reversed().map(\.name) + [spot(of: place)?.name].compactMap(\.self)).joined(separator: " > ")
+    }
+
+    /// The spot, if its location has one like it.
+    func spot(of place: Place) -> Well? {
+        place.spot.flatMap { self[place.location]?.grid?.contains($0) == true ? $0 : nil }
+    }
+
     /// The locations directly in this one, by name.
     func locations(in id: UUID) -> [Location] { all.filter { $0.inside == id }.sorted(by: Self.byName) }
 
