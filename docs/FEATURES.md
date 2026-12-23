@@ -28,6 +28,30 @@ This rule covers every feature in this file and wins over anything written below
 - The opening ritual, before you leave, thaw reminders, Erlen's shelf, games, bingo and the funeral
   are all extras. Where the text below says one is "offered", it means only once it is turned on.
 
+## Where everything lives (asked for by the user, 23 December 2026)
+
+Features are lumped together so the app stays uncluttered. The ideas in this file are abilities of
+the few tools below. None gets its own tab, home screen button or settings page unless listed here.
+
+| Place | Tools in it | Ideas that are part of those tools |
+|---|---|---|
+| **Bench** | Start or end a session, plan my day, calculators, tubes and plates | Opening ritual, before you leave, fits in the gap, batch it, "that looks off", pipette picker, bench math, plate map, place keeper, master mix, balance the rotor, counting, read it back, tube labels |
+| **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
+| **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
+| **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
+| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+
+How to keep it that way:
+
+- **One tool per job.** One note tool with tags, one compare screen, one grid for tubes, plates and
+  freezer boxes, one share button. A new idea joins an existing tool first.
+- **It shows up when it applies.** "That looks off" is a line under a result, and staggering appears
+  when a timer has more than one sample. No menu of everything.
+- **Extras come in bundles, not dozens of switches:** Fun with Erlen, Planning helpers, Memory
+  helpers, Smart drafts. Single items can be turned off inside a bundle.
+- **Before adding anything visible,** say what it joins or replaces. If a screen has more than about
+  six choices, group or cut.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
@@ -296,6 +320,26 @@ Extras, just for fun:
 - **Lab weather.** "Cloudy with a chance of contamination." Always made up, and never a real warning.
 - **Erlen's diary.** One line about your day, written by the flask from what was recorded.
 - **Victory stamp.** "IT WORKED" across a session page. It covers no numbers, and can be taken off.
+
+### Fifth batch from the user, 23 December 2026
+
+The user approved all of these, as parts of the places in "Where everything lives" and not as
+separate features.
+
+- **Stagger my samples** (timers). A start and a stop signal for each of several samples that need
+  the same time, with a gap the person sets. If two moments would collide, it says so first.
+- **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
+  made twice. Steps with no time set are left out and named.
+- **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
+  shared stocks, and shows the person's own photos side by side. It never names a cause.
+- **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
+  Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
+  sound is deleted once the steps are checked unless kept. Anything unclear is marked.
+- **Explain this step** (protocols). The "why" the person or their mentor wrote.
+- **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
+- **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
+  or hear the plate plan one well at a time.
+- **Tip jar, lab horoscope, Erlen's side-eye** (fun). The side-eye is a look, never a message.
 
 ### Camera and on-device AI
 
