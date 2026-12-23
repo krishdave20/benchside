@@ -77,6 +77,21 @@ Then:
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
 
+## Bench sessions: in the lab and out of it (asked for by the user, 22 December 2026)
+
+The home screen has two sides, and starting a bench session moves between them.
+
+- **Out of the lab:** plan my day, my stocks, protocols, past sessions and notes, and one large
+  "Start bench session" button.
+- **In a session:** running timers, the protocol you are on, the tube and plate tracker, common
+  calculators, quick notes and photos, and the hands-free switch. Bigger buttons, for gloves.
+- Everything stays reachable from both sides. A session changes what comes first and never
+  locks anything. A quick calculation never needs a session.
+- Everything done in a session goes into its record. This is the session of stage 6.
+- Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
+- A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
+  does not end a session by itself, and timers keep running after one ends.
+
 ## More calculators (stage 2)
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
