@@ -11,17 +11,17 @@ enum HalfDone: Equatable {
 
     /// The one touched last. Nil if nothing was started, everything is in, or it was too long ago.
     static func latest(plates: [PlateSheet], mixes: [MixSheet], now: Date = .now, locale: Locale = .autoupdatingCurrent) -> HalfDone? {
-        let half = plates.compactMap(halfDone) + mixes.compactMap { halfDone($0, locale) }
+        let half = plates.compactMap(halfFilled) + mixes.compactMap { halfMixed($0, locale) }
         return half.filter { $0.touched.map { now.timeIntervalSince($0) < fresh } ?? false }
             .max { ($0.touched ?? .distantPast) < ($1.touched ?? .distantPast) }
     }
 
-    // Not named after the cases: `.plate(sheet)` would then call the function itself, without end.
-    private static func halfDone(_ sheet: PlateSheet) -> HalfDone? {
+    // Not named after the cases: `.plate(sheet)` would then mean this function, and never end.
+    private static func halfFilled(_ sheet: PlateSheet) -> HalfDone? {
         sheet.stage == .filling && !sheet.map.filled.isEmpty && !sheet.map.isDone ? .plate(sheet) : nil
     }
 
-    private static func halfDone(_ sheet: MixSheet, _ locale: Locale) -> HalfDone? {
+    private static func halfMixed(_ sheet: MixSheet, _ locale: Locale) -> HalfDone? {
         guard sheet.isMixing, !sheet.added.isEmpty, case .done(let plan) = sheet.outcome(locale: locale),
             let next = sheet.next(in: plan) else { return nil }
         return .mix(sheet, next: next)

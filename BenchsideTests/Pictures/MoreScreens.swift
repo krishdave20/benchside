@@ -28,6 +28,12 @@ extension PictureScreen {
             world.mixes.put(PictureData.mix())
             return Pushed { MasterMixView() }
         },
+        PictureScreen(name: "bottle-expiry") { world in
+            let strength = try LabelConcentration(20, .unitsPerMicroliter)
+            world.stocks.put(Stock(name: "Example enzyme", concentration: strength, expires: CalendarDay.today.adding(12)))
+            return Pushed { StocksView(lexicon: world.lexicon) }
+        },
+        PictureScreen(name: "search-kits") { world in Pushed { NotebookSearch(typed: "example", lexicon: world.lexicon) } },
         PictureScreen(name: "bench-where") { world in
             world.plates.put(try PictureData.plate(.filling))
             return Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }

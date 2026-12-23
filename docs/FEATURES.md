@@ -303,7 +303,7 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      With no samples painted on, every well counts. Not yet: voice.
    - The next well is named with its sample and volume, over one large button, and "Back" takes the
      last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
-     Bench page has one line, "Where was I?", that goes straight back to it. It is gone once everything
+     Bench page has one line, "Where you left off", that goes straight back to it. It is gone once everything
      is in, or a day after the last tap.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
