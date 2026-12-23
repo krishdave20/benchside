@@ -39,7 +39,7 @@ struct ListeningHere: ViewModifier {
                 guard isInFront else { return nil }
                 switch new {
                 case .answered, .done: return .success
-                case .asking, .suggested, .askingTime, .askingNote, .thing, .refused: return .warning
+                case .asking, .suggested, .askingTime, .askingNote, .choosing, .thing, .refused: return .warning
                 default: return nil
                 }
             }

@@ -5,12 +5,18 @@ extension VoiceFlow {
     func understand(_ text: String) async {
         activity = .preparing
         if repeatSpeakingUp(text) { return }
+        if isContested, let rival, conversation.offerChoice(text, rival) { return }
+        let isPick = if case .choosing(let readings) = conversation.phase {
+            Conversation.choice(in: text, from: readings.options) != nil
+        } else { false }
         var command: String?
         if let interpreter, conversation.needsRewording(text) {
             command = await answer(from: interpreter, to: text)
             guard !Task.isCancelled else { return }
         }
         _ = conversation.hear(text, reworded: command)
+        // Saying which one is as good as a yes, and "the first one" can be written in many ways.
+        if isPick { (isContested, wasCalled) = (false, false) }
         if isContested { conversation.doubt() }
         if wasCalled { conversation.doubtJot() }
     }

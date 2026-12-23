@@ -274,6 +274,9 @@ full. It is never the only way to do something.
    - Someone else in the room may have said it. So a calculation, a question for the PI or a brain
      dump heard this way waits for a yes. A clear timer or note goes ahead at once, because it is
      shown, spoken and can be undone. One that could have been something else is asked about first.
+   - When the sound could have been two things, Erlen reads out both and shows a button for each.
+     "The second one", a tap or a word that only one of them has picks it. A number never does,
+     because the number is often what was mixed up.
    - Built so far: calculations, timers, notes, protocol steps and bottles, on the Bench page and on
      every tab during a session. "No, fifteen" after a timer changes that timer and "scratch that"
      takes the last timer or note back. A long step is read in parts, with "go on" for the next.

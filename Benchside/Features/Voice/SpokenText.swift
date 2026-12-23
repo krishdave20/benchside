@@ -32,6 +32,9 @@ struct SpokenText {
             return (parts + [Copy.text("confirm.yesOrNo")]).joined(separator: " ")
         case .askingTime(_, let wasUnclear): return Copy.text(wasUnclear ? "said.howLong.unclear" : "said.howLong")
         case .askingNote: return Copy.text("said.note.ask")
+        case .choosing(let readings):
+            let options = readings.options.enumerated().map { "\($0 + 1): \($1)." }
+            return ([Copy.text(readings.wasUnclear ? "choose.unclear" : "choose.which")] + options).joined(separator: " ")
         case .thing(.ask(let question)):
             let choices = question.choices.enumerated().map { "\($0 + 1): \($1.spoken ?? $1.label)." }
             let unclear = question.wasUnclear ? [Copy.text("ask.unclear")] : []

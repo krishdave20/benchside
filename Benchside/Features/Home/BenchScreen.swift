@@ -138,7 +138,7 @@ struct BenchScreen: View {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .answered, .notice, .notAvailable, .refused, .done: true
-        case .idle, .proposed, .asking, .suggested, .askingTime, .askingNote, .thing, .ready: false
+        case .idle, .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing, .ready: false
         }
     }
 
@@ -149,7 +149,7 @@ struct BenchScreen: View {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .idle, .answered, .notice, .notAvailable, .ready, .done: true
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing, .refused: false
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing, .refused: false
         }
     }
 }

@@ -8,6 +8,8 @@ extension IntentParser {
         /// Another guess makes just as much sense and means something else, such as a different
         /// number. Then only a yes may go ahead.
         let isContested: Bool
+        /// The next likeliest thing that was meant, if there is one. The two are offered to choose from.
+        var rival: String?
     }
 
     /// `guesses` come best first. The first one wins unless a later one is clearly better
@@ -38,6 +40,24 @@ extension IntentParser {
     /// question is waiting: there, "no" has to stay "no".
     func pick(fromEach hearings: [[String]], names: [String] = [], canRepair: Bool = false) -> Pick? {
         let heard = hearings.filter { !$0.isEmpty }
+        guard var pick = agreed(heard, names: names, canRepair: canRepair) else { return nil }
+        if pick.isContested, canRepair { pick.rival = rival(of: pick.text, in: heard, Set(names.flatMap { plain($0) })) }
+        return pick
+    }
+
+    /// What one of the recognizers makes of it alone, if that means something else. Its best guess
+    /// counts for more than an unlikely one that happens to make sense.
+    private func rival(of text: String, in heard: [[String]], _ own: Set<Substring>) -> String? {
+        let meaning = meaning(of: text)
+        let texts = heard.compactMap { list in pick(from: list).map { likelier(than: $0, in: list, own).text } } + heard.map { $0[0] }
+        let found = texts.flatMap { [$0, GuessRepairs.repaired($0)].compactMap(\.self) }
+            .map { (text: $0, parsed: parse($0)) }
+            .filter { rank($0.parsed) > 0 && !soundsOff($0.parsed.intent, own) && self.meaning(of: $0.text) != meaning }
+        guard let best = found.map({ rank($0.parsed) }).max() else { return nil }
+        return found.first { rank($0.parsed) == best }?.text
+    }
+
+    private func agreed(_ heard: [[String]], names: [String], canRepair: Bool) -> Pick? {
         // Turn by turn, so that neither one's unlikely guesses come before the other's best.
         let guesses = (0..<(heard.map(\.count).max() ?? 0)).flatMap { index in
             heard.compactMap { index < $0.count ? $0[index] : nil }

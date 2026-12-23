@@ -45,7 +45,7 @@ enum CommandRules {
         .finishTime: ["if i start now when am i done", "if i start now when will i be done", "when am i done", "when will i be done", "when will this be done", "when do i finish", "if i start now when do i finish"],
         .wentWrong: ["something went wrong", "that went wrong", "it went wrong", "i made a mistake", "i messed up"],
         .confirm: ["yes", "yeah", "yep", "yup", "correct", "confirm", "that's right", "thats right", "that is right", "go ahead"],
-        .reject: ["no", "nope", "wrong", "that's wrong", "thats wrong", "that is wrong", "that's not right", "incorrect"],
+        .reject: ["no", "nope", "wrong", "that's wrong", "thats wrong", "that is wrong", "that's not right", "incorrect", "neither", "neither one", "neither of them"],
         .cancel: ["cancel", "cancel that", "never mind", "nevermind", "forget it", "forget that"],
     ]
 

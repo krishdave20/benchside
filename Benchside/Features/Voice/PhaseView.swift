@@ -29,7 +29,7 @@ struct PhaseView: View {
     /// A read-back has to stay in view while the app listens for a "no".
     private func showsHeard(_ heard: String) -> Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: false
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: false
         default: true
         }
     }
@@ -62,6 +62,7 @@ struct PhaseView: View {
         case .askingNote:
             message(spoken.line(for: flow.conversation) ?? "")
             Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
+        case .choosing(let readings): ReadingsView(flow: flow, readings: readings)
         case .thing(.ask(let question)): ThingQuestionView(flow: flow, question: question)
         case .thing(.confirm(let proposal)): message(proposal.readBack)
         case .ready, .thing(.plan), .thing(.act): EmptyView()
