@@ -1496,6 +1496,138 @@
           }
         }
       }
+    },
+    "thaw.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thawed today"
+          }
+        }
+      }
+    },
+    "thaw.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thawed once, on %@"
+          }
+        }
+      }
+    },
+    "thaw.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thawed %1$@ times, last on %2$@"
+          }
+        }
+      }
+    },
+    "thaw.limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My limit: %@"
+          }
+        }
+      }
+    },
+    "thaw.limit.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set my own limit"
+          }
+        }
+      }
+    },
+    "thaw.limit.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the limit"
+          }
+        }
+      }
+    },
+    "thaw.limit.reached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's your limit of %@."
+          }
+        }
+      }
+    },
+    "thaw.limit.set": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your limit is %@."
+          }
+        }
+      }
+    },
+    "thaw.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days and limit"
+          }
+        }
+      }
+    },
+    "thaw.more.closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "closed"
+          }
+        }
+      }
+    },
+    "thaw.more.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        }
+      }
+    },
+    "thaw.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the thaw on %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -34,6 +34,7 @@ struct StockEditor: View {
                     Button(action: save) { Text(Copy.text("stock.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
                     if let bottle = draft.id.flatMap({ shelf[$0] }) {
+                        ThawCard(bottle: bottle)
                         SessionsUsing(bottle: bottle.id)
                         Button {
                             deleted(shelf.delete(bottle))

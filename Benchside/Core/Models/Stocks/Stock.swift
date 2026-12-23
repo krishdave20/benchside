@@ -18,6 +18,10 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     var made: CalendarDay?
     /// Kept as text, so a new name in the profile leaves old labels as they were.
     var initials: String?
+    /// One day for each time it was thawed. Nil for a bottle nobody counts, and for old ones.
+    var thaws: [CalendarDay]?
+    /// How many thaws the person allows. The app never suggests a number.
+    var thawLimit: Int?
 
     init(
         id: UUID = UUID(), name: String, concentration: LabelConcentration, note: String? = nil,
