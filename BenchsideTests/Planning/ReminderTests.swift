@@ -160,6 +160,22 @@ import Testing
         #expect(alerts.asked == 1, "A restored list never asks by itself.")
     }
 
+    /// They would come if notifications were turned on again while the app is closed.
+    @Test(arguments: [AlertPermission.denied, .notAsked])
+    func withNotificationsOffNothingIsLeftWaiting(permission: AlertPermission) async {
+        let book = book()
+        let tea = reminder("Tea", 10)
+        await book.save(tea)
+        await book.save(reminder("Milk", 20))
+        alerts.allowed = permission
+        book.remove(tea.id)
+        await book.schedule()
+        #expect(alerts.pending.isEmpty && book.notice != nil)
+        alerts.allowed = .allowed
+        await book.schedule()
+        #expect(alerts.pending.map(\.words) == ["Milk"] && book.notice == nil)
+    }
+
     @Test func theLatestListLandsLast() async {
         let book = book()
         async let one = book.save(reminder("One", 10))
