@@ -34,6 +34,17 @@
         }
       }
     },
+    "stock.concentration.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50"
+          }
+        }
+      }
+    },
     "stock.delete": {
       "extractionState": "manual",
       "localizations": {
@@ -45,24 +56,13 @@
         }
       }
     },
-    "stock.delete.keep": {
+    "stock.deleted": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep it"
-          }
-        }
-      }
-    },
-    "stock.delete.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete %@ from your stocks?"
+            "value": "%@ deleted"
           }
         }
       }
@@ -133,6 +133,72 @@
         }
       }
     },
+    "stock.initials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initials"
+          }
+        }
+      }
+    },
+    "stock.initials.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You?"
+          }
+        }
+      }
+    },
+    "stock.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made on"
+          }
+        }
+      }
+    },
+    "stock.made.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the date it was made"
+          }
+        }
+      }
+    },
+    "stock.made.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the date"
+          }
+        }
+      }
+    },
+    "stock.made.on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "made %@"
+          }
+        }
+      }
+    },
     "stock.name": {
       "extractionState": "manual",
       "localizations": {
@@ -144,13 +210,13 @@
         }
       }
     },
-    "stock.name.hint": {
+    "stock.name.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Such as kanamycin or loading dye. Short names work too, such as kan."
+            "value": "Kanamycin"
           }
         }
       }
@@ -177,13 +243,13 @@
         }
       }
     },
-    "stock.note.hint": {
+    "stock.note.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Where it lives, who made it. Or leave it blank."
+            "value": "Anything else?"
           }
         }
       }
@@ -217,17 +283,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save your %@ bottle"
-          }
-        }
-      }
-    },
-    "stock.offer.first": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save this bottle for next time"
           }
         }
       }
@@ -287,6 +342,50 @@
         }
       }
     },
+    "stock.order": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by"
+          }
+        }
+      }
+    },
+    "stock.order.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "stock.order.newest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        }
+      }
+    },
+    "stock.page.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorting and locations"
+          }
+        }
+      }
+    },
     "stock.pick.title": {
       "extractionState": "manual",
       "localizations": {
@@ -294,6 +393,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which bottle?"
+          }
+        }
+      }
+    },
+    "stock.problem.madeInTheFuture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That day hasn't happened yet. Check the date on the label."
           }
         }
       }

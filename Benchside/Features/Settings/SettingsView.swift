@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Hashable {
-    case look, voice, about, features, news
+    case locations, look, voice, about, features, news
 }
 
 /// A short first page: who this is, a few rows, and the small print.
@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var path = NavigationPath()
     @State private var taps = 0
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var places
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -22,6 +23,9 @@ struct SettingsView: View {
                 Section {
                     NavigationLink(value: BenchTool.stocks) {
                         row("tool.stocks", "waterbottle", value: String(shelf.items.count))
+                    }
+                    NavigationLink(value: SettingsPage.locations) {
+                        row("place.title", "mappin.and.ellipse", value: String(places.list.all.count))
                     }
                 } header: { SettingsHeader("settings.lab") }
                 .listRowBackground(Look.card)
@@ -43,6 +47,7 @@ struct SettingsView: View {
             .settingsPage("tab.settings")
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
+                case .locations: LocationsView()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()

@@ -87,8 +87,10 @@ struct StockTests {
 
     @Test func aTwinNeedsANote() throws {
         let kan = try stock("kan")
-        var draft = StockDraft(name: "Kan", number: "50")
+        var draft = StockDraft(name: "Kan", number: "50", made: nil)
         #expect(throws: StockDraft.Problem.twin) { try draft.stock(among: [kan], locale: us) }
+        // A new bottle starts with today's date, which already tells it from one without.
+        #expect(throws: Never.self) { try StockDraft(name: "Kan", number: "50").stock(among: [kan], locale: us) }
         draft.note = "Freezer 2"
         #expect(try draft.stock(among: [kan], locale: us).note == "Freezer 2")
     }
