@@ -304,7 +304,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paste a protocol or write it step by step, with the time, temperature and speed for each step."
+            "value": "Paste a protocol or write it out, then follow it one big step at a time. It keeps your place if you close the app."
           }
         }
       }
@@ -700,7 +700,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paste one in and it is split into steps. Check them, fix them, and keep it on the Protocols tab."
+            "value": "Paste one in and it is split into steps. Check them, then follow along at the bench with a timer on each timed step."
           }
         }
       }
