@@ -50,6 +50,19 @@ extension MyWeek {
             sessions: sessions, notes: log.notes, runs: runs, since: gatheringStart(of: meeting), until: now(), mark: mark)
     }
 
+    /// Fills an empty plan with everything the record has for it, to cut down from there. Undo takes away
+    /// what it added and leaves whatever was written since.
+    func startFromWeek(_ id: LabMeeting.ID, runs: [FollowedRun]) -> UndoOffer? {
+        guard let meeting = meeting(id), meeting.points.isEmpty else { return nil }
+        let text = MeetingText(week: MyWeekText(mentor: mentor))
+        let points = material(for: meeting, runs: runs).items.map { LabMeeting.Point($0.section, text.words($0), source: $0.source) }
+        guard !points.isEmpty else { return nil }
+        change(id) { meeting in for point in points { meeting.add(point) } }
+        return UndoOffer(words: text.week.sessions.count("week.pick.all.done", points.count)) { [self] in
+            change(id) { meeting in for point in points { meeting.remove(point.id) } }
+        }
+    }
+
     /// Without the ones the person has put aside.
     func gaps(for meeting: LabMeeting, runs: [FollowedRun]) -> [RecordGap] {
         RecordGap.find(sessions: sessions, runs: runs, since: gatheringStart(of: meeting), until: now())
