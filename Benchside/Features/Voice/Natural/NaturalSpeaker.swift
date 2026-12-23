@@ -119,7 +119,7 @@ actor BundledSpeech: NaturalSpeechMaking {
         self.maker = maker
         let words = try self.words[voice.accent] ?? SpokenWords(accent: voice.accent)
         self.words[voice.accent] = words
-        let style = try styles[voice] ?? VoiceStyles(data: Data(contentsOf: Self.file(voice.file)))
+        let style = try styles[voice] ?? VoiceStyles(blending: voice.files.map { try VoiceStyles(data: Data(contentsOf: Self.file($0))) })
         styles[voice] = style
         return (maker, words, style)
     }

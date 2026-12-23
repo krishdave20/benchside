@@ -46,7 +46,7 @@ struct VoiceStep: View {
 
     /// The first few, which the catalog has put best first. A voice that was already chosen is
     /// always among them, or it would look as if the choice was lost.
-    static func shortlist(_ options: [VoiceOption], chosen: String?, count: Int = 4) -> [VoiceOption] {
+    static func shortlist(_ options: [VoiceOption], chosen: String?, count: Int = 5) -> [VoiceOption] {
         let best = Array(options.prefix(count))
         guard let own = options.first(where: { $0.id == chosen }), !best.contains(own) else { return best }
         return best.dropLast() + [own]

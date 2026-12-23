@@ -129,9 +129,9 @@ import Testing
 
     @Test func aChosenVoiceIsAlwaysInTheShortList() {
         let voices = (1...6).map { VoiceOption(id: "\($0)", name: "Voice \($0)", language: "en-US", quality: .basic) }
-        #expect(VoiceStep.shortlist(voices, chosen: nil).map(\.id) == ["1", "2", "3", "4"])
-        #expect(VoiceStep.shortlist(voices, chosen: "2").map(\.id) == ["1", "2", "3", "4"])
-        #expect(VoiceStep.shortlist(voices, chosen: "6").map(\.id) == ["1", "2", "3", "6"])
+        #expect(VoiceStep.shortlist(voices, chosen: nil).map(\.id) == ["1", "2", "3", "4", "5"])
+        #expect(VoiceStep.shortlist(voices, chosen: "2").map(\.id) == ["1", "2", "3", "4", "5"])
+        #expect(VoiceStep.shortlist(voices, chosen: "6").map(\.id) == ["1", "2", "3", "4", "6"])
         #expect(VoiceStep.shortlist([], chosen: "6").isEmpty)
     }
 

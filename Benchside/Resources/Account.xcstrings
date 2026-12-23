@@ -645,7 +645,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "He's a flask. He keeps time, does dilutions and writes things down while your gloves are on. (He's never once pipetted.)"
+            "value": "A flask that keeps time, does dilutions and writes things down while your gloves are on. (Has never once pipetted.)"
           }
         }
       }
@@ -722,7 +722,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "He reads numbers back, so pick one you can hear over a centrifuge. The rest are in Settings."
+            "value": "Erlen reads numbers back, so pick a voice you can hear over a centrifuge. The rest are in Settings."
           }
         }
       }
@@ -755,7 +755,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dress him up"
+            "value": "Dress Erlen up"
           }
         }
       }
@@ -766,7 +766,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goggles? A party hat?! It's your bench. He'll look like this all over the app."
+            "value": "Goggles? A party hat?! It's your bench. You'll see this look all over the app."
           }
         }
       }

@@ -15,6 +15,16 @@ struct VoiceStyles: Sendable {
         self.values = values
     }
 
+    /// The average of some voices, which is a voice too.
+    init(blending voices: [VoiceStyles]) throws {
+        guard let first = voices.first, voices.allSatisfy({ $0.values.count == first.values.count }) else {
+            throw NaturalSpeechError.badVoiceFile
+        }
+        values = first.values.indices.map { place in
+            voices.reduce(0) { $0 + $1.values[place] } / Float(voices.count)
+        }
+    }
+
     var rows: Int { values.count / Self.width }
 
     func row(phonemeCount: Int) -> [Float] {

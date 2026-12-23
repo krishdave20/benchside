@@ -84,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Short for Erlenmeyer flask, after Emil Erlenmeyer, a chemist who came up with the shape around 1860. The short version was his own idea, and he's very (VERY!) proud of it."
+            "value": "Short for Erlenmeyer flask, after Emil Erlenmeyer, a chemist who came up with the shape around 1860. The short version was Erlen's own idea, and a VERY proud moment!"
           }
         }
       }
@@ -139,7 +139,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What he is for"
+            "value": "What Erlen is for"
           }
         }
       }
@@ -238,7 +238,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The six voices are from Kokoro-82M and the word list behind them is from misaki, both by hexgrad under the Apache License 2.0. They run on ONNX Runtime by Microsoft, under the MIT License. The word list was packed smaller and a few words were left out."
+            "value": "The voices are from Kokoro-82M and the word list behind them is from misaki, both by hexgrad under the Apache License 2.0. They run on ONNX Runtime by Microsoft, under the MIT License. The word list was packed smaller and a few words were left out."
           }
         }
       }
@@ -546,7 +546,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How chatty he is"
+            "value": "How chatty Erlen is"
           }
         }
       }
@@ -799,7 +799,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "His name"
+            "value": "Erlen's name"
           }
         }
       }
@@ -810,7 +810,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Call him what you like. To wake him you still say \"Hey Erlen\"."
+            "value": "Use any name you like. The words that wake Erlen are still \"Hey Erlen\"."
           }
         }
       }
@@ -975,7 +975,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pop when you poke him, a plink when you pour. Silent when the phone is."
+            "value": "A pop when you poke Erlen, a plink when you pour. Silent when the phone is."
           }
         }
       }
@@ -1426,7 +1426,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When Erlen is not sure what he heard, he offers the two likeliest. Tap one, or say \"the first\" or \"the second\"."
+            "value": "When Erlen is not sure what you said, you get the two likeliest. Tap one, or say \"the first\" or \"the second\"."
           }
         }
       }
@@ -1459,7 +1459,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dress him up"
+            "value": "Dress Erlen up"
           }
         }
       }
@@ -1470,7 +1470,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag goggles or a hat onto Erlen, and drip a new color in. He has something to say about each one."
+            "value": "Drag goggles or a hat onto Erlen, and drip a new color in. Expect a comment about each one."
           }
         }
       }
@@ -1492,7 +1492,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Talk for several minutes and stop to think. If you called Erlen by name, he checks with you before he saves it."
+            "value": "Talk for several minutes and stop to think. If you called Erlen by name, you are asked before it is saved."
           }
         }
       }
@@ -1536,7 +1536,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open a plate or a master mix and say \"next\". Erlen reads out the well, the sample and the volume, and marks it when you say \"next\" again. \"Back\" undoes one. Tell him what you added to a kit, or what runs low."
+            "value": "Open a plate or a master mix and say \"next\". Erlen reads out the well, the sample and the volume, and marks it when you say \"next\" again. \"Back\" undoes one. You can also say what you added to a kit, or what runs low."
           }
         }
       }
@@ -1602,7 +1602,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlen catches more lab words and more ways of asking. When it could have been another number, he checks with you first."
+            "value": "Erlen catches more lab words and more ways of asking. When it could have been another number, you are asked first."
           }
         }
       }
@@ -1778,7 +1778,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Six new voices, made on your phone with no signal needed. Pick one in Settings, under Voice."
+            "value": "Seven new voices, made on your phone with no signal needed. Pick one in Settings, under Voice."
           }
         }
       }
@@ -1998,7 +1998,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "He's at the top of the page. Poke him, dress him, drop a new color in... he has opinions!"
+            "value": "Erlen is at the top of the page. Go on, poke, dress up, drop a new color in... there will be opinions!"
           }
         }
       }
@@ -2020,7 +2020,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Let him tell you when a timer ends or a step needs you: only in headphones, all the time, or never. It starts as never. Choose in Settings, under Voice."
+            "value": "Erlen can tell you when a timer ends or a step needs you: only in headphones, all the time, or never. It starts as never. Choose in Settings, under Voice."
           }
         }
       }
@@ -2196,7 +2196,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name the flask, give him a lab coat, and pick your colors, icon, sounds and usual units. Pin what you use most to the Bench page. Shake the phone to tell Erlen something."
+            "value": "Name the flask, add a lab coat, and pick your colors, icon, sounds and usual units. Pin what you use most to the Bench page. Shake the phone to tell Erlen something."
           }
         }
       }

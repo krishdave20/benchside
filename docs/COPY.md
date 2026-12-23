@@ -40,11 +40,12 @@ Fun by default. The joke comes from real lab life, never from generic cheer.
   tap and jokes. Mix loud lines with quiet ones, or none of them is loud.
 - None of that in numbers, questions about values, errors, safety notes or the record.
 - No CAPS in a line that is said aloud, because a voice may spell the word out.
-- Each of these lines has a plain version in `Plain.xcstrings`, for when he is set to Quiet.
-- When he is set to Friendly, `Calm` turns the punctuation and CAPS down and keeps the joke.
+- Erlen has no "he" or "she", because people choose the voice. Say Erlen, or talk to the reader.
+- Each of these lines has a plain version in `Plain.xcstrings`, for when Erlen is set to Quiet.
+- With Erlen set to Friendly, `Calm` turns the punctuation and CAPS down and keeps the joke.
 - No greetings, praise or cheerleading: "Great job", "You're all set", "Let's get started"
 - No "I" or "we" from the app, except in Erlen's speech bubble, in Settings and in
-  "Get to know Erlen", and from his friends on the shelf. The personality is in the lines, not a mascot.
+  "Get to know Erlen", and from the friends on the shelf. The personality is in the lines, not a mascot.
 - No filler: "simply", "easily", "effortlessly", "smart", "unlock", "elevate", "journey",
   "dive in", "delve", "ensure", "comprehensive", "your all-in-one"
 - No "not just X, but Y", no lists of three for rhythm, no rhetorical questions in plain text

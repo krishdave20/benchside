@@ -104,7 +104,28 @@ private actor FakeSpeech: NaturalSpeechMaking {
     @Test func theFirstVoicesOnOfferAreNotAllAlike() {
         let first = VoiceStep.shortlist(NaturalVoice.allCases.map(\.option), chosen: nil)
         #expect(Set(first.map(\.language)) == ["en-US", "en-GB"])
-        #expect(first.map(\.name) == ["Puck", "George", "Heart", "Emma"])
+        #expect(first.map(\.name) == ["Puck", "Heart", "Robin", "George", "Emma"])
+    }
+
+    @Test func aBlendIsTheAverage() throws {
+        func voice(_ value: Float) throws -> VoiceStyles {
+            try VoiceStyles(data: [Float](repeating: value, count: VoiceStyles.width).withUnsafeBytes { Data($0) })
+        }
+        let blend = try VoiceStyles(blending: [voice(1), voice(3)])
+        #expect(blend.row(phonemeCount: 1) == [Float](repeating: 2, count: VoiceStyles.width))
+        #expect(throws: NaturalSpeechError.badVoiceFile) { try VoiceStyles(blending: []) }
+    }
+
+    /// People pick a voice by ear, so no line may call Erlen he or she.
+    @Test func noLineCallsErlenHeOrShe() throws {
+        for table in Copy.tables {
+            let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: "en"))
+            let lines = try #require(NSDictionary(contentsOf: url) as? [String: Any])
+            for (key, line) in lines {
+                let words = Set("\(line)".lowercased().split { !$0.isLetter }.map(String.init))
+                #expect(words.isDisjoint(with: ["he", "him", "his", "himself", "she", "her", "hers", "herself"]), "\(key): \(line)")
+            }
+        }
     }
 
     @Test func theLicensesAreInTheApp() {
