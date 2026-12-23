@@ -44,7 +44,7 @@ import Observation
     }
     func disappear(_ id: UUID) { if onScreen == id { onScreen = nil } }
 
-    private var shown: FollowedRun? { onScreen.flatMap { desk[$0] }.flatMap { $0.run.isEnded ? nil : $0 } }
+    var shown: FollowedRun? { onScreen.flatMap { desk[$0] }.flatMap { $0.run.isEnded ? nil : $0 } }
 
     /// Nil if this has nothing to do with protocols. `isAgreed` means a yes was already given.
     func carryOut(_ intent: Intent, isAgreed: Bool) -> Result? {

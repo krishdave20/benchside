@@ -48,6 +48,11 @@ import Testing
         #expect(paused.isEmpty && reply?.contains("30") == true, "the pause cost no time")
     }
 
+    @Test func runningTimersAreListenedForByName() throws {
+        try start(("western", 60), (nil, 5))
+        #expect(flow.things?.names == ["western"])
+    }
+
     @Test func aNamePicksOneOfSeveral() async throws {
         try start(("gel", 30), ("western", 60))
         await type("pause the western")

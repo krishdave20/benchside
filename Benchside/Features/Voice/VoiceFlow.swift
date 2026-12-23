@@ -24,7 +24,10 @@ import Observation
     var isMuted = false
     /// Another screen is using the sound, such as the voice previews. Separate from mute, so that
     /// closing that screen cannot undo what the person chose.
-    var isHeld = false
+    var isHeld: Bool { !holders.isEmpty }
+    /// One page can open on top of another, and the lower one letting go must not open the microphone.
+    var holders: Set<Holder> = []
+    enum Holder { case voices, readAloud }
     /// The app is in the background, or on a tab without the read-back.
     @ObservationIgnored var isAway = false
     /// The microphone was opened with a tap on a tab where nothing else may listen.

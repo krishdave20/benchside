@@ -17,6 +17,12 @@ struct VoicePicker: View {
         SettingsScroll(title: "settings.voice") {
             ListeningChoice()
             SpeaksUpChoice()
+            if let flow {
+                NavigationLink { ReadAloudPage(flow: flow) } label: {
+                    SettingsText(title: Copy.text("reading.title"), text: Copy.text("reading.link.body")).contentShape(Rectangle())
+                }
+                .sketchCard()
+            }
             if voices.options.isEmpty {
                 Text(Copy.text("voice.none")).sketchCard()
             } else {
