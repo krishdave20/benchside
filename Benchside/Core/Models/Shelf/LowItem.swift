@@ -6,4 +6,6 @@ struct LowItem: Identifiable, Codable, Hashable, Sendable {
     var id = UUID()
     var name: String
     var day: CalendarDay
+    /// Such as how many, or the catalog number. Items saved before have none.
+    var note: String?
 }
