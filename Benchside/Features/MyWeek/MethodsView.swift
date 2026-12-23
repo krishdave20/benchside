@@ -1,32 +1,5 @@
 import SwiftUI
 
-/// Pick a session to write up.
-struct MethodsList: View {
-    @Environment(MyWeek.self) private var week
-
-    var body: some View {
-        let sessions = [week.log.current].compactMap(\.self) + week.log.past
-        List {
-            WeekNotice()
-            if sessions.isEmpty { WeekEmpty(name: "methods", labware: .plate) }
-            ForEach(Array(sessions.enumerated()), id: \.element.id) { index, session in
-                NavigationLink { MethodsView(id: session.id) } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(MyWeekText().name(session)).font(.system(.headline, design: .serif))
-                        Text(SessionText().count("session.entries", session.entries.count))
-                            .font(.subheadline)
-                            .foregroundStyle(Look.faintInk)
-                    }
-                    .frame(minHeight: 44)
-                }
-                .onSheet(row: index, of: sessions.count)
-            }
-        }
-        .inkList()
-        .navigationTitle(Copy.text("week.methods"))
-    }
-}
-
 /// The draft for one session, to check, change and share.
 struct MethodsView: View {
     let id: Session.ID

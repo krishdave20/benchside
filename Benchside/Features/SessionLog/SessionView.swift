@@ -20,6 +20,12 @@ struct SessionView: View {
             if let session = log[id] {
                 SessionCounts(session: session).onSheet()
                 if hasTopicLine(session) { TopicLine(session: session).onSheet() }
+                if session.isEnded {
+                    NavigationLink { MethodsView(id: id) } label: {
+                        WeekRow(title: Copy.text("week.methods"), symbol: "doc.text")
+                    }
+                    .onSheet()
+                }
                 AgainRows(runs: desk.finished(in: session)) { again = RunLink(id: $0) }
                 SheetTitle("session.timeline")
                 if session.entries.isEmpty {

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Notes from every session, and the ones written between them, in one of three orders.
+/// The Notes divider: to-dos and the brain dump, then the notes from every session and the ones
+/// written between them, in one of three orders.
 struct NotesView: View {
     enum Order: String, CaseIterable { case recent, topics, kind }
 
@@ -9,6 +10,7 @@ struct NotesView: View {
     @State private var order = Order.recent
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
+    @Environment(MyWeek.self) private var week
 
     private var shown: [LogEntry] {
         guard let tag else { return log.notes }
@@ -19,6 +21,12 @@ struct NotesView: View {
         let shown = shown
         List {
             LogNotice().onPage()
+            NavigationLink { ToDosView() } label: {
+                WeekRow(title: Copy.text("week.toDos"), symbol: "checklist", count: week.openToDos.count)
+            }
+            .onSheet(row: 0, of: 2)
+            NavigationLink { BrainDumpView() } label: { WeekRow(title: Copy.text("week.dump"), symbol: "cloud.rain") }
+                .onSheet(row: 1, of: 2)
             if log.notes.isEmpty {
                 EmptyPage(title: "notes.empty.title", detail: "notes.empty.body", labware: .clipboard) {}
             } else {
@@ -42,7 +50,6 @@ struct NotesView: View {
             }
         }
         .notebookList()
-        .navigationTitle(Copy.text("home.notes"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { isWriting = true } label: { Label(Copy.text("home.write"), systemImage: "square.and.pencil") }

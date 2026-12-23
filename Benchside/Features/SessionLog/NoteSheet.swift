@@ -4,7 +4,7 @@ import SwiftUI
 /// halfway through a sentence keeps it.
 struct NoteSheet: View {
     /// The tags someone picks. `voice` is set by the app.
-    private static let choices: [Note.Tag] = [.question, .dayEnd]
+    private static let choices: [Note.Tag] = [.question, .toDo, .dayEnd]
 
     /// Nil writes a new note.
     var editing: LogEntry?
@@ -105,10 +105,9 @@ struct NoteSheet: View {
     }
 
     private var tagButtons: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { ForEach(Self.choices, id: \.self, content: tagButton) }
-            VStack(spacing: 8) { ForEach(Self.choices, id: \.self, content: tagButton) }
-        }
+        // As many to a line as fit, so there is room left to write.
+        Wrap(spacing: 8, lineSpacing: 8) { ForEach(Self.choices, id: \.self, content: tagButton) }
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func tagButton(_ tag: Note.Tag) -> some View {
@@ -118,7 +117,6 @@ struct NoteSheet: View {
         } label: {
             Label(Copy.text("note.tag.\(tag.rawValue)"), systemImage: isOn ? "checkmark.circle.fill" : "circle")
                 .lineLimit(1)
-                .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])

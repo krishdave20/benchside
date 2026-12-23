@@ -3,7 +3,6 @@ import SwiftUI
 enum NotebookPage: Hashable {
     case session(Session.ID)
     case calculation(LoggedCalculation)
-    case notes
     case topic(Topic.ID)
     case loose
     case ran(ProtocolShelf.ID)
@@ -14,7 +13,6 @@ extension View {
         navigationDestination(for: NotebookPage.self) { page in
             switch page {
             case .session(let id): SessionView(id: id)
-            case .notes: NotesView()
             case .topic(let id): TopicPage(id: id)
             case .loose: LoosePages()
             case .ran(let id): ProtocolSessions(id: id)

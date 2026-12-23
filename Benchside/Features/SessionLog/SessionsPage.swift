@@ -15,11 +15,12 @@ struct SessionsPage: View {
     var body: some View {
         List {
             LogNotice().onPage()
+            // Only after a few days away.
+            CatchUpCard().onPage()
             if log.all.isEmpty {
                 EmptyPage(title: "notebook.empty.title", labware: .plate) {
                     Button(Copy.text("home.start")) { log.start() }.buttonStyle(InkButtonStyle(isProminent: true))
                 }
-                if !log.notes.isEmpty { notes }
             } else {
                 if !log.past.isEmpty {
                     Picker(Copy.text("notebook.order"), selection: $order) {
@@ -43,7 +44,6 @@ struct SessionsPage: View {
     // MARK: Recent
 
     @ViewBuilder private var recent: some View {
-        notes
         if let session = log.current {
             SheetTitle("notebook.now")
             SessionRow(session: session).onSheet()
@@ -52,13 +52,6 @@ struct SessionsPage: View {
             SheetTitle(words: month.name)
             SessionRows(sessions: month.sessions)
         }
-    }
-
-    private var notes: some View {
-        NavigationLink(value: NotebookPage.notes) {
-            NotebookLine(name: Copy.text("home.notes"), symbol: "pencil").badge(log.notes.count)
-        }
-        .onSheet()
     }
 
     /// Newest first, like the sessions in them.

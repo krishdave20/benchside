@@ -17,6 +17,7 @@ enum Look {
     static let liquid = pair(0x7CC4EA, 0x4E93B8)
     static let agar = pair(0xF6CF87, 0xA5803F)
     static let blush = pair(0xF59B9B, 0xD98484)
+    static let leaf = pair(0x9CCB8F, 0x5E8F66)
 
     static let line: CGFloat = 2.5
 
