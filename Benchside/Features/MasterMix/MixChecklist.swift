@@ -4,6 +4,8 @@ import SwiftUI
 struct MixChecklist: View {
     @Binding var sheet: MixSheet
     let plan: MixSheet.Plan
+    /// The plate it is for, if there is one.
+    var plate: PlateMap?
     @State private var line = Int.random(in: 1...3)
     @Environment(ItemKeeper<Pipette>.self) private var rack
     @Environment(ItemKeeper<Tube>.self) private var tubes
@@ -16,10 +18,11 @@ struct MixChecklist: View {
         Group {
             VStack(alignment: .leading, spacing: 4) {
                 Text(Copy.text("mix.list")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
-                Text(Copy.text("mix.count", String(plan.rows.count { sheet.state(of: $0) == .isIn }), String(plan.rows.count)))
+                Text(plan.progress(of: sheet))
                     .monospacedDigit()
                     .foregroundStyle(Look.faintInk)
             }
+            if let plate { MixWellsNote(mix: sheet, plate: plate) }
             LooksOffLine(found: found)
             ForEach(plan.record.warnings(besides: found), id: \.self) { warning in
                 Label(text.warning(warning), systemImage: "exclamationmark.triangle.fill")
@@ -41,7 +44,7 @@ struct MixChecklist: View {
                 .accessibilityElement(children: .combine)
             }
             tube
-            KeepLine(answer: LoggedCalculation(plan.record), kept: $sheet.kept)
+            KeepLine(answer: sheet.entry(plan), kept: $sheet.kept)
             Button { sheet.isMixing = false } label: { Text(Copy.text("mix.change")).frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
         }
@@ -91,6 +94,19 @@ struct MixChecklist: View {
             }
         }
         .sketchCard()
+    }
+}
+
+/// Says that a mix and its plate no longer go together, since either can change after the other.
+struct MixWellsNote: View {
+    let mix: MixSheet
+    let plate: PlateMap
+
+    var body: some View {
+        if let found = mix.mismatch(with: plate) {
+            Label(Copy.text("mix.wells.differ", String(found.wells), String(found.reactions)), systemImage: "questionmark.circle")
+                .font(.callout)
+        }
     }
 }
 

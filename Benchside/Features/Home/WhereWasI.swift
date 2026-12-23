@@ -48,12 +48,12 @@ enum HalfDone: Equatable {
             let text = PlateText()
             let next = sheet.map.next.map { [$0.name, text.contents(of: $0, sheet.map, spoken: spoken)].compactMap(\.self).joined(separator: ", ") }
             return Copy.text("held.next", text.title(sheet.map), next ?? "")
-        case .mix(_, let row):
+        case .mix(let sheet, let row):
             let text = QuantityText()
             let volume = spoken
                 ? text.spoken(.volume(row.volume), field: .componentVolume, precision: .result)
                 : text.screen(.volume(row.volume), field: .componentVolume, precision: .result)
-            return Copy.text("held.next", Copy.text("mix.title"), "\(row.name), \(volume)")
+            return Copy.text("held.next", sheet.title, "\(row.name), \(volume)")
         }
     }
 }

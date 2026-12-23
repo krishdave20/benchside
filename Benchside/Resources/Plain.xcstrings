@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "mix.empty.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mixes yet."
+          }
+        }
+      }
+    },
+    "mix.empty.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mixes yet."
+          }
+        }
+      }
+    },
     "about.badAt.body": {
       "extractionState": "manual",
       "localizations": {

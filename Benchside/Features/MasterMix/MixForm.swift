@@ -4,10 +4,12 @@ import SwiftUI
 struct MixForm: View {
     @Binding var sheet: MixSheet
     let outcome: MixSheet.Outcome
+    /// The plate it is for, if there is one.
+    var plate: PlateMap?
     @Binding var offer: UndoOffer?
     @Binding var isTyping: Bool
 
-    private enum Entry: Hashable { case name(UUID), volume(UUID), reactions, extra }
+    private enum Entry: Hashable { case title, name(UUID), volume(UUID), reactions, extra }
 
     @FocusState private var focus: Entry?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -15,6 +17,7 @@ struct MixForm: View {
 
     var body: some View {
         Group {
+            field("mix.name", $sheet.typedName, .title).autocorrectionDisabled()
             Text(Copy.text("mix.one")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
             ForEach($sheet.reagents) { reagent($0) }
             Button(action: add) { Label(Copy.text("mix.add"), systemImage: "plus").frame(maxWidth: .infinity) }
@@ -90,7 +93,10 @@ struct MixForm: View {
 
     private var amounts: some View {
         VStack(alignment: .leading, spacing: 16) {
-            field("field.reactions", $sheet.reactions, .reactions).keyboardType(.numberPad)
+            VStack(alignment: .leading, spacing: 6) {
+                field("field.reactions", $sheet.reactions, .reactions).keyboardType(.numberPad)
+                wells
+            }
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
             layout {
@@ -109,6 +115,25 @@ struct MixForm: View {
         }
     }
 
+    /// The plate knows how many it needs. A number that somebody typed only changes if they say so.
+    @ViewBuilder private var wells: some View {
+        if let count = plate?.reactions {
+            if NumberEntry.count(sheet.reactions) == count {
+                Text(Copy.text("mix.wells.same")).font(.footnote).foregroundStyle(Look.faintInk)
+            } else {
+                Button { sheet.reactions = String(count) } label: {
+                    Text(SessionText().count("mix.wells.use", count))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .multilineTextAlignment(.leading)
+                        .foregroundStyle(Look.accent)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
     private func field(_ key: String, _ typed: Binding<String>, _ entry: Entry, spoken: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Copy.text(key)).font(.headline).accessibilityHidden(true)
@@ -124,7 +149,7 @@ struct MixForm: View {
     }
 
     private var next: Entry? {
-        let order = sheet.reagents.flatMap { [Entry.name($0.id), .volume($0.id)] } + [.reactions, .extra]
+        let order = [Entry.title] + sheet.reagents.flatMap { [Entry.name($0.id), .volume($0.id)] } + [.reactions, .extra]
         guard let focus, let index = order.firstIndex(of: focus), index + 1 < order.count else { return nil }
         return order[index + 1]
     }

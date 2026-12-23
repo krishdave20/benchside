@@ -39,7 +39,7 @@ import Foundation
     func title(_ target: Target) -> String {
         switch target {
         case .plate(let id): plates[id].map { PlateText().title($0.map) } ?? ""
-        case .mix: Copy.text("mix.title")
+        case .mix(let id): mixes[id]?.title ?? Copy.text("mix.title")
         }
     }
 
