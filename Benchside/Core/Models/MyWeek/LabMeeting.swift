@@ -62,6 +62,8 @@ struct LabMeeting: Identifiable, Hashable, Codable, Sendable {
     var heard: String?
     /// Gaps the person does not want to see again. `RecordGap.id`.
     var hiddenGaps: Set<String> = []
+    /// The event in the person's calendar this came from. Nil for one typed in by hand.
+    var event: EventLink?
 
     init(id: UUID = UUID(), kind: Kind = .presenting, day: CalendarDay) {
         self.id = id
