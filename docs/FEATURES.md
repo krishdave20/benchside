@@ -157,6 +157,57 @@ Just for fun:
 - **Excuse generator.** Silly excuses for when your advisor asks about the data. Obviously jokes,
   and never saved in a record.
 
+## Third batch from the user, 22 December 2026: fit how labs already work
+
+The user approved all of these. Build the first four first, once bench sessions and saved
+protocols exist.
+
+1. **Voice notes.** "Hey Erlen, remember this" and then just talk. The words go into the session's
+   record with the time and the step you were on. Erlen reads back a short confirmation, and
+   "scratch that" removes it. Keeping the sound as well is a choice, off by default and stored on
+   the phone, so a badly heard word can be checked. Nothing in a note is ever acted on.
+2. **Printed protocols.** Photograph the page taped above the bench, and Erlen turns it into steps.
+   The person checks every step against the photo before the first run. Numbers and units are
+   copied as printed, and anything unclear is marked and asked about.
+3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
+   what is different. It shows what it copied before starting.
+4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
+   in the freezer. Offered when a bench session ends.
+
+At the bench:
+
+- **Glove notes.** One giant scratchpad that opens at once and saves to the session.
+- **Tube labels.** "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
+- **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
+- **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
+- **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
+  notes. Never by color alone.
+
+Remembering for you:
+
+- **Kit setup.** Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
+- **Expiry and thaw counts.** Tap a stock each time it is thawed. The person sets the limits, and
+  Erlen never says a reagent is still good.
+- **Monday catch-up.** Where you stopped, and what is still in the incubator.
+
+Writing it up:
+
+- **Methods draft.** A session as plain sentences, using only what was recorded, with gaps marked.
+- **Lab meeting recap.** The week's sessions, photos and notes on one page.
+
+### Camera and on-device AI
+
+The user wants these used where they help: printed protocols, snap the label, voice notes, the
+methods draft and the recap.
+
+- Reading text from a photo uses Apple's on-device text recognition. Sorting it into steps, and
+  drafting sentences, uses Apple's on-device model where the phone has it. Nothing is sent
+  anywhere, and Private Cloud Compute is not used.
+- Every number and unit in the result has to be in the photo or the record. Anything else is
+  dropped and asked about.
+- Results are drafts until the person has checked them, and the original photo is kept.
+- Each feature works without the model, with more typing.
+
 ## More calculators (stage 2)
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
