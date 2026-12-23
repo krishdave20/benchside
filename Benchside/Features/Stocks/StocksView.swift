@@ -54,7 +54,7 @@ struct StocksView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
-            .tint(Look.accent)
+            .foregroundStyle(Look.accent)
         }
         .onPage(.first)
     }

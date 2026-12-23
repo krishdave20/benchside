@@ -48,6 +48,8 @@ private struct AskedRow: View {
             Text([hit.session?.title, when].compactMap(\.self).joined(separator: ", ")).font(.footnote).foregroundStyle(Look.faintInk)
         }
         .monospacedDigit()
+        // A list sometimes gives a row too little height, which would cut a label short.
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
