@@ -33,6 +33,7 @@ struct BenchsideApp: View {
     @State private var live = LiveTimerBoard(port: LivePort.make())
     @State private var reminders: ReminderBook
     @State private var shelf = StarterShelf.bundled()
+    @State private var door: AlertDoor
     private let lexicon: LabLexicon?
 
     init() {
@@ -47,7 +48,9 @@ struct BenchsideApp: View {
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
         // Without any alerts in a picture run: its empty board would clear the ones really waiting.
-        let alerts: any AlertScheduling & ThawAlerting & ReminderAlerting = PictureRun.isOn ? NoAlerts() : NotificationAlerts()
+        let door = AlertDoor()
+        _door = State(initialValue: door)
+        let alerts: any AlertScheduling & ThawAlerting & ReminderAlerting = PictureRun.isOn ? NoAlerts() : NotificationAlerts(door: door)
         // Places are kept for the thaw reminder and the other reminders.
         let board = TimerBoard(alerts: alerts, store: store, reserved: 1 + ReminderList.mostAlerts)
         _board = State(initialValue: board)
@@ -165,6 +168,7 @@ struct BenchsideApp: View {
                     .keepsReminders(reminders)
                     .environment(shelf)
                     .environment(board)
+                    .environment(door)
                     // After a restore the app is in front already, and the alerts are still the old ones.
                     .task { board.refresh() }
             } else {

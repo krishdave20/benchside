@@ -26,6 +26,8 @@ struct RootView: View {
     @Environment(SessionLog.self) private var log
     @Environment(ProtocolInbox.self) private var inbox
     @Environment(StepGuide.self) private var guide
+    @Environment(ProtocolDesk.self) private var desk
+    @Environment(AlertDoor.self) private var door
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -61,6 +63,7 @@ struct RootView: View {
         .task { await voices.refresh() }
         .onOpenURL { url in Task { await inbox.receive(url) } }
         .task(id: inbox.waiting) { await showArrival() }
+        .task(id: door.tapped) { await followTap() }
         .followsCalendars()
         .task { await flow.resumeAfterInterruptions() }
         .modifier(SpeakingUpHere(speaking: speaking, cues: cues))
@@ -126,18 +129,48 @@ struct RootView: View {
     /// Shows a file from the share sheet once nothing covers the tabs. A sheet may hold something half
     /// typed, and iOS can't put a second one next to it.
     private func showArrival() async {
-        guard let next = inbox.waiting.first else { return }
+        guard let next = inbox.waiting.first, await tabsAreFree(for: next.name) else { return }
+        tab = .protocols
+        inbox.showNext()
+    }
+
+    /// Opens what a tapped alert was about: the step a timer is for, the timers, the reminders or the plan.
+    private func followTap() async {
+        guard let tap = door.tapped else { return }
+        let run: FollowedRun? = if case .timer(let id) = tap { desk.step(with: id)?.item } else { nil }
+        // It may be in front already, perhaps with a note half written on top.
+        if let run, guide.onScreen == run.id { return door.tapped = nil }
+        // Another run that was opened from here has its place saved, so it can make way.
+        if guide.opening != nil, !FrontScreen.isCoveredTwice { guide.opening = nil }
+        let name: String = switch tap {
+        case .timer: run?.name ?? Copy.text("tab.timers")
+        case .reminder: Copy.text("remind.title")
+        case .thaw: Copy.text("thaw.title")
+        }
+        guard await tabsAreFree(for: name) else { return }
+        switch tap {
+        case .timer:
+            if let run { guide.opening = run.id } else { tab = .timers }
+        case .reminder, .thaw:
+            tab = .bench
+            door.onBench = tap
+        }
+        door.tapped = nil
+    }
+
+    /// Waits until nothing covers the tabs, and says what is waiting. False if it no longer matters.
+    private func tabsAreFree(for name: String) async -> Bool {
         // Right after a launch, the first screens may be on their way in.
         try? await Task.sleep(for: .seconds(0.5))
+        // One that is closing by itself is no reason to say anything.
+        if FrontScreen.isClosing { try? await Task.sleep(for: .seconds(0.7)) }
         if FrontScreen.isCovered, !Task.isCancelled {
             FrontScreen.say(
-                Copy.text("protocol.file.waiting.title", next.name), Copy.text("protocol.file.waiting.body"),
+                Copy.text("protocol.file.waiting.title", name), Copy.text("protocol.file.waiting.body"),
                 button: Copy.text("protocol.file.waiting.ok"))
         }
         while FrontScreen.isCovered, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.4)) }
-        guard !Task.isCancelled else { return }
-        tab = .protocols
-        inbox.showNext()
+        return !Task.isCancelled
     }
 
     #if DEBUG

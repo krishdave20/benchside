@@ -4,6 +4,9 @@ import UIKit
 /// know about any of them.
 @MainActor enum FrontScreen {
     static var isCovered: Bool { root?.presentedViewController != nil }
+    /// Something is open on top of what covers the tabs.
+    static var isCoveredTwice: Bool { root?.presentedViewController?.presentedViewController != nil }
+    static var isClosing: Bool { root?.presentedViewController?.isBeingDismissed == true }
 
     /// Whether the page in front has the keyboard up or anything typed on it. Pages that are not on
     /// screen are not in the window, so they don't count.
