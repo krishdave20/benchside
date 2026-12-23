@@ -1464,6 +1464,28 @@
         }
       }
     },
+    "news.connected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything leads somewhere"
+          }
+        }
+      }
+    },
+    "news.connected.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A timer alert opens the step it belongs to, and Bench takes you back to where you were. Protocols you follow show up in your Notebook. Tube labels turn into a plate, and the plate into a mix with the reactions counted."
+          }
+        }
+      }
+    },
     "news.dressing": {
       "extractionState": "manual",
       "localizations": {
