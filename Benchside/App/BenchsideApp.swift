@@ -21,6 +21,7 @@ struct BenchsideApp: App {
     @State private var desk: ProtocolDesk
     @State private var inbox = ProtocolInbox()
     @State private var dayBook: DayBook
+    @State private var leaving = LeavingBook()
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -92,6 +93,7 @@ struct BenchsideApp: App {
                     .environment(desk)
                     .environment(inbox)
                     .environment(dayBook)
+                    .environment(leaving)
                     .environment(shelf)
                     .environment(board)
             } else {

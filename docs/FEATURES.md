@@ -551,6 +551,9 @@ protocols exist.
      be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
+   - Built for touch: the list starts empty and holds only what the person writes. It shows up at
+     the end of a session, and is changed there or in Plan my day. An empty list asks once whether
+     to make one. The ticks are not recorded.
 
 At the bench:
 
@@ -558,6 +561,9 @@ At the bench:
 - **Tube labels.** "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
+  - Built for touch, on the Timers tab while there is something to count. It counts to the end of
+    the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
+    waits nothing is timing are named and not counted.
 - **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
   notes. Never by color alone.
 
