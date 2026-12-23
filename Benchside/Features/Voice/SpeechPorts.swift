@@ -47,6 +47,12 @@ enum ListenProblem: String, Error, CaseIterable, Sendable {
     /// Returns when the text has been said, or when `stop` is called.
     func speak(_ text: String) async
     func stop()
+    /// Someone has begun to talk, so an answer is likely soon.
+    func getReady()
+}
+
+extension Speaking {
+    func getReady() {}
 }
 
 /// The waits in the flow. The lengths are this app's choices, not published values.

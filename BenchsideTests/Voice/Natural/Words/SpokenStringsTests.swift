@@ -41,7 +41,9 @@ import Testing
     /// The app's own words are all known. A new one that is not belongs in `HandWords.tsv`.
     @Test(arguments: SpokenAccent.allCases) func noWordOfTheAppIsGuessed(accent: SpokenAccent) throws {
         let words = try Spoken.words(accent)
-        let allowed: Set = ["Scratchpad", "WHEEEEEEE", "Wheeeeeee", "erlenbackup"]
+        let allowed = Set(["Scratchpad", "WHEEEEEEE", "Wheeeeeee", "erlenbackup"])
+            // Names on the credits page, which is only ever read.
+            .union(["MIT", "ONNX", "Kokoro", "hexgrad", "misaki"])
         let guessed = try Self.strings().flatMap { string in
             words.line(for: String(format: string.format, arguments: Self.samples[0])).guesses.map(\.word)
         }

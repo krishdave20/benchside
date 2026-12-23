@@ -5,6 +5,8 @@ import UIKit
 protocol NaturalSpeechMaking: Sendable {
     /// Sentence by sentence, each as soon as it is ready.
     func speech(for text: String, in voice: NaturalVoice) async throws -> AsyncThrowingStream<[Float], any Error>
+    /// Loads what the first line needs, before anyone waits for it.
+    func prepare(_ voice: NaturalVoice) async throws
     /// Frees the memory. The next line loads everything again, in under half a second.
     func unload() async
 }
@@ -39,6 +41,13 @@ protocol NaturalSpeechMaking: Sendable {
     }
 
     deinit { warnings?.cancel() }
+
+    /// If this fails, the line itself will too, and then a phone voice takes over.
+    func getReady(for voice: NaturalVoice) {
+        guard current == nil else { return }
+        Task { [maker] in try? await maker.prepare(voice) }
+        startResting()
+    }
 
     /// Returns when the line has been said or `stop` was called. False if it could not be said to
     /// the end, so that another voice can say it, all of it: half a line may lack its number.
@@ -95,7 +104,16 @@ actor BundledSpeech: NaturalSpeechMaking {
     private var words: [SpokenAccent: SpokenWords] = [:]
     private var styles: [NaturalVoice: VoiceStyles] = [:]
 
+    func prepare(_ voice: NaturalVoice) async throws {
+        try await load(voice).maker.prepare()
+    }
+
     func speech(for text: String, in voice: NaturalVoice) async throws -> AsyncThrowingStream<[Float], any Error> {
+        let (maker, words, style) = try load(voice)
+        return maker.speech(for: words.line(for: text).phonemes, voice: style)
+    }
+
+    private func load(_ voice: NaturalVoice) throws -> (maker: NaturalSpeechMaker, words: SpokenWords, style: VoiceStyles) {
         let maker = try self.maker ?? NaturalSpeechMaker(
             model: Self.file(NaturalVoice.model), phonemeTokens: PhonemeTokens(tokenizerJSON: Data(contentsOf: Self.file(NaturalVoice.tokenizer))))
         self.maker = maker
@@ -103,7 +121,7 @@ actor BundledSpeech: NaturalSpeechMaking {
         self.words[voice.accent] = words
         let style = try styles[voice] ?? VoiceStyles(data: Data(contentsOf: Self.file(voice.file)))
         styles[voice] = style
-        return maker.speech(for: words.line(for: text).phonemes, voice: style)
+        return (maker, words, style)
     }
 
     func unload() async {

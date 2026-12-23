@@ -7,6 +7,7 @@ import Testing
 /// Gives one sample for each sentence. A line with "broken" in it fails after the first.
 private actor FakeSpeech: NaturalSpeechMaking {
     private(set) var unloads = 0
+    private(set) var prepared: [NaturalVoice] = []
 
     func speech(for text: String, in voice: NaturalVoice) async throws -> AsyncThrowingStream<[Float], any Error> {
         AsyncThrowingStream { stream in
@@ -18,6 +19,7 @@ private actor FakeSpeech: NaturalSpeechMaking {
         }
     }
 
+    func prepare(_ voice: NaturalVoice) { prepared.append(voice) }
     func unload() { unloads += 1 }
 }
 
@@ -82,6 +84,14 @@ private actor FakeSpeech: NaturalSpeechMaking {
         let speaker = speaker(rest: {})
         _ = await speaker.speak("One", in: .heart)
         while await maker.unloads == 0 { await Task.yield() }
+    }
+
+    @Test(.timeLimit(.minutes(1))) func gettingReadyLoadsTheVoiceAndLetsGoIfNothingIsSaid() async {
+        let speaker = speaker(rest: {})
+        speaker.getReady(for: .george)
+        while await maker.unloads == 0 { await Task.yield() }
+        while await maker.prepared != [.george] { await Task.yield() }
+        #expect(player.played.isEmpty)
     }
 
     @Test func aWaveFileCanBeReadBack() throws {

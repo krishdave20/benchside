@@ -32,6 +32,10 @@ import AVFAudio
         await speakWithPhone(text)
     }
 
+    func getReady() {
+        if let voice = voices.current.flatMap({ NaturalVoice(rawValue: $0.id) }) { natural.getReady(for: voice) }
+    }
+
     private func speakWithPhone(_ text: String) async {
         let utterance = AVSpeechUtterance(string: text)
         // A voice can be deleted in Settings at any time, so there is always a fallback.

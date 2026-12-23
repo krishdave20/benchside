@@ -73,7 +73,7 @@ import Testing
 
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
-        let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF", "IT", "PCR", "GC"]
+        let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF", "IT", "PCR", "GC", "MIT", "ONNX"]
         for table in Copy.tables {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)

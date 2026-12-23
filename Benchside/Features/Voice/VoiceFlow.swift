@@ -321,6 +321,7 @@ import Observation
         windowPassed = false
         activity = .listening("")
         warmUpInterpreter()
+        speaker.getReady()
         if canGoAhead { openWindow() }
         let stream = listener.listen(for: phrases + (things?.names ?? []), isHandsFree: isHandsFree)
         startTimer(canGoAhead ? .sayNo : .noSpeech) { flow in
