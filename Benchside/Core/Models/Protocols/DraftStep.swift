@@ -40,6 +40,8 @@ struct DraftStep: Identifiable, Hashable, Sendable {
     var timers: [TimerSlot] = []
     var temperature = Reading<Temperature>.none
     var speed = Reading<SpinSpeed>.none
+    /// Set once the person changes what to get ready.
+    var ready: [Preparation]?
 
     /// `follows` is the list marker that came before the text, if there was one.
     init(_ text: String, follows marker: Character? = nil) {
@@ -72,6 +74,6 @@ struct DraftStep: Identifiable, Hashable, Sendable {
     var step: ProtocolStep {
         ProtocolStep(
             id: id, name: name.trimmed, notes: notes, timer: .waits(timers.compactMap(\.reading.value)),
-            temperature: temperature.value, speed: speed.value)
+            temperature: temperature.value, speed: speed.value, ready: ready)
     }
 }
