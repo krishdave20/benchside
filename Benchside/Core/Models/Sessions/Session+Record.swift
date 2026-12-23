@@ -34,7 +34,7 @@ extension Session {
     /// Words to find it by. Its notes are left out, because search finds those by themselves.
     var searchTexts: [String] {
         [title].compactMap(\.self) + entries.flatMap { entry -> [String] in
-            let labels = entry.values.map(\.label)
+            let labels = entry.values.searchTexts
             switch entry.content {
             case .note: return []
             case .calculation(let made):
@@ -44,6 +44,13 @@ extension Session {
             case .reading: return labels
             }
         }
+    }
+}
+
+extension [LoggedValue] {
+    /// What each value is called, and what it says if it is words, such as the name of a plate.
+    var searchTexts: [String] {
+        flatMap { value -> [String] in if case .text(let words) = value.value { [value.label, words] } else { [value.label] } }
     }
 }
 

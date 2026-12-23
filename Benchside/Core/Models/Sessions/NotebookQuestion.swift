@@ -95,7 +95,7 @@ struct NotebookQuestion: Hashable, Sendable {
 
 private extension LogEntry {
     var searchTexts: [String] {
-        let labels = values.map(\.label)
+        let labels = values.searchTexts
         return switch content {
         case .note(let note): [note.text]
         case .calculation(let made): labels + [made.reagent, made.bottle?.name, made.record.kind.rawValue.spaced].compactMap(\.self)

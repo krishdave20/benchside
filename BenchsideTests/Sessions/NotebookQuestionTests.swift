@@ -50,6 +50,18 @@ import Testing
         #expect(ask("anneal temperature?", [session]).hits.flatMap(\.values).map(\.label) == ["anneal temperature"])
     }
 
+    @Test func aPlateIsFoundByItsNameAndItsSamples() throws {
+        var plate = PlateMap(shape: GridShape(rows: 1, columns: 3))
+        plate.name = "Digest"
+        plate.addSamples("control")
+        try plate.layOut(copies: 3)
+        for well in plate.plan { plate.toggle(well) }
+        let session = try W.session([.calculation(LoggedCalculation(try #require(plate.record)))])
+        #expect(ask("what was in the digest plate?", [session]).hasEveryWord)
+        #expect(ask("which wells had the control?", [session]).hasEveryWord)
+        #expect(session.searchTexts.contains("Digest"))
+    }
+
     @Test func aNoteInASessionIsFoundOnce() throws {
         let session = try W.session([W.note("lane 3 is faint")])
         let loose = LogEntry(W.note("faint again"), at: F.at(9))
