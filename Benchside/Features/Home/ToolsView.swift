@@ -9,9 +9,11 @@ enum HomePage: Hashable {
 /// short, and the last two used are one tap away.
 struct ToolsView: View {
     @AppStorage(RecentCalculators.key) private var saved = ""
+    @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
         let recent = Array(RecentCalculators.read(saved).prefix(2))
+        let work = keeper.profile.work
         ScrollView {
             VStack(alignment: .leading, spacing: 34) {
                 InkSheet(items: BenchTool.allCases) { tool in
@@ -22,9 +24,13 @@ struct ToolsView: View {
                         NavigationLink(value: tool.page) { label("\(tool.rawValue).title", tool.labware) }
                     }
                 }
-                if !recent.isEmpty { section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) } }
+                if !recent.isEmpty {
+                    section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) }
+                } else if !work.isEmpty {
+                    section(Copy.text("account.work")) { CalculatorRows(calculators: Array(Calculator.first(for: work).prefix(2))) }
+                }
                 section(Copy.text("calc.title")) {
-                    InkSheet(items: CalculatorRow.all) { row in
+                    InkSheet(items: CalculatorRow.all(for: work)) { row in
                         switch row {
                         case .line: NavigationLink(value: HomePage.benchMath) { InkRow(title: Copy.text("math.title"), symbol: "equal") }
                         case .group(let group):
@@ -85,7 +91,8 @@ private enum CalculatorRow: Identifiable {
     case line
     case group(Calculator.Group)
 
-    static let all = [line] + Calculator.Group.allCases.map { .group($0) }
+    /// The groups that fit the person's own work come first.
+    static func all(for work: Set<BenchWork>) -> [CalculatorRow] { [line] + Calculator.Group.inOrder(for: work).map { .group($0) } }
 
     var id: String {
         switch self {

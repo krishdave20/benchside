@@ -15,8 +15,12 @@ struct NotebookSearch: View {
 
     var body: some View {
         let found = finder.search(typed)
+        let question = NotebookQuestion(typed)
+        // Plain words first look for things with all of them. A question goes to the entries.
+        let asks = !question.words.isEmpty && (question.isQuestion || found.isEmpty)
         List {
-            if found.isEmpty { Text(Copy.text("notebook.search.none", typed)).foregroundStyle(Look.faintInk).onPage() }
+            if asks { AskNotebook(question: question) }
+            if found.isEmpty, !asks { Text(Copy.text("notebook.search.none", typed)).foregroundStyle(Look.faintInk).onPage() }
             ForEach(KeptThing.Kind.allCases, id: \.self) { kind in
                 let things = found.filter { $0.kind == kind }
                 if !things.isEmpty { SheetTitle("notebook.found.\(kind.rawValue)") }

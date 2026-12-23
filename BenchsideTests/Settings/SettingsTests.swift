@@ -19,6 +19,7 @@ import Testing
         keys += PaperStyle.allCases.map { "look.paper.\($0.rawValue)" }
         keys += FlaskLiquid.allCases.flatMap { ["look.liquid.\($0.rawValue)", "look.liquid.\($0.rawValue).color"] }
         keys += FlaskOutfit.allCases.map { "look.outfit.\($0.rawValue)" }
+        keys += AccentChoice.allCases.map { "look.accent.\($0.rawValue)" } + AppIconChoice.allCases.map { "look.icon.\($0.rawValue)" }
         keys += (1...SettingsFooter.lines).map { "settings.foot.\($0)" }
         keys += Reply.all.map(\.key)
         for key in keys { #expect(Copy.lookup(key) != nil, "\(key)") }
@@ -30,12 +31,12 @@ import Testing
         #expect(PageStyle.allCases.map(\.rawValue) == ["system", "light", "dark"])
         #expect(PaperStyle.allCases.map(\.rawValue) == ["grid", "lined", "dots"])
         #expect(FlaskLiquid.allCases.map(\.rawValue) == ["copperSulfate", "phenolRed", "gfp", "lbBroth"])
-        #expect(FlaskOutfit.allCases.map(\.rawValue) == ["none", "goggles", "partyHat"])
+        #expect(FlaskOutfit.allCases.map(\.rawValue) == ["none", "goggles", "partyHat", "labCoat"])
     }
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Backup", "Bench", "Tools", "Steps"] {
+        for table in Copy.tables {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -49,7 +50,7 @@ import Testing
     /// The first file that has a key wins, so a key in two files puts one page's words on another.
     @Test func noTwoFilesShareAKey() throws {
         var owner: [String: String] = [:]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps"] {
+        for table in Copy.tables {
             for key in try strings(table).keys {
                 #expect(owner[key] == nil, "\(key) is in \(owner[key] ?? "") and \(table)")
                 owner[key] = table
@@ -72,8 +73,8 @@ import Testing
 
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
-        let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF", "IT"]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Backup", "Bench", "Tools", "Steps"] {
+        let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF", "IT", "PCR", "GC"]
+        for table in Copy.tables {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)
                 #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")

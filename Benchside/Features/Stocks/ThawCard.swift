@@ -21,7 +21,7 @@ struct ThawCard: View {
                 Label(Copy.text("thaw.count.add"), systemImage: "snowflake").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
-            .sensoryFeedback(.success, trigger: bottle.thawCount) { $1 > $0 }
+            .buzzes(.success, trigger: bottle.thawCount) { $1 > $0 }
             if bottle.thawCount > 0 {
                 Button { isOpen.toggle() } label: {
                     HStack {

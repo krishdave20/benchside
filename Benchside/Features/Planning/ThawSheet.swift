@@ -62,7 +62,7 @@ struct ThawSheet: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isMarked ? .isSelected : [])
-                .sensoryFeedback(.selection, trigger: isMarked)
+                .buzzes(.selection, trigger: isMarked)
             }
             ForEach(thaw.list.items(for: row.id).filter { $0.material == nil }) { item in
                 HStack {

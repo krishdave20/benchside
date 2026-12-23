@@ -14,7 +14,7 @@ struct StaggerSheet: View {
     let each: TimeSpan
     let start: (TimerProgram) -> Void
     @State private var samples: Int
-    @AppStorage("timers.stagger.gap") private var gap = 30
+    @AppStorage("staggerGap") private var gap = 30
     @Environment(\.dismiss) private var dismiss
     private let text = StaggerText()
 

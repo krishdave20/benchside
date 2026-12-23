@@ -1,6 +1,61 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "ask.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first. Your notebook can't say which one worked, so check the entry."
+          }
+        }
+      }
+    },
+    "ask.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The newest %1$@ of %2$@. Add a word to narrow it down."
+          }
+        }
+      }
+    },
+    "ask.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing in your notebook matches that."
+          }
+        }
+      }
+    },
+    "ask.some": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No entry has all of those words. These have some of them."
+          }
+        }
+      }
+    },
+    "ask.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your entries"
+          }
+        }
+      }
+    },
     "compare.about": {
       "extractionState": "manual",
       "localizations": {
@@ -502,7 +557,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search the notebook"
+            "value": "Search or ask"
           }
         }
       }

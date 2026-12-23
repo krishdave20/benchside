@@ -19,11 +19,14 @@ struct MeetingsView: View {
                 SheetTitle("week.meetings.next", isFirst: true)
                 rows(Array(coming.prefix(1)))
             }
-            Button { draft = LabMeeting(day: CalendarDay(week.now())) } label: {
-                Label(Copy.text("week.meeting.new"), systemImage: "plus").frame(maxWidth: .infinity)
+            // Later on, the plus at the top of the Notebook is enough.
+            if coming.isEmpty {
+                Button { draft = LabMeeting(day: CalendarDay(week.now())) } label: {
+                    Label(Copy.text("week.meeting.new"), systemImage: "plus").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(isProminent: true))
+                .onPage()
             }
-            .buttonStyle(InkButtonStyle(isProminent: coming.isEmpty))
-            .onPage()
             NavigationLink { RecapView() } label: { WeekRow(title: Copy.text("recap.title"), symbol: "doc.text") }.onSheet()
             HStack {
                 Text(Copy.text("week.pi.title", MyWeekText(mentor: week.mentor).mentorName))
@@ -65,7 +68,7 @@ struct MeetingsView: View {
                 }
                 .frame(minHeight: 44)
             }
-            .onSheet(row: index, of: meetings.count)
+            .onSheet(row: index, of: meetings.count, hasIcon: false)
             .swipeActions {
                 Button(role: .destructive) { offer = week.removeMeeting(meeting) } label: {
                     Label(Copy.text("entry.delete"), systemImage: "trash")

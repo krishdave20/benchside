@@ -1277,6 +1277,17 @@
         }
       }
     },
+    "protocol.cue.lastTime.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You left a note on this step last time. It is on the screen."
+          }
+        }
+      }
+    },
     "protocol.cue.soon": {
       "extractionState": "manual",
       "localizations": {

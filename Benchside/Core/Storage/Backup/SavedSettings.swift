@@ -10,10 +10,13 @@ enum SavedSettings {
         "profile", "account.offered",
         // Words somebody typed
         "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan", "thaw.list",
-        "labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces",
+        "labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces", "staggerGap",
         // How the app looks and talks
         "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
+        "accentChoice", "hapticsOff", "littleSounds", "flaskName", "usualUnits",
         "voice.chosen", "voice.handsFree", "voice.speaksUp", "shakeToTell",
+        // The fun extras, all off until chosen
+        "extras.on", "extras.hidden", "extras.asked", "extras.stamped", "extras.tips", "extras.friends", "extras.bingo",
         // What he already said. It goes by the names of timers and runs, which are in the backup too.
         "voice.speaksUp.settled",
         // What was picked last, hidden or turned down

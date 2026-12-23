@@ -66,4 +66,11 @@ import Testing
         #expect(log[id]?.entries.map(\.note?.text) == ["forgot this"])
         #expect(log.current?.entries.isEmpty == true)
     }
+
+    @Test func aComparedNumberKeepsItsUnit() {
+        func warm(_ degrees: Double) -> LogEntry.Content { .reading(LoggedValue("Anneal", .temperature(Temperature(degrees, .celsius)))) }
+        let rows = CompareText().rows(.init(subject: .reading("anneal"), earlier: [warm(58)], later: [warm(60)]))
+        #expect(rows == [.init(title: "Anneal", then: "58\u{00A0}°C", now: "60\u{00A0}°C")])
+        #expect(CompareText().rows(.init(subject: .reading("anneal"), earlier: [warm(58)], later: [warm(58)])).isEmpty)
+    }
 }

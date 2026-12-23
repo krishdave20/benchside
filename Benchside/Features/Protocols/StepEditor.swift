@@ -57,7 +57,7 @@ struct StepEditor: View {
         .interactiveDismissDisabled()
         .onAppear { if isNew { focus = .name } }
         .onChange(of: form) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func finish() {

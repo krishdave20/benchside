@@ -337,6 +337,9 @@ Then:
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
   shows what you wrote and never gives its own advice on saving the experiment.
 - **The flask reacts to your day.** Sleepy on a long incubation, thrilled when a gel works.
+  - Built 23 December 2026, on the Bench screen outside a session. He sleeps while every running timer
+    has more than 45 minutes left, and is thrilled for 10 minutes after a timer or a session ends. He
+    holds still with Reduce Motion, with Little movements off, and while there is an answer to read.
 - **Failed experiment funeral.** A tiny send-off, then one line on what you learned, saved as a
   note. Always optional.
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
@@ -585,6 +588,17 @@ It ends on the home screen, already set up, with the flask using the person's na
 - This replaces the separate field question in stage 7. The new to research question joins it when
   that mode is built.
 
+Built (23 December 2026): name, field, what they do most, how long they have been at it, how chatty,
+dressing him up, his voice, and the extras. One question to a screen, and he says something back to an answer.
+
+- Every question has "Skip this one", and "Skip the rest" is always at the top. What was filled in is
+  kept either way. It only opens by itself at a quiet launch, until an account is made or turned down.
+- What they do most puts those calculators first in Tools. It does not sort protocols yet.
+- How chatty he is has three steps: quiet is jokes off, friendly is jokes in an indoor voice, and full
+  has everything. They replace the two switches in Look and fun, which were the same settings.
+- The list of what he can do is gone from here, because there is no tour.
+- Now and then the Bench screen uses the person's first name.
+
 ## Features and What's new, in Settings (asked for by the user, 22 December 2026)
 
 - **Features:** everything Erlen can do, core first, each with a plain sentence and a way to open
@@ -593,6 +607,25 @@ It ends on the home screen, already set up, with the flask using the person's na
 - **What's new:** what changed in each update, newest first, in a few friendly lines. It ships with
   the app and needs no network.
 - Neither has a badge, a dot or a pop-up after an update. They are there for people who look.
+
+Extras built so far (23 December 2026): one bundle, Fun with Erlen. Its switch is under the list on the
+Features page, with one for each thing in it. It is off at first. Once it is on, Settings has one row
+for it, and nothing shows anywhere else. "Get to know Erlen" asks about it once, as the last question,
+and never again.
+
+- **Diary.** One line counted from today's record, and the last seven days that have something in
+  them. It is worked out each time and never written into the record.
+- **Lab weather.** One line a day, and it says that it is made up.
+- **Erlen's shelf.** Seven friends. Each comes out after something happened once, such as a first
+  note, and stays even if the note is deleted. The page does not say what brings them out.
+- **Bench bingo.** Nine squares out of eighteen. A card stays until the person wants a new one.
+- **Balance the rotor.** Five rounds with no clock or score. It stops when a timer goes off, and it
+  says to go by the real rotor's manual.
+- **Tip jar.** Pipette tips. There is no money in it.
+- **Excuse generator.** Never saved.
+- **Victory stamp.** On its own page for now, for the last twelve sessions. `VictoryStamp` is ready to go
+  on a session's page. It has a row of its own, so it covers no numbers.
+- **Send-off.** A kind goodbye, then one line on what was learned, saved as a note if wanted.
 
 ## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
 
@@ -618,6 +651,13 @@ Built so far (23 December 2026):
   does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
   is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
   page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
+- **More to change.** Look and fun has his name, five button colors, six app icons, haptics and little
+  sounds. The lab coat hangs on a hook beside him. The icons are drawn by the app's own code with
+  `Tools/AppIcons/make.sh`. Every button color passes 4.5 to 1 on paper, on a card and under a
+  button's words, in light and dark, and a test checks it. The microphone and the listening sign keep
+  their color. Sounds are off at first and stay quiet when the phone is on silent.
+- **Usual units.** A page in My lab sets the volume, concentration and mass unit that calculators
+  start with. A unit picked on a calculator stays there.
 - **Your account.** The first row of My lab opens the account page: name, initials, fields and
   experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
@@ -736,6 +776,8 @@ The model handles language, and our own code handles numbers and science.
   the person's own sessions first, and the model may only phrase what was found. Every answer shows
   the entry and date it came from. No match means it says so. It never answers from general
   knowledge. Without the model, it shows the matching entries.
+  - Built without the model: a question in the Notebook's search shows the matching entries with their
+    values and dates, and says when only some of the words were found.
 - **Follow-ups.** "Now do that for 50 mL" and "what about the other one?" refer to the last thing
   done in this session. Erlen reads back the full request, and asks if more than one thing fits.
 - **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain

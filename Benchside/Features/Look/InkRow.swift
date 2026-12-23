@@ -58,3 +58,17 @@ extension InkRow where Icon == AnyView {
         }
     }
 }
+
+/// A small icon right next to its words. Inside a list, a plain label puts it in a wide column.
+struct TightLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            configuration.icon.imageScale(.small)
+            configuration.title
+        }
+    }
+}
+
+extension LabelStyle where Self == TightLabelStyle {
+    static var tight: TightLabelStyle { TightLabelStyle() }
+}

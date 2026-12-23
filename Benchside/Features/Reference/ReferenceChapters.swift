@@ -59,7 +59,7 @@ struct ReferenceChapterPage: View {
         List {
             ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
                 NavigationLink { ReferenceEntryPage(entry: entry) } label: { ReferenceRow(entry: entry, isInList: true) }
-                    .onSheet(row: index, of: entries.count)
+                    .onSheet(row: index, of: entries.count, hasIcon: false)
             }
         }
         .inkList()
@@ -74,7 +74,8 @@ struct ReferenceEntryPage: View {
         ScrollView { ReferenceAnswerView(entry: entry).padding(20) }
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
-            .navigationTitle(entry.name)
+            // The card below has the name.
+            .navigationTitle(Copy.text("reference.title"))
             .navigationBarTitleDisplayMode(.inline)
     }
 }

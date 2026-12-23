@@ -6,6 +6,7 @@ struct AccountText {
     func row(_ profile: Profile) -> String { Copy.text(profile.isAccount ? "account.title" : "account.create.row") }
 
     func field(_ field: LabField) -> String { Copy.text("field.\(field.rawValue)") }
+    func work(_ work: BenchWork) -> String { Copy.text("work.\(work.rawValue)") }
     func experience(_ experience: ResearchExperience) -> String { Copy.text("experience.\(experience.rawValue)") }
 
     func extra(_ extra: AccountEraser.Extra, count: Int) -> String {

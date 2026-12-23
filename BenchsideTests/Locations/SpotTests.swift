@@ -222,8 +222,15 @@ struct SpotWordsTests {
         #expect(list.trail(Place()) == "")
     }
 
-    @Test(arguments: [("Kan", "Kan"), ("Ampicillin", "Ampici"), ("Primer 12", "Pri 12"), ("Primer 13", "Pri 13"), (" Tris ", "Tris")])
-    func aCapKeepsTheNumber(name: String, short: String) { #expect(CapName.short(name) == short) }
+    @Test(arguments: [
+        ("Kan", ["Kan"], "Kan"), ("Ampicillin", ["Ampicil"], "Amp"), ("Primer 12", ["Primer", "12"], "P12"),
+        ("Primer 13", ["Primer", "13"], "P13"), ("Buffer A", ["Buffer", "A"], "BA"), (" Tris ", ["Tris"], "Tri"),
+        ("Long sample name 16", ["Long", "16"], "L16"), ("Loading dye", ["Loading", "dye"], "Loa"), ("", [], ""),
+    ])
+    func aCapKeepsWhatTellsTwoApart(name: String, lines: [String], tiny: String) {
+        #expect(CapName.lines(name) == lines)
+        #expect(CapName.tiny(name) == tiny)
+    }
 
     @Test func aNameKeepsItsColor() {
         #expect(CapName.color("Kan", of: 6) == CapName.color("kan", of: 6))

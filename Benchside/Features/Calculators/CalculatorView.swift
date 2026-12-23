@@ -26,7 +26,7 @@ struct CalculatorView: View {
         self.lexicon = lexicon
         self.defaults = defaults
         last = CalculatorForm.last(calculator, in: defaults)
-        _form = State(initialValue: form ?? CalculatorForm(calculator, remembering: last))
+        _form = State(initialValue: form ?? CalculatorForm(calculator, remembering: last, usual: .saved(in: defaults)))
     }
 
     var body: some View {
@@ -71,7 +71,7 @@ struct CalculatorView: View {
         .safeAreaInset(edge: .bottom) {
             if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle, kit: kit) }
         }
-        .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
+        .buzzes(.success, trigger: isDone(outcome)) { _, done in done }
         .recordsAnswer(form.logged(outcome), isTyping: focus != nil, kept: $kept)
         .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save(to: defaults) } }
     }

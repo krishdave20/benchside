@@ -75,7 +75,7 @@ struct ProtocolEditor: View {
             StepEditor(form: form, isNew: !content.steps.contains { $0.id == form.id }, done: put)
         }
         .onChange(of: content) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private var words: some View {

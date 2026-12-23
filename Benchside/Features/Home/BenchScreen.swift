@@ -100,7 +100,7 @@ struct BenchScreen: View {
                 flow.setHandsFree(false)
             }
         }
-        .sensoryFeedback(.start, trigger: log.isInSession) { _, started in started }
+        .buzzes(.start, trigger: log.isInSession) { _, started in started }
     }
 
     @ViewBuilder private var home: some View {

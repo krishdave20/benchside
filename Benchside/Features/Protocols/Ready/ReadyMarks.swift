@@ -99,7 +99,7 @@ private struct ReadySheet: View {
         .tint(Look.accent)
         .onChange(of: words) { isMissing = false }
         .onChange(of: kind) { isMissing = false }
-        .sensoryFeedback(.warning, trigger: isMissing) { _, new in new }
+        .buzzes(.warning, trigger: isMissing) { _, new in new }
     }
 
     private func finish() {

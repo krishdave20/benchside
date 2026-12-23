@@ -22,6 +22,8 @@ import SwiftUI
     let pipettes: ItemKeeper<Pipette>
     let tubes: ItemKeeper<Tube>
     let mixes = ItemKeeper<MixSheet>(store: FakeItemStore())
+    let plates = ItemKeeper<PlateSheet>(store: FakeItemStore())
+    let undo = UndoDesk()
     let profile: ProfileKeeper
     let protocols: ItemKeeper<SavedProtocol>
     let desk: ProtocolDesk
@@ -101,7 +103,8 @@ import SwiftUI
         desk = ProtocolDesk(runs: FakeItemStore(), library: protocols, timers: board, log: log, startsTimers: { false })
         dayBook = DayBook(library: protocols, desk: desk, board: board, defaults: defaults)
         leaving = LeavingBook(defaults: defaults)
-        calendar = CalendarBook(reader: FakeCalendars(), week: week, defaults: defaults)
+        defaults.set(["work"], forKey: "calendars.ticked")
+        calendar = CalendarBook(reader: PictureData.calendars, week: week, defaults: defaults)
         guide = StepGuide(desk: desk, library: protocols, board: board)
         thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
         shelf = StarterShelf([], defaults: defaults)
@@ -111,6 +114,36 @@ import SwiftUI
             parser: IntentParser(lexicon: lexicon), listener: FakeListener(), speaker: FakeSpeaker(), phrases: [])
         let helper = BenchHelper(board: board, log: log)
         flow.carryOut = { helper.carryOut($0) }
+        if isFull { try fillWeekAndShelf() }
+    }
+
+    /// A meeting to get ready for, a question, something to do, and a few things on the shelf.
+    private func fillWeekAndShelf() throws {
+        var meeting = LabMeeting(day: CalendarDay(.now.addingTimeInterval(2 * 24 * 3600)))
+        meeting.add(LabMeeting.Point(.did, "Ran the example twice"))
+        meeting.add(LabMeeting.Point(.saw, "The second tube took longer to clear"))
+        meeting.add(LabMeeting.Point(.next, "Try it with half the volume"))
+        week.put(meeting)
+        week.put(LabMeeting(kind: .oneToOne, day: CalendarDay(.now.addingTimeInterval(-9 * 24 * 3600))))
+        week.addQuestion("Is two minutes long enough?")
+        week.addToDo("Order more tips")
+        week.addToDo("Label the new box")
+
+        let day = CalendarDay(.now.addingTimeInterval(-6 * 24 * 3600))
+        lab.kits.put(ReagentKit(name: "Example kit", setup: [.init(text: "Buffer B mixed", day: day)]))
+        lab.kits.put(ReagentKit(name: "Another kit"))
+        for name in ["Tips, 200 µL", "Gloves", "Buffer A"] { lab.low.put(LowItem(name: name, day: day)) }
+        lab.recipes.put(try PictureData.recipe())
+        lab.recipes.put(Recipe(name: "Example mix B", volume: Volume(1, .milliliters), parts: []))
+    }
+
+    /// Opened only by the pages that need it. Its folder is never made, because nothing is restored.
+    var door: LabDoor {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "picture-backup")
+        return LabDoor(
+            restorer: BackupRestorer(
+                stores: BackupStores(folder: folder, defaults: defaults), folder: folder.appending(path: "Before restore"),
+                version: BackupFixtures.version))
     }
 
     /// One that runs, one that is paused and one that is done.
@@ -136,7 +169,7 @@ import SwiftUI
                 .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
-                .environment(thaw).environment(flow)
+                .environment(thaw).environment(flow).environment(plates).environment(undo)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.
                 .environment(\.littleMovements, false)

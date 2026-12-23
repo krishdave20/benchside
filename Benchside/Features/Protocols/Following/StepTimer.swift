@@ -82,7 +82,7 @@ private struct RunningStepTimer: View {
         }
         .sketchCard()
         .onChange(of: phase) { old, new in if old == .running, new != .paused { announce(new) } }
-        .sensoryFeedback(.success, trigger: phase) { old, new in old == .running && new != .paused }
+        .buzzes(.success, trigger: phase) { old, new in old == .running && new != .paused }
         .confirmationDialog(
             Copy.text("timers.stop.title", TimerText().name(run.name)), isPresented: $isAskingToStop, titleVisibility: .visible
         ) {

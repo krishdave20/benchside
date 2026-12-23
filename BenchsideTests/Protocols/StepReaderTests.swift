@@ -14,6 +14,7 @@ import Testing
         ("Wait 1 h 30 min", 90), ("Wait 1h30min", 90), ("Wait 1h 30min", 90), ("Wait 2min30s", 2.5), ("spin it down for 5 minutes", 5), ("Wait 1 hour and 30 minutes", 90), ("Wait 2 min 30 s", 2.5),
         ("5-min wait", 5), ("Invert 10 times, then wait 5 min", 5), ("Wash with 1x buffer for 5 min", 5),
         ("Leave 5 min to settle", 5), ("Add 5 mL of 5 M solution, wait 7 min", 7),
+        ("Spin 3 min, 50 x g", 3), ("Spin 3 min, 50x g", 3), ("Spin 3 min at 50 x g", 3),
     ] as [(String, Double)])
     func clearTimes(text: String, expected: Double) {
         #expect(StepReader.waits(in: text) == [.read(StepWait(time: TimeSpan(expected, .minutes)))])
@@ -29,7 +30,7 @@ import Testing
         ("Wait five minutes", []), ("Wait half an hour", []), ("Wait for 10", []), ("Wait for 10, then mix", []),
         ("Wait for 1:30", []), ("Wait 0 min", []), ("Wait overnight (o/n)", []), ("Mix | Time (min): 5", [5]),
         ("Mix | Time (min): 5-10", []), ("Mix | Hold (h): 2", [120]), ("After the 5 min, mix", [5]), ("Wait 5 min. Repeat twice", [5]),
-        ("Mix 5 min in total", [5]), ("20 cycles, 5 min", [5]),
+        ("Mix 5 min in total", [5]), ("20 cycles, 5 min", [5]), ("Incubate 5 min, 10x buffer", [5]),
     ] as [(String, [Double])])
     func unclearTimes(text: String, options: [Double]) {
         #expect(StepReader.waits(in: text) == [.unclear(options.map { StepWait(time: TimeSpan($0, .minutes)) })])

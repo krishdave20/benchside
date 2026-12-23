@@ -76,6 +76,7 @@ struct ErlenApp: App {
         try? await Task.sleep(for: .seconds(1))
         do {
             let outcome = try body()
+            Extras.readAgain()
             state = .open(BenchsideApp())
             self.outcome = outcome
         } catch {

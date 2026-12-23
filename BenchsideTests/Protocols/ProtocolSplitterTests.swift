@@ -153,4 +153,10 @@ import Testing
         draft.makeMaterialsNotes()
         #expect(missing(draft).isEmpty)
     }
+
+    @Test func capitalsAreNoHeadingsIfEverythingIsInCapitals() {
+        let text = "THAW THE TUBES ON ICE\nADD SAMPLE ONE\nMIX IT GENTLY\nPUT IT ON THE PLATE"
+        #expect(ProtocolSplitter.split(text).steps.count == 4)
+        #expect(ProtocolSplitter.split("FIRST PART\nMix the tubes\nShake the tubes\nSECOND PART\nMix again").steps.count == 3)
+    }
 }

@@ -48,7 +48,7 @@ struct WrapUpView: View {
         .foregroundStyle(Look.ink)
         .presentationBackground(Look.page)
         .animation(reduceMotion ? nil : .snappy, value: stage)
-        .sensoryFeedback(.success, trigger: stage)
+        .buzzes(.success, trigger: stage)
     }
 
     private func title(_ words: String) -> some View {

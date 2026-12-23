@@ -925,6 +925,17 @@
         }
       }
     },
+    "say.leaving.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a look at your leaving list."
+          }
+        }
+      }
+    },
     "say.open": {
       "extractionState": "manual",
       "localizations": {
