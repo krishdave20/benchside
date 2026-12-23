@@ -260,13 +260,18 @@ Built so far (23 December 2026):
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
 - A calculation can name the saved bottle it used, for the compare screen later.
+- **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
+  entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
+  entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
+  entry about a timer leaves the timer running, and the entry is not written down again. Notes can
+  be edited, which keeps what they said before, and a session can have a name.
 
 Not yet:
 
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
 - Notes and timers by voice, protocol steps, photos and tubes in the record
-- Search, sharing, corrections and adding a note to a past session, on screen
+- Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
@@ -329,6 +334,24 @@ choice has a good default, so nobody has to open it.
 
 Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
 stays easy to read.
+
+Built so far (23 December 2026):
+
+- **First page.** Erlen on the bench with the app's name, then My lab (My stocks), Erlen (Look and
+  fun, Voice, About Erlen), Features and What's new. The foot of the page has a link to the website,
+  a privacy line, one joke, and the version and build.
+- **The website link** opens in the browser. The app itself still never goes online. The address is
+  in `AppFacts.swift` only.
+- **Look and fun.** Page color, paper (grid, lined, dots), four colors for the flask, goggles or a
+  party hat, the same as on the website. The flask on the page shows each change.
+- **Jokes.** One switch on that page, on at first. Off swaps every friendly line for a plain one,
+  kept in `Plain.xcstrings` under the same name. A test fails if a line that cheers has no plain one.
+- **About Erlen.** A flask to tap, the name, the parents, privacy, and what the app is for.
+- **Features and What's new.** Only what works. No extra is built yet, so there are no switches.
+
+Not yet: the person's name and initials, lab coat, the flask's own name, accent color, app icon,
+choosing the tools on each home screen, sounds and haptics, how chatty Erlen is, fields, usual units
+and values.
 
 ## Second batch from the user, 22 December 2026
 

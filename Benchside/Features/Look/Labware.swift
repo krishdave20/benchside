@@ -13,6 +13,10 @@ struct Labware: View {
 
     /// For small drawings in a list. Twenty of them blinking would be a distraction.
     var isStill = false
+    /// Nil wears what was chosen in Settings. Only the flask dresses up.
+    var outfit: FlaskOutfit?
+    @AppStorage(FlaskOutfit.key) private var chosenOutfit = FlaskOutfit.none
+    @AppStorage(FlaskLiquid.key) private var liquid = FlaskLiquid.copperSulfate
 
     /// Resting drawings only blink, so they redraw less often and save battery.
     private var isLively: Bool { mood == .listening || mood == .talking || mood == .thinking }
@@ -20,13 +24,15 @@ struct Labware: View {
     var body: some View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
+        let (wearing, color) = (outfit ?? chosenOutfit, liquid.color)
         TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: reduceMotion || isStill)) { clock in
             let time = reduceMotion || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
             Canvas { context, size in
                 let scale = min(size.width / 100, size.height / 120)
                 context.translateBy(x: (size.width - 100 * scale) / 2, y: (size.height - 120 * scale) / 2)
                 context.scaleBy(x: scale, y: scale)
-                Sketch(context: context, line: line, mood: mood, time: time).draw(kind)
+                Sketch(context: context, line: line, mood: mood, time: time, outfit: wearing, flaskLiquid: color)
+                    .draw(kind)
             }
         }
         .aspectRatio(100 / 120, contentMode: .fit)
@@ -36,15 +42,27 @@ struct Labware: View {
     }
 }
 
-/// Draws on a sheet 100 wide and 120 high.
-private struct Sketch {
+/// Draws on a sheet 100 wide and 120 high. What the flask wears is in `Labware+Outfits.swift`.
+struct Sketch {
     let context: GraphicsContext
     let line: Color
     let mood: Labware.Mood
     let time: Double
+    let outfit: FlaskOutfit
+    let flaskLiquid: Color
 
     func draw(_ kind: Labware.Kind) {
         switch kind {
+        case .flask where outfit == .partyHat:
+            // The hat needs headroom, so the flask under it is a little smaller.
+            var smaller = context
+            smaller.translateBy(x: 50, y: 120)
+            smaller.scaleBy(x: 0.72, y: 0.72)
+            smaller.translateBy(x: -50, y: -120)
+            let sketch = Sketch(
+                context: smaller, line: line, mood: mood, time: time, outfit: outfit, flaskLiquid: flaskLiquid)
+            sketch.flask()
+            sketch.partyHat()
         case .flask: flask()
         case .tube: tube()
         case .timer: timer()
@@ -68,10 +86,12 @@ private struct Sketch {
         glass.addLine(to: CGPoint(x: 62, y: 12))
         glass.closeSubpath()
         context.fill(glass, with: .color(Look.card))
-        liquid(in: glass, top: 64, color: Look.liquid)
+        liquid(in: glass, top: 64, color: flaskLiquid)
         stroke(glass)
         rim(CGRect(x: 32, y: 5, width: 36, height: 9))
         ticks([(67, 60), (72, 70)])
+        // Under the face, so the eyes still show what the flask is doing.
+        if outfit == .goggles { goggles() }
         face(x: 50, y: 88)
     }
 
@@ -177,7 +197,7 @@ private struct Sketch {
 
     // MARK: Parts
 
-    private func stroke(_ path: Path, width: CGFloat = 3) {
+    func stroke(_ path: Path, width: CGFloat = 3) {
         context.stroke(path, with: .color(line), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
 

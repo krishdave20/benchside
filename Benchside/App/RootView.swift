@@ -31,7 +31,7 @@ struct RootView: View {
             NotebookView()
                 .tabItem { Label(Copy.text("tab.notebook"), systemImage: "book.closed.fill") }
                 .tag(AppTab.notebook)
-            SettingsView(voices: voices)
+            SettingsView(voices: voices, lexicon: lexicon) { tab = $0 }
                 .tabItem { Label(Copy.text("tab.settings"), systemImage: "gearshape.fill") }
                 .tag(AppTab.settings)
         }
