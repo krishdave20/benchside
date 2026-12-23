@@ -5215,6 +5215,50 @@
           }
         }
       }
+    },
+    "understood.pause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause: %@"
+          }
+        }
+      }
+    },
+    "understood.pause.any" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause the timer"
+          }
+        }
+      }
+    },
+    "understood.resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume: %@"
+          }
+        }
+      }
+    },
+    "understood.resume.any" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume the timer"
+          }
+        }
+      }
     }
   }
 }

@@ -595,17 +595,6 @@
         }
       }
     },
-    "said.severalPaused": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More than one is paused. Pick one on the Timers tab."
-          }
-        }
-      }
-    },
     "said.timer": {
       "extractionState": "manual",
       "localizations": {
@@ -1152,6 +1141,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "The microphone stopped early, so the end is missing."
+          }
+        }
+      }
+    },
+    "said.left.choice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ left"
+          }
+        }
+      }
+    },
+    "said.allPaused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every timer is paused already."
           }
         }
       }

@@ -128,7 +128,7 @@ struct BenchsideApp: View {
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
             flow?.things = ThingDesk([
-                spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling,
+                helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling,
                 // Before the steps, since it answers one question and leaves the rest to them.
                 GuideHandler(shelf: starters, library: protocols), guide,
             ])

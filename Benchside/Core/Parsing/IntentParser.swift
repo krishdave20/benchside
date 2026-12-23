@@ -57,7 +57,7 @@ struct IntentParser: Sendable {
         if let fact = lookUps.fact(utterance) { return fact }
         let elements = scanner.elements(utterance.trimmed)
         let timers = TimerRules(lexicon: lexicon)
-        return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? repeatCalculation(utterance, elements)
+        return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? timers.pause(utterance) ?? repeatCalculation(utterance, elements)
             ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
             ?? timers.startProtocol(utterance, elements)
             ?? things.parse(utterance) ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)

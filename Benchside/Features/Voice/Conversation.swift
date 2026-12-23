@@ -358,7 +358,7 @@ struct Conversation {
             propose(request, parsed.issues)
         case .unrecognized(let text):
             if case .asking = phase { markUnclear() } else { phase = .notice(.notUnderstood(text)) }
-        case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer, .remind: suggest(parsed)
+        case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer, .pauseTimer, .resumeTimer, .remind: suggest(parsed)
         case .jot(let kind, let text):
             guard text.isEmpty else { return phase = .ready(parsed.intent) }
             ask(for: kind)

@@ -5,13 +5,15 @@ import Foundation
 @MainActor final class BenchHelper {
     private static let startedLines = 8
 
-    private let board: TimerBoard
+    let board: TimerBoard
     private let log: SessionLog
     let week: (any WeekTalking)?
-    private let now: () -> Date
+    let now: () -> Date
     private let pickLine: () -> Int
     private let intents = IntentText()
-    private let timers = TimerText()
+    let timers = TimerText()
+    /// The timer a doubtful name was read back as. The yes is for that one.
+    var readBack: TimerRun.ID?
     /// Takes back the timer or note that was just made.
     private(set) var takeBack: (@MainActor () -> Conversation.Reply)?
 
@@ -40,9 +42,6 @@ import Foundation
             return .init(intents.understood(intent), spoken: Copy.text("said.program"), warning: warning)
         case .remind(let reminder): return remind(reminder)
         case .timeLeft(let name): return about(name) { self.timeLeft($0) }
-        case .stopTimer(let name): return about(name) { self.pause($0) }
-        case .command(.pause): return about(nil) { self.pause($0) }
-        case .command(.resume): return resume()
         case .note(let text):
             guard let id = log.writeNote(text) else { return nil }
             takesBack(note: id)
@@ -89,7 +88,7 @@ import Foundation
     }
 
     /// A timer that cannot ring or was not saved must not sound as if all is well.
-    private var warning: String? {
+    var warning: String? {
         board.notice.map(timers.notice) ?? board.storageNotice.map(timers.notice)
     }
 
@@ -108,7 +107,7 @@ import Foundation
         }
     }
 
-    private func timeLeft(_ run: TimerRun) -> Conversation.Reply {
+    func timeLeft(_ run: TimerRun) -> Conversation.Reply {
         let name = timers.name(run.name)
         let phase = run.phase(at: now())
         if phase == .finished { return .init(Copy.text("said.finished", name)) }
@@ -118,29 +117,13 @@ import Foundation
         return .init(Copy.text(key, name, screen(left)), spoken: Copy.text(key, name, spoken(left)))
     }
 
-    /// "Stop" pauses. Nothing is lost if it was misheard, and "resume" carries on.
-    private func pause(_ run: TimerRun) -> Conversation.Reply {
-        guard board.pause(run.id), let run = board.timers[run.id] else { return timeLeft(run) }
-        let reply = timeLeft(run)
-        let next = Copy.text("said.resume")
-        return .init("\(reply.text) \(next)", spoken: "\(reply.spoken) \(next)", warning: warning)
-    }
-
-    private func resume() -> Conversation.Reply {
-        let paused = board.timers.runs.filter { $0.phase(at: now()) == .paused }
-        guard let run = paused.first else { return .init(Copy.text("said.nonePaused")) }
-        guard paused.count == 1 else { return .init(Copy.text("said.severalPaused")) }
-        guard board.resume(run.id), let run = board.timers[run.id] else { return timeLeft(run) }
-        return timeLeft(run)
-    }
-
     // MARK: Times
 
-    private func left(_ run: TimerRun) -> TimeSpan? {
+    func left(_ run: TimerRun) -> TimeSpan? {
         // Rounded up, so it never says there is no time left while some is.
         run.estimatedFinish(at: now()).map { TimeSpan(max(1, $0.timeIntervalSince(now()).rounded(.up)), .seconds) }
     }
 
-    private func screen(_ time: TimeSpan) -> String { intents.calculations.quantities.screen(.time(time), field: .elapsedTime) }
-    private func spoken(_ time: TimeSpan) -> String { intents.calculations.quantities.spoken(.time(time), field: .elapsedTime) }
+    func screen(_ time: TimeSpan) -> String { intents.calculations.quantities.screen(.time(time), field: .elapsedTime) }
+    func spoken(_ time: TimeSpan) -> String { intents.calculations.quantities.spoken(.time(time), field: .elapsedTime) }
 }

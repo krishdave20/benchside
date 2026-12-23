@@ -26,6 +26,7 @@ import Testing
             phrases: [], wait: { await waits.wait($0) })
         let helper = BenchHelper(board: board, log: log, now: { clock.now }, pickLine: { 1 })
         flow.carryOut = { helper.carryOut($0) }
+        flow.things = ThingDesk([helper])
     }
 
     private func type(_ text: String) async {
@@ -118,11 +119,12 @@ import Testing
         #expect(reply == Copy.text("said.finished", "Digest"))
     }
 
-    @Test func withSeveralItSaysAllAndStopsNone() async {
+    @Test func withSeveralItAsksWhichAndStopsNone() async {
         await type("start a ten minute timer for the digest")
         await type("start a five minute timer for the gel")
         await type("cancel the timer")
-        #expect(reply?.contains("Digest") == true && reply?.contains("Gel") == true)
+        guard case .thing(.ask(let question)) = flow.conversation.phase else { return #expect(Bool(false), "did not ask") }
+        #expect(question.choices.count == 2)
         #expect(board.timers.runs.allSatisfy { $0.phase(at: clock.now) == .running })
     }
 

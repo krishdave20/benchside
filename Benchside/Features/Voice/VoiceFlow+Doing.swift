@@ -45,6 +45,7 @@ extension VoiceFlow {
     }
 
     private func carryOut(_ intent: Intent) {
+        if let request = TimerRequest(intent)?.thing { return conversation.phase = .thing(.plan(request)) }
         // The old one goes only once the new one is there.
         let replaced = conversation.isReplacing ? replaceable : nil
         switch guide?.carryOut(intent, isAgreed: conversation.isAgreed) {

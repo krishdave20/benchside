@@ -24,6 +24,8 @@ enum Intent: Hashable, Sendable {
     /// Nil means the only running timer, or all of them.
     case timeLeft(name: String?)
     case stopTimer(name: String?)
+    case pauseTimer(name: String?)
+    case resumeTimer(name: String?)
     case remind(Reminder)
     /// Something the person keeps, such as a bottle or a location.
     case thing(ThingRequest)

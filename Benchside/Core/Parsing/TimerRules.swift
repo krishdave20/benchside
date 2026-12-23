@@ -77,6 +77,23 @@ struct TimerRules: Sendable {
         return (.stopTimer(name: Utterance.name(tokens.dropFirst(), dropping: Self.fillers)), [])
     }
 
+    /// "Pause the timer", "pause the western" and "resume the gel timer".
+    func pause(_ utterance: Utterance) -> Utterance.Result? {
+        let tokens = utterance.trimmed
+        guard let first = tokens.first?.word, tokens.count > 1, tokens[1].word != "for",
+            // Two requests in one sentence.
+            !tokens.contains(where: { Self.verbs.contains($0.word) })
+        else { return nil }
+        let saysTimer = tokens.contains { Self.timerWords.contains($0.word) }
+        let pauses = first == "pause" || saysTimer && ["hold", "freeze"].contains(first)
+        guard pauses || ["resume", "unpause"].contains(first) || saysTimer && first == "continue" else { return nil }
+        // These can be paused too, only not here.
+        let others: Set = ["protocol", "session", "step", "music", "listening", "talking", "recording", "experiment"]
+        guard saysTimer || tokens.count <= 5 && !tokens.contains(where: { others.contains($0.word) }) else { return nil }
+        let name = Utterance.name(tokens.dropFirst(), dropping: Self.fillers.union(["all", "both", "it", "that", "this", "here", "again"]))
+        return (pauses ? .pauseTimer(name: name) : .resumeTimer(name: name), [])
+    }
+
     // MARK: Saved protocols
 
     func startProtocol(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {
