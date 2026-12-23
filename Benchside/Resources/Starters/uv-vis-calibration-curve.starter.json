@@ -1,0 +1,62 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "UV-Vis calibration curve (Beer-Lambert)",
+  "source": "Harris DC. Quantitative Chemical Analysis",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Measure concentration from absorbance.\n\nAnalysis: A = epsilon × path length × concentration. The slope divided by path length (usually 1 cm) is epsilon. R-squared should be above 0.995 and the intercept near zero. Limit of detection = 3.3 × SD of the blank or intercept / slope. Limit of quantitation = 10 × SD / slope.\n\nTroubleshooting: curves bend at high absorbance (stray light), so stay below about 1.0 to 1.5. Bubbles, dirty or scratched cuvettes and drifting baselines cause scatter. Make standards fresh from stock for light- or air-sensitive compounds.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Spectrophotometer"
+    },
+    {
+      "name": "Matched cuvettes",
+      "notes": "Quartz for work under about 340 nm, otherwise plastic or glass"
+    },
+    {
+      "name": "Analyte of known purity"
+    },
+    {
+      "name": "Solvent"
+    },
+    {
+      "name": "Volumetric flasks"
+    },
+    {
+      "name": "Pipettes"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Warm up the instrument",
+      "notes": "Warm up for 15 to 30 minutes."
+    },
+    {
+      "name": "Prepare the standards",
+      "notes": "Prepare a stock solution by weighing the analyte into a volumetric flask. Dilute to 5 or 6 standards that cover the expected working range, so absorbance is between about 0.1 and 1.0."
+    },
+    {
+      "name": "Blank the instrument",
+      "notes": "Fill a cuvette with the solvent and blank the instrument."
+    },
+    {
+      "name": "Find the peak wavelength",
+      "notes": "Scan one mid-range standard from 200 to 800 nm (or the relevant window) to find the wavelength of maximum absorbance (lambda max)."
+    },
+    {
+      "name": "Measure the standards",
+      "notes": "Measure each standard at lambda max, from low to high concentration, three times each. Wipe the optical faces with a lint-free tissue."
+    },
+    {
+      "name": "Measure the unknown",
+      "notes": "Measure the unknown within the calibrated range (dilute if above the top standard)."
+    },
+    {
+      "name": "Plot and fit a line",
+      "notes": "Plot absorbance against concentration and fit a line."
+    }
+  ]
+}

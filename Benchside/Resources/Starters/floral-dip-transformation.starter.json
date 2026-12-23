@@ -1,0 +1,82 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Floral dip transformation",
+  "source": "Clough SJ, Bent AF. Plant J 16:735-743 (1998)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Make transgenic Arabidopsis with Agrobacterium.\n\nFollows Clough and Bent (1998).\n\nExpected result: about 3:1 resistant to sensitive segregation in T2 plants for a single insert.\n\nSafety and notes: record the vector and line, and keep Agrobacterium waste and plants in approved containment. Sterilize used cultures with bleach. Work with transgenic plants and Agrobacterium under your institution's biosafety approval.",
+  "materials": [
+    {
+      "name": "Arabidopsis plants",
+      "notes": "Young flowering inflorescences"
+    },
+    {
+      "name": "Agrobacterium tumefaciens",
+      "notes": "For example GV3101, carrying a binary vector"
+    },
+    {
+      "name": "LB with the right antibiotics"
+    },
+    {
+      "name": "Sucrose",
+      "concentration": "5 % w/v"
+    },
+    {
+      "name": "Silwet L-77"
+    },
+    {
+      "name": "Trays and a clear dome"
+    },
+    {
+      "name": "Selection plates",
+      "notes": "For example kanamycin or hygromycin on half-strength MS"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare flowering plants",
+      "notes": "Grow plants until the first flowers open. Clip the first bolts to encourage more flowering shoots. Dip 4 to 6 days later."
+    },
+    {
+      "name": "Grow the Agrobacterium culture",
+      "notes": "Grow a 5 mL Agrobacterium starter overnight at 28 °C. Inoculate 500 mL LB with antibiotics and grow overnight to OD600 of about 0.8 to 1.0."
+    },
+    {
+      "name": "Pellet and resuspend cells",
+      "notes": "Spin at 5000 × g for 10 minutes. Resuspend the pellet in 5% sucrose to OD600 of about 0.8.",
+      "timer": "10 min",
+      "speed": "5000 × g"
+    },
+    {
+      "name": "Add Silwet L-77",
+      "notes": "Just before dipping, add Silwet L-77 to 0.02 to 0.05% (200 to 500 µL per liter). Mix."
+    },
+    {
+      "name": "Dip the flower buds",
+      "notes": "Invert each pot and dip all flower buds in the suspension for 3 to 5 seconds with gentle swirling."
+    },
+    {
+      "name": "Cover plants to keep humid",
+      "notes": "Lay plants on their side in a tray, cover with a clear dome for 16 to 24 hours in low light or dark, and keep humid."
+    },
+    {
+      "name": "Return plants upright",
+      "notes": "Return plants upright and grow normally. A second dip a week later can raise yield."
+    },
+    {
+      "name": "Harvest dry seeds",
+      "notes": "When siliques turn brown, stop watering. Harvest dry seeds."
+    },
+    {
+      "name": "Select transformed seedlings",
+      "notes": "Sterilize seeds and plate on selective medium. Pick resistant seedlings (green with true leaves, long roots) at 7 to 10 days, move to soil, and confirm the transgene by PCR."
+    },
+    {
+      "name": "Follow T2 segregation",
+      "notes": "Follow T2 plants for segregation (about 3:1 for a single insert)."
+    }
+  ]
+}

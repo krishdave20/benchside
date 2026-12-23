@@ -1,0 +1,27 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Disk diffusion (Kirby-Bauer)",
+  "source": "CLSI M02 (use current edition); Bauer AW et al. Am J Clin Pathol 45:493-496 (1966)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Screens susceptibility by zone of inhibition.\n\nInterpretation: read results against the tables in the current edition of the standard.\n\nQC and troubleshooting: zones that are too small suggest an inoculum that was too heavy or agar that was too thick. Zones that are too large suggest the opposite. Colonies inside a zone need a purity check or may be resistant mutants. Out-of-range QC means do not report results. Confirm QC ranges in the current edition.",
+  "materials": [
+    { "name": "Mueller-Hinton agar plates", "notes": "Poured to 4 mm depth. 150 mm plates hold up to 12 disks, 100 mm plates up to 5" },
+    { "name": "Antibiotic disks", "notes": "Stored at -20 °C or per the label and warmed to room temperature before use" },
+    { "name": "0.5 McFarland suspension" },
+    { "name": "Sterile cotton swabs" },
+    { "name": "Forceps or disk dispenser" },
+    { "name": "Ruler or calipers" },
+    { "name": "QC strains", "notes": "E. coli ATCC 25922, S. aureus ATCC 25923" }
+  ],
+  "steps": [
+    { "name": "Prepare the suspension", "notes": "Prepare a 0.5 McFarland suspension from colonies on a fresh plate." },
+    { "name": "Swab the plate", "notes": "Within 15 min, dip a swab in the suspension, press out excess on the tube wall, and swab the whole plate surface. Rotate the plate 60° and swab again, twice more, then run the swab around the rim." },
+    { "name": "Let the surface dry", "notes": "Let the surface dry for 3 to 5 min (no more than 15)." },
+    { "name": "Place the disks", "notes": "Place disks firmly on the agar with sterile forceps, at least 24 mm apart centre to centre and away from the rim. Do not move a disk once it touches." },
+    { "name": "Incubate the plate inverted", "notes": "Invert and incubate at 35 °C within 15 min of disk placement for 16 to 18 h (24 h for some drug and organism pairs, such as vancomycin and enterococci).", "temperature": "35 °C" },
+    { "name": "Measure the zones", "notes": "Measure the zone of complete inhibition in mm to the nearest whole number against a dark, non-reflective background." },
+    { "name": "Read results against the standard", "notes": "Read results against the tables in the current edition of the standard." }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Melting point determination",
+  "source": "Pavia DL et al. Introduction to Organic Laboratory Techniques",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Check purity and identity of a solid.\n\nInterpretation: a pure compound melts over 1 to 2 °C. Impurities lower and broaden the range. Always use a fresh capillary, and calibrate the apparatus regularly with standards. Some compounds decompose, so note \"dec\" when the sample darkens.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Dry, finely ground sample"
+    },
+    {
+      "name": "Capillary tubes sealed at one end"
+    },
+    {
+      "name": "Melting point apparatus"
+    },
+    {
+      "name": "Reference compounds",
+      "notes": "Benzoic acid 122 °C, urea 133 °C, caffeine about 236 °C"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Pack the capillary",
+      "notes": "Crush a small amount of sample on a watch glass. Press the open end of a capillary into it and tap the sealed end on the bench (or drop through a long glass tube) to pack 2 to 3 mm of solid."
+    },
+    {
+      "name": "Run a fast ramp",
+      "notes": "Run a fast ramp (about 10 °C per minute) to find the approximate melting point. Let the block cool."
+    },
+    {
+      "name": "Run a slow ramp",
+      "notes": "With a new capillary, heat quickly to about 15 °C below the approximate melting point, then ramp at 1 to 2 °C per minute."
+    },
+    {
+      "name": "Record the melting range",
+      "notes": "Record the temperature at the first visible liquid (onset) and when all the solid has melted (clear point)."
+    },
+    {
+      "name": "Run a mixed melting point",
+      "notes": "For identity, grind an equal part of the unknown with an authentic sample and measure. No depression or broadening means they are likely the same compound."
+    }
+  ]
+}

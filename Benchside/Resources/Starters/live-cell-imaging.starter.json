@@ -1,0 +1,61 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Live-cell imaging",
+  "source": "Frigault MM et al. Live-cell microscopy: tips and tools. J Cell Sci 122:753-767 (2009)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Keep cells healthy while imaging over time.\n\nThis is based on Frigault et al. (2009).\n\nNotes: signs of damage include blebbing, rounding, mitotic arrest and loss of motility. If these appear, lower laser power or exposure, use a red-shifted dye, or image less often.",
+  "materials": [
+    {
+      "name": "Glass-bottom dishes or plates",
+      "notes": "#1.5 coverglass"
+    },
+    {
+      "name": "Imaging medium",
+      "notes": "Phenol red-free medium, or imaging medium with 10 to 25 mM HEPES"
+    },
+    {
+      "name": "Microscope with stage-top incubator",
+      "notes": "37 °C, 5% CO₂, humidified, plus an objective heater"
+    },
+    {
+      "name": "Hardware autofocus"
+    },
+    {
+      "name": "Fluorescent reporter or low-toxicity dye"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Plate and label cells",
+      "notes": "Plate cells 24 to 48 hours before imaging to reach 50 to 70% confluence. Label cells with a genetic reporter (for example H2B-GFP) or a dye at the lowest working concentration."
+    },
+    {
+      "name": "Swap to imaging medium",
+      "notes": "Swap to imaging medium shortly before the experiment."
+    },
+    {
+      "name": "Warm up the incubator",
+      "notes": "Turn on the incubator and objective heater at least 1 hour before imaging so the stage and objective stabilize, which reduces focus drift."
+    },
+    {
+      "name": "Load the dish and set autofocus",
+      "notes": "Put the dish in the holder, find cells in brightfield, and pick several fields. Set the autofocus."
+    },
+    {
+      "name": "Set illumination and intervals",
+      "notes": "Use the lowest illumination and exposure that gives usable signal. Choose the longest interval between frames that still captures the process. Limit z-slices."
+    },
+    {
+      "name": "Run a phototoxicity pilot",
+      "notes": "Run a pilot to test phototoxicity: illuminated cells should divide and move at the same rate as unilluminated cells in the same dish."
+    },
+    {
+      "name": "Acquire the movie",
+      "notes": "Acquire the movie, and save the raw files with metadata."
+    }
+  ]
+}

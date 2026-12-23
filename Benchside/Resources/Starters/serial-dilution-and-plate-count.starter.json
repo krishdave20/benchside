@@ -1,0 +1,26 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Serial dilution and plate count",
+  "source": "Sanders ER. J Vis Exp 63:e3064 (2012)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Measures viable cells as CFU/mL.\n\nCalculation: CFU/mL = colonies counted / (dilution factor × volume plated in mL). Example: 85 colonies from 100 µL of the 10⁻⁶ tube gives 85 / (10⁻⁶ × 0.1) = 8.5 × 10⁸ CFU/mL. Average replicate plates.\n\nQC and troubleshooting: plate a diluent-only control to check sterility. Tip carryover in the series inflates counts, so change tips every transfer. Plates with more than 300 colonies are too crowded, and fewer than 30 are too noisy.",
+  "materials": [
+    { "name": "Culture" },
+    { "name": "Sterile diluent", "notes": "0.85% saline, PBS or 0.1% peptone water" },
+    { "name": "Sterile tubes or a 96-deep-well block" },
+    { "name": "Micropipettes and tips" },
+    { "name": "Agar plates", "notes": "Pre-dried" },
+    { "name": "Sterile spreader or beads" },
+    { "name": "Vortex" }
+  ],
+  "steps": [
+    { "name": "Prepare the diluent tubes", "notes": "Label 6 to 8 tubes (10⁻¹ to 10⁻⁸) and add 900 µL diluent to each (or 9 mL for larger volumes)." },
+    { "name": "Make the first dilution", "notes": "Vortex the culture. Transfer 100 µL into the first tube (10⁻¹). Vortex for 5 s." },
+    { "name": "Dilute down the series", "notes": "With a fresh tip, transfer 100 µL from tube 1 into tube 2. Mix. Repeat down the series, changing tips each step." },
+    { "name": "Plate the dilutions", "notes": "Plate 100 µL of the last three dilutions onto separate plates and spread until the surface is dry. Alternatively, drop-plate 10 µL spots, 3 spots per dilution." },
+    { "name": "Incubate the plates", "notes": "Incubate inverted overnight at the right temperature." },
+    { "name": "Count colonies", "notes": "Count plates with 30 to 300 colonies (for drops, 3 to 30 colonies per spot)." }
+  ]
+}

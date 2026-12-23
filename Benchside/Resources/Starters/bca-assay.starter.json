@@ -1,0 +1,24 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "BCA assay",
+  "source": "Smith PK et al. Anal Biochem 150:76-85 (1985)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Protein concentration that tolerates more detergent.\n\nThis is the usual kit format.\n\nAnalysis: plot the standard curve, calculate concentrations, and apply the dilution factor.\n\nBCA tolerates detergents up to about 5% SDS. Reducing agents (DTT above about 1 mM, 2-mercaptoethanol) and copper chelators (EDTA above about 10 mM) raise or lower readings. If your buffer contains them, use a compatible kit or dilute the sample. Color keeps developing, so read all plates at the same time after incubation.",
+  "materials": [
+    { "name": "BCA kit (reagents A and B)" },
+    { "name": "BSA standards", "notes": "25 to 2000 µg/mL" },
+    { "name": "96-well plate" },
+    { "name": "Incubator", "notes": "37 °C" },
+    { "name": "Plate reader", "notes": "562 nm" }
+  ],
+  "steps": [
+    { "name": "Make the working reagent", "notes": "Mix 50 parts reagent A with 1 part reagent B." },
+    { "name": "Pipette standards and samples", "notes": "Add 25 µL of each standard and sample to the plate (in duplicate)." },
+    { "name": "Add working reagent and mix", "notes": "Add 200 µL working reagent and mix on a shaker for 30 seconds.", "timer": "30 s" },
+    { "name": "Incubate at 37 °C", "notes": "Cover and incubate for 30 minutes. Cool to room temperature.", "timer": "30 min", "temperature": "37 °C" },
+    { "name": "Read A562", "notes": "Read A562 within 10 minutes." },
+    { "name": "Calculate concentrations", "notes": "Plot the standard curve, calculate concentrations, and apply the dilution factor." }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "RT-qPCR with the 2⁻ΔΔCt method",
+  "source": "Livak KJ, Schmittgen TD. Methods 25:402-408 (2001)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Measure relative gene expression.\n\nThis follows Livak and Schmittgen (2001).\n\nAnalysis: ΔCt = Ct(target) - Ct(reference). ΔΔCt = ΔCt(treated) - ΔCt(control). Fold change = 2⁻ΔΔCt. Use the geometric mean of two or more validated reference genes. The method assumes primer efficiencies close to 100% and equal between target and reference.\n\nQC: a single melt peak for each primer set. No-template and no-RT wells should not amplify before Ct 35. Report following the MIQE guidelines. Kit times and cycling change by supplier. Use the manufacturer's sheet for the exact product.",
+  "materials": [
+    {
+      "name": "DNase-treated RNA"
+    },
+    {
+      "name": "Reverse transcriptase kit",
+      "notes": "With random hexamers or oligo-dT"
+    },
+    {
+      "name": "SYBR Green qPCR master mix"
+    },
+    {
+      "name": "Primers",
+      "notes": "For the target and at least two reference genes"
+    },
+    {
+      "name": "qPCR plate and instrument"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Synthesize cDNA",
+      "notes": "Use 0.5 to 1 µg RNA in 20 µL, following the kit. Usual program: 25 °C for 10 minutes, 42 to 50 °C for 30 to 60 minutes, 70 to 85 °C for 5 to 15 minutes. Set up a no-RT control for each sample."
+    },
+    {
+      "name": "Dilute the cDNA",
+      "notes": "Dilute cDNA 1:5 to 1:10 in water."
+    },
+    {
+      "name": "Check primer efficiency",
+      "notes": "Use a 5-point 10-fold dilution series of pooled cDNA. Efficiency of 90 to 110% (slope near -3.3) is acceptable."
+    },
+    {
+      "name": "Set up reactions",
+      "notes": "Use 10 to 20 µL: 1× master mix, 0.2 to 0.5 µM each primer, 2 µL diluted cDNA. Run three technical replicates plus no-template and no-RT controls."
+    },
+    {
+      "name": "Run the qPCR",
+      "notes": "Cycle at 95 °C for 2 minutes, then 40 cycles of 95 °C for 15 seconds and 60 °C for 1 minute, followed by a melt curve.",
+      "timer": {
+        "stages": [
+          {
+            "repeats": 1,
+            "steps": [
+              {
+                "name": "Initial denature",
+                "temperature": "95 °C",
+                "time": "2 min"
+              }
+            ]
+          },
+          {
+            "repeats": 40,
+            "steps": [
+              {
+                "name": "Denature",
+                "temperature": "95 °C",
+                "time": "15 s"
+              },
+              {
+                "name": "Anneal and extend",
+                "temperature": "60 °C",
+                "time": "1 min"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Calculate fold change",
+      "notes": "ΔCt = Ct(target) - Ct(reference). ΔΔCt = ΔCt(treated) - ΔCt(control). Fold change = 2⁻ΔΔCt."
+    }
+  ]
+}

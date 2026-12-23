@@ -1,0 +1,70 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Murashige and Skoog (MS) medium preparation",
+  "source": "Murashige T, Skoog F. Physiol Plant 15:473-497 (1962)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Make the standard plant growth medium.\n\nFollows Murashige and Skoog (1962). The procedure makes 1 L of half-strength MS with 0.8% agar and 1% sucrose.\n\nNotes: pH matters for gelling and nutrient uptake. Standard full-strength MS uses 30 g/L sucrose for tissue culture. Some antibiotics break down in warm agar, so add them after cooling.",
+  "materials": [
+    {
+      "name": "MS basal salts with vitamins",
+      "notes": "For example 4.4 g/L, or 2.2 g/L for half strength"
+    },
+    {
+      "name": "Sucrose"
+    },
+    {
+      "name": "Agar",
+      "notes": "Plant tissue culture grade, or Phytagel"
+    },
+    {
+      "name": "KOH and HCl",
+      "notes": "For pH adjustment"
+    },
+    {
+      "name": "Autoclave"
+    },
+    {
+      "name": "Sterile Petri dishes"
+    },
+    {
+      "name": "Laminar flow hood"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Dissolve MS salts and sucrose",
+      "notes": "In about 800 mL water, dissolve 2.2 g MS powder and 10 g sucrose."
+    },
+    {
+      "name": "Adjust the pH",
+      "notes": "Adjust to pH 5.7 to 5.8 with 1 M KOH."
+    },
+    {
+      "name": "Add agar and bring to volume",
+      "notes": "Add 8 g agar and bring to 1 L. Pour into an autoclavable bottle (no more than 70% full)."
+    },
+    {
+      "name": "Autoclave the medium",
+      "notes": "Autoclave at 121 °C for 20 minutes.",
+      "timer": "20 min",
+      "temperature": "121 °C"
+    },
+    {
+      "name": "Cool and add supplements",
+      "notes": "Let cool to about 55 °C, then add any heat-sensitive supplements (antibiotics, hormones, filter-sterilized) and mix gently."
+    },
+    {
+      "name": "Pour the plates",
+      "notes": "In the hood, pour about 25 mL into each 100 mm plate. Let set and dry with the lids ajar for 20 to 30 minutes."
+    },
+    {
+      "name": "Wrap and store plates",
+      "notes": "Wrap plates and store at 4 °C for up to 1 month.",
+      "temperature": "4 °C"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Pipetting accuracy and calibration check",
+  "source": "ISO 8655, Piston-operated volumetric apparatus",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Teach correct pipetting and test accuracy by weighing water.\n\nFollows the gravimetric method in ISO 8655 (parts 2 and 6).\n\nAnalysis: V (µL) = mass (mg) × Z. Z is about 1.0029 µL per mg at 20 °C and about 1.0032 at 22 °C (use the ISO table for your temperature). Systematic error (accuracy) = (mean volume - nominal volume) / nominal volume × 100. Random error (precision) = standard deviation / mean × 100.\n\nQC: compare with the limits in ISO 8655-2 or the manufacturer's specification for that pipette. Pipettes that fail need service.\n\nTechnique to teach: hold the pipette vertical, immerse the tip 2 to 3 mm, release the plunger slowly and smoothly, wait a second, and dispense against the vessel wall. Use forward pipetting for aqueous solutions and reverse pipetting for viscous ones. Change tips between liquids.\n\nCheck your school's safety rules before you run this lab.",
+  "materials": [
+    {
+      "name": "Micropipette to test"
+    },
+    {
+      "name": "Tips of the right type"
+    },
+    {
+      "name": "Distilled or deionized water",
+      "notes": "At room temperature"
+    },
+    {
+      "name": "Analytical balance",
+      "notes": "Readable to 0.01 mg (0.1 mg for volumes above 100 µL)"
+    },
+    {
+      "name": "Weighing vessel",
+      "notes": "With a lid or evaporation trap"
+    },
+    {
+      "name": "Thermometer"
+    },
+    {
+      "name": "Barometer"
+    },
+    {
+      "name": "Spreadsheet"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Equilibrate water and pipette",
+      "notes": "Let water, pipette and tips equilibrate in the balance room for at least 2 hours. Record temperature and barometric pressure."
+    },
+    {
+      "name": "Pre-wet the tip",
+      "notes": "Aspirate and dispense the test volume 3 times."
+    },
+    {
+      "name": "Choose three test volumes",
+      "notes": "The nominal (maximum), about 50%, and the minimum or about 10% of the range."
+    },
+    {
+      "name": "Dispense and weigh",
+      "notes": "For each volume, tare the vessel, dispense the volume into it, and record the mass. Do 10 replicates."
+    },
+    {
+      "name": "Convert mass to volume",
+      "notes": "V (µL) = mass (mg) × Z. Z is about 1.0029 µL per mg at 20 °C and about 1.0032 at 22 °C (use the ISO table for your temperature)."
+    },
+    {
+      "name": "Calculate accuracy and precision",
+      "notes": "Systematic error (accuracy) = (mean volume - nominal volume) / nominal volume × 100. Random error (precision) = standard deviation / mean × 100."
+    },
+    {
+      "name": "Compare with the limits",
+      "notes": "Compare with the limits in ISO 8655-2 or the manufacturer's specification for that pipette. Pipettes that fail need service."
+    }
+  ]
+}

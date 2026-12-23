@@ -1,0 +1,71 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Recrystallization",
+  "source": "Armarego WLF. Purification of Laboratory Chemicals, 8th ed. Butterworth-Heinemann (2017)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Purify a solid.\n\nTroubleshooting: if the compound oils out, reheat, add a little more solvent, and cool more slowly (or use a solvent pair). For a pair, dissolve in the hot good solvent, add the hot poor solvent until the solution turns cloudy, then add a few drops of the good solvent to clear it. Low recovery means too much solvent.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Crude solid"
+    },
+    {
+      "name": "Candidate solvents"
+    },
+    {
+      "name": "Erlenmeyer flasks"
+    },
+    {
+      "name": "Hot plate or steam bath"
+    },
+    {
+      "name": "Boiling chips"
+    },
+    {
+      "name": "Fluted filter paper and stemless funnel"
+    },
+    {
+      "name": "Buchner funnel, filter flask and vacuum"
+    },
+    {
+      "name": "Ice bath"
+    },
+    {
+      "name": "Activated charcoal",
+      "notes": "Optional"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Choose a solvent",
+      "notes": "Test 20 mg of solid in 0.5 mL: it should dissolve poorly in the cold and well when hot (for example ethanol, ethyl acetate, toluene, water, or a pair like ethanol and water)."
+    },
+    {
+      "name": "Dissolve in hot solvent",
+      "notes": "Place the crude solid in an Erlenmeyer flask with a boiling chip. Add the solvent a little at a time, heating to boiling, until the solid just dissolves. Use the minimum."
+    },
+    {
+      "name": "Remove colored impurities",
+      "notes": "If the solution is colored by impurities, cool slightly, add a spatula tip of activated charcoal, boil for 1 to 2 minutes and filter hot through fluted paper using a pre-heated funnel."
+    },
+    {
+      "name": "Cool to crystallize",
+      "notes": "Cover the flask and let it cool slowly to room temperature without disturbance, then in an ice bath for 15 to 30 minutes."
+    },
+    {
+      "name": "Induce crystals",
+      "notes": "If crystals do not form, scratch the flask inside with a glass rod or add a seed crystal."
+    },
+    {
+      "name": "Collect and dry crystals",
+      "notes": "Collect crystals with vacuum filtration. Wash with a few mL of ice-cold solvent. Pull air through for several minutes, then dry."
+    },
+    {
+      "name": "Weigh and check purity",
+      "notes": "Weigh, calculate percent recovery, and check purity by melting point."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Cell counting with a hemocytometer and trypan blue",
+  "source": "Strober W. Trypan blue exclusion test of cell viability. Curr Protoc Immunol, Appendix 3B (2015)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Count cells and estimate viability.\n\nCalculation: cells/mL = (total live cells / number of squares counted) × dilution factor × 10⁴. Viability % = live / (live + dead) × 100. Example: 120 live cells in 4 squares with a dilution factor of 2 gives 30 × 2 × 10⁴ = 6 × 10⁵ cells/mL.\n\nSafety: trypan blue is a suspected carcinogen. Wear gloves and discard waste as chemical waste.",
+  "materials": [
+    {
+      "name": "Cell suspension"
+    },
+    {
+      "name": "Trypan blue",
+      "notes": "0.4%"
+    },
+    {
+      "name": "Hemocytometer (Neubauer) with coverslip"
+    },
+    {
+      "name": "Micropipette"
+    },
+    {
+      "name": "Tally counter"
+    },
+    {
+      "name": "Microscope"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Seat the coverslip",
+      "notes": "Clean the hemocytometer and coverslip with ethanol and seat the coverslip firmly (Newton rings show it is seated)."
+    },
+    {
+      "name": "Mix cells with trypan blue",
+      "notes": "Mix cells 1:1 with trypan blue (for example 10 µL plus 10 µL), a dilution factor of 2."
+    },
+    {
+      "name": "Load the chamber",
+      "notes": "Within 1 to 3 minutes (not longer, since live cells start to take up dye), load 10 µL into the chamber edge so it fills by capillary action."
+    },
+    {
+      "name": "Count live and dead cells",
+      "notes": "Under 10×, count unstained (live) and blue (dead) cells in the four large corner squares. Count cells touching the top and left lines and skip those touching the bottom and right lines."
+    },
+    {
+      "name": "Check the count range",
+      "notes": "Aim for 20 to 50 cells per square; dilute or concentrate if it falls outside."
+    }
+  ]
+}

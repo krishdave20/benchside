@@ -1,0 +1,90 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "RNA extraction (guanidinium-phenol)",
+  "source": "Chomczynski P, Sacchi N. Anal Biochem 162:156-159 (1987)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Isolate total RNA.\n\nThis follows Chomczynski and Sacchi (1987), in the TRIzol format.\n\nQC: A260/280 of about 2.0 and A260/230 of 2.0 or higher. Check RNA integrity on a Bioanalyzer or gel (two sharp rRNA bands with the 28S about twice the 18S). RIN of 7 or higher works for qPCR. 8 or higher is preferred for RNA-seq. Treat with DNase if the downstream assay is sensitive to genomic DNA.\n\nSafety: TRIzol, phenol and chloroform need a fume hood or an approved alternative. Wear gloves.",
+  "materials": [
+    {
+      "name": "Cells or tissue",
+      "notes": "1 × 10⁶ to 10⁷ cells or 50 to 100 mg tissue"
+    },
+    {
+      "name": "TRIzol or similar"
+    },
+    {
+      "name": "Chloroform"
+    },
+    {
+      "name": "Isopropanol"
+    },
+    {
+      "name": "Ethanol, 75%",
+      "notes": "Made with RNase-free water"
+    },
+    {
+      "name": "RNase-free water"
+    },
+    {
+      "name": "RNase-free tubes and filter tips"
+    },
+    {
+      "name": "RNase decontaminant"
+    },
+    {
+      "name": "Fume hood"
+    },
+    {
+      "name": "Refrigerated microcentrifuge"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Decontaminate the bench",
+      "notes": "Wipe the bench and pipettes with an RNase decontaminant. Wear gloves and change them often."
+    },
+    {
+      "name": "Lyse in TRIzol",
+      "notes": "Lyse cells in 1 mL TRIzol by pipetting. Homogenize tissue in 1 mL TRIzol per 50 to 100 mg. Incubate 5 minutes at room temperature.",
+      "timer": "5 min"
+    },
+    {
+      "name": "Add chloroform",
+      "notes": "Add 0.2 mL chloroform, shake by hand for 15 seconds, and incubate 2 to 3 minutes."
+    },
+    {
+      "name": "Separate the phases",
+      "notes": "Spin at 12,000 × g for 15 minutes at 4 °C. The upper clear phase holds the RNA.",
+      "timer": "15 min",
+      "temperature": "4 °C",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Add isopropanol",
+      "notes": "Transfer the upper phase to a new tube without touching the interface. Add 0.5 mL isopropanol, mix, and incubate for 10 minutes.",
+      "timer": "10 min"
+    },
+    {
+      "name": "Pellet the RNA",
+      "notes": "Spin at 12,000 × g for 10 minutes at 4 °C.",
+      "timer": "10 min",
+      "temperature": "4 °C",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Wash with 75% ethanol",
+      "notes": "Wash the pellet in 1 mL 75% ethanol and spin at 7500 × g for 5 minutes. Remove the ethanol and air dry for 5 to 10 minutes. Do not over-dry.",
+      "timer": "5 min",
+      "speed": "7500 × g"
+    },
+    {
+      "name": "Dissolve the RNA",
+      "notes": "Dissolve in 20 to 50 µL RNase-free water at 55 to 60 °C for 10 minutes. Store at -80 °C.",
+      "timer": "10 min"
+    }
+  ]
+}

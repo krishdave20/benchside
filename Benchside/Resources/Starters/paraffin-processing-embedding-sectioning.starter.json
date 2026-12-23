@@ -1,0 +1,73 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Paraffin processing, embedding and sectioning",
+  "source": "Suvarna SK, Layton C, Bancroft JD. Bancroft's Theory and Practice of Histological Techniques, 8th ed. Elsevier (2019)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Cut thin sections for staining.\n\nTimes for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nTroubleshooting: chatter or compression means a dull blade, a block that is too warm, or too fast cutting. Sections that fall off the slide during staining need charged slides or more drying. Brittle tissue suggests over-dehydration.\n\nSafety: xylene needs a fume hood and gloves.",
+  "materials": [
+    {
+      "name": "Fixed tissue in cassettes"
+    },
+    {
+      "name": "Graded ethanol",
+      "notes": "70%, 80%, 95%, 100%"
+    },
+    {
+      "name": "Xylene or a xylene substitute"
+    },
+    {
+      "name": "Paraffin wax",
+      "notes": "Molten at 58 to 60 °C"
+    },
+    {
+      "name": "Embedding station and molds"
+    },
+    {
+      "name": "Rotary microtome and blades"
+    },
+    {
+      "name": "Water bath",
+      "notes": "40 to 45 °C"
+    },
+    {
+      "name": "Charged slides"
+    },
+    {
+      "name": "Slide drying oven"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Dehydrate through ethanol",
+      "notes": "Use 70%, 80%, 95%, 95%, 100%, 100%, 100%, for 30 to 60 minutes each (less for small tissue)."
+    },
+    {
+      "name": "Clear in xylene",
+      "notes": "Use 2 to 3 changes of 30 to 60 minutes each."
+    },
+    {
+      "name": "Infiltrate with paraffin",
+      "notes": "Use molten paraffin, 3 changes of 1 hour each under vacuum if available. Automated processors run this overnight."
+    },
+    {
+      "name": "Embed the tissue",
+      "notes": "Fill a warm mold with paraffin, orient the tissue with the cut face down, put the cassette on top, and cool on a cold plate until firm."
+    },
+    {
+      "name": "Trim and cut sections",
+      "notes": "Trim the block and cut sections at 4 to 5 µm on the microtome (3 to 10 µm for special needs). Cut a ribbon."
+    },
+    {
+      "name": "Float and pick up the ribbon",
+      "notes": "Float the ribbon on the 40 to 45 °C water bath to flatten it. Pick it up on a charged slide."
+    },
+    {
+      "name": "Dry the slides",
+      "notes": "Drain and dry the slides overnight at 37 °C, or for 1 hour at 60 °C. Store at room temperature."
+    }
+  ]
+}

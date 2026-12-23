@@ -1,0 +1,22 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Bradford assay",
+  "source": "Bradford MM. Anal Biochem 72:248-254 (1976)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Quick protein concentration.\n\nAnalysis: subtract the blank (0 mg/mL), fit a standard curve, and calculate sample concentration. A quadratic fit often works better than linear above 1 mg/mL. Multiply by the dilution factor.\n\nSDS above about 0.1% and strong detergents interfere. The assay responds differently to different proteins (it relies on basic and aromatic residues), so BSA-based values are relative. Dilute concentrated samples into the linear range.",
+  "materials": [
+    { "name": "Bradford reagent", "notes": "Commercial, or 100 mg Coomassie G-250 in 50 mL 95% ethanol plus 100 mL 85% phosphoric acid, diluted to 1 L with water and filtered" },
+    { "name": "BSA standard", "concentration": "2 mg/mL" },
+    { "name": "96-well plate" },
+    { "name": "Plate reader", "notes": "595 nm" }
+  ],
+  "steps": [
+    { "name": "Dilute the BSA standards", "notes": "Dilute BSA in the same buffer as your samples to 0, 0.125, 0.25, 0.5, 0.75, 1.0 and 1.5 mg/mL." },
+    { "name": "Pipette standards and samples", "notes": "Pipette 10 µL of each standard and sample (in duplicate or triplicate) into the plate." },
+    { "name": "Add reagent and incubate", "notes": "Add 200 µL reagent to each well, mix, and incubate for 5 minutes at room temperature.", "timer": "5 min" },
+    { "name": "Read A595", "notes": "Read A595 within 60 minutes." },
+    { "name": "Calculate concentrations", "notes": "Subtract the blank (0 mg/mL), fit a standard curve (a quadratic fit often works better than linear above 1 mg/mL), and calculate sample concentration. Multiply by the dilution factor." }
+  ]
+}

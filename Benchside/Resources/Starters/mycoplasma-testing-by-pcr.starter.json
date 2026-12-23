@@ -1,0 +1,47 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Mycoplasma testing by PCR",
+  "source": "Uphoff CC, Drexler HG. Detecting mycoplasma contamination in cell cultures by PCR. Methods Mol Biol 731:93-103 (2011)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Detect a common, invisible contaminant.\n\nThis follows the approach of Uphoff and Drexler (2011). Use a validated commercial kit or the primer mix in their paper so that you also get an internal control.\n\nInterpretation: a clean internal control band with the sample band absent means negative. A band at the mycoplasma product size means positive. No internal control band means inhibition and the test is invalid. If positive, discard the culture, or treat with a mycoplasma-specific antibiotic and retest after 2 to 3 weeks, and clean the incubator and BSC.",
+  "materials": [
+    {
+      "name": "Culture grown without antibiotics",
+      "notes": "At least 2 to 3 days, to near confluence"
+    },
+    {
+      "name": "PCR kit",
+      "notes": "With primer mix, positive control (mycoplasma DNA) and internal control"
+    },
+    {
+      "name": "Thermal cycler"
+    },
+    {
+      "name": "Agarose gel"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Collect supernatant",
+      "notes": "Collect 100 µL to 1 mL of supernatant from a dense culture (do not change the medium for at least 2 to 3 days first)."
+    },
+    {
+      "name": "Heat the sample",
+      "notes": "Heat at 95 °C for 5 minutes, and spin briefly. Use 1 to 2 µL of the supernatant as template.",
+      "temperature": "95 °C",
+      "timer": "5 min"
+    },
+    {
+      "name": "Set up and run the PCR",
+      "notes": "Set up the PCR with your positive control, a water negative control and a sample. Cycle as in the kit instructions (typically 94 °C start, then 30 to 35 cycles of 94 °C, 55 to 60 °C and 72 °C, and a final extension)."
+    },
+    {
+      "name": "Run an agarose gel",
+      "notes": "Run on a 1.5 to 2% agarose gel."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Thawing cryopreserved cells",
+  "source": "ATCC Animal Cell Culture Guide",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Recover frozen stocks with good viability.\n\nExpected result: 70 to 90% viability at thaw for a healthy stock. Allow two passages before running experiments.\n\nCell lines differ in trypsin time, split ratio, seeding density and freezing medium, so use the ATCC or supplier data sheet for each line.\n\nSafety: wear a face shield and cryogloves when you retrieve vials from liquid nitrogen. Vials that were stored in the liquid phase can explode as they warm.",
+  "materials": [
+    {
+      "name": "Frozen vial"
+    },
+    {
+      "name": "Water bath",
+      "notes": "37 °C"
+    },
+    {
+      "name": "Complete medium",
+      "notes": "Pre-warmed"
+    },
+    {
+      "name": "15 mL conical tube"
+    },
+    {
+      "name": "T-25 or T-75 flask"
+    },
+    {
+      "name": "Centrifuge"
+    },
+    {
+      "name": "Face shield and cryogloves",
+      "notes": "For retrieving vials"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Warm medium and label flask",
+      "notes": "Warm medium to 37 °C. Label the flask."
+    },
+    {
+      "name": "Retrieve the vial",
+      "notes": "Wear a face shield and cryogloves. Vials that were stored in the liquid phase can explode as they warm, so keep the vial in the vapor phase when you can."
+    },
+    {
+      "name": "Thaw in the water bath",
+      "notes": "Gently swirl for about 1 to 2 minutes, until only a small ice crystal remains. Keep the cap above the water.",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Spray the vial and move it",
+      "notes": "Spray the vial with 70% ethanol and move it into the BSC."
+    },
+    {
+      "name": "Dilute into warm medium",
+      "notes": "Transfer the contents drop by drop into 9 mL of pre-warmed medium in a 15 mL tube."
+    },
+    {
+      "name": "Spin out the DMSO",
+      "notes": "Spin at 200 × g for 5 minutes to remove DMSO. For fragile cells such as primary cells, skip the spin and dilute the freezing medium into a larger volume.",
+      "timer": "5 min",
+      "speed": "200 × g"
+    },
+    {
+      "name": "Resuspend and plate",
+      "notes": "Resuspend the pellet in 5 to 10 mL of complete medium and add to the flask."
+    },
+    {
+      "name": "Incubate the flask",
+      "notes": "Place in the incubator at 37 °C, 5% CO2. Check attachment after 4 to 24 hours and change the medium the next day.",
+      "temperature": "37 °C"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Aseptic technique and basic staining",
+  "source": "Cappuccino JG, Welsh C. Microbiology: A Laboratory Manual, 12th ed. Pearson (2020)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Introduce sterile handling and light microscopy.\n\nBased on Cappuccino and Welsh, Microbiology: A Laboratory Manual. Two procedures: aseptic transfer, then a simple stain.\n\nSafety: treat all cultures as potentially infectious. Dispose of slides and tubes in the biohazard container or autoclave bin, and wash hands before leaving.\n\nCheck your school's safety rules and get approval for any biological material before you run this lab.",
+  "materials": [
+    {
+      "name": "Broth culture and agar slant or plate",
+      "notes": "A harmless teaching organism (for example Bacillus subtilis or E. coli K-12, as your school allows)"
+    },
+    {
+      "name": "Sterile broth tubes"
+    },
+    {
+      "name": "Inoculating loop"
+    },
+    {
+      "name": "Bunsen burner or electric incinerator"
+    },
+    {
+      "name": "Ethanol",
+      "notes": "70%"
+    },
+    {
+      "name": "Bleach",
+      "notes": "10%"
+    },
+    {
+      "name": "Methylene blue",
+      "notes": "Or crystal violet"
+    },
+    {
+      "name": "Safranin"
+    },
+    {
+      "name": "Microscope slides"
+    },
+    {
+      "name": "Staining rack"
+    },
+    {
+      "name": "Bibulous paper"
+    },
+    {
+      "name": "Microscope",
+      "notes": "With 100× oil objective"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare the bench",
+      "notes": "Wash hands, tie back hair, and wipe the bench with disinfectant."
+    },
+    {
+      "name": "Flame the loop",
+      "notes": "Flame the loop until it glows red from the base of the wire up to the tip. Let it cool for a few seconds."
+    },
+    {
+      "name": "Open the culture tube",
+      "notes": "Hold the culture tube in one hand. Remove the cap with the little finger of the loop hand and do not set it down. Flame the mouth of the tube briefly."
+    },
+    {
+      "name": "Pick up culture",
+      "notes": "Use the cooled loop to pick up a loopful of broth (or touch a colony). Flame the tube mouth again and recap."
+    },
+    {
+      "name": "Transfer to sterile tube",
+      "notes": "Open the sterile tube the same way, flame, insert the loop, shake gently, flame the mouth, and recap. Flame the loop again."
+    },
+    {
+      "name": "Label and incubate",
+      "notes": "Label tubes with name, date and organism. Incubate. After the lab, disinfect the bench."
+    },
+    {
+      "name": "Make the smear",
+      "notes": "Place a drop of water on a clean slide. Mix in a small amount of culture to make a thin smear. Air dry."
+    },
+    {
+      "name": "Heat fix",
+      "notes": "Heat fix by passing the slide through the flame 2 to 3 times (do not boil)."
+    },
+    {
+      "name": "Stain the smear",
+      "notes": "Cover the smear with methylene blue for 1 minute (crystal violet 20 to 60 seconds, or safranin 1 minute)."
+    },
+    {
+      "name": "Rinse and blot dry",
+      "notes": "Rinse gently with water. Blot dry."
+    },
+    {
+      "name": "View under oil",
+      "notes": "View under oil immersion. Record cell shape, arrangement and size."
+    }
+  ]
+}

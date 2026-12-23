@@ -1,0 +1,52 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "PCR",
+  "source": "Saiki RK et al. Science 239:487-491 (1988)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Amplify a target DNA sequence.\n\nHigh-fidelity enzymes (for cloning): use that enzyme's buffer and cycling, which often means 98 °C denaturation and 15 to 30 seconds per kb extension. Enzyme units, buffers and cycling times change by supplier and polymerase. Use the manufacturer's sheet for the exact product.\n\nTroubleshooting: no band, raise template or lower annealing temperature. Smears or extra bands, raise annealing temperature, cut cycles or use hot start. A band in the no-template control means contamination, so use fresh aliquots and separate pre- and post-PCR areas.",
+  "materials": [
+    {
+      "name": "Template DNA",
+      "notes": "1 to 10 ng plasmid or 50 to 100 ng genomic DNA"
+    },
+    {
+      "name": "Forward and reverse primers",
+      "notes": "18 to 25 nt, Tm 55 to 65 °C, GC 40 to 60%"
+    },
+    {
+      "name": "dNTPs"
+    },
+    {
+      "name": "Polymerase and buffer",
+      "notes": "Taq or a high-fidelity enzyme"
+    },
+    {
+      "name": "Nuclease-free water"
+    },
+    {
+      "name": "Thermal cycler"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Mix the reaction on ice",
+      "notes": "For a 50 µL reaction with Taq, mix 1× buffer, 200 µM each dNTP, 0.2 to 0.5 µM each primer, template, 1.25 U Taq, water to 50 µL. Make a master mix for multiple reactions."
+    },
+    {
+      "name": "Set controls",
+      "notes": "Set a no-template control and, if possible, a known positive template."
+    },
+    {
+      "name": "Run the cycler",
+      "notes": "95 °C for 2 to 5 minutes. Then 25 to 35 cycles of 95 °C for 30 seconds, annealing at 3 to 5 °C below the lower primer Tm for 30 seconds, and 72 °C for 1 minute per kb. Final extension at 72 °C for 5 to 10 minutes. Hold at 4 °C."
+    },
+    {
+      "name": "Check on a gel",
+      "notes": "Check 5 µL on an agarose gel."
+    }
+  ]
+}

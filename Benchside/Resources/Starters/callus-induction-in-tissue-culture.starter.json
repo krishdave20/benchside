@@ -1,0 +1,60 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Callus induction in tissue culture",
+  "source": "Skoog F, Miller CO. Symp Soc Exp Biol 11:118-130 (1957)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Grow undifferentiated tissue with auxin and cytokinin.\n\nBased on Skoog and Miller (1957): the auxin to cytokinin ratio steers the outcome. High auxin gives callus, high cytokinin gives shoots, and a balanced ratio gives roots.\n\nTroubleshooting: browning means phenolic oxidation (add antioxidants, or subculture more often). Hard, dry callus that fails to regenerate suggests too much 2,4-D or too long in induction. Contamination shows as slime or fuzz; discard and check sterile technique.",
+  "materials": [
+    {
+      "name": "Sterile explants",
+      "notes": "Leaf, hypocotyl or root pieces of 0.5 to 1 cm from sterile seedlings"
+    },
+    {
+      "name": "Callus-induction medium",
+      "notes": "MS with B5 vitamins, 30 g/L sucrose, 0.8% agar, pH 5.7, with 2,4-D at 0.5 to 2 mg/L, often with 0.05 to 0.1 mg/L kinetin"
+    },
+    {
+      "name": "Shoot-induction medium",
+      "notes": "MS with a cytokinin such as zeatin or BAP at 1 to 2 mg/L and low auxin at 0.1 mg/L"
+    },
+    {
+      "name": "Root-induction medium",
+      "notes": "Half-strength MS with auxin at 0.5 to 1 mg/L"
+    },
+    {
+      "name": "Sterile plates"
+    },
+    {
+      "name": "Laminar flow hood"
+    },
+    {
+      "name": "Growth chamber"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Cut explants",
+      "notes": "Cut explants in a sterile hood from 7- to 14-day-old sterile seedlings, wounding the edges slightly."
+    },
+    {
+      "name": "Induce callus in the dark",
+      "notes": "Place them on callus-induction plates. Seal and incubate in the dark at 22 to 25 °C for 2 to 4 weeks."
+    },
+    {
+      "name": "Subculture the callus",
+      "notes": "Move proliferating callus to fresh callus medium every 3 to 4 weeks."
+    },
+    {
+      "name": "Regenerate shoots",
+      "notes": "For regeneration, move callus to shoot-induction medium under light. Shoots appear in 2 to 6 weeks."
+    },
+    {
+      "name": "Root the shoots",
+      "notes": "Cut shoots and place on root-induction or hormone-free medium. Move rooted plantlets to soil, covering with a dome at first to keep humidity."
+    }
+  ]
+}

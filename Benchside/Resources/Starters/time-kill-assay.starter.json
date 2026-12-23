@@ -1,0 +1,27 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Time-kill assay",
+  "source": "CLSI M26, Methods for Determining Bactericidal Activity of Antimicrobial Agents (use current edition)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Measures how fast a drug kills over time.\n\nInterpretation (CLSI M26): bactericidal activity is a 3 log10 or greater drop in CFU/mL versus the starting inoculum (99.9% kill). Synergy for a combination is a 2 log10 or greater decrease versus the most active single drug at 24 h, with the combination still at least 2 log10 below the starting inoculum. Confirm these criteria in the current edition.\n\nQC and troubleshooting: drug carryover on plates masks survivors, so dilute, or wash cells by centrifugation if the drug is potent. The detection limit is set by the volume plated (for 100 µL, 10 CFU/mL). Regrowth at 24 h suggests resistant subpopulations. Plate on drug-containing agar to check.",
+  "materials": [
+    { "name": "CAMHB" },
+    { "name": "Log-phase culture" },
+    { "name": "Antibiotic", "notes": "At 0.5×, 1×, 2× and 4× MIC" },
+    { "name": "Sterile tubes or flasks" },
+    { "name": "Shaker incubator" },
+    { "name": "Sterile saline or PBS", "notes": "For dilution" },
+    { "name": "Agar plates" },
+    { "name": "Timer" }
+  ],
+  "steps": [
+    { "name": "Prepare the starting culture", "notes": "Grow cells to early log phase (OD600 about 0.2) and dilute in pre-warmed CAMHB to about 5 × 10⁵ to 1 × 10⁶ CFU/mL." },
+    { "name": "Set up the tubes", "notes": "Dispense into tubes with drug at each concentration, plus a no-drug growth control. Final volume 5 to 10 mL." },
+    { "name": "Take a time-zero sample and incubate", "notes": "Take a time-zero sample, then incubate at 35 to 37 °C with shaking." },
+    { "name": "Sample over time", "notes": "Sample (for example 100 µL) at 0, 2, 4, 6, 8 and 24 h. Serially dilute in saline at once to dilute the drug, and plate 100 µL or spot-plate the dilutions." },
+    { "name": "Incubate plates and count", "notes": "Incubate plates overnight and count colonies." },
+    { "name": "Plot the kill curve", "notes": "Plot log10 CFU/mL against time." }
+  ]
+}

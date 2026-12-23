@@ -1,0 +1,72 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Bacterial transformation (heat shock)",
+  "source": "Hanahan D. Studies on transformation of Escherichia coli with plasmids. J Mol Biol 166:557-580 (1983)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Move plasmid DNA into competent E. coli.\n\nThis follows Hanahan (1983) in the common chemically competent form.\n\nQC: transform 10 pg of a control plasmid (pUC19) in parallel. Efficiency = colonies / µg DNA plated. Chemically competent cells commonly give 10⁶ to 10⁸ CFU/µg. Include a no-DNA plate. No colonies with a good control points to the ligation or the antibiotic.",
+  "materials": [
+    {
+      "name": "Chemically competent E. coli",
+      "notes": "For example DH5-alpha for cloning. 50 µL aliquot per transformation"
+    },
+    {
+      "name": "Plasmid or ligation mix"
+    },
+    {
+      "name": "SOC medium"
+    },
+    {
+      "name": "LB plates with antibiotic",
+      "notes": "Pre-warmed"
+    },
+    {
+      "name": "Water bath",
+      "notes": "42 °C"
+    },
+    {
+      "name": "Ice"
+    },
+    {
+      "name": "Shaker incubator"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Thaw the cells on ice",
+      "notes": "Thaw a 50 µL aliquot on ice for about 10 minutes. Do not vortex."
+    },
+    {
+      "name": "Add DNA",
+      "notes": "Add 1 to 5 µL DNA (1 pg to 100 ng, no more than 10% of the cell volume). Flick to mix and incubate on ice for 30 minutes.",
+      "timer": "30 min"
+    },
+    {
+      "name": "Heat shock",
+      "notes": "Heat shock at 42 °C for 30 to 45 seconds. Follow the supplier's time, which is shorter for some strains.",
+      "temperature": "42 °C"
+    },
+    {
+      "name": "Return to ice",
+      "notes": "Put back on ice for 2 minutes.",
+      "timer": "2 min"
+    },
+    {
+      "name": "Recover in SOC",
+      "notes": "Add 950 µL room-temperature SOC and shake at 37 °C at 225 to 250 rpm for 45 to 60 minutes (60 minutes for kanamycin).",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Plate the cells",
+      "notes": "Plate 50 to 200 µL on antibiotic plates and spread."
+    },
+    {
+      "name": "Incubate the plates",
+      "notes": "Incubate inverted at 37 °C for 16 to 18 hours.",
+      "temperature": "37 °C"
+    }
+  ]
+}

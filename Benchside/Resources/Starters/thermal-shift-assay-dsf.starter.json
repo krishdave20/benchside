@@ -1,0 +1,24 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Thermal shift assay (differential scanning fluorimetry)",
+  "source": "Niesen FH, Berglund H, Vedadi M. Nat Protoc 2:2212-2221 (2007)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Screen buffers and ligands by melting temperature.\n\nThis is differential scanning fluorimetry.\n\nAnalysis: plot fluorescence against temperature. Tm is the midpoint of the unfolding transition, taken from a Boltzmann fit or the peak of the first derivative. Compare to the reference condition. A shift (ΔTm) of 2 °C or more is often treated as meaningful.\n\nDetergents and some buffer components raise background. If a protein has high fluorescence at the start, it may be partly unfolded or the dye may bind a hydrophobic ligand. Confirm hits with an orthogonal binding assay.",
+  "materials": [
+    { "name": "Purified protein", "notes": "2 to 10 µM, about 0.1 to 0.5 mg/mL" },
+    { "name": "SYPRO Orange", "notes": "5000× stock" },
+    { "name": "Buffers or ligands to test" },
+    { "name": "qPCR plates and optical seals" },
+    { "name": "Real-time PCR instrument" }
+  ],
+  "steps": [
+    { "name": "Dilute SYPRO Orange", "notes": "Dilute SYPRO Orange to 5× final in the assay buffer." },
+    { "name": "Set up the wells", "notes": "In each well, mix protein, dye and test condition to 20 µL. Use at least 3 replicates. Include protein-only and buffer-plus-dye (no-protein) controls. Keep DMSO at 5% or less and matched across wells." },
+    { "name": "Seal and spin the plate", "notes": "Seal the plate and spin it briefly." },
+    { "name": "Run the temperature ramp", "notes": "Run a temperature ramp from 25 °C to 95 °C at about 1 °C per minute, reading fluorescence at each step on the channel for ROX or SYPRO Orange." },
+    { "name": "Plot fluorescence and find Tm", "notes": "Plot fluorescence against temperature. Tm is the midpoint of the unfolding transition, taken from a Boltzmann fit or the peak of the first derivative." },
+    { "name": "Compare to the reference", "notes": "Compare to the reference condition. A shift (ΔTm) of 2 °C or more is often treated as meaningful." }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Photosynthesis floating leaf disk assay",
+  "source": "College Board. AP Biology Investigative Labs (2012)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Compare photosynthetic rate under light conditions.\n\nBased on the College Board AP Biology Investigative Labs (2012). The AP Biology investigations differ between editions of the College Board manual, so follow the version you teach.\n\nControls: a cup in the dark; a cup with discs in water without bicarbonate (no carbon source). Neither should float.\n\nTroubleshooting: if discs do not sink, repeat the vacuum or add a little more soap. If all discs float immediately, the discs were damaged or the solution has too much soap.\n\nCheck your school's safety rules and get approval for any biological material before you run this lab.",
+  "materials": [
+    {
+      "name": "Fresh spinach or ivy leaves"
+    },
+    {
+      "name": "Hole punch",
+      "notes": "6 mm"
+    },
+    {
+      "name": "Sodium bicarbonate solution",
+      "concentration": "0.2 % w/v",
+      "notes": "0.2%"
+    },
+    {
+      "name": "Dilute liquid soap",
+      "notes": "1 drop per 100 mL"
+    },
+    {
+      "name": "Syringe",
+      "notes": "10 mL or 20 mL, without a needle"
+    },
+    {
+      "name": "Clear plastic cups"
+    },
+    {
+      "name": "Light source",
+      "notes": "Lamp with a heat shield, or sunlight"
+    },
+    {
+      "name": "Timer"
+    },
+    {
+      "name": "Ruler"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare bicarbonate solution",
+      "notes": "Prepare bicarbonate solution with a very small amount of soap (too much soap makes bubbles)."
+    },
+    {
+      "name": "Punch leaf discs",
+      "notes": "Punch 10 leaf discs per cup, avoiding veins."
+    },
+    {
+      "name": "Infiltrate the discs",
+      "notes": "Put the discs in a syringe, add about 10 mL of the bicarbonate solution, and push out the air. Cover the tip with a finger and pull the plunger back to create a vacuum for 10 seconds. Release. Repeat until all discs sink (usually 3 to 4 times).",
+      "timer": "10 s"
+    },
+    {
+      "name": "Move discs to a cup",
+      "notes": "Pour the discs and solution into a clear cup. Add more bicarbonate solution to about 3 cm depth."
+    },
+    {
+      "name": "Place under the light",
+      "notes": "Place the cup under the light (for example 20 cm from a lamp). Start the timer."
+    },
+    {
+      "name": "Count floating discs",
+      "notes": "Every minute for up to 20 to 30 minutes, record how many discs float."
+    },
+    {
+      "name": "Repeat with a variable",
+      "notes": "Repeat with a variable, such as light intensity (distance from the lamp), color (filters), or leaf type."
+    },
+    {
+      "name": "Calculate ET50",
+      "notes": "Calculate ET50, the time for half the discs to float. Rate = 1 / ET50."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Simple and fractional distillation",
+  "source": "Armarego WLF. Purification of Laboratory Chemicals, 8th ed. (2017)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Separate liquids by boiling point.\n\nNotes: simple distillation separates liquids whose boiling points differ by more than about 70 °C. For closer boiling points use a fractional column. For high-boiling or heat-sensitive compounds, use vacuum distillation with a trap and a blast shield. See Armarego for purification of specific solvents.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Round-bottom flask",
+      "notes": "No more than two thirds full"
+    },
+    {
+      "name": "Boiling stones or stir bar"
+    },
+    {
+      "name": "Distillation head"
+    },
+    {
+      "name": "Thermometer",
+      "notes": "Bulb at the side-arm level"
+    },
+    {
+      "name": "Condenser with water hoses",
+      "notes": "Water enters at the bottom and exits at the top"
+    },
+    {
+      "name": "Receiving flask"
+    },
+    {
+      "name": "Heating mantle or oil bath"
+    },
+    {
+      "name": "Clamps and stand"
+    },
+    {
+      "name": "Vigreux or packed column",
+      "notes": "For fractional distillation"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Test ethers for peroxides",
+      "notes": "Test ethers for peroxides before heating. Do not distill peroxide-containing solvents."
+    },
+    {
+      "name": "Assemble the apparatus",
+      "notes": "Assemble the apparatus with clamped joints, lightly greased if needed, and a vent to the air. Never heat a closed system."
+    },
+    {
+      "name": "Start the water and heat",
+      "notes": "Turn on the condenser water and begin heating gently. Raise the temperature slowly."
+    },
+    {
+      "name": "Collect the main fraction",
+      "notes": "Discard or save separately the forerun (first drops). Record the temperature when it stabilizes and collect the main fraction while the temperature stays constant. Aim for about 1 drop per second."
+    },
+    {
+      "name": "Stop before dryness",
+      "notes": "Stop before the flask runs dry, leaving about 10% of the liquid. Remove heat, let it cool, and then turn off the water."
+    },
+    {
+      "name": "Record boiling range",
+      "notes": "Record the boiling range and the barometric pressure. Correct for pressure."
+    }
+  ]
+}

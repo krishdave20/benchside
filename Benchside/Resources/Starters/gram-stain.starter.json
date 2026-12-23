@@ -1,0 +1,32 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Gram stain",
+  "source": "Coico R. Gram staining. Curr Protoc Microbiol, Appendix 3C (2005)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Splits bacteria into Gram-positive and Gram-negative by cell wall.\n\nExpected result: Gram-positive cells are purple, Gram-negative cells are pink to red. Record shape (cocci, rods), arrangement (chains, clusters) and any spores.\n\nQC and troubleshooting: stain a control slide each batch. Use cultures 18 to 24 h old, because old Gram-positive cultures lose the ability to hold crystal violet and look negative. Over-decolorizing makes everything pink. Under-decolorizing leaves Gram-negatives purple. Thick smears hold stain and give false positives. Crystal violet stains skin and bench, so wear gloves and dispose of stains as chemical waste.",
+  "materials": [
+    { "name": "Clean glass slides" },
+    { "name": "Inoculating loop or sterile swab" },
+    { "name": "Flame or slide warmer" },
+    { "name": "Crystal violet (Hucker)", "notes": "2 g in 20 mL 95% ethanol, mixed with 0.8 g ammonium oxalate in 80 mL water" },
+    { "name": "Gram's iodine", "notes": "1 g iodine and 2 g potassium iodide in 300 mL water" },
+    { "name": "Decolorizer", "notes": "95% ethanol, or 1:1 acetone and ethanol" },
+    { "name": "Safranin", "notes": "0.25% in 10 mL 95% ethanol, plus 100 mL water" },
+    { "name": "Water bottle" },
+    { "name": "Blotting paper" },
+    { "name": "Microscope with 100× oil objective and immersion oil" },
+    { "name": "Control slide", "notes": "A known Gram-positive and a known Gram-negative organism" }
+  ],
+  "steps": [
+    { "name": "Make the smear", "notes": "Place a small drop of water on a slide. Touch a colony with the loop and emulsify it in the drop. For broth cultures, spread one loopful directly. Aim for a thin, barely visible film." },
+    { "name": "Air dry the smear", "notes": "Let it dry completely." },
+    { "name": "Heat fix", "notes": "Pass the slide through a flame 2 to 3 times, smear side up. Or flood it with methanol for 1 min and let it dry." },
+    { "name": "Flood with crystal violet", "notes": "Rinse gently with water.", "timer": "1 min" },
+    { "name": "Flood with Gram's iodine", "notes": "Rinse.", "timer": "1 min" },
+    { "name": "Decolorize", "notes": "Tilt the slide and drip decolorizer until the runoff turns clear, usually 3 to 10 s. Rinse with water at once to stop it." },
+    { "name": "Counterstain with safranin", "notes": "30 to 60 s. Rinse." },
+    { "name": "Blot dry and view", "notes": "View under oil at 1000×." }
+  ]
+}

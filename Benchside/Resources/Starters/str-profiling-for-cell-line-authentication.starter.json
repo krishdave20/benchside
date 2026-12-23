@@ -1,0 +1,52 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "STR profiling for cell line authentication",
+  "source": "ANSI/ATCC ASN-0002, Authentication of Human Cell Lines: Standardization of STR Profiling (use current edition)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Confirm a line is what the label says.\n\nThis is usually run by a core facility or a service (for example ATCC, Genetica, or a university core) following ANSI/ATCC ASN-0002. This method is for human lines. Mouse lines use a different panel, and species can be checked by cytochrome c oxidase I barcoding.\n\nInterpretation (ASN-0002): percent match = (2 × shared alleles) / (alleles in the query + alleles in the reference). A match of 80% or more means the lines are related (the same line or a derivative); 56 to 79% needs more investigation; 55% or lower is unrelated. Repeat after every 10 passages or at thaw of a new stock, and before publishing.",
+  "materials": [
+    {
+      "name": "Genomic DNA from the cell line"
+    },
+    {
+      "name": "Commercial multiplex STR kit",
+      "notes": "Covers the eight core loci (CSF1PO, D5S818, D7S820, D13S317, D16S539, TH01, TPOX, vWA) plus amelogenin"
+    },
+    {
+      "name": "Thermal cycler"
+    },
+    {
+      "name": "Capillary electrophoresis instrument",
+      "notes": "With size standard"
+    },
+    {
+      "name": "Analysis software"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Extract DNA",
+      "notes": "Extract DNA from a pellet of cells and measure the concentration (the kit states the DNA input, usually about 0.5 to 1 ng)."
+    },
+    {
+      "name": "Amplify with the multiplex kit",
+      "notes": "Amplify according to the manufacturer's cycling conditions, including the kit's positive control and a negative control."
+    },
+    {
+      "name": "Run capillary electrophoresis",
+      "notes": "Run the product on a capillary sequencer with the internal size standard."
+    },
+    {
+      "name": "Call alleles",
+      "notes": "Call alleles for each locus using the kit's allelic ladder."
+    },
+    {
+      "name": "Compare with a reference profile",
+      "notes": "Compare the profile with the reference profile in a database (Cellosaurus, ATCC STR database, DSMZ) with a match algorithm."
+    }
+  ]
+}
