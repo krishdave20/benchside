@@ -2989,7 +2989,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A master mix needs a list of ingredients, and that screen isn't built yet."
+            "value" : "A master mix needs a list of ingredients. Make one with Master mix in Tools."
           }
         }
       }
@@ -3011,7 +3011,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That doesn't work by voice yet."
+            "value" : "No protocol is under way. Open one, or say start and its name."
           }
         }
       }
@@ -3309,6 +3309,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "That number isn't anywhere here. The recipe or the kit sheet will have it."
+          }
+        }
+      }
+    },
+    "talk.whyMuch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %2$@ times as strong as %3$@, so it makes up 1 part in %2$@ of the total."
+          }
+        }
+      }
+    },
+    "talk.limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The protocol or the kit sheet is the one to trust on that."
+          }
+        }
+      }
+    },
+    "talk.sure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not about everything. Sums come from the numbers you gave, so check those. For the rest, trust the protocol first."
           }
         }
       }
@@ -3694,6 +3727,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ", "
+          }
+        }
+      }
+    },
+    "understood.day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's plan"
+          }
+        }
+      }
+    },
+    "understood.day.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For today: %@"
           }
         }
       }

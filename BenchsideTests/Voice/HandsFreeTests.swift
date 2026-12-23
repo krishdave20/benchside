@@ -108,6 +108,11 @@ import Testing
         await startWaiting(flow)
         await ask()
         #expect(isProposed(flow))
+        // Nobody answers, twice.
+        let openings = listener.openings
+        await settle()
+        await clock.fire(.noSpeech)
+        await until { listener.openings > openings && listener.isOpen }
         await settle()
         await clock.fire(.noSpeech)
         await until { flow.activity == .waiting && listener.isOpen }

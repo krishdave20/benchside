@@ -62,6 +62,10 @@ struct IntentText {
             case (let name?, nil): Copy.text("understood.timer.noTime", capitalized(name))
             case (nil, nil): Copy.text("understood.timer.unnamed")
             }
+        case .startTimers(let times):
+            return times.map { understood(.startNamedTimer(name: $0.name, duration: $0.duration)) }.joined(separator: ". ")
+        case .open(let page): return Copy.text("tab.\(page.rawValue)")
+        case .day(let words): return words.map { Copy.text("understood.day.add", $0) } ?? Copy.text("understood.day")
         case .calculate(let request):
             return calculations.title(request.kind, reagent: request.reagent?.canonical)
         case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
@@ -97,7 +101,7 @@ struct IntentText {
     func notBuilt(_ intent: Intent) -> String {
         switch intent {
         case .note, .jot: Copy.text("later.notes")
-        case .readQuestions: Copy.text("later.protocols")
+        case .readQuestions: Copy.text("later.notes")
         case .lookUp: Copy.text("reference.missing")
         case .startProtocol: Copy.text("later.protocols")
         case .remind: Copy.text("later.reminders")

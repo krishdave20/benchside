@@ -42,7 +42,13 @@ struct ThingRules: Sendable {
         let all = utterance.trimmed
         guard let (opening, action) = Self.openings.first(where: { utterance.starts(with: $0.0) }) else { return nil }
         let words = all.map(\.word)
-        guard !words.contains(where: Self.others.contains) else { return nil }
+        var rest = Array(all.dropFirst(opening.split(separator: " ").count))
+        // "Add a tube of BSA to the freezer" is something to keep. "Add a tube" is not.
+        let start = rest.firstIndex { !Self.articles.contains($0.word) } ?? 0
+        let isTube = action == .make && rest.indices.contains(start + 2) && ["tube", "vial", "aliquot", "jar"].contains(rest[start].word)
+            && rest[start + 1].word == "of" && words.contains(where: Self.containers.contains)
+        if isTube { rest.removeSubrange(...(start + 1)) }
+        guard isTube || !words.contains(where: Self.others.contains) else { return nil }
         // "Add 5 mL of the stock" is a step at the bench. Bottles have a concentration, not a volume.
         let hasAmount = scanner.elements(all).contains { element in
             element.duration != nil || element.measurement?.candidates.contains {
@@ -51,7 +57,6 @@ struct ThingRules: Sendable {
         }
         guard !hasAmount else { return nil }
 
-        var rest = Array(all.dropFirst(opening.split(separator: " ").count))
         var request = ThingRequest(action: action)
         if let (day, range) = days.read(rest), action == .make || action == .find {
             request.details[.madeOn] = day
@@ -61,7 +66,7 @@ struct ThingRules: Sendable {
         if action == .make || action == .change {
             guard takeConcentration(from: &rest, into: &request, &issues) else { return nil }
         }
-        let isBottle = rest.contains { Self.bottleWords.contains($0.word) }
+        let isBottle = isTube || rest.contains { Self.bottleWords.contains($0.word) }
         // "Move the kan to the next free spot" is about the kan.
         let thing = action == .change || action == .make
             ? Self.split(rest, at: ["to", "as", "in", "into", "inside", "on"]).0 : rest
@@ -69,7 +74,7 @@ struct ThingRules: Sendable {
         request.kind = isBottle ? .stock : isLocation ? .location : nil
 
         let fits = switch action {
-        case .make: make(&request, rest, opening)
+        case .make: make(&request, rest, opening, isTube: isTube)
         case .change: change(&request, rest, opening)
         case .find: find(&request, rest, opening)
         case .remove, .open: named(&request, rest)
@@ -80,11 +85,11 @@ struct ThingRules: Sendable {
 
     // MARK: One for each kind of request
 
-    private func make(_ request: inout ThingRequest, _ rest: [Token], _ opening: String) -> Bool {
-        let (thing, place) = Self.split(rest, at: ["in", "into", "inside", "on"])
+    private func make(_ request: inout ThingRequest, _ rest: [Token], _ opening: String, isTube: Bool) -> Bool {
+        let (thing, place) = Self.split(rest, at: isTube ? ["in", "into", "inside", "on", "to"] : ["in", "into", "inside", "on"])
         if request.kind == nil, thing.contains(where: { Self.containers.contains($0.word) }) { request.kind = .location }
         // "Make a 50 mg/mL stock" can be a calculation, and "add 5 mM DTT" a step at the bench.
-        let isClear = request.kind == .location || thing.contains { ["bottle", "bottles"].contains($0.word) }
+        let isClear = isTube || request.kind == .location || thing.contains { ["bottle", "bottles"].contains($0.word) }
             || request.kind == .stock && opening != "make"
         let isMade = opening.hasSuffix("made") || opening == "save"
         guard isClear || isMade && request.details[.concentration] != nil else { return false }

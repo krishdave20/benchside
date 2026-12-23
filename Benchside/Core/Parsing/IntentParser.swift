@@ -15,7 +15,7 @@ struct IntentParser: Sendable {
     /// "Yesterday" depends on the day, so the caller supplies it. Everything else stays pure.
     private let today: @Sendable () -> CalendarDay
     private let firstWeekday: Int
-    private let lookUps: LookUpRules
+    let lookUps: LookUpRules
 
     init(
         lexicon: LabLexicon, today: @escaping @Sendable () -> CalendarDay = { .today },
@@ -40,6 +40,7 @@ struct IntentParser: Sendable {
     private func route(_ utterance: Utterance) -> Utterance.Result? {
         guard !utterance.tokens.isEmpty else { return nil }
         if let command = CommandRules.parse(utterance) { return command }
+        if let found = DayRules.parse(utterance) ?? Page.parse(utterance) { return found }
         // "Remind me to ask my PI about the gel at 3 pm" has to ring. Without a time it is a question.
         if utterance.starts(with: "remind me"), let reminder = ReminderRules(scanner: scanner).parse(utterance),
             case .remind(let found) = reminder.intent, found.when != nil
@@ -62,11 +63,11 @@ struct IntentParser: Sendable {
             elements = scanner.elements(same.trimmed)
         }
         let timers = TimerRules(lexicon: lexicon)
-        return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? timers.pause(utterance) ?? repeatCalculation(utterance, elements)
-            ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
-            ?? timers.startProtocol(utterance, elements)
-            ?? things.parse(utterance) ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
-            ?? lookUps.general(utterance)
+        if let found = timers.timeLeft(utterance) ?? timers.stop(utterance) ?? timers.pause(utterance) { return found }
+        if let found = repeatCalculation(utterance, elements) ?? TimerPairRules.parse(utterance, elements) { return found }
+        if let found = ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements) { return found }
+        if let found = timers.startProtocol(utterance, elements) ?? things.parse(utterance) { return found }
+        return CalculationRules(lexicon: lexicon).parse(utterance, elements) ?? lookUps.general(utterance)
     }
 
     /// "100 micromolar to 10" is to 10 micromolar.

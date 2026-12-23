@@ -16,7 +16,7 @@ extension IntentParser {
         switch parsed.intent {
         // "Yes", "next" and corrections act on what is already there, so they are never guessed.
         // Things people saved have names the model has never seen. An empty note has no words to check.
-        case .command, .correct, .startProtocol, .startTimer, .thing, .unrecognized, .note(""), .jot, .readQuestions, .lookUp: return nil
+        case .command, .correct, .startProtocol, .startTimer, .thing, .unrecognized, .note(""), .jot, .readQuestions, .lookUp, .startTimers, .day, .open: return nil
         case .note, .startNamedTimer, .calculate, .timeLeft, .stopTimer, .pauseTimer, .resumeTimer, .remind, .repeatCalculation: break
         }
         // The model likes to write things down. It may only when that was asked for.

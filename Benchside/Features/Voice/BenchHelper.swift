@@ -8,6 +8,10 @@ import Foundation
     let board: TimerBoard
     private let log: SessionLog
     let week: (any WeekTalking)?
+    /// Today's plan. Set once it is there, because the plan needs the timers too.
+    var day: DayTalk?
+    /// Shows one of the tabs. Nil in tests.
+    var open: ((Page) -> Void)?
     let now: () -> Date
     private let pickLine: () -> Int
     private let intents = IntentText()
@@ -49,10 +53,36 @@ import Foundation
             if !log.isNotSaved { reply.ways = Copy.ways("said.note", text) }
             return reply
         case .jot(let kind, let text): return jot(kind, text)
+        case .startTimers(let times): return start(times)
+        case .open(let page):
+            guard let open else { return nil }
+            open(page)
+            return .init(Copy.text("tab.\(page.rawValue)"))
+        // With no protocol under way, "what's next" is about the day.
+        case .day(nil), .command(.whatsNext), .command(.readStep): return day.map { reply(to: $0.whatIsNext()) }
+        case .day(let words?):
+            guard let (answer, undo) = day?.adding(words) else { return nil }
+            if let undo { takeBack = { undo(); return .init(Copy.text("kept.undone")) } }
+            return reply(to: answer)
         case .readQuestions: return readQuestions()
         case .lookUp(let question): return BundledBook.shared.map { BookTalk(book: $0).answer(question) }
         default: return nil
         }
+    }
+
+    private func reply(to answer: DayAnswer) -> Conversation.Reply { .init(answer.text, spoken: answer.spoken) }
+
+    private func start(_ times: [NamedTime]) -> Conversation.Reply? {
+        let ids = times.compactMap { try? board.start(name: $0.name, duration: $0.duration) }
+        guard !ids.isEmpty else { return nil }
+        takeBack = { [self] in
+            ids.forEach { board.remove($0) }
+            return .init(Copy.text("kept.undone"))
+        }
+        func words(_ time: (TimeSpan) -> String) -> String {
+            times.prefix(ids.count).map { Copy.text("said.timer.named", timers.name($0.name), time($0.duration)) }.joined(separator: " ")
+        }
+        return .init(words(screen), spoken: words(spoken), warning: warning)
     }
 
     func takesBack(note id: LogEntry.ID) {

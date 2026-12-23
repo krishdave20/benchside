@@ -102,6 +102,8 @@ import Observation
     /// How often in a row he asks again because something else was said.
     private static let mostUnclear = 2
     @ObservationIgnored private var unclear = 0
+    /// How often the microphone is opened for one answer if it stops by itself.
+    private static let mostTries = 3
 
     init(
         parser: IntentParser, listener: any SpeechListening, speaker: any Speaking, phrases: [String],
@@ -270,7 +272,18 @@ import Observation
     }
 
     func takeTurn(isFollowUp: Bool = false, turnsLeft: Int) async {
-        let heard = await listen(isFollowUp: isFollowUp)
+        var heard = await listen(isFollowUp: isFollowUp)
+        // Going from his voice to the microphone can stop it once or twice. That is no reason to leave
+        // somebody talking to a phone that no longer listens.
+        var tries = 1
+        while case .problem(.stopped) = heard, tries < Self.mostTries, !Task.isCancelled {
+            tries += 1
+            await wait(.reopen)
+            guard !Task.isCancelled else { return }
+            heard = await listen(isFollowUp: isFollowUp)
+        }
+        // He asked something, and thinking about it can take longer than one wait.
+        if case .nothing = heard, conversation.isWaiting, !Task.isCancelled { heard = await listen(isFollowUp: isFollowUp) }
         guard !Task.isCancelled else { return }
         switch heard {
         case .words(let text):
@@ -336,6 +349,8 @@ import Observation
             return text.isEmpty ? .nothing : .words(text)
         } catch {
             // What was already said of a dump is worth more than the reason it stopped.
+            // So is an answer that was already complete.
+            if !text.isEmpty, answer(in: [[text]]) != nil { return .words(text) }
             guard !text.isEmpty, isDump(text) else { return .problem(error as? ListenProblem ?? .stopped) }
             gap = (text, .ending)
             return .words(text)
@@ -377,9 +392,36 @@ import Observation
         if conversation.takesYesOrNo, let isYes = YesOrNo.read(readings) {
             return .init(text: isYes ? "yes" : "no", isContested: false)
         }
+        if let answer = answer(in: readings) { return answer }
         let pick = conversation.parser.pick(fromEach: readings, names: things?.names ?? [], canRepair: canRepair)
         if conversation.isTakingNote { return .init(text: transcript.text, isContested: pick?.isContested ?? false) }
         return pick
+    }
+
+    /// The guess that answers what he asked. The parser alone does not know the question, and would
+    /// rather have a guess that looks like a new request.
+    func answer(in readings: [[String]]) -> IntentParser.Pick? {
+        // A yes and a no have a stricter reading of their own.
+        guard conversation.isWaiting, !conversation.isTakingNote, !conversation.takesYesOrNo else { return nil }
+        let answers = readings.compactMap { $0.first(where: settles) }
+        guard let first = answers.first else { return nil }
+        // The two recognizers heard different answers, such as fifteen and fifty. Then it is read back.
+        let other = answers.dropFirst().first { phase(after: $0) != phase(after: first) }
+        return .init(text: first, isContested: other != nil, rival: other)
+    }
+
+    private func settles(_ text: String) -> Bool {
+        guard conversation.isWaiting, !conversation.isTakingNote else { return false }
+        var next = conversation
+        _ = next.hear(text)
+        if case .notice(.notUnderstood) = next.phase { return false }
+        return !next.isUnclear && next.phase != conversation.phase
+    }
+
+    private func phase(after text: String) -> Conversation.Phase {
+        var next = conversation
+        _ = next.hear(text)
+        return next.phase
     }
 
     func finishListening(_ reason: Ending = .person) {

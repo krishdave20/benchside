@@ -1926,6 +1926,28 @@
         }
       }
     },
+    "news.planned": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your day, already planned"
+          }
+        }
+      }
+    },
+    "news.planned.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day is now one list with clock times. Type what's on today, one thing per line, and it finds a place for each. You can also say \"plan my day\" or \"add PCR at 2 to my day\"."
+          }
+        }
+      }
+    },
     "news.planning": {
       "extractionState": "manual",
       "localizations": {

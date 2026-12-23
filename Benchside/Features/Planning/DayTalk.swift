@@ -70,12 +70,15 @@ struct DayAnswer: Hashable, Sendable {
     // MARK: Adding
 
     /// Adds what was said, such as "PCR at 2", and says it back the way it was understood.
-    func add(_ words: String) -> DayAnswer {
+    func add(_ words: String) -> DayAnswer { adding(words).answer }
+
+    /// The same, with a way to take it back.
+    func adding(_ words: String) -> (answer: DayAnswer, undo: DayBook.Undo?) {
         let entries = book.read(words).entries
-        guard !entries.isEmpty else { return answer { _ in Copy.text("day.say.nothing") } }
-        let added = book.add(entries).added
+        guard !entries.isEmpty else { return (answer { _ in Copy.text("day.say.nothing") }, nil) }
+        let (added, undo) = book.add(entries)
         let look = book.look(at: book.now())
-        return answer { spoken in
+        let said = answer { spoken in
             added.map { item in
                 let text = DayLineText(look)
                 let name = book.name(item.id) ?? item.entry.words
@@ -86,6 +89,7 @@ struct DayAnswer: Hashable, Sendable {
                 return parts.joined(separator: " ")
             }.joined(separator: " ")
         }
+        return (said, undo)
     }
 
     private func answer(_ words: (_ spoken: Bool) -> String) -> DayAnswer { DayAnswer(text: words(false), spoken: words(true)) }

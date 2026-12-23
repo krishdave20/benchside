@@ -3,7 +3,9 @@ import Speech
 
 /// The microphone and the phone's audio session, shared by both recognizers.
 @MainActor final class Microphone {
-    private let engine = AVAudioEngine()
+    /// A new one each time. An old one can keep the format from before he spoke, and tells about changes
+    /// that are over, which would stop the listening that has just begun.
+    private var engine = AVAudioEngine()
     private var isActive = false
     private var isTapped = false
     private var observers: [any NSObjectProtocol] = []
@@ -37,6 +39,7 @@ import Speech
         connect: (AVAudioFormat) throws(ListenProblem) -> @Sendable (AVAudioPCMBuffer) -> Void
     ) throws(ListenProblem) {
         do { try activateSession(isHandsFree: isHandsFree) } catch { throw .stopped }
+        engine = AVAudioEngine()
         let format = engine.inputNode.outputFormat(forBus: 0)
         guard format.sampleRate > 0, format.channelCount > 0 else { throw .noMicrophone }
         Self.tap(engine.inputNode, format, try connect(format))
@@ -84,11 +87,17 @@ import Speech
     /// A phone call, or a headset connecting, stops the microphone. Say so rather than sit there
     /// looking as if the app is listening.
     private func watchForInterruptions(_ action: @escaping @MainActor () -> Void) {
-        let names = [AVAudioSession.interruptionNotification, .AVAudioEngineConfigurationChange]
-        observers = names.map { name in
-            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+        let center = NotificationCenter.default
+        observers = [
+            center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+                // The end of a call is no reason to stop.
+                let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+                guard kind != AVAudioSession.InterruptionType.ended.rawValue else { return }
                 MainActor.assumeIsolated { action() }
-            }
-        }
+            },
+            center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { _ in
+                MainActor.assumeIsolated { action() }
+            },
+        ]
     }
 }

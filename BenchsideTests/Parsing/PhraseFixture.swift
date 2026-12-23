@@ -92,6 +92,9 @@ struct Summary {
             intent = "lookUp"
             values["subject"] = question.subject
             values["wanted"] = question.wanted?.rawValue
+        case .startTimers: intent = "startTimers"
+        case .day: intent = "day"
+        case .open: intent = "open"
         case .readQuestions: intent = "readQuestions"
         case .correct(let text): intent = "correct"; values["text"] = text
         case .command(let command): intent = "command"; values["command"] = command.rawValue

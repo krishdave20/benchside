@@ -100,6 +100,8 @@ struct BenchsideApp: View {
         _desk = State(initialValue: desk)
         let dayBook = DayBook(library: protocols, desk: desk, board: board)
         _dayBook = State(initialValue: dayBook)
+        helper.day = DayTalk(book: dayBook)
+        helper.open = { door.page = $0 }
         let thaw = ThawBook(book: dayBook, alerts: alerts)
         _thaw = State(initialValue: thaw)
         let reminders = ReminderBook(alerts: alerts)

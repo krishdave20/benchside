@@ -26,6 +26,8 @@ enum AlertTap: Hashable, Sendable {
 @MainActor @Observable final class AlertDoor {
     /// For `RootView`.
     var tapped: AlertTap?
+    /// A tab somebody asked for by voice. For `RootView`.
+    var page: Page?
     /// For `BenchScreen`, once its tab is in front.
     var onBench: AlertTap?
 }

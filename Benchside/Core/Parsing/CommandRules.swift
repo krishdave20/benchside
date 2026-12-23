@@ -17,6 +17,7 @@ enum CommandRules {
             "read me the step", "read the step", "read this step", "read me this step", "read it to me", "read it out",
             "read the step again", "repeat step", "repeat that step", "repeat this step", "repeat the step", "what's this step",
             "what is this step", "what do i do", "what do i do here", "what does this step say",
+            "what should i do", "what should i do now", "what do i do now", "what now", "now what",
         ],
         .stepTime: [
             "how long is this step", "how long is the step", "how long does this step take", "how long is this one",
@@ -39,7 +40,7 @@ enum CommandRules {
         .count: ["count", "count one", "add one", "plus one", "tally"],
         .undo: ["undo", "undo that", "undo it", "take that back", "scratch that", "delete that", "oops", "whoops", "oopsie", "my bad", "oops my bad", "no not that", "nope not that"],
         .whereWasI: ["where was i", "where am i", "where were we", "where are we", "what step am i on", "which step am i on", "what step was i on"],
-        .whatsNext: ["what's next", "whats next", "what is next", "what comes next", "what's the next step", "what is the next step", "what do i do next"],
+        .whatsNext: ["what's next", "whats next", "what is next", "what comes next", "what's the next step", "what is the next step", "what do i do next", "what should i do next"],
         .holdPlace: ["hold my place", "save my place", "keep my place", "remember my place"],
         .lastEntry: ["what did i just add", "what did i add", "what did i add last", "what did i just do", "what was the last thing i added", "what did i last add"],
         .finishTime: ["if i start now when am i done", "if i start now when will i be done", "when am i done", "when will i be done", "when will this be done", "when do i finish", "if i start now when do i finish"],
@@ -50,7 +51,10 @@ enum CommandRules {
     ]
 
     private static let lookup = Dictionary(
-        phrases.flatMap { command, phrases in phrases.map { ($0, command) } }, uniquingKeysWith: { a, _ in a })
+        phrases.flatMap { command, phrases in phrases.map { (plain($0), command) } }, uniquingKeysWith: { a, _ in a })
+
+    /// "Whats this step", the way it is typed.
+    private static func plain(_ phrase: String) -> String { phrase.filter { $0 != "'" && $0 != "\u{2019}" } }
 
     /// "Okay" and "um" are left out of every sentence, so nothing is left when they are all of it.
     static func isFiller(_ transcript: String) -> Bool {
@@ -63,9 +67,9 @@ enum CommandRules {
 
     static func parse(_ utterance: Utterance) -> Utterance.Result? {
         // As it was said first: "now" is left out below, and "not now" needs it.
-        if let command = lookup[utterance.words.joined(separator: " ")] { return (.command(command), []) }
+        if let command = lookup[plain(utterance.words.joined(separator: " "))] { return (.command(command), []) }
         let words = utterance.trimmed.map(\.word)
-        if let command = lookup[words.joined(separator: " ")] { return (.command(command), []) }
+        if let command = lookup[plain(words.joined(separator: " "))] { return (.command(command), []) }
         // "Next next" may be one shout and its echo, or two steps. Skipping a step by
         // accident is worse than asking.
         for length in 1...3 where words.count > length && words.count.isMultiple(of: length) {
@@ -73,7 +77,7 @@ enum CommandRules {
             let repeats = words.count / length
             guard Array(repeatElement(phrase, count: repeats).joined()) == words else { continue }
             let text = phrase.joined(separator: " ")
-            if let command = lookup[text] { return (.command(command), [.repeatedWord(text)]) }
+            if let command = lookup[plain(text)] { return (.command(command), [.repeatedWord(text)]) }
         }
         return nil
     }

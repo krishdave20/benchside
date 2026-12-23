@@ -110,7 +110,7 @@ import Testing
     @Test func silenceIsNeverAYes() async throws {
         let flow = try makeFlow()
         await readBack(flow)
-        await settle()
+        await silence()
         await clock.fire(.noSpeech)
         await until { flow.activity == .still }
         #expect(isProposed(flow))
@@ -121,9 +121,25 @@ import Testing
     @Test func aBrokenMicrophoneIsNotAYes() async throws {
         let flow = try makeFlow()
         await readBack(flow)
+        for _ in 0..<2 {
+            let openings = listener.openings
+            listener.fail(.stopped)
+            await settle()
+            await clock.fire(.reopen)
+            await until { listener.openings > openings && listener.isOpen }
+        }
         listener.fail(.stopped)
         await until { flow.problem == .stopped }
         #expect(isProposed(flow))
+    }
+
+    /// Nothing is said for one wait, and the microphone opens for a second one.
+    private func silence() async {
+        let openings = listener.openings
+        await settle()
+        await clock.fire(.noSpeech)
+        await until { listener.openings > openings && listener.isOpen }
+        await settle()
     }
 
     @Test func leavingTheScreenStopsEverything() async throws {

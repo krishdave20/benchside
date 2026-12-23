@@ -19,7 +19,7 @@ import Foundation
 
     func lines(about said: String) -> [String] {
         let date = now()
-        var lines = ["It is \(date.formatted(.dateTime.weekday(.wide).hour().minute()))."]
+        var lines = ["It is \(date.formatted(.dateTime.weekday(.wide).month(.wide).day().hour().minute()))."]
         lines += steps
         lines += board.timers.runs.prefix(Self.mostTimers).map { helper.timeLeft($0).spoken }
         if let meeting = meetings().filter({ $0.end > date && !$0.isLeftOut }).min(by: { $0.start < $1.start }),

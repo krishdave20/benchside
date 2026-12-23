@@ -24,6 +24,15 @@ extension IntentParser {
                 return updated
             case .field(let field):
                 let values = elements.filter { !$0.isWord }
+                // "It's a thousand X", where milligrams per milliliter were expected: made to be used at 1X.
+                if request.kind == .workingConcentration, field == .stockConcentration, values.count == 1,
+                    let fold = values[0].measurement?.candidates.first(where: { if case .foldConcentration = $0 { true } else { false } })
+                {
+                    var plain = CalculationRequest(kind: .dilution, reagent: request.reagent)
+                    plain.known = [RecordedItem(.stockConcentration, fold, name: nil), RecordedItem(.targetConcentration, FoldConcentration(1, .fold))]
+                        + request.known.filter { $0.field == .finalVolume }
+                    return plain
+                }
                 guard values.count == 1, let value = values.first.flatMap({ read($0, as: field, in: request) })
                 else { continue }
                 if case .percent(let percent) = value {

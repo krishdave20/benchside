@@ -11,6 +11,7 @@ extension Conversation {
     mutating func remember(_ intent: Intent, canReplace: Bool) {
         // A reminder with a time of day is kept by the feature for things, and has no kind there.
         if case .thing(let request) = intent, request.kind == nil, request.action == .make {} else { lastReminder = nil }
+        if case .lookUp = intent {} else { lastLookUp = nil }
         switch intent {
         // A reminder is a timer with a name.
         case .remind(let reminder):

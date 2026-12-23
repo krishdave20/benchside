@@ -7,6 +7,14 @@ enum Instead {
         ["do", "that"], ["i", "meant"], ["i", "mean"], ["i", "said"], ["instead"], ["just"], ["oh"], ["um"], ["uh"], ["please"], ["and"],
     ]
 
+    /// "Wait no ten" is "no ten". What people say while they think is left out only right before the "no".
+    static func withoutPause(_ text: String) -> String {
+        let utterance = Utterance(text)
+        let start = utterance.words.prefix { ["wait", "oh", "um", "uh", "er", "actually", "sorry", "hold", "on", "okay", "ok", ","].contains($0) }.count
+        guard start > 0, start < utterance.words.count, ["no", "nope", "nah"].contains(utterance.words[start]) else { return text }
+        return utterance.text(from: start)
+    }
+
     /// The request without the "no" in front. Nil if there is no such "no", or nothing after it.
     static func request(in text: String) -> String? {
         let utterance = Utterance(text)

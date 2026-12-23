@@ -64,6 +64,17 @@ struct RootView: View {
         .onOpenURL { url in Task { await inbox.receive(url) } }
         .task(id: inbox.waiting) { await showArrival() }
         .task(id: door.tapped) { await followTap() }
+        .onChange(of: door.page) { _, page in
+            guard let page else { return }
+            door.page = nil
+            tab = switch page {
+            case .bench: .bench
+            case .timers: .timers
+            case .protocols: .protocols
+            case .notebook: .notebook
+            case .settings: .settings
+            }
+        }
         .followsCalendars()
         .task { await flow.resumeAfterInterruptions() }
         .modifier(SpeakingUpHere(speaking: speaking, cues: cues))

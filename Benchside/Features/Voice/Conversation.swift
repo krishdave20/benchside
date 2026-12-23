@@ -120,6 +120,10 @@ struct Conversation {
     private(set) var timeUnit = TimeSpan.Unit.minutes
     /// The last reminder with a time of day, for "no, six".
     var lastReminder: Reminder?
+    /// The last question to the science book, for "and EDTA?".
+    var lastLookUp: LookUp?
+    /// What was answered last in a calculation. A bare "nope, twenty" is about that.
+    private var lastField: Field?
     /// The number in "set a timer for five", which could be minutes or seconds.
     private(set) var unitless: Double?
     /// What waits for an answer takes the place of `lastDone`.
@@ -227,8 +231,10 @@ struct Conversation {
     /// could agree to something.
     func needsRewording(_ transcript: String) -> Bool {
         guard !isWaiting || isStuck, offer == nil, instead(transcript) == nil, sum(in: transcript) == nil, !CommandRules.isFiller(transcript),
-            newReminder(from: transcript) == nil
+            newReminder(from: transcript) == nil, alsoLookUp(transcript) == nil, whyThatMuch(transcript) == nil,
+            sameFor(transcript) == nil, !(isAnswered && Self.isDoubt(transcript))
         else { return false }
+        let transcript = Instead.withoutPause(transcript)
         let parsed = parser.parse(transcript)
         // Only the time is missing, so asking for it is quicker.
         if case .startNamedTimer = parsed.intent, parsed.issues == [.missingDuration] || Self.unitless(parsed) != nil { return false }
@@ -243,6 +249,7 @@ struct Conversation {
     /// if it says nothing the person did not say.
     mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
         isAgreed = false
+        let transcript = isTakingNote ? transcript : Instead.withoutPause(transcript)
         if !isTakingNote, let unit = Self.timeUnit(in: transcript) { timeUnit = unit }
         if !isTakingNote, let new = instead(transcript) {
             doInstead(new)
@@ -251,6 +258,20 @@ struct Conversation {
         if !isTakingNote, !isWaiting || isStuck {
             if CommandRules.isFiller(transcript) {
                 phase = .idle
+                return .changed
+            }
+            if let question = alsoLookUp(transcript) {
+                phase = .ready(.lookUp(question))
+                lastLookUp = question
+                return .changed
+            }
+            if isAnswered, Self.isDoubt(transcript) { return .repeatAloud }
+            if let more = sameFor(transcript) {
+                propose(more, [])
+                return .changed
+            }
+            if let why = whyThatMuch(transcript) {
+                phase = .done(why)
                 return .changed
             }
             if let sum = sum(in: transcript) {
@@ -371,6 +392,45 @@ struct Conversation {
 
     private func sum(in transcript: String) -> Arithmetic.Sum? { Arithmetic.read(parser.withDigits(transcript)) }
 
+    /// "And EDTA?" right after the molar mass of something else.
+    private func alsoLookUp(_ transcript: String) -> LookUp? {
+        guard let lastLookUp, !isWaiting else { return nil }
+        for opening in ["and what about ", "what about ", "how about ", "and for ", "and "] where transcript.lowercased().hasPrefix(opening) {
+            let subject = transcript.dropFirst(opening.count).trimmingCharacters(in: ["?", "!", ".", ",", " "])
+            return parser.lookUps.isInBook(subject) ? LookUp(subject: subject, wanted: lastLookUp.wanted) : nil
+        }
+        return nil
+    }
+
+    /// "Are you sure?" after a sum gets the numbers again, because those are what can be wrong.
+    private static func isDoubt(_ transcript: String) -> Bool {
+        transcript.lowercased().contains(#/^\W*(?:wait |um |but )?(?:(?:are )?(?:you|u) sure(?: about that)?|really|is that right)\W*$/#)
+    }
+
+    /// "Same thing for 30" after "25 nanomoles to 100 micromolar" is 30 nanomoles.
+    private func sameFor(_ transcript: String) -> CalculationRequest? {
+        guard isAnswered, let last, let match = transcript.lowercased().firstMatch(of: #/^\W*(?:now )?(?:the )?(?:do )?(?:the )?same(?: thing)? (?:for|with) ([\w. ]+?)\W*$/#),
+            let field = [Field.amount, .finalVolume, .volume].first(where: { last[$0] != nil })
+        else { return nil }
+        return replacing(field, in: last, with: String(match.output.1))
+    }
+
+    /// "Why that much?" about a dilution. The reason is in the numbers, so nobody has to guess it.
+    private func whyThatMuch(_ transcript: String) -> Reply? {
+        guard case .answered(let answer) = phase,
+            transcript.lowercased().contains(#/^\W*(?:but |so |wait )?why (?:(?:is it |is that )?(?:that|so) (?:much|little|few|many)|that)\W*$/#),
+            let stock = answer.record.inputs.first(where: { $0.field == .stockConcentration })?.value,
+            let target = answer.record.inputs.first(where: { $0.field == .targetConcentration })?.value,
+            case .volume(let part)? = answer.record.results.first(where: { $0.field == .stockVolume })?.value,
+            case .volume(let total)? = answer.record.inputs.first(where: { $0.field == .finalVolume })?.value, part.baseValue > 0
+        else { return nil }
+        let times = (total.baseValue / part.baseValue).formatted(.number.precision(.significantDigits(1...4)))
+        let words = IntentText().calculations.quantities
+        return Reply(
+            Copy.text("talk.whyMuch", words.screen(stock, field: .stockConcentration), times, words.screen(target, field: .targetConcentration)),
+            spoken: Copy.text("talk.whyMuch", words.spoken(stock, field: .stockConcentration), times, words.spoken(target, field: .targetConcentration)))
+    }
+
     private var isAnswered: Bool { if case .answered = phase { true } else { false } }
     private var isReady: Bool { if case .ready = phase { true } else { false } }
 
@@ -446,7 +506,10 @@ struct Conversation {
         case .jot(let kind, let text):
             guard text.isEmpty else { return phase = .ready(parsed.intent) }
             ask(for: kind)
-        case .readQuestions, .lookUp: phase = .ready(parsed.intent)
+        case .lookUp(let question):
+            lastLookUp = question
+            phase = .ready(parsed.intent)
+        case .readQuestions, .day, .startTimers, .open: phase = .ready(parsed.intent)
         case .thing(let request):
             isThingDoubtful = parsed.confidence < .high
             phase = .thing(.plan(request))
@@ -573,10 +636,33 @@ struct Conversation {
             propose(request, question.issues)
         case .missing:
             guard let request = parser.answer(transcript, to: question.request) else { return false }
+            if case .field(let field)? = question.request.missing.first(where: { if case .field(let field) = $0 { request[field] != nil } else { false } }) { lastField = field }
             let added = request.known.filter { !question.request.known.contains($0) }
             propose(request, added.reduce(question.issues) { $0.settled(by: $1.value) })
         }
         return true
+    }
+
+    /// "Nope, twenty" right after "ten mils" is twenty mils.
+    private func correctLast(_ request: CalculationRequest, with text: String) -> CalculationRequest? {
+        // "Nah, 1 to 100" after a 1 to 50 dilution.
+        if request.kind == .dilution, case .foldConcentration? = request[.stockConcentration],
+            let ratio = parser.withDigits(text).lowercased().firstMatch(of: #/\b1 ?(?:to|in|:) ?(\d+(?:\.\d+)?)\b/#)
+        {
+            return replacing(.stockConcentration, in: request, with: "\(ratio.output.1) x")
+        }
+        return lastField.flatMap { replacing($0, in: request, with: text) }
+    }
+
+    /// The number may come without its unit, and then it has the old one's.
+    private func replacing(_ field: Field, in request: CalculationRequest, with text: String) -> CalculationRequest? {
+        guard let old = request[field] else { return nil }
+        var open = request
+        open.known.removeAll { $0.field == field }
+        let unit = IntentText().calculations.quantities.screen(old, field: field).drop { $0.isNumber || ".,".contains($0) || $0.isWhitespace }
+        guard let new = parser.answer(text, to: open) ?? parser.answer("\(text) \(unit)", to: open), new[field] != nil, new.missing == request.missing
+        else { return nil }
+        return new
     }
 
     private mutating func correct(with text: String, _ parsed: ParsedIntent) {
@@ -598,7 +684,7 @@ struct Conversation {
             target = last.map { ($0, []) }
         }
         guard let target else { return phase = .notice(.nothingToCorrect) }
-        guard let request = parser.correct(target.request, with: text) else {
+        guard let request = parser.correct(target.request, with: text) ?? correctLast(target.request, with: text) else {
             phase = .asking(
                 Question(kind: .sayAgain, request: target.request, issues: target.issues, wasUnclear: true))
             return

@@ -6,6 +6,8 @@ enum Intent: Hashable, Sendable {
     case startTimer(TimerProgram)
     /// `name` is lower case without "the" or "timer". `duration` is nil if it has to be asked for.
     case startNamedTimer(name: String?, duration: TimeSpan?)
+    /// Several in one sentence. Each has a name, or nobody could tell them apart.
+    case startTimers([NamedTime])
     case calculate(CalculationRequest)
     /// The words after "note" or "remember that", exactly as the recognizer wrote them. Empty if
     /// only the opening was said, as in "remember this", so the note is still to come.
@@ -14,6 +16,9 @@ enum Intent: Hashable, Sendable {
     case jot(Jot, String)
     /// A question for the science book.
     case lookUp(LookUp)
+    case open(Page)
+    /// "What's on today?", or the words of something to add to today's plan.
+    case day(String?)
     /// "What do I need to ask my PI?"
     case readQuestions
     /// The words after "no, make that". The app applies them to the last entry.

@@ -6,6 +6,7 @@ extension VoiceFlow {
     /// says so, because looking as if it listens would be worse.
     private static let mostRestarts = 3
     private static let lateAnswerTime: TimeInterval = 45
+    private static let lateValueTime: TimeInterval = 20
 
     /// Steps have a bar of their own, so waiting is fine there whatever opened them.
     var mayWait: Bool { !isForOneExchange || front == .steps }
@@ -96,6 +97,16 @@ extension VoiceFlow {
         return askedAt.timeIntervalSinceNow > -Self.lateAnswerTime
     }
 
+    /// A number, a unit or a time that was asked for, said a little late. Not for a name or a place, which
+    /// could be anything somebody says to somebody else.
+    private var isStillAskingForValue: Bool {
+        guard let askedAt, askedAt.timeIntervalSinceNow > -Self.lateValueTime else { return false }
+        return switch conversation.phase {
+        case .asking, .askingTime: true
+        default: false
+        }
+    }
+
     private enum Call {
         case called(String), nobody, problem(ListenProblem)
     }
@@ -150,6 +161,21 @@ extension VoiceFlow {
                     } else if lateAnswer != nil, !transcript.text.isEmpty {
                         // It went on, so it was meant for somebody else.
                         lateAnswer = nil
+                        stopTimer()
+                        activity = .waiting
+                    }
+                }
+                if command == nil, isStillAskingForValue {
+                    if let answer = answer(in: transcript.readings) {
+                        if lateAnswer != answer.text { startTimer(.silence) { $0.finishListening() } }
+                        lateAnswer = answer.text
+                        isContested = answer.isContested
+                        rival = answer.rival
+                        activity = .listening(transcript.text)
+                    } else if lateAnswer != nil, !transcript.text.isEmpty {
+                        lateAnswer = nil
+                        isContested = false
+                        rival = nil
                         stopTimer()
                         activity = .waiting
                     }

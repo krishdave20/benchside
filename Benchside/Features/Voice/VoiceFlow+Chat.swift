@@ -29,6 +29,14 @@ extension VoiceFlow {
     /// Leaves "not understood" as it is if the words were for somebody else.
     func finishChat(_ chat: Task<String?, Never>, about text: String, isFollowUp: Bool = false) async {
         if TalkCheck.isAboutSafety(text) { return say(Copy.text("talk.safety")) }
+        if TalkCheck.isAboutLimits(text) {
+            chat.cancel()
+            return say(Copy.text("talk.limits"))
+        }
+        if text.lowercased().contains(#/^\W*(?:are )?you sure\W*$/#) {
+            chat.cancel()
+            return say(Copy.text("talk.sure"))
+        }
         if text.lowercased().contains(#/\bwhat did (?:i|you) (?:just )?say\b/#) {
             chat.cancel()
             guard let last = earlier.last else { return say(Copy.text("talk.nothingYet")) }
