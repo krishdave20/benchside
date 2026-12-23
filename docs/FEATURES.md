@@ -63,6 +63,16 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 - Deleting a location never deletes what is in it.
 - Locations are managed in Settings, My lab.
 
+## Date made and initials (asked for by the user, 23 December 2026)
+
+Everything stored has the date it was made and the maker's initials, like the label on a tube.
+
+- The date fills in as today and can be changed. It is a calendar day, never in the future.
+- The initials fill in from the person's name and can be changed for each item. The name is optional
+  and stays on the phone.
+- Things saved before this have neither, and the app never guesses them.
+- The date helps tell two bottles apart. The app does not say when something has expired.
+
 ## A calmer Bench screen (asked for by the user, 23 December 2026)
 
 The user found the home screen cluttered. Each side has one main thing and at most six things to
