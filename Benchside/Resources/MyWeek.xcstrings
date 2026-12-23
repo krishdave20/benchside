@@ -221,6 +221,61 @@
         }
       }
     },
+    "week.coming": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming up"
+          }
+        }
+      }
+    },
+    "week.coming.questions.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 question for %2$@"
+          }
+        }
+      }
+    },
+    "week.coming.questions.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ questions for %2$@"
+          }
+        }
+      }
+    },
+    "week.coming.toDos.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 to-do"
+          }
+        }
+      }
+    },
+    "week.coming.toDos.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to-dos"
+          }
+        }
+      }
+    },
     "week.dump": {
       "extractionState": "manual",
       "localizations": {
@@ -283,28 +338,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No slides due... yet!"
-          }
-        }
-      }
-    },
-    "week.empty.methods.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run one, and this page turns it into sentences."
-          }
-        }
-      }
-    },
-    "week.empty.methods.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sessions to write up!"
           }
         }
       }
@@ -782,13 +815,24 @@
         }
       }
     },
-    "week.meetings": {
+    "week.meetings.later": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lab meetings"
+            "value": "Later on"
+          }
+        }
+      }
+    },
+    "week.meetings.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next up"
           }
         }
       }
@@ -876,7 +920,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Write up a session"
+            "value": "Write up this session"
           }
         }
       }
@@ -1266,6 +1310,17 @@
         }
       }
     },
+    "week.pi.answered.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing answered yet."
+          }
+        }
+      }
+    },
     "week.pi.ask": {
       "extractionState": "manual",
       "localizations": {
@@ -1306,6 +1361,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meeting mode"
+          }
+        }
+      }
+    },
+    "week.pi.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open questions."
           }
         }
       }
@@ -1801,17 +1867,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open again."
-          }
-        }
-      }
-    },
-    "week.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My week"
           }
         }
       }

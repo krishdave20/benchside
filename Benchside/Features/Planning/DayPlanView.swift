@@ -81,6 +81,7 @@ struct DayPlanView: View {
             }
             DayChart(day: day, prep: prep)
         }
+        PlanMeetings(day: day)
         PrepCard(day: day, prep: prep, offer: $offer)
         ForEach(day.rows) { row in
             PlanRow(

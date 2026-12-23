@@ -1,0 +1,161 @@
+import Foundation
+import Observation
+
+/// Stepping through a protocol by voice. It calls the same functions on the desk as the buttons,
+/// so the step on screen changes with it.
+///
+/// Nothing in here words a step. Names, notes and numbers are said as they were saved.
+@MainActor @Observable final class StepGuide {
+    enum Result {
+        /// `undo` takes it back, for "scratch that". Nil if nothing changed or it cannot be undone.
+        case said(Conversation.Reply, undo: (@MainActor () -> Conversation.Reply)? = nil)
+        /// It cannot be taken back, or it is doubtful, so it needs a yes first.
+        case ask(RunCommand)
+        /// No run is on screen, but there are some under way. This opens one, or asks which.
+        case open(ThingRequest)
+    }
+
+    /// The run to open, for `RootView`.
+    var opening: UUID?
+    /// The run in front of the person.
+    private(set) var onScreen: UUID?
+
+    let desk: ProtocolDesk
+    let library: ItemKeeper<SavedProtocol>
+    private let board: TimerBoard
+    let words = StepWords()
+
+    init(desk: ProtocolDesk, library: ItemKeeper<SavedProtocol>, board: TimerBoard) {
+        self.desk = desk
+        self.library = library
+        self.board = board
+    }
+
+    func appear(_ id: UUID) { onScreen = id }
+    func disappear(_ id: UUID) { if onScreen == id { onScreen = nil } }
+
+    private var shown: FollowedRun? { onScreen.flatMap { desk[$0] }.flatMap { $0.run.isEnded ? nil : $0 } }
+
+    /// Nil if this has nothing to do with protocols. `isAgreed` means a yes was already given.
+    func carryOut(_ intent: Intent, isAgreed: Bool) -> Result? {
+        switch intent {
+        case .note(let text): return shown.flatMap { note(text, in: $0) }
+        case .command(let command):
+            guard Self.commands.contains(command) else { return nil }
+            if let shown { return carryOut(command, in: shown, isAgreed: isAgreed) }
+            // Without a run these two mean something else.
+            if command == .stepTimer || command == .repeatStep { return nil }
+            guard !desk.underWay.isEmpty else { return .said(.init(Copy.text("steps.none"))) }
+            return .open(ThingRequest(action: .open, kind: .savedProtocol))
+        default: return nil
+        }
+    }
+
+    /// "Undo" with nothing of the voice's own to take back, as after a tap.
+    func undo() -> Result? { shown?.run.lastMarked == nil ? nil : .ask(.reopen) }
+
+    private static let commands: Set<RunCommand> = [
+        .next, .back, .skip, .redo, .reopen, .repeatStep, .readStep, .stepTime, .stepTimer, .whereWasI, .whatsNext,
+        .holdPlace, .finishRun,
+    ]
+
+    private func carryOut(_ command: RunCommand, in item: FollowedRun, isAgreed: Bool) -> Result? {
+        let run = item.run
+        switch command {
+        case .next, .skip: return forward(item, skips: command == .skip)
+        case .back:
+            guard (try? desk.back(item.id)) != nil else { return .said(.init(Copy.text("steps.first"))) }
+            return .said(arrived(item.id))
+        case .redo:
+            guard run.current != nil else { return .said(words.end) }
+            guard isAgreed else { return .ask(.redo) }
+            return (try? desk.redo(item.id)).map { .said(arrived(item.id)) }
+        case .reopen:
+            guard run.lastMarked != nil else { return .said(.init(Copy.text("steps.nothingMarked"))) }
+            return .said(reopen(item.id))
+        case .whereWasI: return .said(words.place(run))
+        case .holdPlace: return .said(words.place(run, after: Copy.text("steps.held")))
+        case .whatsNext: return .said(run.current == nil ? words.end : words.next(run.upNext?.step))
+        case .readStep, .repeatStep: return .said(run.current.map { words.whole($0.step, in: run) } ?? words.end)
+        case .stepTime: return .said(run.current.map { words.time($0.step) } ?? words.end)
+        case .stepTimer: return startTimer(item)
+        case .finishRun:
+            guard isAgreed else { return .ask(.finishRun) }
+            return (try? desk.finish(item.id)).map { .said(.init(Copy.text("steps.finished", item.name))) }
+        default: return nil
+        }
+    }
+
+    private func forward(_ item: FollowedRun, skips: Bool) -> Result {
+        guard let step = item.run.current else { return .said(words.end) }
+        if skips, step.isSettled { return .said(.init(Copy.text("steps.marked"))) }
+        do {
+            if skips { try desk.skip(item.id) } else { try desk.next(item.id) }
+        } catch {
+            return .said(.init(Copy.text("steps.failed")))
+        }
+        return .said(arrived(item.id)) { [self] in
+            // After going back, "next" only moved on, so there is no mark to take away.
+            if step.isSettled {
+                try? desk.back(item.id)
+                return arrived(item.id)
+            }
+            // A tap may have marked another step since.
+            guard desk[item.id]?.run.lastMarked?.id == step.id else { return .init(Copy.text("kept.changed")) }
+            return reopen(item.id)
+        }
+    }
+
+    private func reopen(_ id: UUID) -> Conversation.Reply {
+        guard (try? desk.reopenLast(id)) != nil, let run = desk[id]?.run else {
+            return .init(Copy.text("steps.nothingMarked"))
+        }
+        return words.place(run, after: Copy.text("steps.reopened"))
+    }
+
+    /// Where things stand after a move. It offers the timer and never starts it.
+    private func arrived(_ id: UUID) -> Conversation.Reply {
+        guard let item = desk[id] else { return .init(Copy.text("kept.changed")) }
+        guard let step = item.run.current else { return words.end }
+        let isOffered = step.step.timer != nil && !step.isSettled && timer(of: step, in: item) == nil
+        var reply = words.place(item.run, ending: isOffered ? Copy.text("steps.offerTimer") : nil)
+        if isOffered { reply.offer = .command(.stepTimer) }
+        return desk.isNotSaved ? .init(reply.text, spoken: reply.spoken, warning: Copy.text("protocol.notice.notSaved")) : reply
+    }
+
+    // MARK: Timer and notes
+
+    private func timer(of step: RunStep, in item: FollowedRun) -> TimerRun? {
+        item.timers[step.id].flatMap { board.timers[$0] }
+    }
+
+    /// Nil if the step has no time, so that it is asked for.
+    private func startTimer(_ item: FollowedRun) -> Result? {
+        guard let step = item.run.current, let program = step.step.timer else { return nil }
+        if step.isSettled { return .said(.init(Copy.text("steps.marked"))) }
+        // Saying it twice must not start a second one.
+        if timer(of: step, in: item) != nil { return .said(.init(Copy.text("steps.timer.already"))) }
+        guard (try? desk.startTimer(item.id)) != nil, desk[item.id]?.timers[step.id] != nil else {
+            return .said(.init(Copy.text("later.timers")))
+        }
+        let time = words.protocols.timer(program)
+        let warning = board.notice.map(TimerText().notice) ?? board.storageNotice.map(TimerText().notice)
+        return .said(.init(
+            Copy.text("steps.timer.started", time.screen), spoken: Copy.text("steps.timer.started", time.spoken),
+            warning: warning))
+    }
+
+    private func note(_ text: String, in item: FollowedRun) -> Result? {
+        guard (try? desk.note(item.id, text)) != nil else { return nil }
+        return .said(.init(Copy.text(desk.isNotSaved ? "said.note.notSaved" : "said.note", text)))
+    }
+}
+
+extension ProtocolRun {
+    /// The step that `reopenLast` would open again. Settled steps always come first.
+    var lastMarked: RunStep? {
+        guard !isEnded, let last = steps.last(where: \.isSettled) else { return nil }
+        if case .stopped = last.outcome { return nil }
+        return last
+    }
+}

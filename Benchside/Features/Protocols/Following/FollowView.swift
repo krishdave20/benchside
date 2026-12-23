@@ -75,6 +75,7 @@ struct FollowView: View {
             .toolbar { toolbar(item.run) }
         }
         .tint(Look.accent)
+        .stepsByVoice(id)
         // The same large buttons as in a bench session, because this is used in gloves.
         .environment(\.atBench, true)
         .onChange(of: item.run.current?.id) { announce() }

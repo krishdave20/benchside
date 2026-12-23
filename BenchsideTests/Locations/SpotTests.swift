@@ -229,4 +229,16 @@ struct SpotWordsTests {
         #expect(CapName.color("Kan", of: 6) == CapName.color("kan", of: 6))
         #expect((0..<6).contains(CapName.color("", of: 6)))
     }
+
+    @Test func anOldLocationAsksWhatItIsUntilAnyAnswer() throws {
+        let old = try JSONDecoder().decode(Location.self, from: Data(#"{"id":"\#(UUID())","name":"Box A"}"#.utf8))
+        #expect(old.asksKind)
+        let list = LocationList([old])
+        for kind in LocationKind.allCases {
+            var draft = LocationDraft(old)
+            draft.kind = kind
+            let answered = try draft.location(in: list)
+            #expect(!answered.asksKind && answered.id == old.id && answered.name == old.name)
+        }
+    }
 }

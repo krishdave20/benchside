@@ -8,6 +8,8 @@ struct PlanRow: View {
     let setTimes: () -> Void
     let move: () -> Void
     @Environment(DayBook.self) private var book
+    @Environment(CalendarBook.self) private var calendar
+    @State private var draft: EventDraft?
     private let text = PlanText()
 
     var body: some View {
@@ -35,6 +37,7 @@ struct PlanRow: View {
             }
         }
         .sketchCard()
+        .addsToCalendar($draft)
     }
 
     @ViewBuilder private var when: some View {
@@ -60,6 +63,9 @@ struct PlanRow: View {
                     .disabled(place == 0)
                 Button(Copy.text("plan.row.down"), systemImage: "arrow.down") { book.change { $0.shift(row.id, by: 1) } }
                     .disabled(place == book.plan.items.count - 1)
+            }
+            if calendar.isOn, let event = EventDraft(row, in: day) {
+                Button(Copy.text("calendar.add"), systemImage: "calendar.badge.plus") { draft = event }
             }
             // Only the plan forgets it. The protocol, and a run under way, stay.
             Button(Copy.text("plan.row.remove"), systemImage: "minus.circle") { book.change { $0.toggle(row.id) } }

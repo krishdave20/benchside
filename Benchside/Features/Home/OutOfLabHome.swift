@@ -24,6 +24,7 @@ struct OutOfLabHome: View {
                 Label(Copy.text("plan.title"), systemImage: "calendar.day.timeline.left").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
+            ComingUp()
             NavigationLink(value: HomePage.tools) {
                 HStack(spacing: 6) {
                     Text(Copy.text("home.tools"))

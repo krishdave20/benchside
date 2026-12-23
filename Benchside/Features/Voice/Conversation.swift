@@ -50,6 +50,8 @@ struct Conversation {
     struct Reply: Equatable {
         let text: String
         let spoken: String
+        /// What a "yes" right after this would do, such as starting the timer it offered.
+        var offer: Intent?
 
         init(_ text: String, spoken: String? = nil, warning: String? = nil) {
             let ending = warning.map { " \($0)" } ?? ""
@@ -98,6 +100,8 @@ struct Conversation {
     var phase: Phase = .idle
     /// The last calculation that was done. "Make that eighty" and "same again" refer to it.
     private(set) var last: CalculationRequest?
+    /// The phase is `ready` because of a yes, so nobody has to ask again.
+    private(set) var isAgreed = false
 
     init(parser: IntentParser) {
         self.parser = parser
@@ -106,16 +110,32 @@ struct Conversation {
     // MARK: Buttons and time
 
     mutating func confirm() {
-        if case .suggested(let suggestion) = phase { return phase = .ready(suggestion.intent) }
+        if case .suggested(let suggestion) = phase { return agree(to: suggestion.intent) }
         if case .thing = phase { return confirmThing() }
         guard case .proposed(let proposal) = phase else { return }
         last = proposal.request
         phase = .answered(Answer(request: proposal.request, record: proposal.record))
     }
 
+    private mutating func agree(to intent: Intent) {
+        isAgreed = true
+        phase = .ready(intent)
+    }
+
+    /// Something that cannot be taken back, or that is doubtful, needs a yes.
+    mutating func askFirst(_ command: RunCommand) {
+        phase = .suggested(Suggestion(intent: .command(command), issues: []))
+    }
+
     /// Call after doing what `.ready` asked for. Nil means it could not be done.
     mutating func finish(_ reply: Reply?) {
         guard case .ready(let intent) = phase else { return }
+        isAgreed = false
+        if reply == nil {
+            // No step has a timer to start, so this is an ordinary timer without a time.
+            if intent == .command(.stepTimer) { return phase = .askingTime(name: nil, wasUnclear: false) }
+            if intent == .command(.repeatStep) { return phase = .idle }
+        }
         phase = reply.map { .done($0) } ?? .notAvailable(intent)
     }
 
@@ -165,7 +185,7 @@ struct Conversation {
     /// what was meant. Never while something waits for a yes or an answer: there, a wrong guess
     /// could agree to something.
     func needsRewording(_ transcript: String) -> Bool {
-        guard !isWaiting else { return false }
+        guard !isWaiting, offer == nil else { return false }
         let parsed = parser.parse(transcript)
         // Only the time is missing, so asking for it is quicker.
         if case .startNamedTimer = parsed.intent, parsed.issues == [.missingDuration] { return false }
@@ -179,12 +199,24 @@ struct Conversation {
     /// `command` is the same request in plainer words, from the language model. It is used only
     /// if it says nothing the person did not say.
     mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
+        isAgreed = false
         let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
         let parsed = reworded ?? parser.parse(transcript)
         if hearReply(transcript, parsed) { return .changed }
+        if let offer {
+            if parsed.intent == .command(.confirm), parsed.confidence == .high {
+                agree(to: offer)
+                return .changed
+            }
+            // Nobody has to take up an offer, so other talk just ends it.
+            guard parsed.confidence == .high else {
+                phase = .idle
+                return .changed
+            }
+        }
         if case .command(let command) = parsed.intent {
             // "Next, spin it down" is a note, but "cancel" on its own is not.
-            if !isTakingNote || [.reject, .cancel, .undo].contains(command) { return hear(command, parsed.confidence) }
+            if !isTakingNote || [.reject, .cancel, .undo].contains(command) { return hear(command, parsed) }
         }
         if isTakingNote {
             phase = .ready(.note(transcript))
@@ -214,7 +246,8 @@ struct Conversation {
         return .changed
     }
 
-    private mutating func hear(_ command: RunCommand, _ confidence: Confidence) -> Outcome {
+    private mutating func hear(_ command: RunCommand, _ parsed: ParsedIntent) -> Outcome {
+        let confidence = parsed.confidence
         switch command {
         // Stopping is always safe, so "no no" counts even though it may be an echo.
         case .reject where isWaiting: reject()
@@ -227,19 +260,28 @@ struct Conversation {
                 confirm()
             default: markUnclear()
             }
-        case .repeatStep: return .repeatAloud
+        // With nothing to say again, "repeat" is about the step on screen.
+        case .repeatStep where phase != .idle: return .repeatAloud
         case .confirm, .reject: phase = .idle
         default:
             if isWaiting {
                 markUnclear()
-            } else if [.pause, .resume, .undo].contains(command), confidence == .high {
+            } else if command == .wentWrong {
+                phase = .askingNote
+            } else if [.count, .lastEntry, .finishTime].contains(command) {
+                phase = .notAvailable(.command(command))
+            } else if confidence == .high {
                 phase = .ready(.command(command))
             } else {
-                phase = .notAvailable(.command(command))
+                // "Next next" may be an echo, and a step skipped by accident is worse than asking.
+                phase = .suggested(Suggestion(intent: .command(command), issues: parsed.issues))
             }
         }
         return .changed
     }
+
+    /// What the last reply offered to do.
+    var offer: Intent? { if case .done(let reply) = phase { reply.offer } else { nil } }
 
     private var isWaiting: Bool {
         switch phase {
@@ -292,6 +334,8 @@ struct Conversation {
         case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer: suggest(parsed)
         // Always read back before anything changes, so nothing has to be asked first.
         case .thing(let request): phase = .thing(.plan(request))
+        case .startProtocol(let name):
+            phase = .thing(.plan(ThingRequest(action: .start, kind: .savedProtocol, name: name)))
         default: phase = .notAvailable(parsed.intent)
         }
     }

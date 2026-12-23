@@ -93,7 +93,7 @@ extension VoiceFlow {
         }
     }
 
-    fileprivate var micSymbol: String {
+    var micSymbol: String {
         switch activity {
         case .still, .preparing: "mic.fill"
         case .waiting: "ear.fill"
@@ -102,7 +102,7 @@ extension VoiceFlow {
         }
     }
 
-    fileprivate var micTitle: String {
+    var micTitle: String {
         switch activity {
         case .preparing: Copy.text("listen.wait")
         case .listening: Copy.text("listen.tapDone")

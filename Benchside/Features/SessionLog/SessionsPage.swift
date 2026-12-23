@@ -15,11 +15,12 @@ struct SessionsPage: View {
     var body: some View {
         List {
             LogNotice().onPage()
+            // Only after a few days away.
+            CatchUpCard().onPage()
             if log.all.isEmpty {
                 EmptyPage(title: "notebook.empty.title", labware: .plate) {
                     Button(Copy.text("home.start")) { log.start() }.buttonStyle(InkButtonStyle(isProminent: true))
                 }
-                if !log.notes.isEmpty { notes }
             } else {
                 if !log.past.isEmpty {
                     Picker(Copy.text("notebook.order"), selection: $order) {
@@ -43,7 +44,6 @@ struct SessionsPage: View {
     // MARK: Recent
 
     @ViewBuilder private var recent: some View {
-        notes
         if let session = log.current {
             SheetTitle("notebook.now")
             SessionRow(session: session).onSheet()
@@ -52,13 +52,6 @@ struct SessionsPage: View {
             SheetTitle(words: month.name)
             SessionRows(sessions: month.sessions)
         }
-    }
-
-    private var notes: some View {
-        NavigationLink(value: NotebookPage.notes) {
-            line(Copy.text("home.notes"), symbol: "pencil").badge(log.notes.count)
-        }
-        .onSheet()
     }
 
     /// Newest first, like the sessions in them.
@@ -74,20 +67,23 @@ struct SessionsPage: View {
     @ViewBuilder private var byTopic: some View {
         let outline = topics.list.outline
         let loose = topics.loose.count
+        let notes = topics.noteCounts
         if outline.isEmpty {
             Text(Copy.text("topic.empty")).foregroundStyle(Look.faintInk).onPage()
         }
         ForEach(Array(outline.enumerated()), id: \.element.id) { index, topic in
+            let contents = text.contents(topics.sessions(in: topic.id).count, notes: notes[topic.id] ?? 0)
             NavigationLink(value: NotebookPage.topic(topic.id)) {
-                line(topic.name, symbol: "bookmark.fill", count: topics.sessions(in: topic.id).count)
+                NotebookLine(name: topic.name, symbol: "bookmark.fill", detail: contents)
                     .padding(.leading, topics.list.parent(of: topic.id) == nil ? 0 : 28)
             }
-            .accessibilityLabel(
-                "\(topics.list.label(topic.id) ?? topic.name), \(sessions(topics.sessions(in: topic.id).count))")
+            .accessibilityLabel("\(topics.list.label(topic.id) ?? topic.name), \(contents)")
             .onSheet(row: index, of: outline.count)
         }
-        if loose > 0 {
-            NavigationLink(value: NotebookPage.loose) { line(Copy.text("topic.loose"), symbol: "doc", count: loose) }
+        if loose > 0 || notes[nil] != nil {
+            NavigationLink(value: NotebookPage.loose) {
+                NotebookLine(name: Copy.text("topic.loose"), symbol: "doc", detail: text.contents(loose, notes: notes[nil] ?? 0))
+            }
                 .padding(.top, outline.isEmpty ? 0 : 6)
                 .onSheet()
         }
@@ -105,25 +101,11 @@ struct SessionsPage: View {
         if shelves.isEmpty { Text(Copy.text("notebook.noProtocols")).foregroundStyle(Look.faintInk).onPage() }
         ForEach(Array(shelves.enumerated()), id: \.element.id) { index, shelf in
             NavigationLink(value: NotebookPage.ran(shelf.id)) {
-                line(shelf.title(in: library), symbol: "list.clipboard", count: shelf.sessions.count)
+                NotebookLine(
+                    name: shelf.title(in: library), symbol: "list.clipboard", detail: text.contents(shelf.sessions.count, notes: 0))
             }
             .onSheet(row: index, of: shelves.count)
         }
-    }
-
-    private func sessions(_ count: Int) -> String { text.count("topic.sessions", count) }
-
-    private func line(_ name: String, symbol: String, count: Int? = nil) -> some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.system(.title3, design: .rounded, weight: .semibold))
-                if let count { Text(sessions(count)).font(.subheadline).foregroundStyle(Look.faintInk) }
-            }
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(Look.accent)
-        }
-        .frame(minHeight: 44)
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -174,7 +156,7 @@ struct SessionRow: View {
             Button { isFiling = true } label: { Label(Copy.text("topic.file"), systemImage: "bookmark") }.tint(Look.accent)
         }
         .askToDelete($toDelete)
-        .sheet(isPresented: $isFiling) { TopicPicker(session: session.id) }
+        .sheet(isPresented: $isFiling) { SessionTopicPicker(id: session.id) }
     }
 
     private func counts(spoken: Bool) -> String {

@@ -61,9 +61,13 @@ struct StockDraft: Equatable {
             throw Problem.notPositive
         }
         if let made, made > lastDay(today: today) { throw Problem.madeInTheFuture }
-        let stock = Stock(
+        var stock = Stock(
             id: id ?? UUID(), name: name, concentration: concentration, note: note.nilIfBlank, location: place.location,
             spot: place.location == nil ? nil : place.spot, made: made, initials: initials.nilIfBlank)
+        // What the form does not show stays as it is on the shelf now.
+        let old = others.first { $0.id == stock.id }
+        stock.thaws = old?.thaws
+        stock.thawLimit = old?.thawLimit
         guard !others.contains(where: { $0.id != stock.id && $0.looksLike(stock) }) else { throw Problem.twin }
         return stock
     }

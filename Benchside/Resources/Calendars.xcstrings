@@ -1,0 +1,545 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "calendar.account.unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "calendar.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to my calendar"
+          }
+        }
+      }
+    },
+    "calendar.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask me now"
+          }
+        }
+      }
+    },
+    "calendar.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your calendars can't be read"
+          }
+        }
+      }
+    },
+    "calendar.blocked.addOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone only lets Erlen add events, not see them. Open Settings, tap Calendars and choose Full Access."
+          }
+        }
+      }
+    },
+    "calendar.blocked.denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone is set to keep them from Erlen. Open Settings, tap Calendars and choose Full Access."
+          }
+        }
+      }
+    },
+    "calendar.blocked.notAsked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone hasn't asked you yet. Choose Allow Full Access when it does."
+          }
+        }
+      }
+    },
+    "calendar.blocked.restricted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendars are blocked on this iPhone, by Screen Time or by whoever manages the phone. It has to be allowed there first."
+          }
+        }
+      }
+    },
+    "calendar.choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick an event"
+          }
+        }
+      }
+    },
+    "calendar.choose.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing with a time in the next 60 days, on the calendars you ticked."
+          }
+        }
+      }
+    },
+    "calendar.choose.maybe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could be a lab meeting"
+          }
+        }
+      }
+    },
+    "calendar.choose.noTicks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No calendar is ticked yet. Tick one in Settings, under Calendars."
+          }
+        }
+      }
+    },
+    "calendar.clash.begins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ has to be started during this: %2$@"
+          }
+        }
+      }
+    },
+    "calendar.clash.ends": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ has a wait that ends during this: %2$@"
+          }
+        }
+      }
+    },
+    "calendar.clash.hands": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ needs your hands during this: %2$@"
+          }
+        }
+      }
+    },
+    "calendar.gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The event for this meeting isn't on your ticked calendars any more. The meeting and its points stay here."
+          }
+        }
+      }
+    },
+    "calendar.gone.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it without the event"
+          }
+        }
+      }
+    },
+    "calendar.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google or Outlook missing?"
+          }
+        }
+      }
+    },
+    "calendar.help.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Having only the Google Calendar or Outlook app isn't enough. The account has to be on the iPhone itself."
+          }
+        }
+      }
+    },
+    "calendar.help.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the iPhone's Settings, then Apps, Calendar, Calendar Accounts, Add Account. On iOS 17, Calendar is in the main list and the row is called Accounts."
+          }
+        }
+      }
+    },
+    "calendar.help.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick Google, Outlook.com, or Microsoft Exchange for most work and university accounts. Sign in there and leave Calendars turned on."
+          }
+        }
+      }
+    },
+    "calendar.help.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A work or university account may be blocked by its IT department. If it won't sign in, they're the ones to ask."
+          }
+        }
+      }
+    },
+    "calendar.linked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The day and time came from your calendar. If the event moves, you'll be asked before anything changes here."
+          }
+        }
+      }
+    },
+    "calendar.moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your calendar now has this on %@."
+          }
+        }
+      }
+    },
+    "calendar.moved.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the old time"
+          }
+        }
+      }
+    },
+    "calendar.moved.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved in your calendar"
+          }
+        }
+      }
+    },
+    "calendar.moved.take": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the new time"
+          }
+        }
+      }
+    },
+    "calendar.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no calendars on this iPhone yet. Add an account as described below."
+          }
+        }
+      }
+    },
+    "calendar.off.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendars are off, but a lab meeting still has its link to an event. Free up some space on the phone, then turn this on and off again."
+          }
+        }
+      }
+    },
+    "calendar.openSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iPhone Settings"
+          }
+        }
+      }
+    },
+    "calendar.pick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which ones count?"
+          }
+        }
+      }
+    },
+    "calendar.pick.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the ones you tick are used."
+          }
+        }
+      }
+    },
+    "calendar.pickEvent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick from my calendar"
+          }
+        }
+      }
+    },
+    "calendar.plan.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your calendars can't be read, so no meetings are in this plan. Settings, Calendars says why."
+          }
+        }
+      }
+    },
+    "calendar.plan.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hands-on steps go around these. Tap one to leave it out."
+          }
+        }
+      }
+    },
+    "calendar.plan.in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the plan"
+          }
+        }
+      }
+    },
+    "calendar.plan.leaveOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaves it out of the plan"
+          }
+        }
+      }
+    },
+    "calendar.plan.legend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Striped is on your calendar."
+          }
+        }
+      }
+    },
+    "calendar.plan.out": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left out of the plan"
+          }
+        }
+      }
+    },
+    "calendar.plan.putBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puts it back in the plan"
+          }
+        }
+      }
+    },
+    "calendar.plan.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your calendar"
+          }
+        }
+      }
+    },
+    "calendar.said.meeting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ at %2$@."
+          }
+        }
+      }
+    },
+    "calendar.said.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your calendar has something at %@."
+          }
+        }
+      }
+    },
+    "calendar.switch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use my calendars"
+          }
+        }
+      }
+    },
+    "calendar.switch.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this off forgets which calendars you ticked and which event each lab meeting came from. The meetings stay."
+          }
+        }
+      }
+    },
+    "calendar.unlink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget the event"
+          }
+        }
+      }
+    },
+    "calendar.untitled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No title"
+          }
+        }
+      }
+    },
+    "calendar.what": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen can read the calendars on this iPhone: Apple, Google, Outlook and the rest. Lab meetings can take their time from them, and Plan my day keeps your hands free while you're in a meeting. The iPhone asks you first. What's in your calendar stays on this phone."
+          }
+        }
+      }
+    },
+    "settings.calendars": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendars"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

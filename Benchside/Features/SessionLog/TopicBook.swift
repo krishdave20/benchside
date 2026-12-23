@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The topics, together with the sessions filed in them. No change here ever deletes a session.
+/// The topics, together with the sessions and notes filed in them. No change here ever deletes one.
 @MainActor @Observable final class TopicBook {
     let keeper: ItemKeeper<Topic>
     private let log: SessionLog
@@ -20,6 +20,18 @@ import Observation
     func sessions(in id: UUID) -> [Session] { log.all.filter { $0.topic == id } }
     /// A session whose topic is gone counts as loose too.
     var loose: [Session] { log.past.filter { list[$0.topic] == nil } }
+
+    /// Each note once, newest first. The ones in this topic's sessions are here too. Nil is Loose pages.
+    func notes(in id: UUID?) -> [LogEntry] {
+        let filing = filing
+        return log.notes.filter { filing.topic(of: $0) == id }
+    }
+    /// How many `notes(in:)` has, for every topic at once.
+    var noteCounts: [UUID?: Int] {
+        let filing = filing
+        return log.notes.reduce(into: [:]) { $0[filing.topic(of: $1), default: 0] += 1 }
+    }
+    var filing: NoteFiling { NoteFiling(sessions: log.all, topics: list) }
 
     func suggestion(for session: Session) -> TopicFiler.Suggestion? {
         guard session.isEnded, case .suggest(let suggestion) = advice(for: session) else { return nil }
@@ -45,6 +57,10 @@ import Observation
     /// Puts a session where the person says. Nil is Loose pages, and counts as a choice too.
     func file(_ session: Session.ID, in topic: UUID?) { log.file(session, in: list[topic]?.id, isChosen: true) }
 
+    func file(note: LogEntry.ID, _ home: NoteHome) {
+        if case .chosen(let topic) = home { log.file(note: note, .chosen(list[topic]?.id)) } else { log.file(note: note, home) }
+    }
+
     func accept(_ suggestion: TopicFiler.Suggestion, for session: Session.ID) {
         switch suggestion {
         case .topic(let id): file(session, in: id)
@@ -67,7 +83,7 @@ import Observation
 
     func put(_ topic: Topic) { keeper.put(topic) }
 
-    /// Its sessions go to Loose pages, and the topics in it stand alone.
+    /// Its sessions and notes go to Loose pages, and the topics in it stand alone.
     func remove(_ id: UUID) {
         guard let topic = keeper[id] else { return }
         take(topic, into: nil, words: Copy.text("topic.deleted", topic.name))
@@ -81,8 +97,11 @@ import Observation
 
     private func take(_ topic: Topic, into target: Topic?, words: String) {
         let sessions = sessions(in: topic.id)
+        // The other notes in it go wherever their session goes.
+        let notes = log.notes.filter { $0.home == .chosen(topic.id) }.map(\.id)
         let inner = list.topics(in: topic.id).map(\.id)
         for session in sessions { log.file(session.id, in: target?.id, isChosen: target == nil || session.isTopicChosen) }
+        for note in notes { log.file(note: note, .chosen(target?.id)) }
         if var target {
             target.protocols.formUnion(topic.protocols)
             keeper.put(target)
@@ -100,6 +119,7 @@ import Observation
             for old in sessions where log[old.id]?.topic == target?.id {
                 log.file(old.id, in: topic.id, isChosen: old.isTopicChosen)
             }
+            for note in notes where log.entry(note)?.home == .chosen(target?.id) { log.file(note: note, .chosen(topic.id)) }
         }
     }
 

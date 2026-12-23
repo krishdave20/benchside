@@ -16,6 +16,7 @@ struct DayChart: View {
                 .accessibilityElement()
                 .accessibilityLabel(Copy.text("plan.chart"))
             Text(Copy.text("plan.legend")).font(.footnote).foregroundStyle(Look.faintInk)
+            if hasMeetings { Text(Copy.text("calendar.plan.legend")).font(.footnote).foregroundStyle(Look.faintInk) }
             if !prep.groups.isEmpty { Text(Copy.text("prep.legend")).font(.footnote).foregroundStyle(Look.faintInk) }
         }
         .sketchCard()
@@ -31,6 +32,7 @@ struct DayChart: View {
             let band = CGRect(x: x(lunch.lowerBound), y: labelHeight, width: x(lunch.upperBound) - x(lunch.lowerBound), height: size.height)
             context.fill(Path(band), with: .color(Look.highlighter.opacity(0.45)))
         }
+        draw(day.shownMeetings, in: size, top: labelHeight, &context, x: x)
         for tick in hours(room: size.width) {
             let at = x(Int(tick.timeIntervalSince(day.start)))
             var line = Path()

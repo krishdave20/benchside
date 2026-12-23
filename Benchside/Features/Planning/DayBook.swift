@@ -10,6 +10,8 @@ import Observation
     private let defaults: UserDefaults
     let now: () -> Date
     private static let key = "day.plan"
+    /// What is on the calendars the person ticked. Set once, by the app.
+    @ObservationIgnored var calendar: @MainActor () -> [PlanMeeting] = { [] }
 
     init(
         library: ItemKeeper<SavedProtocol>, desk: ProtocolDesk, board: any TimerLooking,
@@ -60,6 +62,8 @@ import Observation
         let start: Date
         let rows: [Row]
         let plan: DayPlanner.Plan
+        /// Those left out too.
+        var meetings: [PlanMeeting] = []
 
         func date(_ seconds: Int) -> Date { start.addingTimeInterval(Double(seconds)) }
     }
@@ -90,14 +94,15 @@ import Observation
                 id: row.id, blocks: blocks, earliest: max(0, Int(earliest.timeIntervalSince(start).rounded(.up))),
                 isUnderWay: isUnderWay)
         }
-        let made = DayPlanner.plan(jobs, lunch: plan.lunch(from: start))
+        let meetings = Self.meetings(calendar(), from: start, rows: rows)
+        let made = DayPlanner.plan(jobs, lunch: plan.lunch(from: start), meetings: .init(meetings, from: start))
         return Day(
             start: start,
             rows: rows.map { row in
                 var row = row
                 row.placed = made.blocks(of: row.id)
                 return row
-            }, plan: made)
+            }, plan: made, meetings: meetings)
     }
 
     func pastLeaving(_ day: Day) -> Int? { plan.pastLeaving(from: day.start, to: day.date(day.plan.end)) }

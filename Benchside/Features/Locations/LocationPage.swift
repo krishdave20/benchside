@@ -8,6 +8,7 @@ struct LocationPage: View {
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(\.dismiss) private var dismiss
     @State private var editing: LocationDraft?
+    @State private var asking: LocationDraft?
     @State private var label: StockDraft?
     @State private var toDelete: Location?
     @State private var offer: UndoOffer?
@@ -46,6 +47,7 @@ struct LocationPage: View {
         }
         .offersUndo($offer)
         .sheet(item: $editing) { LocationEditor(draft: $0) }
+        .sheet(item: $asking) { KindQuestion(draft: $0) }
         .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
     }
 
@@ -63,6 +65,20 @@ struct LocationPage: View {
                     .font(.headline)
                     .frame(minHeight: 52)
                     .listRowBackground(Look.card)
+            }
+            // Any answer makes this go away, "something else" included.
+            if let location, location.asksKind {
+                Button { asking = LocationDraft(location) } label: {
+                    HStack {
+                        Text(Copy.text("place.kind.ask")).foregroundStyle(Look.ink)
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.forward").font(.caption.bold()).foregroundStyle(Look.accent)
+                    }
+                    .frame(minHeight: 52)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .listRowBackground(Look.card)
             }
             if !inner.isEmpty {
                 Section(Copy.text("place.inner")) { LocationRows(locations: inner) { offer = $0 } }

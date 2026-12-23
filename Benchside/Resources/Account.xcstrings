@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This clears your name, initials, fields and how new you are to research from this phone."
+            "value": "This clears your name, initials, fields and how new you are to research from this phone. It also turns calendars off and forgets which ones you ticked."
           }
         }
       }
@@ -161,7 +161,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bottles and locations (%@)"
+            "value": "Bottles, kits and locations (%@)"
           }
         }
       }

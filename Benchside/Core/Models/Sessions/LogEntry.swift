@@ -26,6 +26,9 @@ struct LogEntry: Identifiable, Hashable, Codable, Sendable {
     private(set) var content: Content
     /// Oldest first, so the first one is the original.
     private(set) var earlier: [Earlier] = []
+    /// Only for a note the person filed by itself. Optional, so older notes can be read.
+    private var topic: UUID?
+    private var topicChosen: Bool?
 
     init(id: UUID = UUID(), _ content: Content, at date: Date) {
         self.id = id
@@ -37,6 +40,15 @@ struct LogEntry: Identifiable, Hashable, Codable, Sendable {
 
     var note: Note? { if case .note(let note) = content { note } else { nil } }
     var isNote: Bool { note != nil }
+
+    var home: NoteHome { topicChosen == true ? .chosen(topic) : .asSession }
+
+    mutating func file(_ home: NoteHome) {
+        switch home {
+        case .asSession: (topic, topicChosen) = (nil, nil)
+        case .chosen(let id): (topic, topicChosen) = (id, true)
+        }
+    }
 
     mutating func correct(to new: Content, at date: Date) {
         guard new != content else { return }

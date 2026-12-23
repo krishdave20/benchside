@@ -15,6 +15,8 @@ enum NoteRules {
         "log this", "log that", "record this", "record that", "note this", "note that", "note",
     ]
 
+    private static let troubles = ["something went wrong", "something's gone wrong", "it went wrong", "that went wrong"]
+
     /// An empty note means that only the opening was said, as in "remember this". The note
     /// itself is still to come.
     static func note(_ utterance: Utterance) -> Utterance.Result? {
@@ -23,7 +25,11 @@ enum NoteRules {
             let length = opening.split(separator: " ").count
             return utterance.starts(with: opening) && !utterance.tokens[1..<length].contains(where: \.followsBreak)
         }
-        guard let opening else { return nil }
+        guard let opening else {
+            // "Something went wrong, half of it spilled" is worth keeping whole.
+            let isTrouble = troubles.contains(where: utterance.starts)
+            return isTrouble ? (.note(utterance.text(from: 0)), []) : nil
+        }
         let length = opening.split(separator: " ").count
         // One word on its own is too little to go on. "Note" can be a misheard "no".
         if length == 1, utterance.tokens.count == 1 { return (.unrecognized(utterance.transcript), []) }
