@@ -23,6 +23,7 @@ struct TimersView: View {
                             }
                         }
                     }
+                    BreakButton(board: board)
                     newTimer
                 }
                 .padding(20)
