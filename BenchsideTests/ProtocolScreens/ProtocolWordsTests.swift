@@ -26,4 +26,12 @@ import Testing
         #expect((1...2).map(text.copyName(of: "Example")) == ["Example copy", "Example copy 2"])
         #expect([0, 1, 2].map(text.stepCount) == ["No steps yet", "1 step", "2 steps"])
     }
+
+    @Test func severalTimersAreSaidInOrder() {
+        let waits = [StepWait(time: TimeSpan(1, .minutes)), StepWait(time: TimeSpan(5, .minutes), count: 3)]
+        let fact = TimerProgram.waits(waits).map(text.timer)
+        #expect(fact?.screen == "1\u{A0}min, then 3 × 5\u{A0}min")
+        #expect(fact?.spoken == "1 minute, then 3 times 5 minutes")
+        #expect(text.timedSteps(2, of: 3) == "2 of 3 steps with a timer")
+    }
 }

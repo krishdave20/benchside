@@ -4,6 +4,8 @@ import SwiftUI
 struct StepCheckView: View {
     @State var draft: ProtocolDraft
     @State var name: String
+    /// Pages of a PDF that had nothing to read, so nothing goes missing without a word.
+    var emptyPages: [Int] = []
     let saved: (UUID) -> Void
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @State private var removed: RemovedStep<DraftStep>?
@@ -22,9 +24,16 @@ struct StepCheckView: View {
                         .inkField(isFocused: isNaming)
                         .id("name")
                     Text(Copy.text("protocol.check.hint")).font(.subheadline).foregroundStyle(Look.faintInk)
+                    if !emptyPages.isEmpty { ProblemLabel(text: text.emptyPages(emptyPages)) }
+                    // At a glance, and each step's own timers are on its card.
+                    Label(text.timedSteps(draft.steps.count { !$0.timers.isEmpty }, of: draft.steps.count), systemImage: "timer").font(.headline)
                     if draft.unclearSteps > 0 {
                         ProblemLabel(text: text.counted("protocol.check.unclear", draft.unclearSteps))
                     }
+                    if draft.hasMovedReferences {
+                        Label(Copy.text("protocol.check.moved"), systemImage: "arrow.left.arrow.right").font(.subheadline)
+                    }
+                    if let materials = draft.materials { MaterialsQuestion(list: materials, draft: $draft) }
                     ForEach(Array(draft.steps.enumerated()), id: \.element.id) { index, step in
                         CheckCard(step: binding(step), number: index + 1) {
                             removed = .take(step.id, from: &draft.steps)
@@ -92,6 +101,25 @@ struct StepCheckView: View {
     }
 }
 
+/// A list of what to get, which was kept out of the steps. One tap puts it in, and another takes it out.
+private struct MaterialsQuestion: View {
+    let list: MaterialsList
+    @Binding var draft: ProtocolDraft
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(Copy.text(list.areNotes ? "protocol.check.materials" : "protocol.check.materials.steps"), systemImage: "list.bullet")
+                .font(.headline)
+            if list.areNotes { Text(list.text).font(.subheadline) }
+            Button(Copy.text(list.areNotes ? "protocol.check.materials.toSteps" : "protocol.check.materials.toNotes")) {
+                if list.areNotes { draft.makeMaterialsSteps() } else { draft.makeMaterialsNotes() }
+            }
+            .buttonStyle(InkButtonStyle())
+        }
+        .sketchCard()
+    }
+}
+
 /// One line of the text, and what was read from it.
 private struct CheckCard: View {
     @Binding var step: DraftStep
@@ -105,10 +133,14 @@ private struct CheckCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(step.name).font(.headline)
                     .accessibilityLabel("\(Copy.text("protocol.step.number", String(number))), \(step.name)")
+                if let label = step.label, label != String(number) {
+                    Text(Copy.text("protocol.check.label", label)).font(.footnote).foregroundStyle(Look.faintInk)
+                }
                 if !step.notes.isBlank { Text(step.notes).font(.subheadline).foregroundStyle(Look.faintInk) }
-                ReadingView(reading: $step.time, question: "protocol.check.time", fact: text.fact)
+                DraftTimers(step: $step)
                 ReadingView(reading: $step.temperature, question: "protocol.check.temperature", fact: text.fact)
                 ReadingView(reading: $step.speed, question: "protocol.check.speed", fact: text.fact)
+                ReadyMarks(step: step.step, marks: step.step.toGetReady) { step.ready = $0 }
             }
             Spacer(minLength: 0)
             Button(action: remove) {
@@ -123,7 +155,7 @@ private struct CheckCard: View {
 }
 
 /// A number that was read, with a way to leave it out, or the choices for one that is unclear.
-private struct ReadingView<Value: Hashable & Sendable>: View {
+struct ReadingView<Value: Hashable & Sendable>: View {
     @Binding var reading: Reading<Value>
     let question: String
     let fact: (Value) -> ProtocolText.Fact

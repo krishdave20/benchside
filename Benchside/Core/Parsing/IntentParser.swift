@@ -1,3 +1,4 @@
+import Foundation
 import Lexicon
 
 /// Turns a transcript into an `Intent`. Make one and keep it. It holds no state, so it can be
@@ -11,9 +12,17 @@ import Lexicon
 struct IntentParser: Sendable {
     let lexicon: LabLexicon
     private let scanner: Scanner
+    /// "Yesterday" depends on the day, so the caller supplies it. Everything else stays pure.
+    private let today: @Sendable () -> CalendarDay
+    private let firstWeekday: Int
 
-    init(lexicon: LabLexicon) {
+    init(
+        lexicon: LabLexicon, today: @escaping @Sendable () -> CalendarDay = { .today },
+        firstWeekday: Int = Calendar.current.firstWeekday
+    ) {
         self.lexicon = lexicon
+        self.today = today
+        self.firstWeekday = firstWeekday
         scanner = Scanner(units: UnitReader(lexicon: lexicon))
     }
 
@@ -41,7 +50,11 @@ struct IntentParser: Sendable {
         return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? repeatCalculation(utterance, elements)
             ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
             ?? timers.startProtocol(utterance, elements)
-            ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
+            ?? things.parse(utterance) ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
+    }
+
+    var things: ThingRules {
+        ThingRules(scanner: scanner, days: DayReader(today: today(), firstWeekday: firstWeekday))
     }
 
     private func repeatCalculation(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {

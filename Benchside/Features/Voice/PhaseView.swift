@@ -4,6 +4,8 @@ import SwiftUI
 struct PhaseView: View {
     let flow: VoiceFlow
     let figure: Int
+    @Environment(ItemKeeper<Pipette>.self) private var rack
+    @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(\.openURL) private var openURL
     /// Chosen once, so the line does not change while someone reads it.
     @State private var idleLine = Int.random(in: 1...3)
@@ -27,7 +29,7 @@ struct PhaseView: View {
     /// A read-back has to stay in view while the app listens for a "no".
     private func showsHeard(_ heard: String) -> Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote: false
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: false
         default: true
         }
     }
@@ -43,7 +45,9 @@ struct PhaseView: View {
             issueList(proposal.issues)
         case .asking(let question): asking(question)
         case .answered(let answer):
-            RecordView(record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure)
+            RecordView(
+                record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure,
+                kit: BenchKit(pipettes: rack.items, tubes: tubes.items))
                 .sketchCard()
         case .refused(let request, let error):
             // The reason comes first. The inputs below it carry the calculation's name.
@@ -58,7 +62,9 @@ struct PhaseView: View {
         case .askingNote:
             message(spoken.line(for: flow.conversation.phase) ?? "")
             Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
-        case .ready: EmptyView()
+        case .thing(.ask(let question)): ThingQuestionView(flow: flow, question: question)
+        case .thing(.confirm(let proposal)): message(proposal.readBack)
+        case .ready, .thing(.plan), .thing(.act): EmptyView()
         case .done(let reply): message(reply.text)
         case .notAvailable(let intent):
             message(intents.understood(intent), detail: intents.notBuilt(intent))

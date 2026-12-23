@@ -20,6 +20,8 @@ struct Conversation {
         case askingTime(name: String?, wasUnclear: Bool)
         /// Only "remember this" was said. Whatever comes next is the note.
         case askingNote
+        /// Something the person keeps, such as a bottle. See `ThingStep`.
+        case thing(ThingStep)
         /// Clear enough to do. `VoiceFlow` does it at once and calls `finish`.
         case ready(Intent)
         case done(Reply)
@@ -92,7 +94,8 @@ struct Conversation {
     }
 
     let parser: IntentParser
-    private(set) var phase: Phase = .idle
+    /// Changed only here and in `ThingStep.swift`.
+    var phase: Phase = .idle
     /// The last calculation that was done. "Make that eighty" and "same again" refer to it.
     private(set) var last: CalculationRequest?
 
@@ -104,6 +107,7 @@ struct Conversation {
 
     mutating func confirm() {
         if case .suggested(let suggestion) = phase { return phase = .ready(suggestion.intent) }
+        if case .thing = phase { return confirmThing() }
         guard case .proposed(let proposal) = phase else { return }
         last = proposal.request
         phase = .answered(Answer(request: proposal.request, record: proposal.record))
@@ -125,14 +129,14 @@ struct Conversation {
         switch phase {
         case .proposed(let proposal):
             phase = .asking(Question(kind: .newValue, request: proposal.request, issues: proposal.issues))
-        case .asking, .suggested, .askingTime, .askingNote: phase = .notice(.dropped)
+        case .asking, .suggested, .askingTime, .askingNote, .thing: phase = .notice(.dropped)
         default: break
         }
     }
 
     mutating func cancel() {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote: phase = .notice(.dropped)
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: phase = .notice(.dropped)
         default: phase = .idle
         }
     }
@@ -166,7 +170,7 @@ struct Conversation {
         // Only the time is missing, so asking for it is quicker.
         if case .startNamedTimer = parsed.intent, parsed.issues == [.missingDuration] { return false }
         return switch parsed.intent {
-        case .command, .note, .correct: false
+        case .command, .note, .correct, .thing: false
         case .calculate(let request): !Self.isSettledByAnswer(request, parsed.issues)
         default: parsed.confidence == .low
         }
@@ -177,6 +181,7 @@ struct Conversation {
     mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
         let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
         let parsed = reworded ?? parser.parse(transcript)
+        if hearReply(transcript, parsed) { return .changed }
         if case .command(let command) = parsed.intent {
             // "Next, spin it down" is a note, but "cancel" on its own is not.
             if !isTakingNote || [.reject, .cancel, .undo].contains(command) { return hear(command, parsed.confidence) }
@@ -217,7 +222,9 @@ struct Conversation {
         case .undo where isWaiting: cancel()
         case .confirm where isWaiting:
             switch phase {
-            case .proposed where confidence == .high, .suggested where confidence == .high: confirm()
+            case .proposed where confidence == .high, .suggested where confidence == .high,
+                .thing(.confirm) where confidence == .high:
+                confirm()
             default: markUnclear()
             }
         case .repeatStep: return .repeatAloud
@@ -225,7 +232,7 @@ struct Conversation {
         default:
             if isWaiting {
                 markUnclear()
-            } else if [.pause, .resume].contains(command), confidence == .high {
+            } else if [.pause, .resume, .undo].contains(command), confidence == .high {
                 phase = .ready(.command(command))
             } else {
                 phase = .notAvailable(.command(command))
@@ -236,14 +243,14 @@ struct Conversation {
 
     private var isWaiting: Bool {
         switch phase {
-        case .proposed, .asking, .suggested, .askingTime, .askingNote: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: true
         default: false
         }
     }
 
     private var isWaitingToAct: Bool {
         switch phase {
-        case .suggested, .askingTime, .askingNote: true
+        case .suggested, .askingTime, .askingNote, .thing: true
         default: false
         }
     }
@@ -261,6 +268,12 @@ struct Conversation {
             suggestion.wasUnclear = true
             phase = .suggested(suggestion)
         case .askingTime(let name, _): phase = .askingTime(name: name, wasUnclear: true)
+        case .thing(.ask(var question)):
+            question.wasUnclear = true
+            phase = .thing(.ask(question))
+        case .thing(.confirm(var proposal)):
+            proposal.wasUnclear = true
+            phase = .thing(.confirm(proposal))
         default: break
         }
     }
@@ -277,6 +290,8 @@ struct Conversation {
         case .unrecognized(let text):
             if case .asking = phase { markUnclear() } else { phase = .notice(.notUnderstood(text)) }
         case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer: suggest(parsed)
+        // Always read back before anything changes, so nothing has to be asked first.
+        case .thing(let request): phase = .thing(.plan(request))
         default: phase = .notAvailable(parsed.intent)
         }
     }

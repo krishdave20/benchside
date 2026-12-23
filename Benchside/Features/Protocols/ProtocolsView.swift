@@ -1,5 +1,11 @@
 import SwiftUI
 
+/// Opens the add screen, with a file if one was sent to the app.
+private struct AddLink: Identifiable {
+    let id = UUID()
+    var arrival: ProtocolInbox.Arrival?
+}
+
 /// The library: saved protocols, with search and favorites.
 struct ProtocolsView: View {
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
@@ -10,7 +16,8 @@ struct ProtocolsView: View {
     /// The protocols opened on top of the list. Adding an ID here opens its page.
     @State private var path: [UUID] = []
     @State private var search = ""
-    @State private var isAdding = false
+    @State private var adding: AddLink?
+    @Environment(ProtocolInbox.self) private var inbox
     @State private var following: RunLink?
     private let text = ProtocolText()
 
@@ -26,12 +33,16 @@ struct ProtocolsView: View {
             .toolbar {
                 if !isEmpty {
                     ToolbarItem(placement: .primaryAction) {
-                        Button { isAdding = true } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
+                        Button { adding = AddLink() } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
                     }
                 }
             }
         }
-        .sheet(isPresented: $isAdding) { QuickAddView { path = [$0] } }
+        .sheet(item: $adding) { link in QuickAddView(arrival: link.arrival) { path = [$0] } }
+        // `initial` because a file may have opened the app, before this screen was there.
+        .onChange(of: inbox.ready, initial: true) { _, ready in
+            if ready != nil { adding = AddLink(arrival: inbox.take()) }
+        }
         // Covers the tabs, so a glove cannot land on one. Close goes back, and keeps the place.
         .fullScreenCover(item: $following) { FollowView(id: $0.id) }
     }
@@ -48,7 +59,7 @@ struct ProtocolsView: View {
                 Labware(kind: .clipboard, mood: .happy).frame(height: 180)
                 Text(Copy.text("protocol.empty.title")).font(Look.title()).accessibilityAddTraits(.isHeader)
                 Text(Copy.text("protocol.empty.body")).font(.title3).foregroundStyle(Look.faintInk)
-                Button { isAdding = true } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
+                Button { adding = AddLink() } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
                     .buttonStyle(InkButtonStyle(isProminent: true))
             }
             .multilineTextAlignment(.center)

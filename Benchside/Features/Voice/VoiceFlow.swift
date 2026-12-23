@@ -35,6 +35,10 @@ import Observation
     @ObservationIgnored let interpreter: (any Interpreting)?
     /// Does what is asked for that is not a calculation. Nil if it can't, and the app says so.
     @ObservationIgnored var carryOut: (@MainActor (Intent) -> Conversation.Reply?)?
+    /// The features that keep things, such as bottles and locations.
+    @ObservationIgnored var things: (any ThingHandler)?
+    /// Takes back the last change, for "scratch that". Gone as soon as something else is done.
+    @ObservationIgnored var undo: (@MainActor () -> Void)?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -132,7 +136,7 @@ import Observation
         conversation.requireYes()
     }
 
-    private func press(_ change: @escaping (inout Conversation) -> Void) {
+    func press(_ change: @escaping (inout Conversation) -> Void) {
         restart(silent: isSilent) { flow in
             change(&flow.conversation)
             await flow.present(turnsLeft: flow.isSilent || flow.isMuted ? 0 : Self.mostTurnsPerTap)
@@ -189,7 +193,7 @@ import Observation
 
     /// Reads the phase aloud, then waits for whatever it needs.
     func present(turnsLeft: Int) async {
-        if case .ready(let intent) = conversation.phase { conversation.finish(carryOut?(intent)) }
+        doWhatWasAsked()
         if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
         if !isSilent, let line = spokenText.line(for: conversation.phase) {
             activity = .speaking
@@ -207,7 +211,7 @@ import Observation
             } else {
                 await takeTurn(canGoAhead: true, turnsLeft: turnsLeft)
             }
-        case .proposed, .asking, .suggested, .askingTime, .askingNote:
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         default: break
         }
@@ -259,7 +263,7 @@ import Observation
         activity = .listening("")
         warmUpInterpreter()
         if canGoAhead { openWindow() }
-        let stream = listener.listen(for: phrases, isHandsFree: isHandsFree)
+        let stream = listener.listen(for: phrases + (things?.names ?? []), isHandsFree: isHandsFree)
         startTimer(canGoAhead ? .sayNo : .noSpeech) { flow in
             flow.windowPassed = canGoAhead
             flow.listener.cancel()

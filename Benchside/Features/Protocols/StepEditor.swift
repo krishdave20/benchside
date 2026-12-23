@@ -29,6 +29,11 @@ struct StepEditor: View {
                         speed
                     }
                     .sketchCard()
+                    field("protocol.ready.title") {
+                        let marks = form.toGetReady()
+                        ReadyMarks(step: (try? form.step()) ?? ProtocolStep(name: form.name), marks: marks) { form.ready = $0 }
+                    }
+                    .sketchCard()
                     if let problem { ProblemLabel(text: words(problem)).sketchCard() }
                     Button(action: finish) { Text(Copy.text("protocol.done")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
@@ -78,7 +83,9 @@ struct StepEditor: View {
 
     @ViewBuilder private var time: some View {
         field("protocol.step.time") {
-            if let program = form.program {
+            if let waits = form.waits {
+                WaitList(waits: Binding { waits } set: { form.set($0) })
+            } else if let program = form.program {
                 FactRow(facts: [text.timer(program)])
                 Text(Copy.text("protocol.step.program.hint")).font(.footnote).foregroundStyle(Look.faintInk)
                 Button(Copy.text("protocol.step.program.remove")) { form.program = nil }.buttonStyle(InkButtonStyle())
@@ -87,6 +94,7 @@ struct StepEditor: View {
                     number("protocol.step.time", $form.time, .time)
                     unit("protocol.step.time", TimeSpan.Unit.allCases, $form.timeUnit)
                 }
+                if !form.time.isBlank { AddTimerButton(title: "protocol.wait.another") { form.add($0) } }
             }
         }
     }

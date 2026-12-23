@@ -35,9 +35,10 @@ import Testing
         item = try #require(library[id])
     }
 
-    private func desk() -> ProtocolDesk {
+    private func desk(startsTimers: Bool = false) -> ProtocolDesk {
         let clock = clock
-        return ProtocolDesk(runs: runStore, library: library, timers: timers, log: log, now: { clock.now })
+        return ProtocolDesk(
+            runs: runStore, library: library, timers: timers, log: log, now: { clock.now }, startsTimers: { startsTimers })
     }
 
     @Test func thePlaceIsKeptWhenTheAppCloses() throws {
@@ -99,6 +100,46 @@ import Testing
         try desk.next(id)
         timers.isBroken = true
         #expect(throws: FakeTimers.Refused.self) { try desk.startTimer(id) }
+        #expect(desk[id]?.timers.isEmpty == true)
+    }
+
+    // MARK: Timers that start with the step
+
+    @Test func aTimerStartsWithItsStepOnlyWhenAsked() throws {
+        let quiet = desk()
+        let first = try quiet.start(item)
+        try quiet.next(first)
+        #expect(timers.started.isEmpty)
+        try quiet.finish(first)
+        let desk = desk(startsTimers: true)
+        let id = try desk.start(item)
+        #expect(timers.started.isEmpty)
+        try desk.next(id)
+        #expect(timers.started.map(\.name) == ["Step B"])
+        let step = try #require(desk[id]?.run.current)
+        #expect(desk[id]?.timers[step.id] == timers.started[0].id)
+    }
+
+    @Test func nothingStartsOnTheWayBack() throws {
+        let desk = desk(startsTimers: true)
+        let id = try desk.start(item)
+        try desk.next(id)
+        try desk.next(id)
+        try desk.back(id)
+        try desk.reopenLast(id)
+        #expect(try desk.start(item) == id)
+        #expect(self.desk(startsTimers: true)[id] == desk[id])
+        #expect(timers.started.count == 1)
+        try desk.redo(id)
+        #expect(timers.started.count == 2)
+    }
+
+    @Test func aTimerThatFailsDoesNotUndoTheMove() throws {
+        let desk = desk(startsTimers: true)
+        let id = try desk.start(item)
+        timers.isBroken = true
+        try desk.next(id)
+        #expect(desk[id]?.run.current?.step.name == "Step B")
         #expect(desk[id]?.timers.isEmpty == true)
     }
 

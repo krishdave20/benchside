@@ -17,12 +17,26 @@ struct ProtocolText {
     }
 
     func timer(_ program: TimerProgram) -> Fact {
-        if let time = program.singleTime { return fact(time) }
+        if let waits = program.waits, !waits.isEmpty {
+            let facts = waits.map(fact)
+            return Fact(
+                symbol: "timer", screen: facts.map(\.screen).joined(separator: Copy.text("protocol.wait.then")),
+                spoken: facts.map(\.spoken).joined(separator: Copy.text("protocol.wait.then")))
+        }
         let parts = counted("protocol.program", program.stages.reduce(0) { $0 + $1.steps.count })
         return Fact(symbol: "timer", screen: parts, spoken: parts)
     }
 
     func fact(_ time: TimeSpan) -> Fact { fact("timer", .time(time)) }
+    /// "5 min", or "3 × 5 min".
+    func fact(_ wait: StepWait) -> Fact {
+        var fact = fact(wait.time)
+        guard wait.count > 1 else { return fact }
+        fact.screen = Copy.text("protocol.wait.times", String(wait.count), fact.screen)
+        fact.spoken = Copy.text("protocol.wait.times.spoken", String(wait.count), fact.spoken)
+        return fact
+    }
+
     func fact(_ temperature: Temperature) -> Fact { fact("thermometer.medium", .temperature(temperature)) }
     func fact(_ speed: SpinSpeed) -> Fact {
         switch speed {
@@ -54,8 +68,16 @@ struct ProtocolText {
         count == 0 ? Copy.text("protocol.steps.none") : counted("protocol.steps", count)
     }
 
+    func timedSteps(_ timed: Int, of all: Int) -> String {
+        timed == 0 ? Copy.text("protocol.check.timed.none") : Copy.text("protocol.check.timed", String(timed), counted("protocol.steps", all))
+    }
+
     func copyName(of name: String) -> (Int) -> String {
         { $0 == 1 ? Copy.text("protocol.copy.first", name) : Copy.text("protocol.copy.more", name, String($0)) }
+    }
+
+    func emptyPages(_ pages: [Int]) -> String {
+        Copy.text("protocol.file.emptyPages.\(pages.count == 1 ? "one" : "other")", pages.map(String.init).joined(separator: ", "))
     }
 
     func notice(_ notice: ItemKeeper<SavedProtocol>.Notice) -> String {

@@ -43,8 +43,9 @@ struct Release: Identifiable, Hashable, Sendable {
     var id: String { version }
 
     static let all = [
-        Release(version: "0.1.9", stage: .alpha, date: "2026-12-23", news: [.topics]),
-        Release(version: "0.1.8", stage: .alpha, date: "2026-12-23", news: [.again]),
+        Release(version: "0.1.10", stage: .alpha, date: "2026-12-23", news: [.boxes, .loading, .bottles, .leaving]),
+        Release(version: "0.1.9", stage: .alpha, date: "2026-12-23", news: [.topics, .book]),
+        Release(version: "0.1.8", stage: .alpha, date: "2026-12-23", news: [.meetings, .again, .pipettes]),
         Release(version: "0.1.7", stage: .alpha, date: "2026-12-23", news: [.planning]),
         Release(version: "0.1.6", stage: .alpha, date: "2026-12-23", news: [.hearing]),
         Release(version: "0.1.5", stage: .alpha, date: "2026-12-23", news: [.versions]),

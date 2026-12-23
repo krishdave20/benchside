@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, look, voice, about, features, news
+    case me, locations, steps, look, voice, about, features, news
 
     var id: Self { self }
 
@@ -19,6 +19,7 @@ enum SettingsPage: String, Identifiable {
         switch self {
         case .me: "person"
         case .locations: "mappin.and.ellipse"
+        case .steps: "list.clipboard"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
         case .about: "flask"
@@ -44,6 +45,10 @@ struct SettingsView: View {
                     RuledRows(items: LabRow.all) { row in
                         switch row {
                         case .page(let page): link(page)
+                        case .pipettes:
+                            NavigationLink(value: HomePage.pipettes) {
+                                InkRow(title: Copy.text("pipette.title"), symbol: "eyedropper", inset: 4)
+                            }
                         case .tool(let tool):
                             NavigationLink(value: tool) {
                                 InkRow(title: Copy.text("tool.\(tool.rawValue)"), inset: 4) {
@@ -61,6 +66,7 @@ struct SettingsView: View {
                 switch page {
                 case .me: AccountPage()
                 case .locations: LocationsView()
+                case .steps: StepsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()
@@ -88,14 +94,15 @@ struct SettingsView: View {
 
 /// My lab opens both kinds of page from one sheet.
 private enum LabRow: Identifiable {
-    case page(SettingsPage), tool(BenchTool)
+    case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) } + [.page(.locations)]
+    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .tool(.reference)]
 
     var id: String {
         switch self {
         case .page(let page): page.rawValue
         case .tool(let tool): tool.id
+        case .pipettes: "pipettes"
         }
     }
 }

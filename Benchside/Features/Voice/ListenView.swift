@@ -77,7 +77,7 @@ struct ListenView: View {
         .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
             switch new {
             case .answered, .done: .success
-            case .asking, .suggested, .askingTime, .askingNote, .refused: .warning
+            case .asking, .suggested, .askingTime, .askingNote, .thing, .refused: .warning
             default: nil
             }
         }
@@ -97,7 +97,7 @@ struct ListenView: View {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .idle, .answered, .notice, .notAvailable, .ready, .done: true
-        case .proposed, .asking, .suggested, .askingTime, .askingNote, .refused: false
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing, .refused: false
         }
     }
 

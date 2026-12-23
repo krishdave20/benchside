@@ -10,12 +10,18 @@ struct BenchsideApp: App {
     @State private var board: TimerBoard
     @State private var log: SessionLog
     @State private var topics: TopicBook
+    @State private var week: MyWeek
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
-    @State private var profile = ProfileKeeper()
+    @State private var pipettes: ItemKeeper<Pipette>
+    @State private var tubes: ItemKeeper<Tube>
+    @State private var mixes: ItemKeeper<MixSheet>
+    @State private var profile: ProfileKeeper
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
+    @State private var inbox = ProtocolInbox()
     @State private var dayBook: DayBook
+    @State private var leaving = LeavingBook()
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -38,14 +44,31 @@ struct BenchsideApp: App {
         _log = State(initialValue: log)
         let topicStore = (try? ItemFile.topics.container(inMemory: Self.isForScreenshots)).map { ItemStore<Topic>(container: $0) }
         _topics = State(initialValue: TopicBook(keeper: ItemKeeper(store: topicStore), log: log))
+        _week = State(initialValue: MyWeek(
+            log: log,
+            marks: (try? ItemFile.noteMarks.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            meetings: (try? ItemFile.meetings.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
+        let pipetteStore = (try? ItemFile.pipettes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Pipette>(container: $0) }
+        _pipettes = State(initialValue: ItemKeeper(store: pipetteStore))
+        let tubeStore = (try? ItemFile.tubes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Tube>(container: $0) }
+        _tubes = State(initialValue: ItemKeeper(store: tubeStore))
+        let mixStore = (try? ItemFile.mixes.container(inMemory: Self.isForScreenshots)).map { ItemStore<MixSheet>(container: $0) }
+        _mixes = State(initialValue: ItemKeeper(store: mixStore))
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
-        _locations = State(initialValue: LocationBook(keeper: ItemKeeper(store: places), holders: [stocks]))
+        let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
+        _locations = State(initialValue: locations)
+        let profile = ProfileKeeper()
+        _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
+        if let lexicon {
+            flow?.things = ThingDesk([ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)])
+        }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
@@ -64,13 +87,19 @@ struct BenchsideApp: App {
                     // between having to pass them on.
                     .environment(stocks)
                     .environment(locations)
+                    .environment(pipettes)
+                    .environment(tubes)
+                    .environment(mixes)
                     .environment(profile)
                     .environment(voices)
                     .environment(log)
                     .environment(topics)
+                    .environment(week)
                     .environment(protocols)
                     .environment(desk)
+                    .environment(inbox)
                     .environment(dayBook)
+                    .environment(leaving)
                     .environment(shelf)
                     .environment(board)
             } else {

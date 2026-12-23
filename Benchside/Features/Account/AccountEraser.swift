@@ -14,6 +14,8 @@ import Foundation
     let places: LocationBook
     let log: SessionLog
     let protocols: ItemKeeper<SavedProtocol>
+    /// Answers and meetings go with the notes they are about.
+    let week: MyWeek
     var topics: TopicBook?
 
     /// How many things that would delete, so the question can say it.
@@ -42,7 +44,7 @@ import Foundation
             log.removed.map { log.forgetRemoved($0.id) }
             for topic in topics?.list.all ?? [] { topics?.remove(topic.id) }
             topics?.offer = nil
-            isDone = isDone && !log.isNotSaved && topics?.keeper.notice != .notSaved
+            isDone = week.eraseEverything() && isDone && !log.isNotSaved && topics?.keeper.notice != .notSaved
         }
         if extras.contains(.protocols) {
             for item in protocols.items { protocols.remove(item.id) }

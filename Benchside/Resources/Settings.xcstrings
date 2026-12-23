@@ -936,6 +936,72 @@
         }
       }
     },
+    "news.book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A science book"
+          }
+        }
+      }
+    },
+    "news.book.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up elements, formulas, molar masses and constants with no signal, and see where each number came from. It is in Tools and in Settings, with chapters to look through."
+          }
+        }
+      }
+    },
+    "news.bottles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles by voice"
+          }
+        }
+      }
+    },
+    "news.bottles.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell Erlen about your bottles: add one, move it, or ask where it is."
+          }
+        }
+      }
+    },
+    "news.boxes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A spot for every tube"
+          }
+        }
+      }
+    },
+    "news.boxes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put a box in a freezer, set its rows and columns, and tap the spot where each bottle sits. For a location you already have, edit it and pick what it is."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
@@ -1024,6 +1090,50 @@
         }
       }
     },
+    "news.leaving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you go"
+          }
+        }
+      }
+    },
+    "news.leaving.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make your own list to check before you leave the lab. Off for coffee? Timers shows what needs you first, and when."
+          }
+        }
+      }
+    },
+    "news.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols load themselves"
+          }
+        }
+      }
+    },
+    "news.loading.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a PDF or paste a protocol, and Erlen splits it into steps and finds the timers. Each step can say what to get ready first, such as ice or a heat block."
+          }
+        }
+      }
+    },
     "news.locations": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1152,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make a location once and pick it for any bottle. Labels in My stocks also have the date made and initials now."
+          }
+        }
+      }
+    },
+    "news.meetings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for lab meeting"
+          }
+        }
+      }
+    },
+    "news.meetings.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My week is new in the Notebook tab. Turn your notes into talking points, practice them, and keep a list of questions for your PI. There is room for a brain dump too."
+          }
+        }
+      }
+    },
+    "news.pipettes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own pipettes"
+          }
+        }
+      }
+    },
+    "news.pipettes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add them in Settings with their colors, and each answer names the ones that fit. Calculations also go in the Notebook now, and Tools has a master mix with boxes to tick."
           }
         }
       }
@@ -1486,6 +1640,17 @@
         }
       }
     },
+    "settings.steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Following protocols"
+          }
+        }
+      }
+    },
     "settings.voice": {
       "extractionState": "manual",
       "localizations": {
@@ -1515,6 +1680,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens in your browser"
+          }
+        }
+      }
+    },
+    "steps.ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting ready"
+          }
+        }
+      }
+    },
+    "steps.timers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers"
           }
         }
       }

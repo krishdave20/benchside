@@ -27,7 +27,14 @@ struct SpokenText {
             return (parts + [Copy.text("confirm.yesOrNo")]).joined(separator: " ")
         case .askingTime(_, let wasUnclear): return Copy.text(wasUnclear ? "said.howLong.unclear" : "said.howLong")
         case .askingNote: return Copy.text("said.note.ask")
-        case .ready: return nil
+        case .thing(.ask(let question)):
+            let choices = question.choices.enumerated().map { "\($0 + 1): \($1.spoken ?? $1.label)." }
+            let unclear = question.wasUnclear ? [Copy.text("ask.unclear")] : []
+            return (unclear + [question.text] + choices).joined(separator: " ")
+        case .thing(.confirm(let proposal)):
+            if proposal.wasUnclear { return Copy.text("confirm.unclear") }
+            return "\(proposal.spoken) \(Copy.text("confirm.yesOrNo"))"
+        case .ready, .thing(.plan), .thing(.act): return nil
         case .done(let reply): return reply.spoken
         case .refused(_, let error): return calculations.error(error)
         case .notAvailable(let intent): return "\(intents.understood(intent)). \(intents.notBuilt(intent))"

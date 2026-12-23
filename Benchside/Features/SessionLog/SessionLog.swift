@@ -36,7 +36,7 @@ import Observation
     /// The running one too. Newest first.
     var all: [Session] { sessions.items.sorted { $0.startedAt > $1.startedAt } }
 
-    /// Every note, in a session or not, newest first.
+    /// Every note, in a session or not, newest first. Calculations kept outside a session are here too.
     var notes: [LogEntry] {
         (looseNotes.items + sessions.items.flatMap { $0.entries.filter(\.isNote) }).sorted { $0.at > $1.at }
     }
@@ -63,10 +63,31 @@ import Observation
 
     /// A note always has somewhere to go. False only if it is blank.
     @discardableResult func addNote(_ text: String, tags: Set<Note.Tag> = []) -> Bool {
-        guard let text = text.nilIfBlank else { return false }
-        let note = Note(text, tags: tags)
-        if add(.note(note)) { return true }
-        looseNotes.put(LogEntry(.note(note), at: now()))
+        writeNote(text, tags: tags) != nil
+    }
+
+    /// Puts a note in a session, running or ended, and says which entry it became. Without a session
+    /// it goes in the running one, or on its own. Nil only if it is blank.
+    @discardableResult func writeNote(
+        _ text: String, tags: Set<Note.Tag> = [], in session: Session.ID? = nil
+    ) -> LogEntry.ID? {
+        guard let text = text.nilIfBlank else { return nil }
+        let entry = LogEntry(.note(Note(text, tags: tags)), at: now())
+        if var home = session.flatMap({ sessions[$0] }) ?? current, (try? home.add(entry)) != nil {
+            sessions.put(home)
+        } else {
+            looseNotes.put(entry)
+        }
+        return entry.id
+    }
+
+    /// A calculation somebody asked to keep. Outside a session it goes with the loose notes.
+    @discardableResult func keep(_ calculation: LoggedCalculation) -> Bool {
+        let content = LogEntry.Content.calculation(calculation)
+        if add(content) { return true }
+        // A number that cannot be written down would stop every later note from being saved too.
+        guard content.values.allSatisfy(\.value.isFinite) else { return false }
+        looseNotes.put(LogEntry(content, at: now()))
         return true
     }
 
@@ -152,7 +173,11 @@ import Observation
         if session != old { sessions.put(session) }
     }
 
-    private func session(with entry: LogEntry.ID) -> Session? { sessions.items.first { $0[entry] != nil } }
+    /// Nil for a note written outside a session.
+    func session(with entry: LogEntry.ID) -> Session? { sessions.items.first { $0[entry] != nil } }
+
+    /// An entry or a note, wherever it is.
+    func entry(_ id: LogEntry.ID) -> LogEntry? { looseNotes[id] ?? session(with: id)?[id] }
 
     // MARK: Starting and ending
 
