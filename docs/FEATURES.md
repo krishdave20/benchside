@@ -467,6 +467,8 @@ Catching mistakes:
   well, or the volumes add up to more than the tube holds. It uses the pipette ranges and tube
   sizes the person entered, and says nothing when it has none. It never blocks a result or
   changes a number.
+  - Built: it compares with the largest tube size entered, since nobody has said which one is in use.
+    Plates and culture vessels are left out, because what goes in them is not one tube.
 - **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
   use. If two fit, it says both.
   - Built: a page to enter them, with an optional name and plunger color. The color is only ever the

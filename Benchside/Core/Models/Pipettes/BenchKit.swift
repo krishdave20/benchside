@@ -2,6 +2,7 @@
 /// has nothing to say.
 struct BenchKit: Hashable, Sendable {
     var pipettes: [Pipette] = []
+    var tubes: [Tube] = []
 
     /// Results are shown with four digits, so a smaller difference than that cannot be seen or set.
     private static let unseen = 5e-4

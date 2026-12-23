@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// The pipettes somebody works with. A tap on one opens it for changes, and a swipe deletes it.
+/// The pipettes and tubes somebody works with. A tap on one opens it for changes, and a swipe deletes it.
 struct PipettesView: View {
     @Environment(ItemKeeper<Pipette>.self) private var rack
+    @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editing: PipetteDraft?
+    @State private var editingTube: TubeDraft?
     @State private var offer: UndoOffer?
 
     var body: some View {
@@ -16,12 +18,15 @@ struct PipettesView: View {
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
             .onPage()
+            TubeRows(editing: $editingTube, offer: $offer)
         }
         .inkList()
         .navigationTitle(Copy.text("pipette.title"))
         .animation(reduceMotion ? nil : .snappy, value: rack.items)
+        .animation(reduceMotion ? nil : .snappy, value: tubes.items)
         .offersUndo($offer)
         .sheet(item: $editing) { draft in PipetteEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $editingTube) { draft in TubeEditor(draft: draft, deleted: { offer = $0 }) }
     }
 
     private var empty: some View {

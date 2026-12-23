@@ -595,6 +595,39 @@
         }
       }
     },
+    "looksOff.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It adds up to %1$@, and your largest tube holds %2$@."
+          }
+        }
+      }
+    },
+    "looksOff.lead": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That looks off."
+          }
+        }
+      }
+    },
+    "looksOff.small": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less than any of your pipettes takes: %@."
+          }
+        }
+      }
+    },
     "pipette.add": {
       "extractionState": "manual",
       "localizations": {
@@ -975,7 +1008,150 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My pipettes"
+            "value": "Pipettes and tubes"
+          }
+        }
+      }
+    },
+    "tube.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a tube size"
+          }
+        }
+      }
+    },
+    "tube.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the ones you mix in. Flasks count too. If a result adds up to more than the largest, it says so."
+          }
+        }
+      }
+    },
+    "tube.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete size"
+          }
+        }
+      }
+    },
+    "tube.edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the size"
+          }
+        }
+      }
+    },
+    "tube.edit.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the size to change it"
+          }
+        }
+      }
+    },
+    "tube.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tube size"
+          }
+        }
+      }
+    },
+    "tube.problem.noSize": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much does it hold? The size is missing."
+          }
+        }
+      }
+    },
+    "tube.problem.notPositive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The size has to be more than zero."
+          }
+        }
+      }
+    },
+    "tube.problem.twin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That size is already on the list."
+          }
+        }
+      }
+    },
+    "tube.problem.unreadable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That number doesn't read clearly. Type digits only."
+          }
+        }
+      }
+    },
+    "tube.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save size"
+          }
+        }
+      }
+    },
+    "tube.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holds up to"
+          }
+        }
+      }
+    },
+    "tube.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tube sizes"
           }
         }
       }

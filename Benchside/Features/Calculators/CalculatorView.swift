@@ -11,6 +11,7 @@ struct CalculatorView: View {
     @FocusState private var focus: Field?
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(ItemKeeper<Pipette>.self) private var rack
+    @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -56,12 +57,14 @@ struct CalculatorView: View {
         }
         // The number pad covers the answer, so while it is up the answer also sits above it.
         .safeAreaInset(edge: .bottom) {
-            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle) }
+            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle, kit: kit) }
         }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
         .recordsAnswer(form.logged(outcome), isTyping: focus != nil, kept: $kept)
         .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
     }
+
+    private var kit: BenchKit { BenchKit(pipettes: rack.items, tubes: tubes.items) }
 
     // MARK: Answer
 
@@ -78,7 +81,7 @@ struct CalculatorView: View {
         case .refused(let error):
             problem(text.error(error))
         case .done(let record):
-            RecordView(record: record, reagent: form.reagent, kit: BenchKit(pipettes: rack.items))
+            RecordView(record: record, reagent: form.reagent, kit: kit)
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
             if let answer = form.logged(outcome) { KeepLine(answer: answer, kept: $kept) }
