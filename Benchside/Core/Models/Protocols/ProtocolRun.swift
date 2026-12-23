@@ -44,6 +44,19 @@ struct ProtocolRun: Identifiable, Hashable, Codable, Sendable {
         steps = saved.content.steps.map { RunStep(id: UUID(), step: $0, planned: $0) }
     }
 
+    /// The steps as an earlier run had them in the end, which may not be how the protocol is saved.
+    /// No saved version matches 0, so changes made in this run can only be saved as a copy.
+    init(id: UUID = UUID(), repeating earlier: ProtocolRun, at date: Date) throws {
+        let content = earlier.editedContent
+        guard !content.steps.isEmpty else { throw Problem.noSteps }
+        self.id = id
+        protocolID = earlier.protocolID
+        startedVersion = 0
+        original = content
+        startedAt = date
+        steps = content.steps.map { RunStep(id: UUID(), step: $0, planned: $0) }
+    }
+
     // MARK: Questions
 
     /// Nil once every step is settled.

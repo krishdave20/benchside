@@ -5,6 +5,8 @@ struct FollowedRun: Identifiable, Hashable, Codable, Sendable {
     var run: ProtocolRun
     /// Named by `RunStep.id`, so a second attempt at a step has a timer of its own.
     var timers: [RunStep.ID: TimerRun.ID] = [:]
+    /// Set if this repeats an earlier run. Optional, so runs saved before this still read.
+    var last: LastTime?
 
     var id: UUID { run.id }
     var name: String { run.original.name }

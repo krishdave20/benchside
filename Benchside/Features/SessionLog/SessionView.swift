@@ -6,7 +6,9 @@ struct SessionView: View {
     @State private var toDelete: Session?
     @State private var isNaming = false
     @State private var name = ""
+    @State private var again: RunLink?
     @Environment(SessionLog.self) private var log
+    @Environment(ProtocolDesk.self) private var desk
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let text = SessionText()
@@ -15,6 +17,7 @@ struct SessionView: View {
         List {
             if let session = log[id] {
                 SessionCounts(session: session).onSheet()
+                AgainRows(runs: desk.finished(in: session)) { again = RunLink(id: $0) }
                 SheetTitle("session.timeline")
                 if session.entries.isEmpty {
                     Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
@@ -30,6 +33,7 @@ struct SessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if let session = log[id] { menu(session) } }
         .askToDelete($toDelete) { dismiss() }
+        .startsAgain($again)
         .alert(Copy.text("session.name"), isPresented: $isNaming) {
             TextField(Copy.text("session.name.hint"), text: $name)
             Button(Copy.text("note.save")) { log.renameSession(id, to: name) }
