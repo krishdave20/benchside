@@ -14,19 +14,10 @@ struct ListeningStrip: View {
         VStack(spacing: 10) {
             reply
             if let bar = ConfirmBar(flow: flow) { bar }
-            HStack(spacing: 12) {
-                Button { flow.tapTarget() } label: {
-                    Label(Copy.text("ear.\(state.rawValue)"), systemImage: state.symbol)
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityHint(flow.micTitle)
-                Button { flow.setMuted(!flow.isMuted) } label: {
-                    Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64, minHeight: 44)
-                }
-                .buttonStyle(InkButtonStyle())
+            // One above the other when large text would break the words.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { line; mute }
+                VStack(alignment: .leading, spacing: 4) { line; mute }
             }
         }
         .padding(.horizontal, 20)
@@ -38,13 +29,32 @@ struct ListeningStrip: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
+    private var line: some View {
+        Button { flow.tapTarget() } label: {
+            Label(Copy.text("ear.\(state.rawValue)"), systemImage: state.symbol)
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHint(flow.micTitle)
+    }
+
+    private var mute: some View {
+        Button { flow.setMuted(!flow.isMuted) } label: {
+            Text(Copy.text(flow.isMuted ? "ear.unmute" : "ear.mute")).frame(minWidth: 64, minHeight: 44)
+        }
+        .buttonStyle(InkButtonStyle())
+    }
+
     @ViewBuilder private var reply: some View {
         if case .listening(let heard) = flow.activity, !heard.isEmpty {
             Text(heard).font(.callout).lineLimit(3).frame(maxWidth: .infinity, alignment: .leading)
         } else if isOpen {
             ViewThatFits(in: .vertical) {
                 PhaseView(flow: flow, figure: 0)
-                ScrollView { PhaseView(flow: flow, figure: 0) }
+                // The bar shows for a moment, so nobody says yes without knowing there is more.
+                ScrollView { PhaseView(flow: flow, figure: 0) }.scrollIndicatorsFlash(onAppear: true)
             }
             .frame(maxHeight: 220)
             if !flow.conversation.phase.needsAnswer {
@@ -83,8 +93,12 @@ struct ListeningIntro: View {
                 Button(Copy.text("ear.intro.no")) { answer(.no) }.frame(minHeight: 44)
             }
             .font(.headline)
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+            // Long text scrolls behind the buttons.
+            .background(Look.page)
         }
+        .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .presentationBackground { PageBackground() }
         .presentationDetents([.large])
