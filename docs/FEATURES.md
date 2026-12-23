@@ -247,6 +247,55 @@ Then:
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
 
+## My day and my PI: the priority now (decided by the user, 23 December 2026)
+
+- **My day.** Plan my day, before you leave, leaving the bench, fits in the gap, thaw reminders.
+- **Presenting at lab meeting.** Set the date, gather what is in the record since the last one, and
+  put it in order as talking points. Practice them one at a time with a clock. It lists gaps in the
+  notes that someone might ask about, and never judges the experiment.
+- **Questions for my PI, by voice too.** "Ask my PI about the smeared gel" saves the exact words and
+  what the person was working on. Go through them in the meeting, and write down the answers.
+- **Around it.** Brain dump, Monday catch-up and the methods draft.
+
+They share one "My week" page and one "My day" button, so the app stays uncluttered.
+
+## Erlen speaks up (asked for by the user, 23 December 2026)
+
+One setting, "Erlen speaks up", on the voice page: **Never**, **Headphones only** or **All the time**.
+It is Never until the person picks another. Onboarding asks once, on the step where they pick his voice.
+
+- He speaks up about things the person set up: a timer that is nearly done or done, the next step
+  after a timer, something due in My day, a sample that is due.
+- Short, one thing at a time, and never over the person. Things that come together are said together.
+- Headphones only means silent as soon as they are taken out or disconnect. It never moves to the
+  phone's speaker.
+- "Not now" or "quiet" stops him for the rest of the session. A tap does the same.
+- Never still answers when spoken to, and timers still ring.
+- Numbers and names come from saved data. Nothing is said about how an experiment is going.
+
+### More of it, in protocols and everywhere (asked for by the user, 23 December 2026)
+
+All of this follows the one setting above. Each part of the app gives its lines as `SpokenUpdate`s,
+and one place decides whether to say them. Everything said also shows on screen.
+
+**Protocols**
+- **Before you start:** offers to read out what the protocol lists, one thing at a time, and waits
+  for "got it". Says how long the timed steps add up to, and how many steps have no time.
+- **Heads up:** what the next step needs, a little before the timer ends. "Two minutes left. Next
+  one says ice."
+- **Read it as I go:** a long step in parts, one for each "go on". "Say that again" repeats one part.
+- **Last time you wrote:** the person's own note from an earlier run of this step, in their words.
+- **Still there?** Once, if a timer ended and nobody has come back to it. Never a second time.
+- **How it went:** at the end, offers to take a note about it, and files it with the run.
+
+**Everywhere**
+- **On my way in:** starting a session gives what is on for today and what was left open.
+- **While I was gone:** coming back to the bench gives what finished and what is waiting.
+- **Two at once:** two timers that will end close together are pointed out early.
+- **Bottles:** "That's the last of the kan" is noted, and shown the next time it is looked up.
+- **Heading out:** ending a session gives anything still running, then the person's own list.
+- **On the way to the PI:** the open questions, read out before the meeting if they ask for it.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
@@ -375,8 +424,8 @@ Built so far (23 December 2026):
   does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
   is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
   page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
-- **My name.** A name and initials, both optional. The initials come from the name until others are
-  typed.
+- **Your account.** The first row of My lab opens the account page: name, initials, fields and
+  experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
   in `AppFacts.swift` only.
 - **Look and fun.** Page color, paper (grid, lined, dots), and three switches: jokes, extra
