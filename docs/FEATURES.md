@@ -372,8 +372,8 @@ Built so far (23 December 2026):
   does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
   is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
   page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
-- **My name.** A name and initials, both optional. The initials come from the name until others are
-  typed.
+- **Your account.** The first row of My lab opens the account page: name, initials, fields and
+  experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
   in `AppFacts.swift` only.
 - **Look and fun.** Page color, paper (grid, lined, dots), and three switches: jokes, extra
