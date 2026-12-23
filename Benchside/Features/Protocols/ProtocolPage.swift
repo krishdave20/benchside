@@ -26,6 +26,7 @@ struct ProtocolPage: View {
                 if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
                 if !item.content.notes.isBlank { Text(item.content.notes) }
                 if !item.content.materials.isEmpty { MaterialsCard(materials: item.content.materials) }
+                BeforeStartCard(content: item.content)
                 if item.content.steps.isEmpty {
                     Button { isEditing = true } label: {
                         Label(Copy.text("protocol.addSteps"), systemImage: "plus").frame(maxWidth: .infinity)

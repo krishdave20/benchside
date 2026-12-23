@@ -684,6 +684,18 @@ Built so far:
   "Something went wrong" saves a note, with or without starting the step again. A step marked done
   by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
   closes, and a protocol has one run under way at a time.
+- **Get ready.** The app looks ahead for ice, preheating, prewarming, chilling and thawing, and for a
+  saved temperature above 25 °C or below 20 °C. These are fixed rules on the step's own words and
+  numbers. "Remove from ice" and "do not preheat" don't count. The check screen and the step editor
+  show what was found as small marks, which can be changed, removed or added in the person's own
+  words. Each kind has a reminder time, 10 minutes until it is changed. If every step up to then has
+  a time and the timer is running, the step page gives the clock time to start. If one has none, it
+  is said as the last such step starts, with no time. "Got it" counts for that run only.
+- **Around a run.** The first step offers a list of what the protocol names, to tick off, with how
+  long the timed steps add up to and how many steps have no time. A step shows the note written on it
+  in an earlier run, word for word, with its date. The last page asks how it went and keeps the note
+  with the run. `RunCues` gives the same lines for Erlen to say, including a heads up two minutes
+  before a timer of four minutes or longer ends.
 - **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
   only. The last page offers to save them to the protocol or as a new one.
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.

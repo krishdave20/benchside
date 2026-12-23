@@ -29,6 +29,11 @@ struct StepEditor: View {
                         speed
                     }
                     .sketchCard()
+                    field("protocol.ready.title") {
+                        let marks = form.toGetReady()
+                        ReadyMarks(step: (try? form.step()) ?? ProtocolStep(name: form.name), marks: marks) { form.ready = $0 }
+                    }
+                    .sketchCard()
                     if let problem { ProblemLabel(text: words(problem)).sketchCard() }
                     Button(action: finish) { Text(Copy.text("protocol.done")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))

@@ -16,6 +16,8 @@ struct StepForm: Identifiable, Hashable {
     var speedUnit = SpeedUnit.force
     /// A timer with several parts. It is kept as it is, since this form has room for one time.
     var program: TimerProgram?
+    /// Nil until the person changes what to get ready.
+    var ready: [Preparation]?
 
     init() { id = UUID() }
 
@@ -23,6 +25,7 @@ struct StepForm: Identifiable, Hashable {
         id = step.id
         name = step.name
         notes = step.notes
+        ready = step.ready
         if let single = step.timer?.singleTime {
             // The unit that gives the shortest number: 90 min and not 5400 s.
             let parts = FileQuantity.write(single).split(separator: " ")
@@ -56,9 +59,15 @@ struct StepForm: Identifiable, Hashable {
         set((waits ?? typed ?? []) + [wait], locale: locale)
     }
 
+    /// The person's list, or what is found in the step as it is typed so far. A number that is still
+    /// half typed counts as none.
+    func toGetReady(locale: Locale = .autoupdatingCurrent) -> [Preparation] {
+        (try? step(locale: locale))?.toGetReady ?? ProtocolStep(name: name, notes: notes, ready: ready).toGetReady
+    }
+
     func step(locale: Locale = .autoupdatingCurrent) throws(Problem) -> ProtocolStep {
         guard !name.isBlank else { throw .noName }
-        var step = ProtocolStep(id: id, name: name.trimmed, notes: notes.trimmed, timer: program)
+        var step = ProtocolStep(id: id, name: name.trimmed, notes: notes.trimmed, timer: program, ready: ready)
         if program == nil, !time.isBlank {
             guard let number = NumberEntry.read(time, locale: locale), number > 0 else { throw .time }
             step.timer = .single(TimeSpan(number, timeUnit))

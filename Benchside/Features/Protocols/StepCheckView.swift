@@ -140,6 +140,7 @@ private struct CheckCard: View {
                 DraftTimers(step: $step)
                 ReadingView(reading: $step.temperature, question: "protocol.check.temperature", fact: text.fact)
                 ReadingView(reading: $step.speed, question: "protocol.check.speed", fact: text.fact)
+                ReadyMarks(step: step.step, marks: step.step.toGetReady) { step.ready = $0 }
             }
             Spacer(minLength: 0)
             Button(action: remove) {

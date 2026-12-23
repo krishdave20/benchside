@@ -130,6 +130,22 @@ import Observation
         log.add(.note(Note(text.trimmed)))
     }
 
+    /// How it went, kept with the run like any other note.
+    func noteOnRun(_ id: UUID, _ text: String) throws {
+        try change(id) { try $0.run.noteOnRun(text, at: $1) }
+        log.add(.note(Note(text.trimmed)))
+    }
+
+    /// Ticks something off for this run, or takes the tick away. `ready` is a `ReadyAhead.id` or a
+    /// material's ID.
+    func gotReady(_ id: UUID, _ ready: String, _ isReady: Bool = true) {
+        try? change(id) { item, _ in
+            var all = item.gotReady ?? []
+            if isReady { all.insert(ready) } else { all.remove(ready) }
+            item.gotReady = all
+        }
+    }
+
     /// Starts the timer of the step on screen. Does nothing if that step has none.
     func startTimer(_ id: UUID) throws {
         guard let step = runs[id]?.run.current, !step.isSettled, let program = step.step.timer else { return }

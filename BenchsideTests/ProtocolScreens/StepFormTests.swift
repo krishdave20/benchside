@@ -90,4 +90,12 @@ import Testing
             #expect(form.wait(locale: us) == nil)
         }
     }
+
+    @Test func theFormKeepsWhatToGetReady() throws {
+        var step = ProtocolStep(name: "Keep on ice")
+        #expect(StepForm(step, locale: us).toGetReady(locale: us).map(\.kind) == [.ice])
+        #expect(try StepForm(step, locale: us).step(locale: us).ready == nil)
+        step.ready = []
+        #expect(try StepForm(step, locale: us).step(locale: us) == step)
+    }
 }

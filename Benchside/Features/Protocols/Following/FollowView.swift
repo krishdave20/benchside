@@ -14,12 +14,13 @@ struct FollowView: View {
     private let text = RunText()
 
     private enum Sheet: Identifiable {
-        case trouble, steps, last, change(StepForm, RunStep.ID)
+        case trouble, steps, last, before, change(StepForm, RunStep.ID)
         var id: String {
             switch self {
             case .trouble: "trouble"
             case .steps: "steps"
             case .last: "last"
+            case .before: "before"
             case .change(_, let step): step.uuidString
             }
         }
@@ -36,6 +37,7 @@ struct FollowView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     if desk.isNotSaved { Text(Copy.text("protocol.notice.notSaved")).font(.callout).sketchCard() }
                     if let step = item.run.current, !item.run.isEnded {
+                        if !item.run.steps.contains(where: \.isSettled) { BeforeStartOffer(run: item.run) { sheet = .before } }
                         StepPage(item: item, step: step, start: { act { try desk.startTimer(id) } }, reopen: { act { try desk.reopenLast(id) } })
                         Button { sheet = .trouble } label: {
                             Label(Copy.text("protocol.run.trouble"), systemImage: "exclamationmark.bubble").frame(maxWidth: .infinity)
@@ -47,8 +49,13 @@ struct FollowView: View {
                             }
                             .buttonStyle(InkButtonStyle())
                         }
+                        ReadyCard(item: item)
                         if let next = item.run.upNext {
-                            Text(Copy.text("protocol.run.upNext", next.step.name)).foregroundStyle(Look.faintInk)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(Copy.text("protocol.run.upNext", next.step.name))
+                                if !next.step.notes.isBlank { Text(next.step.notes).font(.subheadline) }
+                            }
+                            .foregroundStyle(Look.faintInk)
                         }
                     } else {
                         RunDonePage(item: item)
@@ -77,6 +84,7 @@ struct FollowView: View {
             case .trouble: TroubleSheet(id: id)
             case .steps: RunStepsView(id: id)
             case .last: if let last = item.last { LastTimeSheet(last: last) }
+            case .before: BeforeStartSheet(id: id)
             case .change(let form, let step):
                 StepEditor(form: form, isNew: false) { new in act { try desk.changeStep(id, step, to: new) } }
             }

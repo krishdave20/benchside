@@ -7,9 +7,14 @@ struct FollowedRun: Identifiable, Hashable, Codable, Sendable {
     var timers: [RunStep.ID: TimerRun.ID] = [:]
     /// Set if this repeats an earlier run. Optional, so runs saved before this still read.
     var last: LastTime?
+    /// What was ticked off for this run only, by `ReadyAhead.id` or the ID of a material. Optional, so
+    /// runs saved before this still read.
+    var gotReady: Set<String>?
 
     var id: UUID { run.id }
     var name: String { run.original.name }
+
+    func isReady(_ id: String) -> Bool { gotReady?.contains(id) ?? false }
 }
 
 extension ProtocolRun {
@@ -55,6 +60,12 @@ extension ProtocolRun {
             if case .noted(let noted, let text) = change.kind, noted == step { text } else { nil }
         }
     }
+
+    /// Notes about the whole run, oldest first.
+    var notesOnRun: [String] {
+        changes.compactMap { if case .noted(nil, let text) = $0.kind { text } else { nil } }
+    }
+    var hasNoteOnRun: Bool { !notesOnRun.isEmpty }
 
     var hasNotes: Bool { changes.contains { if case .noted = $0.kind { true } else { false } } }
 }

@@ -131,6 +131,13 @@ struct ProtocolRun: Identifiable, Hashable, Codable, Sendable {
         record(.noted(step: current?.id, text), at: date)
     }
 
+    /// How it went, for the whole run and not for a step. This works after the end too, since that is
+    /// when it is asked.
+    mutating func noteOnRun(_ text: String, at date: Date) throws {
+        guard let text = text.nilIfBlank else { throw Problem.emptyNote }
+        record(.noted(step: nil, text), at: date)
+    }
+
     /// Closes the run. Steps not reached stay pending, so the record shows them as not done.
     mutating func end(at date: Date) throws {
         try checkOpen()
