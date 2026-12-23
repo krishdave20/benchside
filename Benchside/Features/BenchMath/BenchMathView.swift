@@ -2,11 +2,13 @@ import SwiftUI
 
 /// One line to type a sum with units in, and how it was read.
 struct BenchMathView: View {
-    @State private var line = ""
+    @State private var line: String
     @State private var kept = NotebookMark()
     @State private var waiting = Int.random(in: 1...2)
     @FocusState private var isFocused: Bool
     @Environment(SessionLog.self) private var log
+
+    init(line: String = "") { _line = State(initialValue: line) }
 
     /// Things that take two or three taps to find on the keyboard.
     private static let pieces = ["×", "÷", "+", "−", "%", "(", ")", "µL", "mL", "µg", "mg"]
