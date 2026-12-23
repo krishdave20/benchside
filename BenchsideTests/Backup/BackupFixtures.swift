@@ -121,6 +121,9 @@ enum BackupFixtures {
         thaw.isOn = true
         thaw.add(name, to: UUID(uuidString: "00000000-0000-0000-0000-000000000001") ?? UUID())
         all["thaw.list"] = .data(try JSONEncoder().encode(thaw))
+        var reminders = ReminderList()
+        reminders.put(PlannedReminder(words: name, at: ProtocolFixtures.start, gap: 3600, times: 3))
+        all["reminders.list"] = .data(try JSONEncoder().encode(reminders))
         all["labels.done"] = .whole(3)
         var tally = Tally()
         tally.name = name

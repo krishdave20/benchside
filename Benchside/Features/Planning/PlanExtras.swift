@@ -6,9 +6,13 @@ struct PlanExtras: View {
     @Environment(ThawBook.self) private var thaw
     @State private var isLeaving = false
     @State private var isThawing = false
+    @Environment(ReminderBook.self) private var reminders
+    @State private var isReminding = false
 
     var body: some View {
         let count = leaving.list.items.count
+        PlanLink(title: Copy.text("remind.title"), detail: ReminderText().status(reminders)) { isReminding = true }
+            .sheet(isPresented: $isReminding) { ReminderSheet() }
         PlanLink(
             title: Copy.text("leave.title"),
             detail: count == 0 ? Copy.text("leave.count.none") : ProtocolText().counted("leave.count", count)

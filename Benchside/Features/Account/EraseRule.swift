@@ -37,7 +37,7 @@ enum EraseRule: Hashable {
         .with(.sessions): [
             "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "week.catchUp.putAway", "extras.stamped",
         ],
-        .with(.plans): ["day.plan", "leaving.list", "leaving.declined", "thaw.list"],
+        .with(.plans): ["day.plan", "leaving.list", "leaving.declined", "thaw.list", "reminders.list"],
         .with(.sheets): ["labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces"],
         .stays: [
             // Remembers that they were asked, so that nobody who deleted it is asked again.

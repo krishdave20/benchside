@@ -35,6 +35,7 @@ import SwiftUI
     let calendar: CalendarBook
     let guide: StepGuide
     let thaw: ThawBook
+    let reminders: ReminderBook
     let voices: VoiceCatalog
     let flow: VoiceFlow
 
@@ -107,6 +108,7 @@ import SwiftUI
         calendar = CalendarBook(reader: PictureData.calendars, week: week, defaults: defaults)
         guide = StepGuide(desk: desk, library: protocols, board: board)
         thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
+        reminders = ReminderBook(alerts: NoAlerts(), defaults: defaults)
         shelf = StarterShelf([], defaults: defaults)
         voices = VoiceCatalog(defaults: defaults)
         // A listener that never opens the microphone, and a speaker that says nothing.
@@ -168,7 +170,7 @@ import SwiftUI
                 .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
-                .environment(thaw).environment(flow).environment(plates).environment(undo)
+                .environment(thaw).environment(reminders).environment(flow).environment(plates).environment(undo)
                 .environment(Self.door)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.
