@@ -80,6 +80,49 @@ import Testing
         #expect(ear.flow.isHandsFree)
     }
 
+    /// Deleting the account clears the answer while a session goes on.
+    @Test(arguments: [true, false]) func withoutTheConsentNothingListens(isMuted: Bool) async throws {
+        let ear = try makeEar()
+        ear.answer(.yes)
+        _ = ear.start()
+        await until { listener.isOpen }
+        #expect(defaults.bool(forKey: "voice.handsFree"))
+        if isMuted { ear.flow.setMuted(true) }
+        EraseRule.clear([.always], in: defaults)
+        #expect(ear.wish == .unasked)
+        ear.wishChanged(inSession: true)
+        // What the view does when hands-free changes.
+        ear.handsFreeChanged()
+        ear.flow.enter(.bench, handsFree: defaults.bool(forKey: "voice.handsFree"))
+        await settle()
+        #expect(!ear.flow.isHandsFree)
+        #expect(!listener.isOpen)
+    }
+
+    @Test func handsFreeChosenOnTheBenchOutlastsTheConsent() throws {
+        let ear = try makeEar()
+        ear.flow.setHandsFree(true)
+        ear.answer(.yes)
+        _ = ear.start()
+        ear.answer(.no)
+        ear.wishChanged(inSession: true)
+        #expect(ear.flow.isHandsFree)
+    }
+
+    @Test func sayingYesInSettingsCountsForThisSession() async throws {
+        let ear = try makeEar()
+        ear.answer(.no)
+        _ = ear.start()
+        ear.answer(.yes)
+        ear.wishChanged(inSession: false)
+        #expect(!ear.flow.isHandsFree, "nothing to listen for without a session")
+        ear.wishChanged(inSession: true)
+        await until { listener.isOpen }
+        ear.end()
+        #expect(!defaults.bool(forKey: "voice.handsFree"))
+        #expect(!listener.isOpen)
+    }
+
     @Test func aMuteOutlastsAClosedApp() async throws {
         let ear = try makeEar()
         ear.answer(.yes)

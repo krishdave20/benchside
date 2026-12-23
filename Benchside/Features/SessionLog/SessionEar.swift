@@ -8,6 +8,9 @@ import Foundation
         static let key = "sessionEar"
     }
 
+    /// The voice screens read this one when they come up, and save it only while one of them is there.
+    /// A session can end on any tab, so it is saved here too.
+    private static let handsFreeKey = "voice.handsFree"
     private static let turnedOnKey = "handsFreeFromSession"
     /// The session that is muted, so closing the app does not open the microphone again.
     private static let mutedKey = "sessionMuted"
@@ -35,10 +38,15 @@ import Foundation
     func explained() { if wish == .yes { turnOn() } }
 
     func end() {
+        // Before the mute goes, or the microphone would open once more.
+        turnOff()
         flow.setMuted(false)
-        guard defaults.bool(forKey: Self.turnedOnKey) else { return }
-        defaults.set(false, forKey: Self.turnedOnKey)
-        flow.setHandsFree(false)
+    }
+
+    /// The answer changed while a session runs: in Settings, or because the account was deleted.
+    func wishChanged(inSession: Bool) {
+        guard inSession else { return }
+        if wish == .yes { turnOn() } else { turnOff() }
     }
 
     /// Call at launch, before anything may listen.
@@ -56,7 +64,16 @@ import Foundation
     private func turnOn() {
         guard !flow.isHandsFree else { return }
         defaults.set(true, forKey: Self.turnedOnKey)
+        defaults.set(true, forKey: Self.handsFreeKey)
         flow.setHandsFree(true)
+    }
+
+    /// Only what a session turned on. Hands-free that somebody chose on the Bench page stays.
+    private func turnOff() {
+        guard defaults.bool(forKey: Self.turnedOnKey) else { return }
+        defaults.set(false, forKey: Self.turnedOnKey)
+        defaults.set(false, forKey: Self.handsFreeKey)
+        flow.setHandsFree(false)
     }
 }
 

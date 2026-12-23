@@ -13,6 +13,8 @@ struct ListeningEverywhere: ViewModifier {
     /// The mute has to be back before anything listens.
     @State private var isReady = false
     @State private var isExplaining = false
+    /// Until the explanation has closed, which is later than the answer.
+    @State private var isAsking = false
     @State private var keptAwake = false
     @Environment(SessionLog.self) private var log
     @Environment(\.scenePhase) private var scenePhase
@@ -35,10 +37,13 @@ struct ListeningEverywhere: ViewModifier {
             .onChange(of: log.isInSession) { _, started in
                 if started { isExplaining = ear.start() && !isForPictures } else { ear.end() }
             }
+            // While the explanation is up, `explained` does this once it has gone.
+            .onChange(of: wish) { if !isAsking { ear.wishChanged(inSession: log.isInSession) } }
+            .onChange(of: isExplaining) { _, isUp in if isUp { isAsking = true } }
             .onChange(of: flow.isMuted) { ear.muteChanged(in: log.current?.id) }
             .onChange(of: flow.isHandsFree) { ear.handsFreeChanged() }
             // iOS asks for the microphone on a sheet of its own, so this one has to be gone first.
-            .sheet(isPresented: $isExplaining, onDismiss: { ear.explained() }) {
+            .sheet(isPresented: $isExplaining, onDismiss: { isAsking = false; ear.explained() }) {
                 ListeningIntro { answer in
                     ear.answer(answer)
                     isExplaining = false
