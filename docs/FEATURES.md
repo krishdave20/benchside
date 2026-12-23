@@ -538,7 +538,7 @@ Built so far (23 December 2026):
   three. A note with several tags has one kind: the first of question, to-do, idea, end of day, dump.
 - Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
   from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
-- **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
+- **One search** for topics, sessions, notes, bottles, locations, kits and recipes: `KeptFinder`. Each typed word has
   to begin a word in the text. A result is the saved item, never a copy.
 - A calculation can name the saved bottle it used. The session then lists the bottle, matched by its
   saved id only. Deleting the bottle leaves the session as it was. The other direction,
