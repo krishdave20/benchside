@@ -2,6 +2,10 @@ import AVFAudio
 import Lexicon
 import SwiftUI
 
+enum AppTab: Int {
+    case bench, timers, protocols, notebook, settings
+}
+
 /// The tabs. Bench comes first because it is the one used with gloves on.
 struct RootView: View {
     let flow: VoiceFlow
@@ -9,26 +13,27 @@ struct RootView: View {
     let board: TimerBoard
     let lexicon: LabLexicon
     @AppStorage(PageStyle.key) private var style = PageStyle.system
-    @State private var tab = 0
+    @State private var tab = AppTab.bench
+    @Environment(SessionLog.self) private var log
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $tab) {
-            ListenView(flow: flow, lexicon: lexicon)
+            BenchScreen(flow: flow, lexicon: lexicon, board: board) { tab = $0 }
                 .tabItem { Label(Copy.text("tab.bench"), systemImage: "flask.fill") }
-                .tag(0)
+                .tag(AppTab.bench)
             TimersView(board: board)
                 .tabItem { Label(Copy.text("tab.timers"), systemImage: "timer") }
-                .tag(1)
+                .tag(AppTab.timers)
             ProtocolsView()
                 .tabItem { Label(Copy.text("tab.protocols"), systemImage: "list.clipboard.fill") }
-                .tag(2)
-            EmptyPlace(name: "notebook", labware: .plate)
+                .tag(AppTab.protocols)
+            NotebookView()
                 .tabItem { Label(Copy.text("tab.notebook"), systemImage: "book.closed.fill") }
-                .tag(3)
+                .tag(AppTab.notebook)
             SettingsView(voices: voices)
                 .tabItem { Label(Copy.text("tab.settings"), systemImage: "gearshape.fill") }
-                .tag(4)
+                .tag(AppTab.settings)
         }
         .tint(Look.accent)
         .preferredColorScheme(style.colorScheme)
@@ -36,6 +41,9 @@ struct RootView: View {
             Task { await voices.refresh() }
         }
         .task { await voices.refresh() }
+        // Timers go into the session's record from here, whichever screen they were started on.
+        .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
+        .task(id: board.timers) { await followTimers() }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif
@@ -47,12 +55,25 @@ struct RootView: View {
         }
     }
 
+    /// Writes down each timer as it runs out. It starts again whenever the timers change.
+    private func followTimers() async {
+        while !Task.isCancelled {
+            log.follow(board.timers)
+            let now = Date.now
+            let ends = board.timers.runs.filter { $0.phase(at: now) == .running }.compactMap { $0.estimatedFinish(at: now) }
+            guard let next = ends.min() else { return }
+            try? await Task.sleep(for: .seconds(max(0, next.timeIntervalSince(now)) + 0.1))
+        }
+    }
+
     #if DEBUG
     /// Opens a set screen for screenshots, from launch arguments such as
     /// `-shot.phrase "how much 100x amp for 10 mL" -shot.yes 1 -page.style dark`.
     private func openForScreenshot() async {
         let defaults = UserDefaults.standard
-        tab = defaults.integer(forKey: "shot.tab")
+        tab = AppTab(rawValue: defaults.integer(forKey: "shot.tab")) ?? .bench
+        if defaults.bool(forKey: "shot.session") { log.start() }
+        defaults.string(forKey: "shot.note").map { _ = log.addNote($0) }
         let minutes = defaults.double(forKey: "shot.timer")
         if minutes > 0 { _ = try? board.start(name: "digest", duration: TimeSpan(minutes, .minutes)) }
         guard let phrase = defaults.string(forKey: "shot.phrase") else { return }

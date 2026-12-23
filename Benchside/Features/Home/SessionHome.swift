@@ -1,0 +1,159 @@
+import SwiftUI
+
+/// At the bench: how long it has been, what is running, and three things to reach for in gloves.
+struct SessionHome: View {
+    let board: TimerBoard
+    let openTimers: () -> Void
+    let write: () -> Void
+    let wrapUp: (WrapUpView.Stage) -> Void
+    @Environment(SessionLog.self) private var log
+    private let text = SessionText()
+
+    var body: some View {
+        VStack(spacing: 28) {
+            LogNotice()
+            // Once a minute is enough for the time since the start.
+            TimelineView(.everyMinute) { _ in
+                VStack(spacing: 24) {
+                    status
+                    if log.looksForgotten(board.timers) { quiet }
+                }
+            }
+            if !board.timers.runs.isEmpty { timers }
+            VStack(spacing: 14) {
+                Button(action: openTimers) { large("home.timer", "timer") }
+                Button(action: write) { large("home.note", "square.and.pencil") }
+                NavigationLink(value: HomePage.tools) { large("home.tools", "flask") }
+            }
+            .buttonStyle(InkButtonStyle())
+        }
+    }
+
+    private func large(_ key: String, _ symbol: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol).foregroundStyle(Look.accent).frame(minWidth: 32).accessibilityHidden(true)
+            Text(Copy.text(key))
+            Spacer(minLength: 0)
+        }
+        .font(.system(.title2, design: .rounded, weight: .bold))
+        .frame(maxWidth: .infinity, minHeight: 80)
+    }
+
+    // MARK: Status
+
+    @ViewBuilder private var status: some View {
+        if let session = log.current {
+            // One above the other once the words need the width.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    time(session)
+                    Spacer(minLength: 12)
+                    end
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    time(session)
+                    end
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private func time(_ session: Session) -> some View {
+        let duration = session.duration(at: .now)
+        return NavigationLink(value: NotebookPage.session(session.id)) {
+            HStack(spacing: 6) {
+                Text(Copy.text("session.time", text.duration(duration))).monospacedDigit()
+                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(Look.faintInk)
+            }
+            .font(Look.title(.headline))
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Copy.text("session.time", text.duration(duration, spoken: true)))
+        .accessibilityHint(Copy.text("session.record"))
+    }
+
+    private var end: some View {
+        Button { wrapUp(.asking) } label: {
+            Text(Copy.text("session.end"))
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                .foregroundStyle(Look.accent)
+                .frame(minHeight: 48)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: Forgotten
+
+    @ViewBuilder private var quiet: some View {
+        if let last = log.current?.lastActivity {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(Copy.text("session.quiet", text.moment(last))).font(Look.title(.title3))
+                Button { log.confirmStillOpen() } label: {
+                    Text(Copy.text("session.quiet.stay")).frame(maxWidth: .infinity)
+                }
+                Button {
+                    if let session = log.end(at: last) { wrapUp(.ended(session)) }
+                } label: {
+                    Text(Copy.text("session.quiet.end", text.moment(last))).frame(maxWidth: .infinity)
+                }
+            }
+            .buttonStyle(InkButtonStyle())
+            .sketchCard()
+        }
+    }
+
+    // MARK: Timers
+
+    private var timers: some View {
+        // Redraws once a second. The board keeps dates, so nothing has to count.
+        TimelineView(.periodic(from: .now, by: 1)) { moment in
+            VStack(spacing: 14) {
+                ForEach(board.timers.inOrder(at: moment.date)) { TimerLine(run: $0, date: moment.date) }
+            }
+        }
+    }
+}
+
+/// One timer in one line: what it is, and how long is left.
+private struct TimerLine: View {
+    let run: TimerRun
+    let date: Date
+    private let text = TimerText()
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                name
+                Spacer(minLength: 16)
+                state
+            }
+            VStack(alignment: .leading) {
+                name
+                state
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var name: some View { Text(text.name(run.name)).font(Look.title(.title3)) }
+
+    @ViewBuilder private var state: some View {
+        switch run.phase(at: date) {
+        case .finished: Text(Copy.text("timers.done")).font(Look.number(.title2)).highlighted()
+        case .holding: Text(Copy.text("timers.holding")).foregroundStyle(Look.faintInk)
+        case .paused: Text(Copy.text("timers.paused")).foregroundStyle(Look.faintInk)
+        case .running:
+            if let left = run.timeLeftInStep(at: date) {
+                Text(TimerClock.text(left))
+                    .font(Look.number(.largeTitle))
+                    .monospacedDigit()
+                    .accessibilityLabel(Copy.text("timers.left", TimerClock.spoken(left)))
+            }
+        }
+    }
+}

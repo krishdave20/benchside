@@ -63,10 +63,75 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 - Deleting a location never deletes what is in it.
 - Locations are managed in Settings, My lab.
 
+## Date made and initials (asked for by the user, 23 December 2026)
+
+Each bottle in My stocks has the date it was made and the maker's initials, like a real label.
+This is for stocks only.
+
+- The date fills in as today and can be changed. It is a calendar day, never in the future.
+- The initials fill in from the person's name and can be changed for each bottle. The name is optional
+  and stays on the phone.
+- Bottles saved before this have neither, and the app never guesses them.
+- The date helps tell two bottles apart. The app does not say when something has expired.
+
+## Change or remove anything (asked for by the user, 23 December 2026)
+
+Whatever a person makes in Erlen, they can edit and delete: notes, entries, sessions, stocks,
+locations, tubes, plates, protocols and steps. By swipe, from a visible menu, and by voice.
+
+- One small thing goes at once, with an Undo for a few seconds.
+- Something that holds other things asks first and says what goes with it or what stays.
+
+## Animations like the website's (asked for by the user, 23 December 2026)
+
+Lines that draw themselves, liquid that sloshes, labware that hops and lands, a swipe of highlighter.
+Short and playful, never blocking a tap or moving behind numbers, off with Reduce Motion.
+
+The look stays inked by hand: thick outlines, flat fill, serif titles, roomy rows on one sheet. No
+glows, soft shadows or glass.
+
 ## A calmer Bench screen (asked for by the user, 23 December 2026)
 
 The user found the home screen cluttered. Each side has one main thing and at most six things to
 press, not counting the tab bar. Calculators, My stocks, and tubes and plates share one Tools page.
+
+## Everything works by voice too (asked for by the user, 23 December 2026)
+
+Whatever can be made, found, changed or finished by touch can also be done by saying it. Touch
+stays complete on its own, so voice is never the only way.
+
+- **Make things:** "Add a bottle of kan, 50 mg per mL, in the door of the 4 degree fridge." "New
+  location, box A in freezer 2." "Start a rack of 12 tubes." "New protocol called miniprep."
+- **Find things:** "Where's my kan?" "What's in box A?" "Which wells are left?"
+- **Use things:** "Dilute my kan to 50 micrograms per mL in 250 mL." "Next step." "Start a session."
+- **Change things:** "Move the kan to freezer 2." "Rename box A to primers." "Scratch that."
+
+Rules:
+
+- Before anything is saved, Erlen shows and says what it heard, and waits for a yes. A plain note
+  or a timer can go ahead with an undo.
+- If something is missing, it asks for that one thing. Optional things, such as a location, are not
+  asked for. It never fills in a concentration, amount or unit that nobody said.
+- If two things match, it asks which one. It never picks between two bottles.
+- Deleting always needs a yes, and the read-back says what will be deleted.
+- It uses the names the person gave their own bottles, locations and protocols.
+- What it made by voice opens in the same form as by touch, to check or finish by hand.
+
+### Talk outside the lab: brain dump (asked for by the user, 23 December 2026)
+
+Erlen can be spoken to anywhere, not only in a session. Out of the lab the person can ramble for
+minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
+
+- One tap starts it, and it keeps going through pauses until the person says or taps done.
+- The exact words are always saved as a note first. They are saved as they come, so a call or a
+  crash loses little.
+- Then Erlen offers to sort it: to-dos, things for plan my day, questions for my PI, ideas, and
+  plain notes. The person keeps, changes or drops each one. Nothing is filed without a yes.
+- Sorting uses Apple's on-device model. On a phone without it, the note is saved and can be tagged by
+  hand. A sorted item keeps the person's meaning and adds no numbers or facts.
+- "Let me ramble" and "brain dump" start it by voice. Commands inside a brain dump are not carried
+  out. They become suggestions.
+- It lives in the Notebook with the other notes. The sound is not kept.
 
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
@@ -163,6 +228,31 @@ The home screen has two sides, and starting a bench session moves between them.
 - Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
 - A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
   does not end a session by itself, and timers keep running after one ends.
+
+Built so far (23 December 2026):
+
+- **The record.** `Session` and `LogEntry` in Core. A session holds calculations, notes, timers,
+  protocol steps and single readings. Values stay typed with their unit and get a label, so search
+  can match "annealing temperature" to 58 °C. A correction keeps what the entry said before. Every
+  change is saved at once, and a session that was cut off is still running when the app opens again.
+- **Start and end.** Ending shows how long it took, what was done and which timers are still going.
+  After six quiet hours with no timer running, the Bench tab asks if you are still there. It offers
+  to end the session at the time of the last entry. Six hours is this app's own choice.
+- **Two sides of the Bench tab.** Out of the lab: Erlen, one button to start a session, and Tools.
+  In a session: the time so far, running timers, and three large buttons for Timer, Note and Tools.
+  One bar at the bottom of both has the microphone, typing and hands-free.
+- **Tools.** The calculators used last, then the rest in groups.
+- **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
+  for a question to ask, the end of the day, and words that were spoken. A note needs no session.
+- A calculation can name the saved bottle it used, for the compare screen later.
+
+Not yet:
+
+- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
+  have to call `SessionLog.add`.
+- Notes and timers by voice, protocol steps, photos and tubes in the record
+- Search, sharing, corrections and adding a note to a past session, on screen
+- Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
 

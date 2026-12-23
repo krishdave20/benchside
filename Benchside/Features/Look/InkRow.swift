@@ -1,0 +1,52 @@
+import SwiftUI
+
+/// Rows on one sheet of paper with a thin line between them, in place of a box around each.
+struct InkSheet<Item: Identifiable, Row: View>: View {
+    let items: [Item]
+    @ViewBuilder let row: (Item) -> Row
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                if index > 0 { Rectangle().fill(Look.ink.opacity(0.14)).frame(height: 1.5).padding(.leading, 74).padding(.trailing, 18) }
+                row(item)
+            }
+        }
+        .padding(.vertical, 6)
+        .background(Look.card, in: SketchBox())
+        .overlay { SketchBox().stroke(Look.ink, lineWidth: Look.line) }
+    }
+}
+
+/// What a row that opens a page shows. Put it in a link or a button.
+struct InkRow<Icon: View>: View {
+    let title: String
+    @ViewBuilder let icon: Icon
+    @Environment(\.atBench) private var atBench
+
+    var body: some View {
+        HStack(spacing: 16) {
+            icon.frame(width: 38).accessibilityHidden(true)
+            Text(title)
+                .font(.system(.title3, design: .rounded, weight: .semibold))
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.forward")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Look.faintInk)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .frame(minHeight: atBench ? 80 : 70)
+        .contentShape(Rectangle())
+    }
+}
+
+extension InkRow where Icon == AnyView {
+    init(title: String, symbol: String) {
+        self.init(title: title) {
+            AnyView(Image(systemName: symbol).font(.title2.weight(.semibold)).foregroundStyle(Look.accent))
+        }
+    }
+}

@@ -8,6 +8,7 @@ struct BenchsideApp: App {
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
+    @State private var log: SessionLog
     @State private var stocks: ItemKeeper<Stock>
     @State private var protocols: ItemKeeper<SavedProtocol>
     private let lexicon: LabLexicon?
@@ -19,11 +20,14 @@ struct BenchsideApp: App {
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
         _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
-        let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
+        let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
         _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
-        let stockStore = (try? ItemFile.stocks.container()).map { ItemStore<Stock>(container: $0) }
+        _log = State(initialValue: SessionLog(
+            sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
+        let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         _stocks = State(initialValue: ItemKeeper(store: stockStore))
-        let protocolStore = (try? ItemFile.protocols.container()).map { ItemStore<SavedProtocol>(container: $0) }
+        let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         _protocols = State(initialValue: ItemKeeper(store: protocolStore))
         Self.useSerifTitles()
     }
@@ -32,14 +36,24 @@ struct BenchsideApp: App {
         WindowGroup {
             if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
-                    // Any screen under this one can ask for the shelf, without each screen in
-                    // between having to pass it on.
+                    // Any screen under this one can ask for the shelf and the log, without each screen in
+                    // between having to pass them on.
                     .environment(stocks)
+                    .environment(log)
                     .environment(protocols)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
         }
+    }
+
+    /// Screenshots start from an empty app and leave nothing behind.
+    private static var isForScreenshots: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "shot.memory")
+        #else
+        false
+        #endif
     }
 
     private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {

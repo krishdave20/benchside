@@ -1,0 +1,75 @@
+import Foundation
+
+/// One stretch at the bench, and everything that happened in it.
+///
+/// There is no clock in here, as in `TimerRun`. Every change takes the date it happened.
+struct Session: Identifiable, Hashable, Codable, Sendable {
+    enum Problem: Error, Hashable {
+        case ended, emptyNote, unknownEntry
+        /// A number that is infinite or not a number. It cannot be saved, and would stop the
+        /// rest of the session from being saved with it.
+        case badValue
+    }
+
+    /// This app's own choice of when to ask if a session was forgotten.
+    static let quietLimit: TimeInterval = 6 * 60 * 60
+
+    let id: UUID
+    let startedAt: Date
+    private(set) var endedAt: Date?
+    /// Oldest first.
+    private(set) var entries: [LogEntry] = []
+    /// When someone last said they were still at the bench.
+    private(set) var confirmedAt: Date?
+
+    init(id: UUID = UUID(), startedAt: Date) {
+        self.id = id
+        self.startedAt = startedAt
+    }
+
+    subscript(id: LogEntry.ID) -> LogEntry? { entries.first { $0.id == id } }
+
+    var isEnded: Bool { endedAt != nil }
+
+    /// The last thing known to have happened.
+    var lastActivity: Date { [startedAt, entries.last?.at, confirmedAt].compactMap(\.self).max() ?? startedAt }
+
+    func duration(at date: Date) -> TimeSpan {
+        TimeSpan(max(0, (endedAt ?? date).timeIntervalSince(startedAt)), .seconds)
+    }
+
+    // MARK: Changing
+
+    /// Notes can still be added after the end. Nothing else can.
+    mutating func add(_ entry: LogEntry) throws {
+        if isEnded, !entry.isNote { throw Problem.ended }
+        try Self.check(entry.content)
+        // A timer that ran out while the app was closed is written down late, so the place in the
+        // list goes by the date.
+        let index = entries.lastIndex { $0.at <= entry.at }.map { $0 + 1 } ?? 0
+        entries.insert(entry, at: index)
+    }
+
+    /// Changes an entry, and keeps what it said before.
+    mutating func correct(_ id: LogEntry.ID, to content: LogEntry.Content, at date: Date) throws {
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { throw Problem.unknownEntry }
+        try Self.check(content)
+        entries[index].correct(to: content, at: date)
+    }
+
+    mutating func end(at date: Date) throws {
+        guard !isEnded else { throw Problem.ended }
+        endedAt = max(date, startedAt)
+    }
+
+    /// "Yes, still at the bench."
+    mutating func confirmOpen(at date: Date) throws {
+        guard !isEnded else { throw Problem.ended }
+        confirmedAt = date
+    }
+
+    private static func check(_ content: LogEntry.Content) throws {
+        if case .note(let note) = content, note.text.isBlank { throw Problem.emptyNote }
+        guard content.values.allSatisfy(\.value.isFinite) else { throw Problem.badValue }
+    }
+}

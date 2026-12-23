@@ -128,7 +128,7 @@ import Testing
     }
 
     /// The rules in docs/COPY.md that a machine can check.
-    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Protocols", 60)])
+    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Protocols", 60)])
     func copyFollowsTheRules(table: String, atLeast: Int) throws {
         let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: "en.lproj")
             ?? Bundle.main.url(forResource: table, withExtension: "strings"))
@@ -142,7 +142,8 @@ import Testing
         let cheerful = [
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
-            "handsFree.goAhead", "stock.empty.", "stock.shelf.line.", "protocol.empty.",
+            "handsFree.goAhead", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
+            "stock.empty.", "stock.shelf.line.",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {

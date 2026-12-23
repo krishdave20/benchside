@@ -12,7 +12,7 @@ enum Copy {
     /// Nil if the files have no such entry.
     static func lookup(_ key: String) -> String? {
         let missing = "\u{0}"
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Protocols"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Protocols"] {
             let found = Bundle.main.localizedString(forKey: key, value: missing, table: table)
             if found != missing { return found }
         }
