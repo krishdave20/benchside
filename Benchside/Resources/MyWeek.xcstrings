@@ -1046,6 +1046,17 @@
         }
       }
     },
+    "week.methods.counted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@."
+          }
+        }
+      }
+    },
     "week.methods.cycles": {
       "extractionState": "manual",
       "localizations": {

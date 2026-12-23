@@ -36,6 +36,22 @@ import Testing
         #expect(!words.contains("%") && !words.contains("week.") && !words.contains("\u{1}"))
     }
 
+    /// Nothing was worked out from the size of a plate.
+    @Test func aFilledPlateSaysWhatIsInItsWells() throws {
+        var plate = PlateMap(shape: GridShape(rows: 1, columns: 3))
+        plate.name = "Digest"
+        plate.addSamples("control")
+        try plate.layOut(copies: 3)
+        for well in plate.plan { plate.toggle(well) }
+        let session = try W.session([.calculation(LoggedCalculation(try #require(plate.record)))])
+        let words = text(session)
+        for part in ["\"Digest\"", "control", "A1 to A3"] { #expect(words.contains(part), "\(part) in \(words)") }
+        #expect(!words.contains("worked out") && !words.contains("["))
+        let paper = SessionPaper().paper(session).text
+        #expect(paper.contains("A1 to A3"))
+        #expect(!paper.contains(Copy.text("paper.formula", "")))
+    }
+
     @Test func gapsAreMarked() throws {
         let words = text(try W.session([
             step(ProtocolStep(name: "Warm", temperature: Temperature(37, .celsius))),

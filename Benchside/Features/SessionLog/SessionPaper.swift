@@ -45,7 +45,8 @@ struct SessionPaper {
         case .calculation(let made):
             let record = made.record
             var lines = record.inputs.map { line($0, of: made) }
-            lines.append(Copy.text("paper.formula", record.formula))
+            // A plate has none, only what is in its wells.
+            if let formula = record.formula.nilIfBlank { lines.append(Copy.text("paper.formula", formula)) }
             lines += record.results.map { Copy.text("paper.result", line($0, of: made)) }
             lines += record.warnings.map { calculations.warning($0) }
             if let bottle = made.bottle { lines.append(Copy.text("entry.bottle", bottle.name)) }
