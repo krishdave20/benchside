@@ -29,6 +29,8 @@ import Foundation
     var sheets: Sheets?
     /// Which sessions got a stamp.
     var fun: Extras?
+    /// Stops listening at once.
+    var ear: SessionEar?
     var defaults = UserDefaults.standard
 
     /// What somebody filled in at the bench.
@@ -62,6 +64,7 @@ import Foundation
 
     /// False if something picked could not be deleted from its file. The app then says so.
     func delete(alongWith extras: Set<Extra> = []) -> Bool {
+        ear?.accountDeleted()
         keeper.deleteAccount()
         var isDone = calendar.turnOff()
         if extras.contains(.bottles) {

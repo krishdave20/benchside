@@ -102,6 +102,8 @@ struct RootView: View {
     private func talk() {
         showsReply = false
         isTalking = true
+        // Before `ListeningHere` appears, or that would start waiting for the name in its place.
+        flow.isForOneExchange = !(log.isInSession && wish == .yes)
         flow.enter(.bench, handsFree: false)
         flow.tapTarget()
     }

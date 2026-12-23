@@ -34,6 +34,23 @@ import Foundation
 
     func answer(_ wish: Wish) { defaults.set(wish.rawValue, forKey: Wish.key) }
 
+    /// Waits until nothing covers the tabs, because iOS drops a second sheet. False if there is no
+    /// longer anything to ask.
+    func canExplain(
+        isCovered: () -> Bool, isInSession: () -> Bool,
+        wait: () async -> Void = { try? await Task.sleep(for: .seconds(0.4)) }
+    ) async -> Bool {
+        while isCovered(), !Task.isCancelled { await wait() }
+        return !Task.isCancelled && isInSession() && wish == .unasked
+    }
+
+    /// The next person is asked first, also about hands-free that was chosen on the Bench page.
+    /// `EraseRule` clears what was saved.
+    func accountDeleted() {
+        flow.closeMicrophone()
+        flow.setHandsFree(false)
+    }
+
     /// After the explanation has closed.
     func explained() { if wish == .yes { turnOn() } }
 
@@ -43,7 +60,7 @@ import Foundation
         flow.setMuted(false)
     }
 
-    /// The answer changed while a session runs: in Settings, or because the account was deleted.
+    /// The answer changed while a session runs: in Settings, for example.
     func wishChanged(inSession: Bool) {
         guard inSession else { return }
         if wish == .yes { turnOn() } else { turnOff() }

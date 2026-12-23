@@ -27,6 +27,8 @@ import Observation
     var isHeld = false
     /// The app is in the background, or on a tab without the read-back.
     @ObservationIgnored var isAway = false
+    /// The microphone was opened with a tap on a tab where nothing else may listen.
+    @ObservationIgnored var isForOneExchange = false
     /// Every screen with the read-back that is open, the one in front last.
     private(set) var places: [Place] = []
     /// When the calculation goes ahead by itself. The screen draws this as a shrinking line.
@@ -116,7 +118,7 @@ import Observation
 
     func acceptPermissionIntro() {
         showsPermissionIntro = false
-        if isHandsFree { startWaiting() } else { startListening() }
+        if isHandsFree, mayWait { startWaiting() } else { startListening() }
     }
 
     func declinePermissionIntro() {
@@ -167,7 +169,7 @@ import Observation
     /// The microphone stays open if another such screen is still there.
     func leave(_ place: Place) {
         places.removeAll { $0 == place }
-        if places.isEmpty { leaveScreen() }
+        if places.isEmpty { leaveScreen() } else if activity == .waiting, !mayWait { stopEverything() }
     }
 
     func closeMicrophone() {
@@ -208,7 +210,7 @@ import Observation
             await body(self)
             // A cancelled task has been replaced, and its successor owns the state now.
             guard !Task.isCancelled else { return }
-            if self.isHandsFree, !self.isMuted, !self.isHeld, !self.isAway { await self.waitForName() }
+            if self.isHandsFree, self.mayWait, !self.isMuted, !self.isHeld, !self.isAway { await self.waitForName() }
             guard !Task.isCancelled else { return }
             self.activity = .still
             self.listener.release()

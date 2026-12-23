@@ -54,6 +54,47 @@ import Testing
         #expect(isProposed(flow))
     }
 
+    /// The microphone of another tab, with hands-free on from the Bench page.
+    private func talkOnce(_ flow: VoiceFlow) async {
+        await startWaiting(flow)
+        flow.leaveScreen()
+        flow.isForOneExchange = true
+        flow.enter(.bench, handsFree: false)
+        flow.tapTarget()
+        // The view that listens appears a moment later, with what was saved.
+        flow.enter(.bench, handsFree: true)
+        await until { flow.activity == .listening("") && listener.isOpen }
+    }
+
+    @Test func oneExchangeOnAnotherTabClosesTheMicrophone() async throws {
+        let flow = try makeFlow()
+        await talkOnce(flow)
+        await hear(phrase)
+        listener.hear("yes", isFinal: true)
+        await until { isAnswered(flow) && flow.activity == .still }
+        await settle()
+        #expect(!listener.isOpen)
+        #expect(isAnswered(flow), "the reply stays")
+        #expect(flow.isHandsFree)
+        // Back on the Bench page.
+        flow.isForOneExchange = false
+        flow.resumeWaiting()
+        await until { flow.activity == .waiting && listener.isOpen }
+    }
+
+    @Test func stepsOpenedFromAnotherTabListenOnlyWhileTheyAreThere() async throws {
+        let flow = try makeFlow()
+        await talkOnce(flow)
+        flow.cancel()
+        await until { flow.activity == .still }
+        flow.enter(.steps, handsFree: true)
+        await until { flow.activity == .waiting && listener.isOpen }
+        flow.leave(.steps)
+        await settle()
+        #expect(!listener.isOpen)
+        #expect(flow.activity == .still)
+    }
+
     @Test func silenceIsNeverAYes() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)

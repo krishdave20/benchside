@@ -81,12 +81,14 @@ struct DeleteAccountPage: View {
     @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(ItemKeeper<MixSheet>.self) private var mixes
     @Environment(ItemKeeper<PlateSheet>.self) private var plates
+    @Environment(VoiceFlow.self) private var flow: VoiceFlow?
 
     private var eraser: AccountEraser {
         AccountEraser(
             keeper: keeper, shelf: shelf, places: places, log: log, protocols: protocols, week: week,
             calendar: calendar, topics: topics, lab: lab, desk: desk, day: day, leaving: leaving, thaw: thaw, reminders: reminders,
-            sheets: .init(pipettes: pipettes, tubes: tubes, mixes: mixes, plates: plates), fun: .shared)
+            sheets: .init(pipettes: pipettes, tubes: tubes, mixes: mixes, plates: plates), fun: .shared,
+            ear: flow.map { SessionEar(flow: $0) })
     }
     private let text = AccountText()
 

@@ -80,7 +80,7 @@ import Testing
         #expect(ear.flow.isHandsFree)
     }
 
-    /// Deleting the account clears the answer while a session goes on.
+    /// The answer was taken back while a session goes on.
     @Test(arguments: [true, false]) func withoutTheConsentNothingListens(isMuted: Bool) async throws {
         let ear = try makeEar()
         ear.answer(.yes)
@@ -88,7 +88,7 @@ import Testing
         await until { listener.isOpen }
         #expect(defaults.bool(forKey: "voice.handsFree"))
         if isMuted { ear.flow.setMuted(true) }
-        EraseRule.clear([.always], in: defaults)
+        defaults.removeObject(forKey: "sessionEar")
         #expect(ear.wish == .unasked)
         ear.wishChanged(inSession: true)
         // What the view does when hands-free changes.
@@ -121,6 +121,36 @@ import Testing
         ear.end()
         #expect(!defaults.bool(forKey: "voice.handsFree"))
         #expect(!listener.isOpen)
+    }
+
+    /// Chosen on the Bench page, or by a session of an older version: both go with the account.
+    @Test(arguments: [true, false]) func deletingTheAccountTurnsHandsFreeOff(isFromSession: Bool) async throws {
+        let ear = try makeEar()
+        ear.flow.enter(.bench, handsFree: false)
+        ear.flow.setHandsFree(true)
+        defaults.set(true, forKey: "voice.handsFree")
+        defaults.set(isFromSession, forKey: "handsFreeFromSession")
+        defaults.set(session.uuidString, forKey: "sessionMuted")
+        await until { listener.isOpen }
+        ear.accountDeleted()
+        EraseRule.clear([.always], in: defaults)
+        #expect(!listener.isOpen)
+        for key in ["voice.handsFree", "handsFreeFromSession"] { #expect(defaults.object(forKey: key) == nil, "\(key)") }
+        #expect(defaults.string(forKey: "sessionMuted") == session.uuidString)
+        ear.flow.enter(.bench, handsFree: defaults.bool(forKey: "voice.handsFree"))
+        await settle()
+        #expect(!listener.isOpen)
+        #expect(!ear.flow.isHandsFree)
+    }
+
+    @Test func theExplanationWaitsUntilNothingIsInTheWay() async throws {
+        let ear = try makeEar()
+        var covers = 3
+        #expect(await ear.canExplain(isCovered: { covers > 0 }, isInSession: { true }, wait: { covers -= 1 }))
+        #expect(covers == 0)
+        #expect(await !ear.canExplain(isCovered: { false }, isInSession: { false }), "the session is over")
+        ear.answer(.no)
+        #expect(await !ear.canExplain(isCovered: { false }, isInSession: { true }), "answered in Settings")
     }
 
     @Test func aMuteOutlastsAClosedApp() async throws {

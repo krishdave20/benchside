@@ -4,6 +4,9 @@ extension VoiceFlow {
     /// says so, because looking as if it listens would be worse.
     private static let mostRestarts = 3
 
+    /// Steps have a bar of their own, so waiting is fine there whatever opened them.
+    var mayWait: Bool { !isForOneExchange || front == .steps }
+
     // MARK: Turning it on and off
 
     func setHandsFree(_ isOn: Bool) {
@@ -15,7 +18,7 @@ extension VoiceFlow {
             if activity == .waiting { stopEverything() }
         } else if listener.hasToAskPermission {
             showsPermissionIntro = true
-        } else if activity == .still {
+        } else if activity == .still, mayWait {
             startWaiting()
         }
     }
@@ -46,7 +49,7 @@ extension VoiceFlow {
 
     /// Waits for the name again if it should be doing that and is not. Safe to call at any time.
     func resumeWaiting() {
-        guard isHandsFree, !isMuted, !isHeld, !isAway, !listener.hasToAskPermission, activity == .still else { return }
+        guard isHandsFree, mayWait, !isMuted, !isHeld, !isAway, !listener.hasToAskPermission, activity == .still else { return }
         startWaiting()
     }
 
@@ -67,7 +70,7 @@ extension VoiceFlow {
         // These two are about the last attempt, and waiting is a new one.
         if problem == .stopped || problem == .noSpeech { problem = nil }
         var failures = 0
-        while isHandsFree, !isMuted, !isHeld, problem == nil, !Task.isCancelled {
+        while isHandsFree, mayWait, !isMuted, !isHeld, problem == nil, !Task.isCancelled {
             // Whatever is still on screen was left there. Only a yes may finish it.
             conversation.requireYes()
             switch await listenForName() {
