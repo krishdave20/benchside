@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		BE0C51DE0000000000000001 /* Lexicon in Frameworks */ = {isa = PBXBuildFile; productRef = BE0C51DE0000000000000002 /* Lexicon */; };
+		BE0C51DE0000000000000025 /* SpeechRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = BE0C51DE0000000000000026 /* SpeechRuntime */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BE0C51DE0000000000000001 /* Lexicon in Frameworks */,
+				BE0C51DE0000000000000025 /* SpeechRuntime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,6 +149,7 @@
 			name = Benchside;
 			packageProductDependencies = (
 				BE0C51DE0000000000000002 /* Lexicon */,
+				BE0C51DE0000000000000026 /* SpeechRuntime */,
 			);
 			productName = Benchside;
 			productReference = BE0C51DE0000000000000006 /* Benchside.app */;
@@ -205,6 +208,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				BE0C51DE000000000000001E /* XCLocalSwiftPackageReference "Benchside/Core/Lexicon" */,
+				BE0C51DE0000000000000027 /* XCLocalSwiftPackageReference "Benchside/Core/SpeechRuntime" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BE0C51DE0000000000000012 /* Products */;
@@ -423,6 +427,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Benchside/Core/Lexicon;
 		};
+		BE0C51DE0000000000000027 /* XCLocalSwiftPackageReference "Benchside/Core/SpeechRuntime" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Benchside/Core/SpeechRuntime;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -430,6 +438,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BE0C51DE000000000000001E /* XCLocalSwiftPackageReference "Benchside/Core/Lexicon" */;
 			productName = Lexicon;
+		};
+		BE0C51DE0000000000000026 /* SpeechRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BE0C51DE0000000000000027 /* XCLocalSwiftPackageReference "Benchside/Core/SpeechRuntime" */;
+			productName = SpeechRuntime;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
