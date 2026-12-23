@@ -9,23 +9,34 @@ enum SavedSettings {
         // The person
         "profile", "account.offered",
         // Words somebody typed
-        "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan",
+        "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan", "thaw.list",
+        "labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces",
         // How the app looks and talks
         "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
-        "voice.chosen", "voice.handsFree", "shakeToTell",
+        "voice.chosen", "voice.handsFree", "voice.speaksUp", "shakeToTell",
+        // What he already said. It goes by the names of timers and runs, which are in the backup too.
+        "voice.speaksUp.settled",
         // What was picked last, hidden or turned down
-        "recentCalculators", "benchPins", "place.lastSize", "stock.order", "starters.hidden", "leaving.declined",
+        "recentCalculators", "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder",
+        "starters.hidden", "leaving.declined",
         "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession",
     ]
 
     /// Names that end in what they are for, such as `calculator.dilution`.
     static let backedUpFamilies = ["calculator.", "protocol.ready.lead."]
 
-    /// Only true of this phone, so a backup leaves them out.
-    static let leftOut: Set<String> = ["backup.lastSaved"]
+    /// Only true of this phone, so a backup leaves them out. A restore doesn't touch them either.
+    ///
+    /// The iPhone names calendars and events for itself, so on another phone the ticks and the events
+    /// left out of the plan would point at nothing. The switch goes with them: only turning it on asks
+    /// to read the calendars, and that has to happen on each phone.
+    ///
+    /// The `EventLink` in a lab meeting does stay in the backup. It also has the name the calendar's
+    /// server gave the event, which is the same on every phone. Where nothing fits, it does nothing.
+    static let leftOut: Set<String> = ["backup.lastSaved", "calendars.on", "calendars.ticked", "calendars.leftOut"]
 
-    /// For taking screenshots, from launch arguments.
-    static let leftOutFamilies = ["shot."]
+    /// For taking screenshots and pictures, from the launch and never saved.
+    static let leftOutFamilies = ["shot.", "ERLEN_"]
 
     static func isBackedUp(_ name: String) -> Bool {
         backedUp.contains(name) || backedUpFamilies.contains { name.hasPrefix($0) }

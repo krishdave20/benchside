@@ -870,6 +870,17 @@
         }
       }
     },
+    "thaw.notAsked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone hasn't been asked about notifications yet. Turn this off and on to get the reminder."
+          }
+        }
+      }
+    },
     "thaw.off": {
       "extractionState": "manual",
       "localizations": {

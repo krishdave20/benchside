@@ -61,7 +61,7 @@ enum BackupFixtures {
         case .stocks:
             let strength = try LabelConcentration(50, .milligramsPerMilliliter)
             return try saved(
-                Stock(name: "\(name) µ \"quoted\"", concentration: strength, note: "Line\nbreak", location: place, initials: "AT"),
+                Stock(name: "\(name) µ \"quoted\"", concentration: strength, note: "Line\nbreak", location: place, spot: .init(row: 2, column: 3), initials: "AT").counted(),
                 Stock(name: "\(name) B", concentration: strength))
         case .sessions: return try saved(WeekFixtures.session([WeekFixtures.note(name), WeekFixtures.step(name)]))
         case .notes: return try saved(LogEntry(WeekFixtures.note(name, [.question]), at: ProtocolFixtures.start))
@@ -76,6 +76,7 @@ enum BackupFixtures {
         case .meetings:
             var meeting = LabMeeting(day: try WeekFixtures.day(2026, 12, 23))
             meeting.add(.init(.did, name))
+            meeting.event = EventLink(.example(name, start: ProtocolFixtures.start, external: "\(name) on the server"))
             return try saved(meeting)
         case .methods: return try saved(MethodsDraft(id: UUID(), text: name))
         case .pipettes: return try saved(Pipette(name: name, smallest: Volume(2, .microliters), largest: Volume(20, .microliters)))
@@ -84,6 +85,20 @@ enum BackupFixtures {
             var mix = MixSheet()
             mix.reagents = [.init(name: name, volume: "2.5")]
             return try saved(mix)
+        case .kits: return try saved(ReagentKit(name: name).adding("Buffer added", on: WeekFixtures.day(2026, 12, 23)))
+        case .low: return try saved(LowItem(name: name, day: WeekFixtures.day(2026, 12, 23)))
+        case .plates:
+            var plate = PlateSheet(shape: GridShape(rows: 8, columns: 12))
+            plate.map.name = name
+            plate.map.addSamples("\(name) 1, \(name) 2")
+            plate.map.toggle(Well(row: 0, column: 1))
+            plate.stage = .filling
+            return try saved(plate)
+        case .recipes:
+            let parts: [Recipe.Amount] = [
+                .concentration(try LabelConcentration(2, .fold)), .volume(Volume(5, .milliliters)), .mass(Mass(1, .grams)),
+            ]
+            return try saved(Recipe(name: name, volume: Volume(50, .milliliters), parts: parts.map { .init(name: name, amount: $0) }))
         }
     }
 
@@ -93,9 +108,33 @@ enum BackupFixtures {
         for key in SavedSettings.backedUp { all[key] = .text("\(name) \(key)") }
         for family in SavedSettings.backedUpFamilies { all[family + "example"] = .whole(name.count) }
         all["profile"] = .data(try JSONEncoder().encode(Profile(name: name, fields: [.chemistry])))
+        // With a time to leave, a thing to get ready, and a thing to thaw.
+        var plan = DayPlan(startsAt: ProtocolFixtures.start)
+        plan.leave = 17 * 60
+        plan.prep = ["\(name) plate": .init(at: ProtocolFixtures.at(60), isSettled: true)]
+        all["day.plan"] = .data(try JSONEncoder().encode(plan))
+        var thaw = ThawList()
+        thaw.isOn = true
+        thaw.add(name, to: UUID(uuidString: "00000000-0000-0000-0000-000000000001") ?? UUID())
+        all["thaw.list"] = .data(try JSONEncoder().encode(thaw))
+        all["labels.done"] = .whole(3)
+        var tally = Tally()
+        tally.name = name
+        tally.add()
+        all["tally"] = tally.saved.map { .data($0) }
+        all["voice.speaksUp.settled"] = .list([name])
         all["jokesOff"] = .flag(true)
         all["starters.hidden"] = .list([name, "other"])
         all["week.catchUp.putAway"] = .date(ProtocolFixtures.at(0.123456))
         return all
+    }
+}
+
+private extension Stock {
+    /// Thawed twice, with the person's own limit.
+    func counted() throws -> Stock {
+        var stock = try thawed(on: WeekFixtures.day(2026, 12, 22)).thawed(on: WeekFixtures.day(2026, 12, 23))
+        stock.thawLimit = 5
+        return stock
     }
 }
