@@ -127,3 +127,21 @@ import Testing
         return answers[transcript]
     }
 }
+
+@MainActor final class FakeTalker: Talking {
+    var answers: [String: String] = [:]
+    /// When true, the answer never comes.
+    var isSlow = false
+    private(set) var asked: [String] = []
+    private(set) var scene: [String] = []
+    private(set) var earlier: [TalkGuide.Turn] = []
+
+    func warmUp() async {}
+
+    func answer(_ said: String, scene: [String], earlier: [TalkGuide.Turn], isFunny: Bool) async -> String? {
+        asked.append(said)
+        (self.scene, self.earlier) = (scene, earlier)
+        while isSlow, !Task.isCancelled { await Task.yield() }
+        return answers[said]
+    }
+}

@@ -19,6 +19,8 @@ extension IntentParser {
         case .command, .correct, .startProtocol, .startTimer, .thing, .unrecognized, .note(""), .jot, .readQuestions, .lookUp: return nil
         case .note, .startNamedTimer, .calculate, .timeLeft, .stopTimer, .pauseTimer, .resumeTimer, .remind, .repeatCalculation: break
         }
+        // The model likes to write things down. It may only when that was asked for.
+        if case .note = parsed.intent, !transcript.lowercased().contains(#/\b(?:note|notes|write|remember|log|record|jot|down)\b/#) { return nil }
         let scanner = Scanner(units: UnitReader(lexicon: lexicon))
         let said = scanner.elements(Utterance(transcript).trimmed)
         let written = scanner.elements(Utterance(command).trimmed)

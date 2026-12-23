@@ -9,6 +9,8 @@ struct PhaseView: View {
     @Environment(\.openURL) private var openURL
     /// Chosen once, so the line does not change while someone reads it.
     @State private var idleLine = Int.random(in: 1...3)
+    /// Which answer was put in the Notebook from here.
+    @State private var kept = NotebookMark()
 
     private let intents = IntentText()
     private var spoken: SpokenText { SpokenText(intents: intents) }
@@ -30,6 +32,8 @@ struct PhaseView: View {
     private func showsHeard(_ heard: String) -> Bool {
         switch flow.conversation.phase {
         case .proposed, .asking, .suggested, .askingTime, .askingNote, .choosing, .thing: false
+        // The answer stays while there is still time to add something.
+        case .answered, .done, .refused, .notAvailable, .notice: !heard.isEmpty
         default: true
         }
     }
@@ -49,6 +53,8 @@ struct PhaseView: View {
                 record: answer.record, reagent: answer.request.reagent?.canonical, figure: figure,
                 kit: BenchKit(pipettes: rack.items, tubes: tubes.items))
                 .sketchCard()
+            // In a session it is there already.
+            KeepLine(answer: LoggedCalculation(answer.record, reagent: answer.request.reagent?.canonical), kept: $kept)
         case .refused(let request, let error):
             // The reason comes first. The inputs below it carry the calculation's name.
             message(intents.calculations.error(error))
@@ -57,7 +63,7 @@ struct PhaseView: View {
             message(intents.understood(suggestion.intent))
             issueList(suggestion.issues)
         case .askingTime(let name, _):
-            message(spoken.line(for: flow.conversation.phase) ?? "", detail: name.map { TimerText().name($0) })
+            message(spoken.line(for: flow.conversation) ?? "", detail: name.map { TimerText().name($0) })
             Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
         case .askingNote:
             message(spoken.line(for: flow.conversation) ?? "")
@@ -66,7 +72,7 @@ struct PhaseView: View {
         case .thing(.ask(let question)): ThingQuestionView(flow: flow, question: question)
         case .thing(.confirm(let proposal)): message(proposal.readBack)
         case .ready, .thing(.plan), .thing(.act): EmptyView()
-        case .done(let reply): message(reply.text)
+        case .done(let reply): message(reply.text, detail: reply.isChat ? Copy.text("talk.caption") : nil)
         case .notAvailable(let intent):
             message(intents.understood(intent), detail: intents.notBuilt(intent))
         case .notice(let notice):

@@ -26,6 +26,7 @@ import Testing
             phrases: [], wait: { await waits.wait($0) })
         let helper = BenchHelper(board: board, log: log, now: { clock.now }, pickLine: { 1 })
         flow.carryOut = { helper.carryOut($0) }
+        flow.takeBackLast = { helper.takeBack }
         flow.things = ThingDesk([helper])
     }
 
@@ -57,7 +58,7 @@ import Testing
         await until { flow.activity == .waiting && listener.isOpen }
         listener.hear("Hey Erlen set a timer for five minutes", isFinal: true)
         await until { !board.timers.runs.isEmpty }
-        await until { flow.activity == .waiting }
+        await until { flow.activity == .listening("") }
         #expect(lengths == [300])
         #expect(speaker.said.last?.contains("5 minutes") == true)
         flow.setHandsFree(false)
@@ -74,16 +75,14 @@ import Testing
         #expect(board.timers.runs.first?.name == "gel")
     }
 
-    @Test func aGuessNeedsAYes() async {
+    /// It says what it did, and that can be taken back.
+    @Test func aLikelyTimerStartsAtOnce() async {
         await type("run the gel for 30 minutes")
-        #expect(board.timers.runs.isEmpty)
-        await type("no")
-        #expect(flow.conversation.phase == .notice(.dropped))
-        await type("run the gel for 30 minutes")
-        await type("yes")
         #expect(lengths == [1800])
-        // The yes is used up. Another one starts nothing.
         await type("yes")
+        #expect(board.timers.runs.count == 1, "A yes to nothing starts nothing.")
+        await type("run the gel for 30 minutes")
+        await type("scratch that")
         #expect(board.timers.runs.count == 1)
     }
 
@@ -95,7 +94,7 @@ import Testing
         }
     }
 
-    @Test func aCorrectionChangesTheTimerBeingAskedAbout() async {
+    @Test func aCorrectionIsAboutTheTimerAndNotTheSum() async {
         await type("how much 100x amp for 10 mL")
         await type("yes")
         await type("run the gel for 30 minutes")

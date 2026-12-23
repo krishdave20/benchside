@@ -131,14 +131,6 @@ import Testing
         #expect(step(id) == "Step B")
     }
 
-    @Test func aDoubtfulHearingIsAsked() throws {
-        let id = try follow()
-        _ = flow.conversation.hear("next")
-        flow.conversation.doubt()
-        flow.doWhatWasAsked()
-        #expect(isAsked(.next) && step(id) == "Step A")
-    }
-
     @Test func undoNeverReachesPastATap() async throws {
         let id = try follow()
         await type("next")
@@ -261,10 +253,8 @@ import Testing
 
     // MARK: Starting
 
-    @Test func startingWaitsForAYesAndOpensTheScreen() async throws {
+    @Test func startingOpensTheScreen() async throws {
         await type("start my miniprep")
-        #expect(desk.underWay.isEmpty)
-        await type("yes")
         #expect(desk.underWay.count == 1 && guide.opening == desk.underWay.first?.id)
     }
 

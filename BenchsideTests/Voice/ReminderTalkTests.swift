@@ -59,75 +59,64 @@ import Testing
         Calendar.current.date(from: DateComponents(year: 2026, month: 6, day: day, hour: hour, minute: minute))
     }
 
-    private var readBack: String? { if case .thing(.confirm(let proposal)) = flow.conversation.phase { proposal.readBack } else { nil } }
     private var question: String? { if case .thing(.ask(let question)) = flow.conversation.phase { question.text } else { nil } }
     private var reply: Conversation.Reply? { if case .done(let reply) = flow.conversation.phase { reply } else { nil } }
 
     // MARK: Once
 
-    @Test func aClockTimeIsReadBackAndKeptAfterAYes() async throws {
+    @Test func aClockTimeIsKeptAndSaid() async throws {
         await type("remind me to take the plates out tomorrow at 9 am")
-        let line = try #require(readBack), nine = try #require(date(11, 9))
+        let line = try #require(reply?.text), nine = try #require(date(11, 9))
         #expect(line.contains("take the plates out") && line.contains("tomorrow, \(nine.formatted(.dateTime.weekday(.wide)))"))
         #expect(line.contains(ReminderTalk().clock(nine)))
-        #expect(book.list.items.isEmpty, "Nothing before the yes.")
-        await type("yes")
         #expect(book.list.items.map(\.words) == ["take the plates out"] && book.list.items.map(\.at) == [nine])
         #expect(phone.pending.map(\.at) == [nine] && board.timers.runs.isEmpty)
     }
 
-    @Test(arguments: ["no", "cancel", "okay"])
-    func anythingButAYesKeepsNothing(answer: String) async {
-        await type("remind me to take the plates out tomorrow at 9 am")
-        await type(answer)
-        #expect(book.list.items.isEmpty)
-    }
-
-    /// Saying it twice is not a yes.
-    @Test func theSameWordsAgainAreNotAYes() async {
-        await type("remind me to take the plates out tomorrow at 9 am")
-        await type("remind me to take the plates out tomorrow at 9 am")
-        #expect(readBack != nil && book.list.items.isEmpty)
-    }
-
-    @Test func nineAloneIsAskedAbout() async {
+    /// The next nine there is, and it is said with am or pm so that a wrong one is heard.
+    @Test func nineAloneIsTheNextNine() async throws {
         await type("remind me to take the plates out at nine")
-        #expect(flow.conversation.phase == .notice(.sayAgain([.ambiguousTime])))
-        await type("yes")
-        #expect(book.list.items.isEmpty)
+        let nine = try #require(date(10, 21))
+        #expect(book.list.items.map(\.at) == [nine] && reply?.text.contains(ReminderTalk().clock(nine)) == true)
+        room.now = try #require(date(10, 22))
+        await type("remind me to call the vendor at nine")
+        #expect(book.list.items.map(\.at).contains(try #require(date(11, 9))))
+    }
+
+    @Test(arguments: [("pm", 17), ("nope 6 pm", 18), ("no, seven", 19), ("nah make it 6 am", 30), ("am", 29)])
+    func theTimeCanBePutRight(said: String, hour: Int) async throws {
+        await type("remind me to feed the cells at 5")
+        #expect(book.list.items.map(\.at) == [try #require(date(10, 17))])
+        await type(said)
+        #expect(book.list.items.map(\.at) == [try #require(date(10 + hour / 24, hour % 24))], "\(flow.conversation.phase)")
+        #expect(book.list.items.map(\.words) == ["feed the cells"])
+    }
+
+    @Test func inTwentyIsMinutes() async {
+        await type("remind me to text Sam in twenty")
+        #expect(board.timers.runs.map(\.name) == ["text Sam"], "\(flow.conversation.phase)")
     }
 
     @Test(arguments: ["remind me to take the plates out at 9 am", "remind me to take the plates out at 9 am today"])
-    func aTimeThatIsOverIsOfferedForTomorrow(phrase: String) async throws {
+    func aTimeThatIsOverIsForTomorrowAndSaysSo(phrase: String) async throws {
         await type(phrase)
         let nine = try #require(date(11, 9))
-        #expect(try #require(readBack).hasPrefix(Copy.text("remind.said.over", ReminderTalk().clock(nine))))
-        #expect(book.list.items.isEmpty)
-        await type("yes")
+        #expect(try #require(reply?.text).hasPrefix(Copy.text("remind.said.over", ReminderTalk().clock(nine))))
         #expect(book.list.items.map(\.at) == [nine])
     }
 
     @Test func aTimeLaterTodayIsToday() async throws {
         await type("remind me to spin down at 15:30")
         let time = try #require(date(10, 15, 30))
-        #expect(try #require(readBack).contains(Copy.text("remind.said.today", ReminderTalk().clock(time))))
-        await type("yes")
+        #expect(try #require(reply?.text).contains(Copy.text("remind.said.today", ReminderTalk().clock(time))))
         #expect(book.list.items.map(\.at) == [time])
-    }
-
-    @Test func aTimeThatPassesBeforeTheYesIsNotKept() async throws {
-        await type("remind me to spin down at 15:30")
-        room.now = try #require(date(10, 15, 31))
-        await type("yes")
-        #expect(book.list.items.isEmpty && reply?.text == Copy.text("kept.changed"))
     }
 
     /// It has a question for the PI in it, but it also has a time, so it has to ring.
     @Test func askingThePIAtATimeIsAReminder() async throws {
         await type("remind me to ask my PI about the gel at 3 pm")
         let three = try #require(date(10, 15))
-        #expect(try #require(readBack).contains("ask my PI about the gel") && book.list.items.isEmpty)
-        await type("yes")
+        #expect(try #require(reply?.text).contains("ask my PI about the gel"))
         #expect(book.list.items.map(\.words) == ["ask my PI about the gel"] && book.list.items.map(\.at) == [three])
         #expect(phone.pending.map(\.at) == [three])
         await type("no, three")
@@ -144,9 +133,8 @@ import Testing
     @Test func aTimeCourseSaysItsFirstAndLast() async throws {
         await type("remind me to take an OD every thirty minutes six times")
         let (first, last) = (try #require(date(10, 12, 30)), try #require(date(10, 15)))
-        let line = try #require(readBack)
+        let line = try #require(reply?.text)
         #expect(line.contains("6") && line.contains(ReminderTalk().clock(first)) && line.contains(ReminderTalk().clock(last)))
-        await type("yes")
         let item = try #require(book.list.items.first)
         #expect(item.words == "take an OD" && item.gap == 1800 && item.times == 6 && item.at == first && item.last == last)
         #expect(phone.pending.count == 6)
@@ -157,8 +145,6 @@ import Testing
         await type("remind me to take an OD every thirty minutes")
         #expect(question == Copy.text("remind.said.howMany") && book.list.items.isEmpty)
         await type(answer)
-        #expect(readBack != nil && book.list.items.isEmpty)
-        await type("yes")
         #expect(book.list.items.map(\.times) == [6])
     }
 
@@ -173,7 +159,6 @@ import Testing
 
     @Test func scratchThatTakesItBack() async {
         await type("remind me to take the plates out tomorrow at 9 am")
-        await type("yes")
         await type("scratch that")
         #expect(book.list.items.isEmpty && phone.pending.isEmpty && reply?.text == Copy.text("kept.undone"))
     }
@@ -182,7 +167,6 @@ import Testing
         phone.allowed = .denied
         await book.schedule()
         await type("remind me to take the plates out tomorrow at 9 am")
-        await type("yes")
         #expect(book.list.items.count == 1 && reply?.text.contains(Copy.text("remind.said.off")) == true)
         await type("what are my reminders")
         #expect(reply?.spoken.contains(Copy.text("remind.off")) == true)

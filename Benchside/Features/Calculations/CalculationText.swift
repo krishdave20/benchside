@@ -30,6 +30,11 @@ struct CalculationText {
         return ([title(record.kind, reagent: reagent)] + items).map { $0 + "." }.joined(separator: " ")
     }
 
+    /// "100 X, 10 milliliters", without what each one is.
+    func spokenValues(_ record: CalculationRecord) -> String {
+        record.inputs.map { quantities.spoken($0.value, field: $0.field, precision: .input) }.joined(separator: ", ")
+    }
+
     func spokenResult(_ record: CalculationRecord, reagent: String?) -> String {
         // A dilution series has a value for each well. Those are easier to read than to hear.
         let isSeries = record.kind == .serialDilution

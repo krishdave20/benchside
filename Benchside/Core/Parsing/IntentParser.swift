@@ -55,13 +55,34 @@ struct IntentParser: Sendable {
         if utterance.words.contains(where: negations.contains) { return nil }
 
         if let fact = lookUps.fact(utterance) { return fact }
-        let elements = scanner.elements(utterance.trimmed)
+        var utterance = utterance
+        var elements = scanner.elements(utterance.trimmed)
+        if let same = withSameUnit(utterance, elements) {
+            utterance = same
+            elements = scanner.elements(same.trimmed)
+        }
         let timers = TimerRules(lexicon: lexicon)
         return timers.timeLeft(utterance) ?? timers.stop(utterance) ?? timers.pause(utterance) ?? repeatCalculation(utterance, elements)
             ?? ProgramRules().parse(utterance, elements) ?? timers.start(utterance, elements)
             ?? timers.startProtocol(utterance, elements)
             ?? things.parse(utterance) ?? CalculationRules(lexicon: lexicon).parse(utterance, elements)
             ?? lookUps.general(utterance)
+    }
+
+    /// "100 micromolar to 10" is to 10 micromolar.
+    private func withSameUnit(_ utterance: Utterance, _ elements: [Element]) -> Utterance? {
+        let tokens = utterance.trimmed
+        for index in elements.indices.dropLast(2) {
+            guard let from = elements[index].measurement, elements[index + 1].text == "to", elements[index + 2].number != nil,
+                from.candidates.contains(where: {
+                    switch $0 { case .massConcentration, .molarConcentration, .foldConcentration, .percent: true; default: false }
+                })
+            else { continue }
+            let end = tokens[elements[index + 2].tokens.upperBound - 1].range.upperBound
+            let text = utterance.transcript
+            return Utterance("\(text[..<end]) \(from.unit)\(text[end...])")
+        }
+        return nil
     }
 
     var things: ThingRules {

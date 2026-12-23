@@ -12,8 +12,9 @@ import Foundation
     private let isPrivate: () -> Bool
     private let text = ReminderTalk()
     private var asked: Reminder?
-    /// What was read back. The yes is for exactly these times.
+    /// What will be kept, and how it is said.
     private var planned: PlannedReminder?
+    private var said = (screen: "", spoken: "")
 
     struct TooLate: Error {}
 
@@ -50,6 +51,7 @@ import Foundation
     }
 
     private func plan(_ words: String, _ clock: ClockTime, _ day: Reminder.Day?) -> ThingPlan {
+        let clock = settled(clock, day)
         func date(_ day: Reminder.Day) -> Date? {
             Reminder(text: words, when: .at(clock, day: day)).duration(from: now()).map { now().addingTimeInterval($0.value(in: .seconds)) }
         }
@@ -57,9 +59,25 @@ import Foundation
         guard let at = today ?? date(.tomorrow) else { return .refused(Copy.text("remind.said.noTime")) }
         planned = PlannedReminder(words: words, at: at)
         let readBack = Copy.text("remind.said.at", text.when(at, from: now()), words)
-        guard day != .tomorrow, today == nil else { return .ready(readBack: readBack, needsYes: true) }
-        // It is over for today, so tomorrow is a question and not a guess.
-        return .ready(readBack: "\(Copy.text("remind.said.over", text.clock(at))) \(readBack)", needsYes: true)
+        // If it is over for today it is for tomorrow, and that is said first.
+        let isOver = day != .tomorrow && today == nil
+        let line = isOver ? "\(Copy.text("remind.said.over", text.clock(at))) \(readBack)" : readBack
+        said = (line, line)
+        return .ready(readBack: line, needsYes: true)
+    }
+
+    /// "At five" is the next five there is, and it is said with am or pm. Tomorrow has both, so there
+    /// it is the one people are awake for.
+    private func settled(_ clock: ClockTime, _ day: Reminder.Day?) -> ClockTime {
+        guard clock.period == nil, (1...12).contains(clock.hour) else { return clock }
+        func time(_ period: ClockTime.Period) -> ClockTime { ClockTime(hour: clock.hour, minute: clock.minute, period: period) }
+        if day == .tomorrow { return time((7...11).contains(clock.hour) ? .am : .pm) }
+        let wait = { (time: ClockTime) in
+            Reminder(text: "", when: .at(time, day: .today)).duration(from: self.now())?.baseValue ?? .infinity
+        }
+        let (morning, evening) = (time(.am), time(.pm))
+        if wait(morning) == .infinity, wait(evening) == .infinity { return morning }
+        return wait(morning) < wait(evening) ? morning : evening
     }
 
     private func plan(_ words: String, every gap: TimeSpan, _ count: ThingRequest.Detail?) -> ThingPlan {
@@ -76,7 +94,8 @@ import Foundation
             Copy.text(
                 "remind.said.every", length, String(times), words, text.when(item.at, from: now()), text.when(item.last, from: now()))
         }
-        return .ready(readBack: line(text.screen(gap)), spoken: line(text.spoken(gap)), needsYes: true)
+        said = (line(text.screen(gap)), line(text.spoken(gap)))
+        return .ready(readBack: said.screen, spoken: said.spoken, needsYes: true)
     }
 
     func carryOut(_ request: ThingRequest) throws -> ThingOutcome {
@@ -84,8 +103,8 @@ import Foundation
         // The first time can pass while a yes is awaited.
         guard let item = planned, item.at > now(), book.keep(item) else { throw TooLate() }
         planned = nil
-        let done = Copy.text("remind.said.done")
-        return ThingOutcome(message: [done, warning].compactMap(\.self).joined(separator: " "), undo: { [book] in
+        func all(_ words: String) -> String { [words, warning].compactMap(\.self).joined(separator: " ") }
+        return ThingOutcome(message: all(said.screen), spoken: all(said.spoken), undo: { [book] in
             book.remove(item.id)
             Task { await book.schedule() }
         })

@@ -31,9 +31,6 @@ struct TypedEntry: View {
                 .accessibilityLabel(Copy.text("listen.type.send"))
             }
         }
-        .onChange(of: isFocused) { _, focused in
-            if focused { flow.typingStarted() }
-        }
     }
 
     private func send() {

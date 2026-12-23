@@ -43,15 +43,13 @@ import Testing
 
     private var isDone: Bool { if case .done = flow.conversation.phase { true } else { false } }
 
-    @Test func addsABottleOnlyAfterAYes() async throws {
+    @Test func addsABottleAndSaysWhatItSaved() async throws {
         await type("add a bottle of 100 mg/mL amp in box a")
-        #expect(readBack?.contains("100") == true && readBack?.contains("Box A") == true)
-        #expect(shelf.items == [kan])
-        await type("yes")
-        #expect(shelf.items.count == 2 && isDone)
+        #expect(shelf.items.count == 2)
+        guard case .done(let reply) = flow.conversation.phase else { Issue.record("not done"); return }
+        #expect(reply.text.contains("100") && reply.text.contains("Box A"))
         #expect(shelf.items.last?.concentration == (try LabelConcentration(100, .milligramsPerMilliliter)))
         #expect(shelf.items.last?.location == box.id)
-        // One yes saves one bottle.
         await type("yes")
         #expect(shelf.items.count == 2)
     }
@@ -63,8 +61,8 @@ import Testing
         await type("fifty")
         #expect(question?.wasUnclear == true)
         await type("fifty milligrams per mil")
-        #expect(readBack != nil)
-        await type("no")
+        #expect(shelf.items.count == 2)
+        await type("scratch that")
         #expect(shelf.items == [kan])
     }
 
@@ -76,13 +74,23 @@ import Testing
         #expect(shelf.items.last?.concentration == (try LabelConcentration(10, .percentWeightVolume)))
     }
 
-    @Test func aCorrectionIsReadBackAgain() async throws {
+    @Test func aCorrectionReplacesTheBottle() async throws {
         await type("add a bottle of 50 mg/mL amp")
         await type("no, make that 15 mg/mL")
-        #expect(readBack?.contains("15") == true)
-        #expect(shelf.items == [kan])
-        await type("yes")
+        #expect(shelf.items.count == 2)
         #expect(shelf.items.last?.concentration == (try LabelConcentration(15, .milligramsPerMilliliter)))
+    }
+
+    /// Heard two ways, so what will be saved is read back first.
+    @Test func aDoubtfulBottleWaitsForAYes() async throws {
+        flow.tapTarget()
+        await until { listener.isOpen }
+        let said = "add a bottle of 100 mg/mL amp"
+        listener.hear(said, isFinal: true, hearings: [[said], ["at a bottle of"]])
+        await until { readBack != nil && listener.isOpen }
+        #expect(shelf.items == [kan])
+        listener.hear("yes", isFinal: true, hearings: [["yes"], ["yeah"]])
+        await until { shelf.items.count == 2 }
     }
 
     @Test func twoBottlesAreAQuestion() async throws {
@@ -103,9 +111,6 @@ import Testing
         await type("move the kan to box A")
         let first = try #require(question?.choices.first)
         flow.pick(first)
-        await settle()
-        #expect(readBack?.contains("Box A") == true)
-        flow.confirm()
         await settle()
         #expect(shelf[first.id]?.location == box.id)
     }
@@ -132,7 +137,7 @@ import Testing
     @Test func aNewRequestReplacesTheQuestion() async {
         await type("add a bottle of amp")
         await type("how much 100x amp for 10 mL")
-        if case .proposed = flow.conversation.phase {} else { Issue.record("\(flow.conversation.phase)") }
+        if case .answered = flow.conversation.phase {} else { Issue.record("\(flow.conversation.phase)") }
         #expect(shelf.items == [kan])
     }
 

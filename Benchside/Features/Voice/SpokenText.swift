@@ -5,9 +5,25 @@ struct SpokenText {
     private var calculations: CalculationText { intents.calculations }
 
     func line(for conversation: Conversation) -> String? {
+        if let number = conversation.unitless { return Self.whichUnit(number) }
         if let jot = conversation.jot { return Copy.text("said.\(jot.rawValue).ask") }
         return line(for: conversation.phase)
     }
+
+    /// Every way to say it, the usual one first. Empty when there is nothing worth saying.
+    func ways(for conversation: Conversation) -> [String] {
+        let usual = line(for: conversation).map { [$0] } ?? []
+        return switch conversation.phase {
+        case .done(let reply) where reply.rest.isEmpty && !reply.ways.isEmpty: reply.ways
+        case .notice(.dropped): Copy.ways("notice.dropped")
+        case .notice(.notUnderstood(let heard)): Copy.ways("notice.notUnderstood", heard)
+        case .askingTime(_, false) where conversation.unitless == nil: Copy.ways("said.howLong")
+        case .proposed, .suggested, .thing(.confirm): conversation.isUnclear ? Copy.ways("confirm.unclear") : usual
+        default: usual
+        }
+    }
+
+    static func whichUnit(_ number: Double) -> String { Copy.text("said.whichUnit", number.formatted()) }
 
     /// Nil when there is nothing worth saying.
     func line(for phase: Conversation.Phase) -> String? {
@@ -17,15 +33,17 @@ struct SpokenText {
             if proposal.wasUnclear { return Copy.text("confirm.unclear") }
             let inputs = calculations.spokenInputs(proposal.record, reagent: proposal.request.reagent?.canonical)
             let assumed = proposal.issues.map(intents.issue)
-            let ending = Copy.text(proposal.needsYes ? "confirm.yesOrNo" : "confirm.sayNo")
-            return ([inputs] + assumed + [ending]).joined(separator: " ")
+            return ([inputs] + assumed + [Copy.text("confirm.yesOrNo")]).joined(separator: " ")
         case .asking(let question):
             let ask = intents.ask(question)
             if question.wasUnclear, question.kind != .sayAgain { return "\(Copy.text("ask.unclear")) \(ask)" }
             let reasons = question.kind == .newValue ? [] : question.issues.filter { $0.confidence == .low }
             return (reasons.map(intents.issue) + [ask]).joined(separator: " ")
         case .answered(let answer):
-            return calculations.spokenResult(answer.record, reagent: answer.request.reagent?.canonical)
+            // With the numbers that were heard, so a wrong one is noticed before it is pipetted.
+            let result = calculations.spokenResult(answer.record, reagent: answer.request.reagent?.canonical)
+            let assumed = answer.issues.filter { $0 != .reworded && $0 != .assumedCorrection }.map(intents.issue)
+            return ([result, Copy.text("said.from", calculations.spokenValues(answer.record))] + assumed).joined(separator: " ")
         case .suggested(let suggestion):
             if suggestion.wasUnclear { return Copy.text("confirm.unclear") }
             let parts = ["\(intents.understood(suggestion.intent))."] + suggestion.issues.map(intents.issue)

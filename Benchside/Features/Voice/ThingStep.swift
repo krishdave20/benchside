@@ -4,7 +4,7 @@ enum ThingStep: Equatable {
     /// `VoiceFlow` asks the feature what would happen.
     case plan(ThingRequest)
     case ask(Question)
-    /// Read back, and waiting for a yes.
+    /// Read back, and waiting for a yes. Only for deleting, and for what may have been misheard.
     case confirm(Proposal)
     /// `VoiceFlow` has the feature do it.
     case act(ThingRequest)
@@ -32,7 +32,9 @@ extension Conversation {
         guard case .thing(.plan(request)) = phase else { return }
         switch plan {
         case .ready(let readBack, let spoken, let needsYes):
-            phase = needsYes
+            // Everything else says what it did, and can be taken back.
+            let isDeleting = request.action == .remove && request.kind != .lowItem
+            phase = needsYes && (isDeleting || isThingDoubtful)
                 ? .thing(.confirm(.init(request: request, readBack: readBack, spoken: spoken ?? readBack)))
                 : .thing(.act(request))
         case .missing(let field, let question):
@@ -48,10 +50,14 @@ extension Conversation {
     }
 
     /// What came of it, or why it could not be done after all.
-    mutating func finishThing(_ reply: Reply) {
+    ///
+    /// "No, make that fifteen" can still change it if it can be taken back. A reminder has no kind and
+    /// keeps its time elsewhere, so that one is said again.
+    mutating func finishThing(_ reply: Reply, canUndo: Bool = false) {
         guard case .thing(.act(let request)) = phase else { return }
         phase = .done(reply)
-        remember(.thing(request), canReplace: false)
+        if request.kind != nil || request.action != .make { lastReminder = nil }
+        remember(.thing(request), canReplace: canUndo && request.kind != nil && request.action != .remove)
     }
 
     /// One of the buttons under "which one?".

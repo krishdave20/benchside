@@ -47,6 +47,12 @@ struct ReminderRules: Sendable {
                 if let (span, _, end) = scanner.duration(tokens, at: index + 1), span.baseValue > 0 {
                     return (.after(span), index..<end)
                 }
+                // "In twenty", and nothing after it, is always minutes.
+                if tokens[index].word == "in", let number = NumberReader.read(tokens, at: index + 1), number.end == tokens.count,
+                    (1...120).contains(number.value)
+                {
+                    return (.after(TimeSpan(number.value, .minutes)), index..<number.end)
+                }
             case "at", "for":
                 if let result = clock(tokens, at: index + 1) { return (result.when, index..<result.end) }
             case "tomorrow":

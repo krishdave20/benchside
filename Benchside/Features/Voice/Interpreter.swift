@@ -37,7 +37,7 @@ actor OnDeviceInterpreter: Interpreting {
         guard let session = next else { return nil }
         next = nil
         // `.greedy` always takes the likeliest word, so the same request gets the same answer.
-        let options = GenerationOptions(sampling: .greedy, maximumResponseTokens: 80)
+        let options = GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 80)
         let answer = try? await session.respond(to: InterpreterGuide.prompt(transcript), options: options).content
         return answer.flatMap(InterpreterGuide.command)
     }

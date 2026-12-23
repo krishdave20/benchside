@@ -26,7 +26,6 @@ extension StepGuide: ThingHandler {
         guard let steps = target.saved?.content.steps.count, steps > 0 else {
             return .refused(Copy.text("steps.empty", target.name))
         }
-        // A run cannot be thrown away again, so starting one waits for a yes.
         return .ready(readBack: Copy.text("steps.start", target.name, words.protocols.stepCount(steps)), needsYes: true)
     }
 

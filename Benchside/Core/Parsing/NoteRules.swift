@@ -56,7 +56,7 @@ enum NoteRules {
         "make that", "make it", "i meant", "i mean", "change that to", "change it to",
         "correct that to", "that should be", "it should be", "should be", "that was", "it was",
     ]
-    private static let refusals: Set = ["no", "nope", "sorry", "wait", "actually", "oops"]
+    private static let refusals: Set = ["no", "nope", "nah", "sorry", "wait", "actually", "oops", "whoops"]
     /// These are ordinary sentences unless "no" or "sorry" comes first.
     private static let onlyAfterRefusal: Set = ["i mean", "that was", "it was", "should be"]
 

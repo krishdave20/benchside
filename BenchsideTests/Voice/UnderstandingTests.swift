@@ -20,19 +20,15 @@ import Testing
             phrases: [], interpreter: model, wait: { await clock.wait($0) })
     }
 
-    private func proposal(_ flow: VoiceFlow) -> Conversation.Proposal? {
-        if case .proposed(let proposal) = flow.conversation.phase { proposal } else { nil }
+    private func answer(_ flow: VoiceFlow) -> Conversation.Answer? {
+        if case .answered(let answer) = flow.conversation.phase { answer } else { nil }
     }
 
-    @Test func casualWordsAreUnderstoodAndNeedAYes() async throws {
+    @Test func casualWordsAreUnderstood() async throws {
         let flow = try makeFlow()
         model.answers = [flow.conversation.parser.withDigits(casual): command]
         flow.submit(typed: casual)
-        await until { proposal(flow) != nil }
-        #expect(proposal(flow)?.needsYes == true)
-        #expect(flow.window == nil)
-        flow.confirm()
-        await until { if case .answered = flow.conversation.phase { true } else { false } }
+        await until { answer(flow) != nil }
     }
 
     @Test func aTimerWithoutATimeIsAskedAboutWithoutTheModel() async throws {
@@ -45,9 +41,8 @@ import Testing
     @Test func plainCommandsNeverReachTheModel() async throws {
         let flow = try makeFlow()
         flow.submit(typed: command)
-        await until { proposal(flow) != nil }
+        await until { answer(flow) != nil }
         #expect(model.asked.isEmpty)
-        #expect(proposal(flow)?.needsYes == false)
     }
 
     /// "Sounds good" to a read-back must not go through a model that could turn it into a yes.
@@ -65,7 +60,7 @@ import Testing
         model.answers = [flow.conversation.parser.withDigits(casual): "how much 100x amp for 100 mL"]
         flow.submit(typed: casual)
         await until { model.asked.count == 1 && flow.activity == .still }
-        #expect(proposal(flow)?.request[.finalVolume] != .volume(Volume(100, .milliliters)))
+        #expect(answer(flow)?.request[.finalVolume] != .volume(Volume(100, .milliliters)))
     }
 
     @Test func aSlowModelIsNotWaitedFor() async throws {
@@ -88,7 +83,7 @@ import Testing
         await until { listener.openings > openings && listener.isOpen }
         #expect(model.asked.isEmpty)
         listener.hear("Hey Erlen \(casual)", isFinal: true)
-        await until { proposal(flow) != nil }
+        await until { answer(flow) != nil }
         #expect(model.asked.count == 1)
         #expect(model.asked.first?.localizedCaseInsensitiveContains("erlen") == false)
     }

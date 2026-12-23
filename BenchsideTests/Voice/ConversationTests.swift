@@ -34,14 +34,13 @@ import Testing
 
     // MARK: Confidence decides
 
-    /// The safety rule, checked on every fixture phrase: nothing is done on the first hearing,
-    /// and silence only ever counts as a yes at high confidence.
-    @Test(arguments: phrases) func silenceOnlyConfirmsHighConfidence(fixture: PhraseFixture) {
-        var conversation = after(fixture.phrase)
-        if case .answered = conversation.phase { Issue.record("acted without a read-back") }
-        let confidence = parser.parse(fixture.phrase).confidence
-        conversation.timeToObjectPassed()
-        if case .answered = conversation.phase { #expect(confidence == .high) }
+    /// The safety rule, checked on every fixture phrase: a sum with a number missing or in doubt is
+    /// never worked out, and anything assumed is told with the result.
+    @Test(arguments: phrases) func onlyWhatIsCompleteIsWorkedOut(fixture: PhraseFixture) {
+        guard case .answered(let answer) = after(fixture.phrase).phase else { return }
+        let parsed = parser.parse(fixture.phrase)
+        #expect(parsed.confidence > .low)
+        #expect(answer.issues == parsed.issues)
     }
 
     @Test(arguments: phrases) func lowConfidenceNeverActs(fixture: PhraseFixture) {
@@ -51,20 +50,25 @@ import Testing
         if case .answered = conversation.phase { Issue.record("acted on a low confidence phrase") }
     }
 
-    @Test func highConfidenceGoesAheadAfterTheWindow() throws {
-        var conversation = after("how much 100x amp for 10 mL")
-        #expect(try !proposal(conversation).needsYes)
-        conversation.timeToObjectPassed()
+    @Test func aClearSumIsAnsweredAtOnce() throws {
+        let conversation = after("how much 100x amp for 10 mL")
         let volume = try answer(conversation).record.results.first?.value.quantity as? Volume
         #expect(close(try #require(volume), Volume(100, .microliters)))
     }
 
-    @Test func mediumConfidenceNeedsAYes() throws {
-        var conversation = after("how much 100x amp for 500 mikes")
-        #expect(try proposal(conversation).needsYes)
-        conversation.timeToObjectPassed()
+    /// A wrong number has to be heard before it is pipetted.
+    @Test func theAnswerSaysTheNumbersItWasMadeFrom() throws {
+        let line = try #require(SpokenText().line(for: after("how much 100x amp for 500 mikes")))
+        #expect(line.contains("100 X") && line.contains("500 microliters"))
+        #expect(line.contains(IntentText().issue(try #require(parser.parse("how much 100x amp for 500 mikes").issues.first))))
+    }
+
+    /// Two recognizers heard different numbers.
+    @Test func aDoubtfulSumWaitsForAYes() throws {
+        var conversation = after("how much 100x amp for 10 mL")
+        conversation.doubt()
         _ = try proposal(conversation)
-        _ = conversation.hear("yes")
+        _ = conversation.hear("yeah that's right")
         _ = try answer(conversation)
     }
 
@@ -73,34 +77,32 @@ import Testing
     @Test(arguments: ["no", "no no", "nope", "that's wrong"]) func noAsksForTheRightValue(phrase: String) throws {
         let conversation = after("how much 100x amp for 10 mL", phrase)
         #expect(try question(conversation).kind == .newValue)
-        #expect(conversation.last == nil)
     }
 
     @Test(arguments: ["cancel", "never mind", "scratch that"]) func cancelDropsIt(phrase: String) {
-        #expect(after("how much 100x amp for 10 mL", phrase).phase == .notice(.dropped))
+        var conversation = after("how much 100x amp for 10 mL")
+        conversation.doubt()
+        _ = conversation.hear(phrase)
+        #expect(conversation.phase == .notice(.dropped))
     }
 
-    @Test func correctionIsReadBackAgain() throws {
+    @Test func aCorrectionIsWorkedOutAgain() throws {
         let conversation = after("how much 100x amp for 10 mL", "no, make that eighty microliters")
-        #expect(try proposal(conversation).request[.finalVolume] == .volume(Volume(80, .microliters)))
+        #expect(try answer(conversation).request[.finalVolume] == .volume(Volume(80, .microliters)))
         let afterNo = after("how much 100x amp for 10 mL", "no", "eighty microliters")
-        #expect(try proposal(afterNo).request[.finalVolume] == .volume(Volume(80, .microliters)))
+        #expect(try answer(afterNo).request[.finalVolume] == .volume(Volume(80, .microliters)))
     }
 
-    @Test func aDoubleYesMayBeAnEcho() throws {
-        #expect(try proposal(after("how much 100x amp for 10 mL", "yes yes")).needsYes)
-    }
-
-    @Test func otherTalkStopsTheClock() throws {
-        var conversation = after("how much 100x amp for 10 mL", "is the centrifuge free")
+    @Test func otherTalkIsNoAnswer() throws {
+        var conversation = after("how much 100x amp for 10 mL")
+        conversation.doubt()
+        _ = conversation.hear("is the centrifuge free")
         #expect(try proposal(conversation).wasUnclear)
-        conversation.timeToObjectPassed()
-        _ = try proposal(conversation)
     }
 
     @Test func aNewCompleteRequestReplacesTheOldOne() throws {
         let conversation = after("how much 100x amp for 10 mL", "how much agarose for 100 mL at 1.2%")
-        #expect(try proposal(conversation).request.kind == .agaroseGel)
+        #expect(try answer(conversation).request.kind == .agaroseGel)
     }
 
     // MARK: Questions
@@ -109,23 +111,16 @@ import Testing
         let asked = after("how much kan for ten mils")
         #expect(try question(asked).kind == .missing(.field(.stockConcentration)))
         let answered = after("how much kan for ten mils", "fifty milligrams per milliliter")
-        #expect(try proposal(answered).request[.stockConcentration]
+        #expect(try answer(answered).request[.stockConcentration]
             == .massConcentration(MassConcentration(50, .milligramsPerMilliliter)))
     }
 
-    /// The first sentence may have been misread, so a sum finished by an answer never goes
-    /// ahead in silence.
     @Test(arguments: [
         ["how much kan for ten mils", "fifty milligrams per milliliter"],
         ["how much kan for ten mils", "no, fifty milligrams per milliliter"],
     ])
-    func aSumFinishedByAnAnswerNeedsAYes(phrases: [String]) throws {
-        var conversation = after(phrases[0], phrases[1])
-        #expect(try proposal(conversation).needsYes)
-        conversation.timeToObjectPassed()
-        _ = try proposal(conversation)
-        _ = conversation.hear("yes")
-        _ = try answer(conversation)
+    func anAnswerFinishesTheSum(phrases: [String]) throws {
+        _ = try answer(after(phrases[0], phrases[1]))
     }
 
     @Test func anAnswerThatDoesNotFitIsAskedAgain() throws {
@@ -139,15 +134,9 @@ import Testing
         #expect(conversation.phase == .ready(.note("50 mL looked cloudy")))
     }
 
-    /// It says what it heard and what it took that for, and silence never agrees to it.
-    @Test func aMishearingIsReadBackAndNeedsAYes() throws {
-        var conversation = after("how much 1000x can for 500 mils")
-        #expect(try proposal(conversation).needsYes)
-        #expect(try proposal(conversation).issues.contains(.possibleMishearing(heard: "can", meant: "kanamycin")))
-        conversation.timeToObjectPassed()
-        _ = try proposal(conversation)
-        _ = conversation.hear("yes")
-        _ = try answer(conversation)
+    @Test func aLikelyMishearingIsToldWithTheResult() throws {
+        let answer = try answer(after("how much 1000x can for 500 mils"))
+        #expect(answer.issues.contains(.possibleMishearing(heard: "can", meant: "kanamycin")))
     }
 
     // MARK: Numbers that cannot work
@@ -162,11 +151,11 @@ import Testing
     // MARK: Referring back
 
     @Test func correctsAndRepeatsTheLastCalculation() throws {
-        var conversation = after("how much 100x amp for 10 mL", "yes")
+        var conversation = after("how much 100x amp for 10 mL")
         _ = conversation.hear("same again for twenty mils")
-        #expect(try proposal(conversation).request[.finalVolume] == .volume(Volume(20, .milliliters)))
-        conversation = after("how much 100x amp for 10 mL", "yes", "make that eighty microliters")
-        #expect(try proposal(conversation).request[.finalVolume] == .volume(Volume(80, .microliters)))
+        #expect(try answer(conversation).request[.finalVolume] == .volume(Volume(20, .milliliters)))
+        conversation = after("how much 100x amp for 10 mL", "make that eighty microliters")
+        #expect(try answer(conversation).request[.finalVolume] == .volume(Volume(80, .microliters)))
     }
 
     @Test func thereMayBeNothingToReferTo() {

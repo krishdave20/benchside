@@ -86,7 +86,7 @@ import Testing
         #expect(reply?.contains(Copy.text("said.dump.ending")) == true)
     }
 
-    @Test func calledByNameItHasTimeAndWaitsForAYes() async {
+    @Test func calledByNameItHasTimeToo() async {
         await startWaiting()
         listener.hear("hey erlen brain dump, order tips", isFinal: false)
         await until { flow.activity == .listening("brain dump, order tips") }
@@ -101,8 +101,6 @@ import Testing
         await clock.fire(.thinking)
         await until { listener.isFinishing }
         await hear("and call the vendor")
-        #expect(saved.jots.isEmpty)
-        await hear("yes")
         #expect(saved.jots == ["order tips and call the vendor"])
     }
 
@@ -118,22 +116,21 @@ import Testing
         #expect(!listener.isFinishing && listener.isOpen)
     }
 
-    @Test func aQuestionCalledByNameWaitsForAYes() async {
+    @Test func aQuestionCalledByNameIsSaved() async {
         await startWaiting()
         await hear("Hey Erlen, ask my PI about the gel")
-        #expect(saved.jots.isEmpty)
-        await hear("no")
-        #expect(saved.jots.isEmpty)
-        await hear("Hey Erlen, ask my PI about the gel")
-        await hear("yes")
         #expect(saved.jots == ["about the gel"])
     }
 
-    @Test func aDoubtfulQuestionWaitsForAYes() throws {
-        var conversation = Conversation(parser: IntentParser(lexicon: try LabLexicon.bundled()))
-        _ = conversation.hear("ask my PI about the gel")
-        conversation.doubt()
-        #expect(conversation.phase == .suggested(.init(intent: .jot(.question, "about the gel"), issues: [])))
+    /// Only what can't be taken back is asked about when two recognizers disagree.
+    @Test func doubtAsksOnlyBeforeATimerStops() throws {
+        let parser = IntentParser(lexicon: try LabLexicon.bundled())
+        for (phrase, isAsked) in [("ask my PI about the gel", false), ("next", false), ("stop the gel timer", true)] {
+            var conversation = Conversation(parser: parser)
+            _ = conversation.hear(phrase)
+            conversation.doubt()
+            #expect(conversation.isWaiting == isAsked, "\(phrase)")
+        }
     }
 
     @Test func aLongDumpIsReadBackShort() {
@@ -160,8 +157,7 @@ import Testing
     func aBareNumberTakesTheUnitThatWasSaid(phrase: String, number: Double, unit: TimeSpan.Unit) throws {
         var conversation = try conversation(after: phrase)
         _ = conversation.hear("no, fifteen")
-        guard case .suggested(let suggestion) = conversation.phase else { return #expect(Bool(false), "not read back") }
-        #expect(suggestion.intent == .startNamedTimer(name: nil, duration: TimeSpan(number, unit)))
+        #expect(conversation.phase == .ready(.startNamedTimer(name: nil, duration: TimeSpan(number, unit))))
     }
 
     @Test func anythingDoneSinceEndsTheCorrection() throws {

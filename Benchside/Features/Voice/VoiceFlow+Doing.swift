@@ -11,10 +11,18 @@ extension VoiceFlow {
                 quiet?()
                 conversation.finish(.init(Copy.text("speaksUp.quiet")))
             case .ready(let intent): carryOut(intent)
-            case .thing(.plan(let request)): conversation.take(things?.plan(request), for: request)
+            case .thing(.plan(let request)):
+                // The wrong one goes first, because it may have the only free spot.
+                if conversation.isReplacing {
+                    conversation.isReplacing = false
+                    _ = replaceable?()
+                }
+                conversation.take(things?.plan(request), for: request)
             case .thing(.act(let request)):
                 undo = nil
-                conversation.finishThing(act(on: request))
+                let reply = act(on: request)
+                conversation.finishThing(reply, canUndo: undo != nil)
+                if let undo { replaceable = undo }
             case .answered(let answer):
                 // "Scratch that" is about the last thing that happened, and a sum has no undo.
                 undo = nil
@@ -55,7 +63,11 @@ extension VoiceFlow {
             conversation.remember(intent, canReplace: false)
             _ = replaced?()
         case .ask(let command): conversation.askFirst(command)
-        case .open(let request): conversation.phase = .thing(.plan(request))
+        case .open(let request):
+            let isReplacing = conversation.isReplacing
+            conversation.phase = .thing(.plan(request))
+            conversation.isReplacing = isReplacing
+            if case .remind(let reminder) = intent { conversation.lastReminder = reminder }
         case nil:
             let reply = carryOut?(intent).map { withGap($0, for: intent) }
             undo = reply == nil ? nil : takeBackLast?()

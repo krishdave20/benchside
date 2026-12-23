@@ -662,24 +662,24 @@
         }
       }
     },
-    "confirm.sayNo" : {
+    "confirm.unclear.way.2" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say no to change it."
+            "value" : "Sorry, was that a yes or a no?"
           }
         }
       }
     },
-    "confirm.tapNo" : {
+    "confirm.unclear.way.3" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap No to change it."
+            "value" : "Missed that. Yes or no?"
           }
         }
       }
@@ -2169,6 +2169,39 @@
         }
       }
     },
+    "handsFree.goAhead.way.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeah?"
+          }
+        }
+      }
+    },
+    "handsFree.goAhead.way.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's up?"
+          }
+        }
+      }
+    },
+    "handsFree.goAhead.way.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening."
+          }
+        }
+      }
+    },
     "handsFree.goAhead" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3104,6 +3137,39 @@
         }
       }
     },
+    "notice.dropped.way.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okay, never mind."
+          }
+        }
+      }
+    },
+    "notice.dropped.way.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No problem, forget it."
+          }
+        }
+      }
+    },
+    "notice.dropped.way.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alright, dropped it."
+          }
+        }
+      }
+    },
     "notice.dropped" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3111,6 +3177,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dropped."
+          }
+        }
+      }
+    },
+    "notice.notUnderstood.way.2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heard \"%@\", but didn't quite get it. Try it another way?"
+          }
+        }
+      }
+    },
+    "notice.notUnderstood.way.3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hmm, \"%@\"? Say it a bit differently?"
           }
         }
       }
@@ -3133,6 +3221,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try \"how much hundred x amp for ten mils\"."
+          }
+        }
+      }
+    },
+    "talk.caption" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just chatting. Check anything that matters."
+          }
+        }
+      }
+    },
+    "sum.is" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %2$@."
+          }
+        }
+      }
+    },
+    "talk.youSaid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You said: %@"
+          }
+        }
+      }
+    },
+    "talk.erlenSaid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was: %@"
+          }
+        }
+      }
+    },
+    "talk.nothingYet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing yet."
+          }
+        }
+      }
+    },
+    "talk.noNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That number isn't anywhere here. The recipe or the kit sheet will have it."
+          }
+        }
+      }
+    },
+    "talk.notSure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sure about that one. Somebody in the lab may know."
+          }
+        }
+      }
+    },
+    "talk.safety" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's one for the safety data sheet, not a guess from a flask. If somebody is hurt or got something on them, get help first."
           }
         }
       }

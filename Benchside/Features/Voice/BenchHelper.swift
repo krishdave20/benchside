@@ -45,7 +45,9 @@ import Foundation
         case .note(let text):
             guard let id = log.writeNote(text) else { return nil }
             takesBack(note: id)
-            return .init(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
+            var reply = Conversation.Reply(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
+            if !log.isNotSaved { reply.ways = Copy.ways("said.note", text) }
+            return reply
         case .jot(let kind, let text): return jot(kind, text)
         case .readQuestions: return readQuestions()
         case .lookUp(let question): return BundledBook.shared.map { BookTalk(book: $0).answer(question) }
@@ -84,7 +86,12 @@ import Foundation
             let fact = name.map { Copy.text("said.timer.named", $0, time) } ?? Copy.text("said.timer", time)
             return "\(fact) \(line)"
         }
-        return .init(words(screen), spoken: words(spoken), warning: warning)
+        var reply = Conversation.Reply(words(screen), spoken: words(spoken), warning: warning)
+        if warning == nil {
+            let ways = name.map { Copy.ways("said.timer.named", $0, spoken) } ?? Copy.ways("said.timer", spoken)
+            reply.ways = [reply.spoken] + ways.dropFirst()
+        }
+        return reply
     }
 
     /// A timer that cannot ring or was not saved must not sound as if all is well.
@@ -114,7 +121,9 @@ import Foundation
         if phase == .holding { return .init(Copy.text("said.holding", name)) }
         guard let left = left(run) else { return .init(Copy.text("said.noEnd", name)) }
         let key = phase == .paused ? "said.left.paused" : "said.left"
-        return .init(Copy.text(key, name, screen(left)), spoken: Copy.text(key, name, spoken(left)))
+        var reply = Conversation.Reply(Copy.text(key, name, screen(left)), spoken: Copy.text(key, name, spoken(left)))
+        reply.ways = Copy.ways(key, name, spoken(left))
+        return reply
     }
 
     // MARK: Times

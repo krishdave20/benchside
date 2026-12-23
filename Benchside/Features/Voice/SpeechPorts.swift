@@ -63,26 +63,32 @@ enum Wait: CaseIterable, Sendable {
     case silence
     /// The same during a brain dump, where people stop to think.
     case thinking
-    /// The time to object after a read-back.
-    case sayNo
+    /// The same after something that is complete, such as "next step".
+    case quick
+    /// Nothing more said after an answer.
+    case followUp
     /// The recognizer finishing its last transcript.
     case finalTranscript
     /// Apple's documentation says to plan for a limit of one minute.
     case longest
     /// The language model working out what was meant. After this the rules answer alone.
     case understanding
+    /// The language model finding something to say in a chat.
+    case talking
     /// Before the microphone is tried again, so a fault cannot turn into a busy loop.
     case reopen
 
     var duration: Duration {
         switch self {
-        case .noSpeech: .seconds(6)
+        case .noSpeech: .seconds(8)
         case .silence: .seconds(1.5)
         case .thinking: .seconds(4)
-        case .sayNo: .seconds(4)
+        case .quick: .seconds(0.7)
+        case .followUp: .seconds(6)
         case .finalTranscript: .seconds(3)
         case .longest: .seconds(55)
         case .understanding: .seconds(5)
+        case .talking: .seconds(9)
         case .reopen: .seconds(0.5)
         }
     }

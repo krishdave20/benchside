@@ -20,10 +20,24 @@ extension Conversation {
         else { return false }
         // A dump goes on after the sound that was in doubt.
         guard !options.contains(where: { if case .jot(.dump, _) = parser.parse($0).intent { true } else { false } }) else { return false }
+        guard isWorthChoosing(text, rival) else { return false }
         let shown = options.map { parser.withDigits($0).trimmingCharacters(in: CharacterSet(charactersIn: " .?!,")) }
         guard shown[0].lowercased() != shown[1].lowercased() else { return false }
         phase = .choosing(Readings(options: shown))
         return true
+    }
+
+    /// Only if picking the wrong one would do something else: another number, or another kind of
+    /// request. A timer for the "skin" instead of the "spin" is still the right timer.
+    private func isWorthChoosing(_ text: String, _ rival: String) -> Bool {
+        let (one, other) = (parser.parse(text), parser.parse(rival))
+        guard other.confidence >= one.confidence, other.confidence > .low else { return false }
+        return switch (one.intent, other.intent) {
+        case (.note, .note), (.jot, .jot), (.timeLeft, .timeLeft), (.lookUp, .lookUp), (.command, .command): false
+        case (.startNamedTimer(_, let first), .startNamedTimer(_, let second)): first != second
+        case (.remind(let first), .remind(let second)): first.when != second.when
+        default: one.intent != other.intent
+        }
     }
 
     /// The picked one counts as heard clearly. A calculation is still read back, and whatever

@@ -2,23 +2,35 @@
 extension VoiceFlow {
     /// The rules go first, because they are instant and exact. Only what they cannot follow goes
     /// to the language model, and in hands-free only words that came after the app's name.
-    func understand(_ text: String) async {
+    ///
+    /// What is no request at all goes to the chat. Both models start at once, so nobody waits for one
+    /// after the other.
+    func understand(_ text: String, isFollowUp: Bool = false) async {
         activity = .preparing
+        lastHeard = text
         if repeatSpeakingUp(text) { return }
         if isContested, let rival, conversation.offerChoice(text, rival) { return }
         let isPick = if case .choosing(let readings) = conversation.phase {
             Conversation.choice(in: text, from: readings.options) != nil
         } else { false }
         var command: String?
-        if let interpreter, conversation.needsRewording(text) {
-            command = await answer(from: interpreter, to: text)
-            guard !Task.isCancelled else { return }
+        var chat: Task<String?, Never>?
+        if conversation.needsRewording(text) {
+            if mayChat(about: text, isFollowUp: isFollowUp) { chat = startChat(text) }
+            if let interpreter {
+                command = await answer(from: interpreter, to: text)
+                guard !Task.isCancelled else { return chat?.cancel() ?? () }
+            }
         }
         _ = conversation.hear(text, reworded: command)
+        if case .notice(.notUnderstood) = conversation.phase, let chat {
+            await finishChat(chat, about: text, isFollowUp: isFollowUp)
+        } else {
+            chat?.cancel()
+        }
         // Saying which one is as good as a yes, and "the first one" can be written in many ways.
-        if isPick { (isContested, wasCalled) = (false, false) }
+        if isPick { isContested = false }
         if isContested { conversation.doubt() }
-        if wasCalled { conversation.doubtJot() }
     }
 
     /// "Say that again" is about the last thing he said, also if nobody had asked him.
@@ -31,8 +43,10 @@ extension VoiceFlow {
     }
 
     func warmUpInterpreter() {
-        guard let interpreter else { return }
-        Task { await interpreter.warmUp() }
+        Task { [interpreter, talker] in
+            await interpreter?.warmUp()
+            await talker?.warmUp()
+        }
     }
 
     /// The model's answer, or nil once `Wait.understanding` has passed.

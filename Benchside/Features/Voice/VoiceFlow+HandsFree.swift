@@ -1,8 +1,11 @@
+import Foundation
+
 /// Hands-free: wait for "Hey Erlen", take the command, talk it through, wait again.
 extension VoiceFlow {
     /// A phone call or a headset can stop the microphone. This many tries in a row, then it
     /// says so, because looking as if it listens would be worse.
     private static let mostRestarts = 3
+    private static let lateAnswerTime: TimeInterval = 45
 
     /// Steps have a bar of their own, so waiting is fine there whatever opened them.
     var mayWait: Bool { !isForOneExchange || front == .steps }
@@ -72,8 +75,6 @@ extension VoiceFlow {
         if problem == .stopped || problem == .noSpeech { problem = nil }
         var failures = 0
         while isHandsFree, mayWait, !isMuted, !isHeld, problem == nil, !Task.isCancelled {
-            // Whatever is still on screen was left there. Only a yes may finish it.
-            conversation.requireYes()
             switch await listenForName() {
             case .called(let command):
                 failures = 0
@@ -89,6 +90,12 @@ extension VoiceFlow {
         }
     }
 
+    /// The question is still on screen and fresh in mind.
+    private var isStillAsking: Bool {
+        guard conversation.takesYesOrNo, let askedAt else { return false }
+        return askedAt.timeIntervalSinceNow > -Self.lateAnswerTime
+    }
+
     private enum Call {
         case called(String), nobody, problem(ListenProblem)
     }
@@ -96,6 +103,8 @@ extension VoiceFlow {
     /// What is heard without the name stays in this function. It is never shown, kept or logged.
     private func listenForName() async -> Call {
         var command: String?
+        /// A yes or no without the name, a little after he asked.
+        var lateAnswer: String?
         isContested = false
         rival = nil
         ending = nil
@@ -116,7 +125,7 @@ extension VoiceFlow {
                 if !transcript.text.isEmpty { lastTalk = .now }
                 // Later guesses can lose the name again. The last one that had it stands.
                 let commands = transcript.readings.map { guesses in
-                    guesses.compactMap { WakeName.command(in: $0, wasHeard: transcript.hasName) }
+                    guesses.compactMap { WakeName.command(in: Echo.removed(from: $0), wasHeard: transcript.hasName) }
                 }
                 if let pick = conversation.parser.pick(fromEach: commands, names: things?.names ?? [], canRepair: canRepair) {
                     // Also when the words are the same, because other guesses may have joined them.
@@ -130,7 +139,19 @@ extension VoiceFlow {
                         }
                         command = pick.text
                         activity = .listening(pick.text)
-                        if ending == nil { startTimer(isDump(pick.text) ? .thinking : .silence) { $0.finishListening() } }
+                        if ending == nil { startTimer(pause(after: pick.text)) { $0.finishListening() } }
+                    }
+                }
+                if command == nil, isStillAsking {
+                    if let isYes = YesOrNo.read(transcript.readings) {
+                        if lateAnswer == nil { startTimer(.quick) { $0.finishListening() } }
+                        lateAnswer = isYes ? "yes" : "no"
+                        activity = .listening(transcript.text)
+                    } else if lateAnswer != nil, !transcript.text.isEmpty {
+                        // It went on, so it was meant for somebody else.
+                        lateAnswer = nil
+                        stopTimer()
+                        activity = .waiting
                     }
                 }
                 if transcript.isFinal { break }
@@ -140,6 +161,7 @@ extension VoiceFlow {
             if isDump(command) { gap = (command, .ending) }
             return .called(command)
         }
+        if command == nil, let lateAnswer { return .called(lateAnswer) }
         guard let command else { return .nobody }
         limit.cancel()
         return .called(await restOfDump(after: command))
@@ -150,9 +172,9 @@ extension VoiceFlow {
         wasCalled = true
         guard !command.isEmpty else {
             activity = .speaking
-            await speaker.speak(Copy.text("handsFree.goAhead"))
+            await speaker.speak(chooseWay(Copy.ways("handsFree.goAhead")) ?? "")
             guard !Task.isCancelled else { return }
-            return await takeTurn(canGoAhead: false, turnsLeft: Self.mostTurnsPerTap)
+            return await takeTurn(turnsLeft: Self.mostTurnsPerTap)
         }
         await understand(command)
         guard !Task.isCancelled else { return }

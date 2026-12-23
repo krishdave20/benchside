@@ -119,6 +119,11 @@ struct BenchsideApp: View {
         let speaking = flow.map { SpeakingUp(sources: [cues, runCues, dayCues, week, calendar], flow: $0, sound: sound) }
         _speaking = State(initialValue: speaking)
         flow?.quiet = { speaking?.quiet() }
+        let variety = Variety()
+        flow?.chooseWay = { variety.pick($0) }
+        let scene = TalkScene(
+            guide: guide, board: board, helper: helper, reminders: reminders, week: week, meetings: { calendar.planMeetings })
+        flow?.scene = { scene.lines(about: $0) }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
@@ -187,13 +192,11 @@ struct BenchsideApp: View {
             parser: IntentParser(lexicon: lexicon, isInBook: BundledBook.has), listener: BestListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
             phrases: lexicon.recognizerPhrases(for: [.core, .molecular, .microbialCulture, .cellCulture]),
-            interpreter: makeInterpreter(),
-            alwaysNeedsYes: {
-                // At the largest text sizes a read-back may need scrolling, so a number could
-                // be out of sight when the time runs out.
-                UIAccessibility.isVoiceOverRunning
-                    || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory
-            })
+            interpreter: makeInterpreter(), talker: makeTalker())
+    }
+
+    private static func makeTalker() -> (any Talking)? {
+        if #available(iOS 26.0, *) { OnDeviceTalker.ifAvailable() } else { nil }
     }
 
     private static func makeInterpreter() -> (any Interpreting)? {

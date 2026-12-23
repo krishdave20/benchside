@@ -107,14 +107,14 @@ struct ListenTarget: View {
     }
 }
 
-/// Yes and No, with a line that shrinks while there is still time to object.
+/// Yes and No.
 extension ConfirmBar {
     /// Nil unless something is waiting for a yes.
     init?(flow: VoiceFlow) {
         switch flow.conversation.phase {
-        case .proposed(let proposal): self.init(flow: flow, needsYes: proposal.needsYes, wasUnclear: proposal.wasUnclear)
-        case .thing(.confirm(let proposal)): self.init(flow: flow, needsYes: true, wasUnclear: proposal.wasUnclear)
-        case .suggested(let suggestion): self.init(flow: flow, needsYes: true, wasUnclear: suggestion.wasUnclear)
+        case .proposed(let proposal): self.init(flow: flow, wasUnclear: proposal.wasUnclear)
+        case .thing(.confirm(let proposal)): self.init(flow: flow, wasUnclear: proposal.wasUnclear)
+        case .suggested(let suggestion): self.init(flow: flow, wasUnclear: suggestion.wasUnclear)
         default: return nil
         }
     }
@@ -122,7 +122,6 @@ extension ConfirmBar {
 
 struct ConfirmBar: View {
     let flow: VoiceFlow
-    let needsYes: Bool
     let wasUnclear: Bool
 
     var body: some View {
@@ -131,11 +130,6 @@ struct ConfirmBar: View {
                 .font(.headline)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if let window = flow.window {
-                ProgressView(timerInterval: window, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
-                    .tint(Look.accent)
-                    .accessibilityHidden(true)
-            }
             HStack(spacing: 12) {
                 Button { flow.reject() } label: { label("confirm.no") }
                     .buttonStyle(InkButtonStyle())
@@ -145,12 +139,7 @@ struct ConfirmBar: View {
         }
     }
 
-    private var prompt: String {
-        if wasUnclear { return Copy.text("confirm.unclear") }
-        if needsYes { return Copy.text("confirm.yesOrNo") }
-        if case .still = flow.activity { return Copy.text("confirm.tapNo") }
-        return Copy.text("confirm.sayNo")
-    }
+    private var prompt: String { Copy.text(wasUnclear ? "confirm.unclear" : "confirm.yesOrNo") }
 
     private func label(_ key: String) -> some View {
         Text(Copy.text(key))

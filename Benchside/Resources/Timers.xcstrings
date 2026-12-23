@@ -419,6 +419,17 @@
         }
       }
     },
+    "said.from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@."
+          }
+        }
+      }
+    },
     "said.holding": {
       "extractionState": "manual",
       "localizations": {
@@ -426,6 +437,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ is waiting for you."
+          }
+        }
+      }
+    },
+    "said.howLong.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sure. How long?"
+          }
+        }
+      }
+    },
+    "said.howLong.way.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, for how long?"
+          }
+        }
+      }
+    },
+    "said.whichUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ minutes, or %1$@ seconds?"
           }
         }
       }
@@ -452,6 +496,39 @@
         }
       }
     },
+    "said.left.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ left on %1$@."
+          }
+        }
+      }
+    },
+    "said.left.way.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ has %2$@ to go."
+          }
+        }
+      }
+    },
+    "said.left.way.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still %2$@ on %1$@."
+          }
+        }
+      }
+    },
     "said.left": {
       "extractionState": "manual",
       "localizations": {
@@ -459,6 +536,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@ left."
+          }
+        }
+      }
+    },
+    "said.left.paused.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is on pause, with %2$@ to go."
           }
         }
       }
@@ -529,6 +617,28 @@
         }
       }
     },
+    "said.note.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it, that's in your notes: %@"
+          }
+        }
+      }
+    },
+    "said.note.way.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, wrote that down: %@"
+          }
+        }
+      }
+    },
     "said.note": {
       "extractionState": "manual",
       "localizations": {
@@ -591,6 +701,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "There is more than one."
+          }
+        }
+      }
+    },
+    "said.timer.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, starting now."
+          }
+        }
+      }
+    },
+    "said.timer.way.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, %@."
+          }
+        }
+      }
+    },
+    "said.timer.way.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it. %@ from now."
+          }
+        }
+      }
+    },
+    "said.timer.way.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. It's running."
           }
         }
       }
@@ -690,6 +844,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Don't go far!"
+          }
+        }
+      }
+    },
+    "said.timer.named.way.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, starting now."
+          }
+        }
+      }
+    },
+    "said.timer.named.way.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, %2$@ for %1$@."
+          }
+        }
+      }
+    },
+    "said.timer.named.way.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it. %1$@ has %2$@."
+          }
+        }
+      }
+    },
+    "said.timer.named.way.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ on %1$@. It's running."
           }
         }
       }

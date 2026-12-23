@@ -32,6 +32,13 @@ import Testing
         await until { flow.activity == .waiting && listener.isOpen }
     }
 
+    /// Two recognizers do not agree on the volume, so he asks.
+    private func ask() async {
+        let openings = listener.openings
+        listener.hear("Hey Erlen \(phrase)", isFinal: true, hearings: [["Hey Erlen \(phrase)"], ["Hey Erlen how much 100x amp"]])
+        await until { listener.openings > openings && listener.isOpen }
+    }
+
     /// Hears `text`, then waits for the microphone to open again.
     private func hear(_ text: String) async {
         let openings = listener.openings
@@ -43,15 +50,15 @@ import Testing
         let flow = try makeFlow()
         await startWaiting(flow)
         await hear("Hey Erlen \(phrase)")
-        #expect(isProposed(flow))
-        #expect(speaker.said.last?.hasSuffix(Copy.text("confirm.yesOrNo")) == true)
-        // The yes needs no name, because the app has just asked.
-        await hear("yes")
         #expect(isAnswered(flow))
         #expect(speaker.said.last?.contains("100 microliters") == true)
-        #expect(flow.activity == .waiting)
-        await hear("hey er len same again for 20 mL")
-        #expect(isProposed(flow))
+        // The next one needs no name for a moment.
+        #expect(flow.activity == .listening(""))
+        await hear("same again for 20 mL")
+        #expect(speaker.said.last?.contains("200 microliters") == true)
+        await settle()
+        await clock.fire(.followUp)
+        await until { flow.activity == .waiting && listener.isOpen }
     }
 
     /// The microphone of another tab, with hands-free on from the Bench page.
@@ -70,7 +77,8 @@ import Testing
         let flow = try makeFlow()
         await talkOnce(flow)
         await hear(phrase)
-        listener.hear("yes", isFinal: true)
+        await settle()
+        await clock.fire(.followUp)
         await until { isAnswered(flow) && flow.activity == .still }
         await settle()
         #expect(!listener.isOpen)
@@ -95,17 +103,23 @@ import Testing
         #expect(flow.activity == .still)
     }
 
-    @Test func silenceIsNeverAYes() async throws {
+    @Test func aLateYesNeedsNoName() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Erlen \(phrase)")
-        #expect(flow.window == nil)
+        await ask()
+        #expect(isProposed(flow))
+        await settle()
         await clock.fire(.noSpeech)
         await until { flow.activity == .waiting && listener.isOpen }
         #expect(isProposed(flow))
-        #expect(!clock.isWaiting(.sayNo))
-        // It can still be answered later, by name.
-        await hear("Hey Erlen yes")
+        // A longer sentence that starts the same way was meant for somebody else.
+        listener.hear("yes", isFinal: false)
+        await until { flow.activity == .listening("yes") }
+        listener.hear("yes the centrifuge is free", isFinal: false)
+        await until { flow.activity == .waiting }
+        await hear("yes the centrifuge is free")
+        #expect(isProposed(flow))
+        await hear("yeah")
         #expect(isAnswered(flow))
     }
 
@@ -129,7 +143,7 @@ import Testing
         #expect(speaker.said == [Copy.text("handsFree.goAhead")])
         #expect(flow.activity == .listening(""))
         await hear(phrase)
-        #expect(isProposed(flow))
+        #expect(isAnswered(flow))
     }
 
     @Test func aPauseEndsTheCommand() async throws {
@@ -140,7 +154,7 @@ import Testing
         await clock.fire(.silence)
         await until { listener.isFinishing }
         await hear("hey erlen \(phrase)")
-        #expect(isProposed(flow))
+        #expect(isAnswered(flow))
     }
 
     /// The recognizer stops after about a minute, so waiting has to start over by itself.
@@ -220,27 +234,15 @@ import Testing
     @Test func theButtonsStillWork() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Erlen \(phrase)")
+        await ask()
         flow.confirm()
-        await until { isAnswered(flow) && flow.activity == .waiting }
+        await until { isAnswered(flow) && listener.isOpen }
         #expect(flow.isHandsFree)
-        flow.submit(typed: phrase)
-        await until { isProposed(flow) }
+        await settle()
+        await clock.fire(.followUp)
         flow.reject()
         await until { if case .asking = flow.conversation.phase { true } else { false } }
         #expect(flow.isHandsFree)
-    }
-
-    /// A tap is the person holding the phone, so the short way still works.
-    @Test func aTappedCommandKeepsTheTimeToSayNo() async throws {
-        let flow = try makeFlow()
-        await startWaiting(flow)
-        flow.tapTarget()
-        await until { flow.activity == .listening("") }
-        await hear(phrase)
-        #expect(flow.window != nil)
-        await clock.fire(.sayNo)
-        await until { isAnswered(flow) }
     }
 
     @Test func muteClosesTheMicrophoneUntilItIsUndone() async throws {
@@ -254,7 +256,7 @@ import Testing
         // Coming back to the app or typing must not undo it.
         flow.returnToScreen(handsFree: true)
         flow.submit(typed: phrase)
-        await until { isProposed(flow) }
+        await until { isAnswered(flow) }
         await settle()
         #expect(listener.openings == openings)
         flow.cancel()
@@ -277,7 +279,7 @@ import Testing
     @Test func muteStopsAnExchangeAtOnce() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)
-        await hear("Hey Erlen \(phrase)")
+        await ask()
         flow.setMuted(true)
         #expect(!listener.isOpen)
         #expect(flow.activity == .still)
@@ -345,6 +347,6 @@ import Testing
         #expect(flow.conversation.phase == .idle)
         #expect(speaker.said.isEmpty)
         await hear("Hey Erlen \(phrase)")
-        #expect(isProposed(flow))
+        #expect(isAnswered(flow))
     }
 }

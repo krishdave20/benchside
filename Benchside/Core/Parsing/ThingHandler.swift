@@ -24,7 +24,8 @@ extension ThingHandler {
 
 enum ThingPlan: Hashable, Sendable {
     /// Everything required is there. `readBack` says what will happen, with the numbers and units
-    /// as they will be saved. Set `needsYes` for anything saved, changed or deleted. `spoken` is
+    /// as they will be saved. Set `needsYes` for anything saved, changed or deleted: it is then asked about if it
+    /// is a deletion or may have been misheard. `spoken` is
     /// the same for the voice, such as "milligrams per milliliter" for "mg/mL".
     case ready(readBack: String, spoken: String? = nil, needsYes: Bool)
     /// One required thing is missing, or an optional one was said and is not there, such as a

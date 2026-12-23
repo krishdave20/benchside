@@ -37,20 +37,29 @@ enum CommandRules {
         .gotIt: ["got it", "okay", "ok", "thanks", "thank you", "okay thanks", "ok thanks", "got it thanks", "understood", "all right", "alright"],
         .redo: ["redo", "redo this step", "redo that step", "redo the step", "redo this", "redo that", "redo step", "do that again", "do it again"],
         .count: ["count", "count one", "add one", "plus one", "tally"],
-        .undo: ["undo", "undo that", "undo it", "take that back", "scratch that", "delete that"],
+        .undo: ["undo", "undo that", "undo it", "take that back", "scratch that", "delete that", "oops", "whoops", "oopsie", "my bad", "oops my bad", "no not that", "nope not that"],
         .whereWasI: ["where was i", "where am i", "where were we", "where are we", "what step am i on", "which step am i on", "what step was i on"],
         .whatsNext: ["what's next", "whats next", "what is next", "what comes next", "what's the next step", "what is the next step", "what do i do next"],
         .holdPlace: ["hold my place", "save my place", "keep my place", "remember my place"],
         .lastEntry: ["what did i just add", "what did i add", "what did i add last", "what did i just do", "what was the last thing i added", "what did i last add"],
         .finishTime: ["if i start now when am i done", "if i start now when will i be done", "when am i done", "when will i be done", "when will this be done", "when do i finish", "if i start now when do i finish"],
         .wentWrong: ["something went wrong", "that went wrong", "it went wrong", "i made a mistake", "i messed up"],
-        .confirm: ["yes", "yeah", "yep", "yup", "correct", "confirm", "that's right", "thats right", "that is right", "go ahead"],
-        .reject: ["no", "nope", "wrong", "that's wrong", "thats wrong", "that is wrong", "that's not right", "incorrect", "neither", "neither one", "neither of them"],
-        .cancel: ["cancel", "cancel that", "never mind", "nevermind", "forget it", "forget that"],
+        .confirm: ["yes", "yeah", "yep", "yup", "correct", "confirm", "that's right", "thats right", "that is right", "go ahead", "yea", "ya", "mhm", "yes please", "do it"],
+        .reject: ["no", "nope", "nah", "no thanks", "no thank you", "nah thanks", "wrong", "that's wrong", "thats wrong", "that is wrong", "that's not right", "incorrect", "neither", "neither one", "neither of them"],
+        .cancel: ["stop", "stop it", "stop that", "cancel", "cancel that", "never mind", "nevermind", "forget it", "forget that"],
     ]
 
     private static let lookup = Dictionary(
         phrases.flatMap { command, phrases in phrases.map { ($0, command) } }, uniquingKeysWith: { a, _ in a })
+
+    /// "Okay" and "um" are left out of every sentence, so nothing is left when they are all of it.
+    static func isFiller(_ transcript: String) -> Bool {
+        Tokenizer.tokens(in: transcript).map(\.word).filter { $0.contains { $0.isLetter || $0.isNumber } }.allSatisfy(fillers.contains)
+    }
+
+    private static let fillers: Set = [
+        "ok", "okay", "um", "umm", "uh", "uhh", "uhhh", "er", "erm", "hm", "hmm", "hmmm", "mm", "mmm", "ah", "ahh", "oh", "so", "well", "cool", "nice", "great", "perfect", "sweet",
+    ]
 
     static func parse(_ utterance: Utterance) -> Utterance.Result? {
         // As it was said first: "now" is left out below, and "not now" needs it.

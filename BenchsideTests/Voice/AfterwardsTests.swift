@@ -35,22 +35,19 @@ import Testing
     private var notes: [String] { log.notes.compactMap { if case .note(let note) = $0.content { note.text } else { nil } } }
 
     @Test(arguments: ["no, fifteen", "no, fifteen minutes", "make that fifteen"])
-    func aWrongTimerIsReplacedAfterAYes(correction: String) async {
+    func aWrongTimerIsReplaced(correction: String) async {
         await type("start a fifty minute timer for the gel")
         await type(correction)
-        #expect(minutes == [50], "nothing changes before the yes")
-        await type("yes")
         #expect(minutes == [15])
         #expect(board.timers.runs.first?.name == "gel")
     }
 
-    @Test func noLeavesTheFirstTimer() async {
+    @Test func aNewTimerReplacesNothing() async {
         await type("set a timer for fifty minutes")
         await type("no, fifteen")
-        await type("no")
-        #expect(minutes == [50])
+        #expect(minutes == [15])
         await type("set a timer for two minutes")
-        #expect(minutes.count == 2, "a new timer replaces nothing")
+        #expect(minutes.count == 2)
     }
 
     /// It used to change the calculation from before the timer.
@@ -59,8 +56,7 @@ import Testing
         await type("yes")
         await type("set a timer for fifty minutes")
         await type("no, fifteen")
-        guard case .suggested(let suggestion) = flow.conversation.phase else { return #expect(Bool(false)) }
-        #expect(suggestion.intent == .startNamedTimer(name: nil, duration: TimeSpan(15, .minutes)))
+        #expect(minutes == [15])
     }
 
     @Test func aNoteIsSaidAgainAndReplaced() async {
@@ -84,6 +80,37 @@ import Testing
         await type("set a timer for five minutes")
         await type("got it")
         #expect(flow.conversation.phase == .idle && minutes == [5])
+    }
+
+    @Test(arguments: [
+        "nope, set a five minute timer", "no do this instead, start a five minute timer", "oops I meant set a five minute timer",
+        "nah, set a timer for five minutes instead",
+    ])
+    func nopeDoThisInstead(words: String) async {
+        await type("set a timer for fifty minutes")
+        await type(words)
+        #expect(minutes == [5])
+    }
+
+    /// The timer was fine. It was only the wrong moment for something else.
+    @Test func anotherKindOfThingReplacesNothing() async {
+        await type("set a timer for fifty minutes")
+        await type("no, note the pellet was loose")
+        #expect(minutes == [50] && notes == ["the pellet was loose"])
+    }
+
+    @Test(arguments: ["oops", "whoops", "my bad", "oops, scratch that", "nope, undo that", "nope not that"])
+    func oopsTakesItBack(words: String) async {
+        await type("set a timer for five minutes")
+        await type(words)
+        #expect(minutes.isEmpty)
+    }
+
+    @Test(arguments: ["no way", "nope", "oops I dropped it", "nah", "no do that"])
+    func aNoAloneTakesNothingBack(words: String) async {
+        await type("set a timer for five minutes")
+        await type(words)
+        #expect(minutes == [5])
     }
 
     // MARK: Reminders
@@ -129,15 +156,6 @@ import Testing
         #expect(hours(12, .am, nil) == 12)
         #expect(hours(15, nil, nil) == 3)
         #expect(hours(15, .pm, nil) == nil)
-    }
-
-    /// "Okay" could mean "I heard you", so it never counts as a yes.
-    @Test func okayIsNotAYes() async {
-        await type("set a timer for fifty minutes")
-        await type("no, fifteen")
-        await type("okay")
-        #expect(minutes == [50])
-        #expect(flow.conversation.isWaiting)
     }
 
     @Test func goOnSaysTheNextPart() {

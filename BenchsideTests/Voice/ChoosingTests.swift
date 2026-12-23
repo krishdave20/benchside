@@ -105,19 +105,18 @@ import Testing
         #expect(done.intents == timer(90))
     }
 
-    /// The numbers still have to be read back before anything is recorded.
-    @Test func aPickedCalculationIsReadBack() async {
+    @Test func aPickedCalculationIsAnswered() async {
         flow.tapTarget()
         await hear("how much 100x amp for 15 mL", "how much 100x amp for 50 mL")
         await hear("the second one", "the second one")
-        guard case .proposed(let proposal) = flow.conversation.phase else { return #expect(Bool(false), "not read back") }
-        #expect(proposal.request[.finalVolume] == .volume(Volume(50, .milliliters)))
+        guard case .answered(let answer) = flow.conversation.phase else { return #expect(Bool(false), "not answered") }
+        #expect(answer.request[.finalVolume] == .volume(Volume(50, .milliliters)))
     }
 
-    @Test func withOnlyOneThatMakesSenseItAsksYesOrNo() async {
+    @Test func theOneThatMakesSenseIsDone() async {
         flow.tapTarget()
         await hear("start a ten minute timer", "star a tent min it")
-        #expect(options.isEmpty && done.intents.isEmpty)
-        guard case .suggested = flow.conversation.phase else { return #expect(Bool(false), "not asked") }
+        await settle()
+        #expect(options.isEmpty && done.intents == [.startNamedTimer(name: nil, duration: TimeSpan(10, .minutes))], "\(done.intents)")
     }
 }

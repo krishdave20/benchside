@@ -1,7 +1,7 @@
 /// "That's the last of the kan", "we're low on filter tips" and "what are we low on?".
 extension LabRules {
     private static let isLow: [String] = {
-        let people = ["we're", "i'm", "we are", "i am"]
+        let people = ["we're", "were", "i'm", "im", "we are", "i am"]
         return people.flatMap { who in
             ["running low on", "getting low on", "low on", "running out of", "almost out of", "nearly out of", "all out of", "out of", "down to the last"].map { "\(who) \($0)" }
         } + [
@@ -67,7 +67,7 @@ extension LabRules {
     private static func before(_ words: Set<String>, _ rest: [Token]) -> [Token]? {
         guard let cut = rest.lastIndex(where: { words.contains($0.word) }) else { return nil }
         let list = rest[(cut + 1)...].map(\.word).filter { $0 != "the" && $0 != "my" && $0 != "our" }
-        return [["low", "list"], ["running", "low", "list"], ["order", "list"], ["shopping", "list"]].contains(list)
+        return [["list"], ["low", "list"], ["running", "low", "list"], ["order", "list"], ["shopping", "list"]].contains(list)
             ? Array(rest[..<cut]) : nil
     }
 }

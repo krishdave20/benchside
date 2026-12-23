@@ -72,11 +72,9 @@ import Testing
         #expect(paused == ["western"])
     }
 
-    @Test func aNameThatFitsNoneIsNeverGuessed() async throws {
+    @Test func anUnknownNameMeansTheOnlyTimerThereIs() async throws {
         try start(("western", 60))
         await type("pause the weston")
-        #expect(paused.isEmpty)
-        await type("yes")
         #expect(paused == ["western"])
         await type("resume the western")
         try start(("gel", 30))

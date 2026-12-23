@@ -2124,6 +2124,28 @@
         }
       }
     },
+    "news.talking": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen talks with you now"
+          }
+        }
+      }
+    },
+    "news.talking.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk away, with no tapping in between. Ask why, chat about the gel, or say \"nope, do this instead\". Erlen does what you say right away, and \"scratch that\" takes it back. Chatting needs Apple Intelligence."
+          }
+        }
+      }
+    },
     "news.tapErlen": {
       "extractionState": "manual",
       "localizations": {

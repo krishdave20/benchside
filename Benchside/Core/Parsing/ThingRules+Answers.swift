@@ -39,7 +39,7 @@ extension ThingRules {
     /// "No, 25 mg/mL", "make that box B" and "no, yesterday", while something is read back. A
     /// location counts only if one was said before, so stray words cannot add one.
     func correct(_ request: ThingRequest, with transcript: String) -> ThingRequest? {
-        let refusals: Set = ["no", "nope", "sorry", "wait", "actually", "oops"]
+        let refusals: Set = ["no", "nope", "nah", "sorry", "wait", "actually", "oops", "whoops"]
         let tokens = Array(Utterance(transcript).trimmed.drop { refusals.contains($0.word) })
         var request = request
         if let detail = concentration(tokens, in: request), request.details[.concentration] != nil {

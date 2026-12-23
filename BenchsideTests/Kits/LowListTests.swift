@@ -59,12 +59,12 @@ import Testing
         #expect(lab.low.items.count == 1)
     }
 
-    /// The whole way, from the words to the list, with a yes in between.
-    @Test func nothingIsOnTheListBeforeTheYes() async throws {
+    /// The whole way, from the words to the list and back.
+    @Test func aWordPutsItOnTheListAndAnotherTakesItOff() async throws {
         let waits = FakeClock()
         let flow = VoiceFlow(parser: parser, listener: FakeListener(), speaker: FakeSpeaker(), phrases: [], wait: { await waits.wait($0) })
         flow.things = ThingDesk([handler])
-        for (said, count) in [("we're low on filter tips", 0), ("no", 0), ("we're low on filter tips", 0), ("yes", 1)] {
+        for (said, count) in [("we're low on filter tips", 1), ("scratch that", 0), ("we're low on filter tips", 1)] {
             flow.submit(typed: said)
             await settle()
             #expect(lab.low.items.count == count, "\(said)")

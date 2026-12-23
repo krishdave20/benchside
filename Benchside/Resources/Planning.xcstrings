@@ -1332,17 +1332,6 @@
         }
       }
     },
-    "remind.said.done": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's with your reminders."
-          }
-        }
-      }
-    },
     "remind.said.every": {
       "extractionState": "manual",
       "localizations": {

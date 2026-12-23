@@ -78,11 +78,7 @@ private struct TypeField: View {
                 flow.submit(typed: text)
                 close()
             }
-            .onAppear {
-                isFocused = true
-                // Typing takes longer than the time to object, so it stops the clock.
-                flow.typingStarted()
-            }
+            .onAppear { isFocused = true }
     }
 }
 

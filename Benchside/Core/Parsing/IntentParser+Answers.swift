@@ -31,6 +31,10 @@ extension IntentParser {
                     if request.kind == .agaroseGel { updated.settlePercents(asVolume: false) }
                 } else {
                     updated.known.append(RecordedItem(field, value, name: nil))
+                    // A 100X stock is made to be used at 1X.
+                    if field == .stockConcentration, case .foldConcentration = value, updated.missing.contains(.field(.targetConcentration)) {
+                        updated.known.append(RecordedItem(.targetConcentration, FoldConcentration(1, .fold)))
+                    }
                 }
                 return updated
             }
