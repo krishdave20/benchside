@@ -1970,6 +1970,28 @@
         }
       }
     },
+    "news.tapErlen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The fun moved out of Settings"
+          }
+        }
+      }
+    },
+    "news.tapErlen.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Erlen on the Bench page, or the party popper in the corner. It is there if you turned the fun on under Features."
+          }
+        }
+      }
+    },
     "news.toolbox": {
       "extractionState": "manual",
       "localizations": {

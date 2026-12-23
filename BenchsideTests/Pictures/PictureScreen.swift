@@ -63,6 +63,13 @@ extension PictureScreen {
         PictureScreen(name: "bench-home") { world in
             Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }
         },
+        PictureScreen(name: "bench-home-fun") { world in
+            let extras = Extras(defaults: world.defaults)
+            extras[.fun] = true
+            return Tabbed(tab: .bench) {
+                BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board, extras: extras) { _ in }
+            }
+        },
         PictureScreen(name: "bench-session", atBench: true) { world in
             try world.startTimers()
             return Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }
