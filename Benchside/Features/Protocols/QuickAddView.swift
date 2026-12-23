@@ -16,6 +16,8 @@ struct QuickAddView: View {
     @State private var isNaming = false
     @State private var newName = ""
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @Environment(StarterShelf.self) private var shelf
+    @Environment(ProfileKeeper.self) private var keeper
     @FocusState private var isTyping: Bool
 
     /// Markdown has no constant of its own, so it is looked up by its file ending.
@@ -38,6 +40,14 @@ struct QuickAddView: View {
                     if source.isBlank {
                         Button { isNaming = true } label: {
                             Text(Copy.text("protocol.add.blank")).underline().frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        if shelf.hasHidden(for: keeper.profile.fields) {
+                            Button {
+                                shelf.showAll(for: keeper.profile.fields)
+                                dismiss()
+                            } label: {
+                                Text(Copy.text("protocol.starters.showHidden")).underline().frame(maxWidth: .infinity, minHeight: 44)
+                            }
                         }
                     }
                 }

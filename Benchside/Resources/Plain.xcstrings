@@ -990,6 +990,72 @@
           }
         }
       }
+    },
+    "welcome.hello.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is Erlen"
+          }
+        }
+      }
+    },
+    "welcome.hello.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen is a bench companion. It keeps time, does dilutions and writes down notes."
+          }
+        }
+      }
+    },
+    "welcome.tour.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Erlen can do"
+          }
+        }
+      }
+    },
+    "welcome.tour.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few things to start with."
+          }
+        }
+      }
+    },
+    "welcome.voice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers are read back in this voice. The rest are in Settings."
+          }
+        }
+      }
+    },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the flask looks all over the app."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

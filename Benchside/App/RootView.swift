@@ -38,6 +38,8 @@ struct RootView: View {
         }
         .tint(Look.accent)
         .preferredColorScheme(style.colorScheme)
+        // Inside the line below, so the first screens follow the Little movements switch too.
+        .offersAccount()
         .environment(\.littleMovements, littleMovements)
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
             Task { await voices.refresh() }
