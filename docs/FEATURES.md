@@ -361,7 +361,7 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- **Dividers.** Tabs along the top of the Notebook: Sessions and My stocks. My stocks is the same page
+- **Dividers.** Tabs along the top of the Notebook: Sessions, My week and My stocks. My stocks is the same page
   and the same bottles as in Tools. More dividers can join once they have something to show.
 - **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
   deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else

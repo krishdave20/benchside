@@ -3,13 +3,14 @@ import SwiftUI
 
 /// What the Notebook is divided into. A new part gets a case here, a color and a name.
 enum NotebookDivider: String, CaseIterable, Identifiable {
-    case sessions, stocks
+    case sessions, week, stocks
 
     var id: Self { self }
 
     var color: Color {
         switch self {
         case .sessions: Look.liquid
+        case .week: Look.blush
         case .stocks: Look.agar
         }
     }
@@ -43,6 +44,7 @@ struct NotebookView: View {
     @ViewBuilder private var page: some View {
         switch divider {
         case .sessions: SessionsPage()
+        case .week: MyWeekView()
         // The same page as in Tools, with the same bottles.
         case .stocks: StocksView(lexicon: lexicon)
         }
@@ -68,7 +70,7 @@ private struct DividerTabs: View {
     @Binding var chosen: NotebookDivider
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(alignment: .bottom, spacing: 4) {
             ForEach(NotebookDivider.allCases) { divider in
                 let isChosen = divider == chosen
                 Button { chosen = divider } label: {
@@ -76,7 +78,7 @@ private struct DividerTabs: View {
                         .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                        .padding(.horizontal, 18)
+                        .padding(.horizontal, 14)
                         .frame(minHeight: isChosen ? 50 : 44)
                         .background { DividerTab().fill(isChosen ? Look.card : divider.color.opacity(0.55)) }
                         .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
@@ -92,7 +94,7 @@ private struct DividerTabs: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(Look.ink)
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 16)
         .padding(.top, 8)
         .background(alignment: .bottom) { Look.ink.frame(height: Look.line).offset(y: Look.line / 2) }
         .background(Look.page)

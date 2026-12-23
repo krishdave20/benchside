@@ -10,6 +10,7 @@ struct BenchsideApp: App {
     @State private var board: TimerBoard
     @State private var log: SessionLog
     @State private var topics: TopicBook
+    @State private var week: MyWeek
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
     @State private var profile = ProfileKeeper()
@@ -38,6 +39,11 @@ struct BenchsideApp: App {
         _log = State(initialValue: log)
         let topicStore = (try? ItemFile.topics.container(inMemory: Self.isForScreenshots)).map { ItemStore<Topic>(container: $0) }
         _topics = State(initialValue: TopicBook(keeper: ItemKeeper(store: topicStore), log: log))
+        _week = State(initialValue: MyWeek(
+            log: log,
+            marks: (try? ItemFile.noteMarks.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            meetings: (try? ItemFile.meetings.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
@@ -68,6 +74,7 @@ struct BenchsideApp: App {
                     .environment(voices)
                     .environment(log)
                     .environment(topics)
+                    .environment(week)
                     .environment(protocols)
                     .environment(desk)
                     .environment(dayBook)
