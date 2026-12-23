@@ -914,6 +914,28 @@
         }
       }
     },
+    "week.said.meeting.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ today at %2$@. 1 question is open."
+          }
+        }
+      }
+    },
+    "week.said.meeting.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ today at %2$@. %3$@ questions are open."
+          }
+        }
+      }
+    },
     "week.section.aim": {
       "extractionState": "manual",
       "localizations": {
