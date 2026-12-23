@@ -34,7 +34,7 @@ struct DividerTabs: View {
                 }
                 .onAppear { scroll.scrollTo(chosen, anchor: .center) }
         }
-        .sensoryFeedback(.selection, trigger: chosen)
+        .buzzes(.selection, trigger: chosen)
     }
 }
 

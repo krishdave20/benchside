@@ -232,6 +232,39 @@
         }
       }
     },
+    "fun.bingo.won": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingo."
+          }
+        }
+      }
+    },
+    "fun.game.balanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced."
+          }
+        }
+      }
+    },
+    "fun.game.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All five balanced."
+          }
+        }
+      }
+    },
     "handsFree.goAhead": {
       "extractionState": "manual",
       "localizations": {
@@ -408,13 +441,277 @@
         }
       }
     },
-    "look.loud.detail": {
+    "meet.chat.chatty": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extra exclamation marks and capital letters. Needs Jokes on."
+            "value": "How chatty should Erlen be?"
+          }
+        }
+      }
+    },
+    "meet.chat.experience": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How new are you to research?"
+          }
+        }
+      }
+    },
+    "meet.chat.experience.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted."
+          }
+        }
+      }
+    },
+    "meet.chat.extras": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extras, if you want any."
+          }
+        }
+      }
+    },
+    "meet.chat.field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is your field?"
+          }
+        }
+      }
+    },
+    "meet.chat.field.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted."
+          }
+        }
+      }
+    },
+    "meet.chat.hello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should %@ call you?"
+          }
+        }
+      }
+    },
+    "meet.chat.hello.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, %@."
+          }
+        }
+      }
+    },
+    "meet.chat.sample": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gel is running. 30 min."
+          }
+        }
+      }
+    },
+    "meet.chat.work": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you do most?"
+          }
+        }
+      }
+    },
+    "meet.chat.work.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Those calculators come first."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing written down today."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@."
+          }
+        }
+      }
+    },
+    "meet.friend.bottle.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glug likes a closed lid."
+          }
+        }
+      }
+    },
+    "meet.friend.centrifuge.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dizzy is a dramatic centrifuge."
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip is a nervous pipette."
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip worries about dripping."
+          }
+        }
+      }
+    },
+    "meet.friend.timer.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick is loud."
           }
         }
       }
@@ -425,7 +722,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlen, the flask."
+            "value": "%@, the flask."
           }
         }
       }
@@ -459,6 +756,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goggles on."
+          }
+        }
+      }
+    },
+    "meet.pick.labCoat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab coat on."
           }
         }
       }
@@ -668,6 +976,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The flask is at the top of the page. Change its liquid and what it wears."
+          }
+        }
+      }
+    },
+    "news.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make it yours"
           }
         }
       }
@@ -1207,39 +1526,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erlen is a bench companion. It keeps time, does dilutions and writes down notes."
-          }
-        }
-      }
-    },
-    "welcome.hello.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is Erlen"
-          }
-        }
-      }
-    },
-    "welcome.tour.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A few things to start with."
-          }
-        }
-      }
-    },
-    "welcome.tour.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What Erlen can do"
           }
         }
       }

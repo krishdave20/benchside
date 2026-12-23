@@ -64,7 +64,8 @@ struct BackupCoverageTests {
             // Only for playing a sample.
             "UserDefaults(suiteName": ["VoiceStep.swift"],
             "applicationSupportDirectory": [], "documentDirectory": [], "documentsDirectory": [], "libraryDirectory": [],
-            "cachesDirectory": [], "NSHomeDirectory": ["ProtocolInbox.swift"], ".write(to": [], "createFile(": [], "createDirectory(": [],
+            "cachesDirectory": [], "NSHomeDirectory": ["ProtocolInbox.swift"], // A short sound, made again when it is needed.
+            ".write(to": ["LittleSounds.swift"], "createFile(": [], "createDirectory(": [],
             "FileHandle(": ["ProtocolTextFile.swift"], "SecItemAdd": [], "NSUbiquitousKeyValueStore": [], "containerURL(": [], ".modelContainer(": [],
         ]
         for (file, text) in try Self.source() {

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// What the app can do today. A feature joins this list when it works, and not before.
 ///
-/// Extras will have their switches here, off at first. None is built yet, so nothing is said of them.
+/// Extras have their switches under this list, all off at first.
 enum Feature: String, CaseIterable, Identifiable {
     case sessions, protocols, calculators, voice, timers, stocks, notes
 
@@ -43,6 +43,10 @@ struct FeaturesPage: View {
     var body: some View {
         SettingsScroll(title: "settings.features") {
             RuledRows(items: Feature.allCases) { row($0) }.buttonStyle(PressStyle())
+            SettingsSection(title: "extras.title") {
+                Text(Copy.text("extras.body"))
+                ExtrasPicker()
+            }
         }
     }
 

@@ -254,6 +254,17 @@
         }
       }
     },
+    "again.part.why": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why: %@"
+          }
+        }
+      }
+    },
     "again.resume": {
       "extractionState": "manual",
       "localizations": {
@@ -1273,6 +1284,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "On %1$@ you wrote: %2$@"
+          }
+        }
+      }
+    },
+    "protocol.cue.lastTime.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You left a note on this step last time. It is on the screen."
           }
         }
       }
@@ -3114,6 +3136,28 @@
         }
       }
     },
+    "protocol.step.why": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why"
+          }
+        }
+      }
+    },
+    "protocol.step.why.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reason for this step, in your words or your mentor's. It stays folded up while you follow."
+          }
+        }
+      }
+    },
     "protocol.steps": {
       "extractionState": "manual",
       "localizations": {
@@ -3396,6 +3440,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ times %2$@"
+          }
+        }
+      }
+    },
+    "protocol.why.hidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folded up"
+          }
+        }
+      }
+    },
+    "protocol.why.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why this step?"
+          }
+        }
+      }
+    },
+    "protocol.why.shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing"
           }
         }
       }

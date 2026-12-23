@@ -202,8 +202,15 @@ extension PictureScreen {
         PictureScreen(name: "settings-about") { _ in Pushed { AboutErlen() } },
         PictureScreen(name: "settings-features") { _ in Pushed { FeaturesPage { _ in } } },
         PictureScreen(name: "settings-news") { _ in Pushed { NewsPage() } },
-        welcome(.hello), welcome(.dress), welcome(.voice), welcome(.field), welcome(.tour),
-    ]
+        PictureScreen(name: "settings-units") { _ in Pushed { UnitsPage() } },
+        PictureScreen(name: "fun-friends") { _ in Pushed { FriendsPage() } },
+        PictureScreen(name: "fun-bingo") { _ in Pushed { BingoPage() } },
+        PictureScreen(name: "fun-game") { _ in Pushed { RotorGamePage() } },
+        PictureScreen(name: "fun-tips") { _ in Pushed { TipJarPage() } },
+        PictureScreen(name: "fun-excuses") { _ in Pushed { ExcusePage() } },
+        PictureScreen(name: "fun-stamp") { _ in Pushed { StampPage() } },
+        PictureScreen(name: "fun-send-off") { _ in Pushed { SendOffPage() } },
+    ] + Onboarding.Step.allCases.map(welcome)
 
     private static func welcome(_ step: Onboarding.Step) -> PictureScreen {
         PictureScreen(name: "welcome-\(step.rawValue + 1)-\(step)", filling: .empty) { _ in

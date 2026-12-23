@@ -6,7 +6,7 @@ struct StepEditor: View {
     let isNew: Bool
     let done: (ProtocolStep) -> Void
 
-    private enum Entry { case name, notes, time, temperature, speed }
+    private enum Entry { case name, notes, why, time, temperature, speed }
 
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focus: Entry?
@@ -20,6 +20,10 @@ struct StepEditor: View {
                     VStack(alignment: .leading, spacing: 16) {
                         field("protocol.step.name") { entry("protocol.step.name", $form.name, .name, lines: 1...6) }
                         field("protocol.step.notes") { entry("protocol.step.notes", $form.notes, .notes, lines: 1...8) }
+                        field("protocol.step.why") {
+                            entry("protocol.step.why", $form.why, .why, lines: 1...8)
+                            Text(Copy.text("protocol.step.why.hint")).font(.footnote).foregroundStyle(Look.faintInk)
+                        }
                     }
                     .sketchCard()
                     VStack(alignment: .leading, spacing: 16) {
@@ -57,7 +61,7 @@ struct StepEditor: View {
         .interactiveDismissDisabled()
         .onAppear { if isNew { focus = .name } }
         .onChange(of: form) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func finish() {

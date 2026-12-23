@@ -22,7 +22,7 @@ private struct OpensOnShake: ViewModifier {
                 isOpen = true
             }
             .sheet(isPresented: $isOpen, onDismiss: { undo?.isHeld = false }) { TellSheet() }
-            .sensoryFeedback(.impact, trigger: isOpen) { _, opened in opened }
+            .buzzes(.impact, trigger: isOpen) { _, opened in opened }
     }
 }
 

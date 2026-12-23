@@ -33,6 +33,9 @@ struct AccountPage: View {
                 AccountSection(title: Copy.text("account.fields"), detail: Copy.text("account.fields.detail")) {
                     FieldPicker(fields: $keeper.profile.fields)
                 }
+                AccountSection(title: Copy.text("account.work"), detail: Copy.text("account.work.detail")) {
+                    WorkPicker(work: $keeper.profile.work)
+                }
                 AccountSection(title: Copy.text("account.experience")) {
                     ExperiencePicker(experience: $keeper.profile.experience)
                 }
@@ -49,7 +52,7 @@ struct AccountPage: View {
         .foregroundStyle(Look.ink)
         .navigationTitle(AccountText().row(keeper.profile))
         .navigationBarTitleDisplayMode(.inline)
-        .fullScreenCover(isPresented: $isGettingToKnow) { Onboarding(profile: keeper.profile) }
+        .getsToKnowErlen(isPresented: $isGettingToKnow)
     }
 }
 

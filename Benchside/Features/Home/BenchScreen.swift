@@ -35,7 +35,7 @@ struct BenchScreen: View {
         .sheet(item: $wrapUp) { stage in
             WrapUpView(stage: stage, timers: board.timers) { path.append(NotebookPage.session($0)) }
         }
-        .sheet(isPresented: $isWriting) { NoteSheet() }
+        .sheet(isPresented: $isWriting) { GlovePad() }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif
@@ -100,7 +100,7 @@ struct BenchScreen: View {
                 flow.setHandsFree(false)
             }
         }
-        .sensoryFeedback(.start, trigger: log.isInSession) { _, started in started }
+        .buzzes(.start, trigger: log.isInSession) { _, started in started }
     }
 
     @ViewBuilder private var home: some View {

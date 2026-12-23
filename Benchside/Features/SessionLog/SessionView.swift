@@ -35,6 +35,7 @@ struct SessionView: View {
                         .buttonStyle(.plain)
                         .onSheet(row: 1, of: 2)
                 }
+                if session.isEnded, Extras.shared.isOn(.stamp) { VictoryStamp(session: id).onPage() }
                 AgainRows(runs: desk.finished(in: session)) { again = RunLink(id: $0) }
                 CompareRows(runs: desk.finished(in: session).filter { !desk.comparable(to: $0).isEmpty })
                 SheetTitle("session.timeline")

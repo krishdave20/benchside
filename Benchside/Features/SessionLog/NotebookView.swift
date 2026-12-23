@@ -112,12 +112,13 @@ struct QuietMenu<Value: Hashable>: View {
         Menu {
             Picker(title, selection: $value) { ForEach(choices, id: \.self) { Text(name($0)).tag($0) } }
         } label: {
-            HStack(spacing: 5) {
-                Text(title).foregroundStyle(Look.faintInk)
-                Text(name(value)).fontWeight(.semibold).foregroundStyle(Look.accent)
-                Image(systemName: "chevron.up.chevron.down").imageScale(.small).foregroundStyle(Look.accent)
+            // On one line if it fits, and stacked if the text is large.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 5) { words }
+                VStack(alignment: .leading, spacing: 2) { words }
             }
             .font(.subheadline)
+            .multilineTextAlignment(.leading)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
@@ -125,5 +126,14 @@ struct QuietMenu<Value: Hashable>: View {
         .buttonStyle(.borderless)
         .accessibilityLabel(title)
         .accessibilityValue(name(value))
+    }
+
+    @ViewBuilder private var words: some View {
+        Text(title).foregroundStyle(Look.faintInk)
+        HStack(spacing: 5) {
+            Text(name(value)).fontWeight(.semibold)
+            Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+        }
+        .foregroundStyle(Look.accent)
     }
 }

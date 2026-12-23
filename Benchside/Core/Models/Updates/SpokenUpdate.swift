@@ -20,6 +20,8 @@ struct SpokenUpdate: Identifiable, Hashable, Sendable {
     let expires: Date
     /// The finished sentence. Names and numbers in it come from saved data.
     let text: String
+    /// Said instead of `text` without headphones, when other people may hear it.
+    var openText: String?
 
     func isCurrent(at date: Date) -> Bool { due <= date && date < expires }
 }

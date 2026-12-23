@@ -71,10 +71,10 @@ struct ListenView: View {
         .onChange(of: flow.conversation.phase) { _, phase in
             if case .answered = phase { figure += 1 }
         }
-        .sensoryFeedback(trigger: flow.activity) { old, new in
+        .buzzes(trigger: flow.activity) { old, new in
             if case .listening = new { if case .listening = old { nil } else { .start } } else { nil }
         }
-        .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
+        .buzzes(trigger: flow.conversation.phase) { _, new in
             switch new {
             case .answered, .done: .success
             case .asking, .suggested, .askingTime, .askingNote, .thing, .refused: .warning

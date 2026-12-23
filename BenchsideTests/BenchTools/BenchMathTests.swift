@@ -39,6 +39,8 @@ import Testing
         Line(typed: "3 x 45 s + 10 min", value: .time(TimeSpan(735, .seconds)), reading: "(3 × 45 s) + 10 min"),
         Line(typed: "2e-3 L", value: .volume(Volume(2, .milliliters)), reading: "2e-3 L"),
         Line(typed: "1,000 µL", value: .volume(Volume(1, .milliliters)), reading: "1,000 µL"),
+        // Left over from rounding, so nothing.
+        Line(typed: "0.3 mL - 0.1 mL - 0.2 mL", value: .volume(Volume(0, .milliliters)), reading: "(0.3 mL − 0.1 mL) − 0.2 mL"),
         Line(typed: "2 - 5", value: .ratio(-3), reading: "2 − 5"),
     ]
 

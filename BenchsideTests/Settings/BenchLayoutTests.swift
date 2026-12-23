@@ -9,8 +9,10 @@ import Testing
 
     @Test(arguments: widths) func thingsStandApartOnTheShelf(width: CGFloat) {
         let layout = BenchLayout(width: width)
+        let onShelf = BenchThing.onShelf.map(layout.slot)
+        for (left, right) in zip(onShelf, onShelf.dropFirst()) { #expect(left.maxX <= right.minX + 0.01) }
+        #expect(onShelf.allSatisfy { !$0.intersects(layout.hook) })
         let slots = BenchThing.all.map(layout.slot)
-        for (left, right) in zip(slots, slots.dropFirst()) { #expect(left.maxX <= right.minX + 0.01) }
         #expect(slots.allSatisfy { $0.minX >= -0.01 && $0.maxX <= width + 0.01 })
         // Apple's smallest size for something to tap.
         #expect(slots.allSatisfy { $0.width >= 44 && $0.height >= 44 })
@@ -19,7 +21,7 @@ import Testing
 
     @Test(arguments: widths) func thingsSnapOnErlenAndNotOnTheShelf(width: CGFloat) {
         let layout = BenchLayout(width: width)
-        for gear in [FlaskOutfit.goggles, .partyHat] {
+        for gear in [FlaskOutfit.goggles, .partyHat, .labCoat] {
             #expect(layout.snaps(gear, at: layout.worn(gear)))
             #expect(!layout.snaps(gear, at: layout.onShelf(gear)))
             #expect(layout.wornFrame(gear).minY >= 0)

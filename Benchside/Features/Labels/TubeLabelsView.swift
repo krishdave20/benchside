@@ -44,7 +44,7 @@ struct TubeLabelsView: View {
         }
         // Another list starts with no caps done.
         .onChange(of: labels) { done = 0 }
-        .sensoryFeedback(.selection, trigger: done)
+        .buzzes(.selection, trigger: done)
     }
 
     /// Caps are written in order, so a tap marks everything up to that one. A tap on the last one

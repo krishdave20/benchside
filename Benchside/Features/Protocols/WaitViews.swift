@@ -146,7 +146,7 @@ struct WaitSheet: View {
         .presentationDetents([.medium, .large])
         .onAppear { isTyping = true }
         .onChange(of: form) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func finish() {

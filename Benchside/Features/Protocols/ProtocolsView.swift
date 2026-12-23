@@ -187,6 +187,6 @@ struct StarButton: View {
         }
         .buttonStyle(.borderless)
         .accessibilityLabel(Copy.text(item.isFavorite ? "protocol.unstar" : "protocol.star"))
-        .sensoryFeedback(.selection, trigger: item.isFavorite)
+        .buzzes(.selection, trigger: item.isFavorite)
     }
 }

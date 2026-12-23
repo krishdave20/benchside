@@ -89,7 +89,11 @@ struct RunCueText {
     }
 
     private func lastTime(_ step: RunStep) -> SpokenUpdate? {
-        earlier.map { update("lastTime.\(step.id)", .step, at: run.stepOpenedAt, text: Self.lastTime($0)) }
+        earlier.map {
+            var said = update("lastTime.\(step.id)", .step, at: run.stepOpenedAt, text: Self.lastTime($0))
+            said.openText = Copy.text("protocol.cue.lastTime.open")
+            return said
+        }
     }
 
     private func timer(_ step: RunStep) -> [SpokenUpdate] {

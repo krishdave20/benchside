@@ -44,7 +44,7 @@ struct PlatePainting: View {
         }
         .padding(16)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .sensoryFeedback(.selection, trigger: sheet.map.painted)
+        .buzzes(.selection, trigger: sheet.map.painted)
         .onAppear { sample = sheet.map.samples.first?.id }
     }
 

@@ -79,7 +79,7 @@ struct FollowView: View {
         // The same large buttons as in a bench session, because this is used in gloves.
         .environment(\.atBench, true)
         .onChange(of: item.run.current?.id) { announce() }
-        .sensoryFeedback(.impact, trigger: item.run.position)
+        .buzzes(.impact, trigger: item.run.position)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .trouble: TroubleSheet(id: id)

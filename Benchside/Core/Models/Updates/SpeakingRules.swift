@@ -73,6 +73,6 @@ struct SpeakingRules {
         heldSince = nil
         let now = due.prefix(Self.most)
         settled.formUnion(now.map(\.id))
-        return now.map(\.text).joined(separator: " ")
+        return now.map { moment.hasHeadphones ? $0.text : $0.openText ?? $0.text }.joined(separator: " ")
     }
 }

@@ -36,7 +36,7 @@ import Observation
         defaults.set(true, forKey: Self.offeredKey)
     }
 
-    /// Clears the name, initials, fields and experience. Nothing asks for a new account afterwards.
+    /// Clears the name, initials, fields, work and experience. Nothing asks for a new account afterwards.
     func deleteAccount() {
         turnDownAccount(keeping: Profile())
     }

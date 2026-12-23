@@ -1,0 +1,1568 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "extras.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here is needed. All of it is off until you turn it on, and turning it off again keeps what you saved."
+          }
+        }
+      }
+    },
+    "extras.fun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fun with Erlen"
+          }
+        }
+      }
+    },
+    "extras.fun.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A diary, lab weather, bingo, a game and other nonsense. It gets one row in Settings."
+          }
+        }
+      }
+    },
+    "extras.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything here is turned off. The switches are on the Features page in Settings."
+          }
+        }
+      }
+    },
+    "extras.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extras"
+          }
+        }
+      }
+    },
+    "fun.bingo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bench bingo"
+          }
+        }
+      }
+    },
+    "fun.bingo.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropped a tip box"
+          }
+        }
+      }
+    },
+    "fun.bingo.10": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice bucket is empty"
+          }
+        }
+      }
+    },
+    "fun.bingo.11": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel ran straight"
+          }
+        }
+      }
+    },
+    "fun.bingo.12": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printer said no"
+          }
+        }
+      }
+    },
+    "fun.bingo.13": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meeting could have been a note"
+          }
+        }
+      }
+    },
+    "fun.bingo.14": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wore a glove to open a door"
+          }
+        }
+      }
+    },
+    "fun.bingo.15": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found the thing after replacing it"
+          }
+        }
+      }
+    },
+    "fun.bingo.16": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counted to 96"
+          }
+        }
+      }
+    },
+    "fun.bingo.17": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tube rolled under the bench"
+          }
+        }
+      }
+    },
+    "fun.bingo.18": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrowed tape, kept tape"
+          }
+        }
+      }
+    },
+    "fun.bingo.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone took my pipette"
+          }
+        }
+      }
+    },
+    "fun.bingo.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It worked the first time"
+          }
+        }
+      }
+    },
+    "fun.bingo.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last glove in the box"
+          }
+        }
+      }
+    },
+    "fun.bingo.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mystery tube in the freezer"
+          }
+        }
+      }
+    },
+    "fun.bingo.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label rubbed off"
+          }
+        }
+      }
+    },
+    "fun.bingo.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer nobody claims"
+          }
+        }
+      }
+    },
+    "fun.bingo.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cake in the break room"
+          }
+        }
+      }
+    },
+    "fun.bingo.9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost the good marker"
+          }
+        }
+      }
+    },
+    "fun.bingo.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap what happened. Three in a row wins."
+          }
+        }
+      }
+    },
+    "fun.bingo.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine things that happen in every lab."
+          }
+        }
+      }
+    },
+    "fun.bingo.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New card"
+          }
+        }
+      }
+    },
+    "fun.bingo.won": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BINGO!!! The prize is... a fresh pair of gloves!"
+          }
+        }
+      }
+    },
+    "fun.diary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen's diary"
+          }
+        }
+      }
+    },
+    "fun.diary.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One line about your day, from what you recorded."
+          }
+        }
+      }
+    },
+    "fun.excuse.did.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got shy"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "went to lunch early"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needed some space"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fell asleep"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "started a band"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asked for a day off"
+          }
+        }
+      }
+    },
+    "fun.excuse.did.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wanted to be a plate reader"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gel"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The centrifuge"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My favorite pipette"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The water bath"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tube rack"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The freezer"
+          }
+        }
+      }
+    },
+    "fun.excuse.who.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The printer"
+          }
+        }
+      }
+    },
+    "fun.excuse.why.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "because it was Tuesday."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after hearing about the deadline."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and the tip box covered for it."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "because the timer looked at it funny."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and it says sorry."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right before the meeting."
+          }
+        }
+      }
+    },
+    "fun.excuse.why.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and nobody has the heart to say anything."
+          }
+        }
+      }
+    },
+    "fun.excuses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excuse generator"
+          }
+        }
+      }
+    },
+    "fun.excuses.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For when somebody asks about the data."
+          }
+        }
+      }
+    },
+    "fun.excuses.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another one"
+          }
+        }
+      }
+    },
+    "fun.excuses.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silly on purpose. These are never saved."
+          }
+        }
+      }
+    },
+    "fun.friend.bottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glug"
+          }
+        }
+      }
+    },
+    "fun.friend.centrifuge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dizzy"
+          }
+        }
+      }
+    },
+    "fun.friend.clipboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip"
+          }
+        }
+      }
+    },
+    "fun.friend.pipette": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip"
+          }
+        }
+      }
+    },
+    "fun.friend.plate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petra"
+          }
+        }
+      }
+    },
+    "fun.friend.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick"
+          }
+        }
+      }
+    },
+    "fun.friend.tube": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stubby"
+          }
+        }
+      }
+    },
+    "fun.friends": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen's shelf"
+          }
+        }
+      }
+    },
+    "fun.friends.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the shelf. Tap somebody."
+          }
+        }
+      }
+    },
+    "fun.friends.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labware friends who move in over time and stay."
+          }
+        }
+      }
+    },
+    "fun.friends.shy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some are still shy. They come out by themselves."
+          }
+        }
+      }
+    },
+    "fun.game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance the rotor"
+          }
+        }
+      }
+    },
+    "fun.game.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play again"
+          }
+        }
+      }
+    },
+    "fun.game.balanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced!!! Listen to that hum..."
+          }
+        }
+      }
+    },
+    "fun.game.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A puzzle for a short incubation, about a minute."
+          }
+        }
+      }
+    },
+    "fun.game.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All five balanced! Dizzy would like a rest."
+          }
+        }
+      }
+    },
+    "fun.game.fixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tube, stays put"
+          }
+        }
+      }
+    },
+    "fun.game.hole": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hole %@"
+          }
+        }
+      }
+    },
+    "fun.game.left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tubes to put in: %@"
+          }
+        }
+      }
+    },
+    "fun.game.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next rotor"
+          }
+        }
+      }
+    },
+    "fun.game.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a game. For a real spin, go by the rotor's manual."
+          }
+        }
+      }
+    },
+    "fun.game.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "fun.game.round": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotor %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "fun.game.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A timer is waiting for you."
+          }
+        }
+      }
+    },
+    "fun.game.wobbly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It wobbles. Tap one of yours to take it out."
+          }
+        }
+      }
+    },
+    "fun.game.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tube"
+          }
+        }
+      }
+    },
+    "fun.sendOff": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send-off"
+          }
+        }
+      }
+    },
+    "fun.sendOff.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What was it called?"
+          }
+        }
+      }
+    },
+    "fun.sendOff.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quiet goodbye for an experiment."
+          }
+        }
+      }
+    },
+    "fun.sendOff.go": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say goodbye"
+          }
+        }
+      }
+    },
+    "fun.sendOff.learned": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One line on what you learned"
+          }
+        }
+      }
+    },
+    "fun.sendOff.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You got a whole day of someone's care. That counts."
+          }
+        }
+      }
+    },
+    "fun.sendOff.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for trying. Rest now, somewhere at room temperature."
+          }
+        }
+      }
+    },
+    "fun.sendOff.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bench will keep your spot warm for the next one."
+          }
+        }
+      }
+    },
+    "fun.sendOff.named": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goodbye, %@."
+          }
+        }
+      }
+    },
+    "fun.sendOff.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as a note"
+          }
+        }
+      }
+    },
+    "fun.sendOff.saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved with your notes."
+          }
+        }
+      }
+    },
+    "fun.sendOff.unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goodbye, little experiment."
+          }
+        }
+      }
+    },
+    "fun.stamp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victory stamp"
+          }
+        }
+      }
+    },
+    "fun.stamp.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamp it"
+          }
+        }
+      }
+    },
+    "fun.stamp.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to stamp a session. The stamp is for fun and is not part of the record."
+          }
+        }
+      }
+    },
+    "fun.stamp.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"It worked\", for a session that did."
+          }
+        }
+      }
+    },
+    "fun.stamp.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past sessions show up here, ready for a stamp."
+          }
+        }
+      }
+    },
+    "fun.stamp.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takes the stamp off"
+          }
+        }
+      }
+    },
+    "fun.stamp.words": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It worked"
+          }
+        }
+      }
+    },
+    "fun.tips": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip jar"
+          }
+        }
+      }
+    },
+    "fun.tips.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips in the jar: %@"
+          }
+        }
+      }
+    },
+    "fun.tips.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pipette tips only. No money."
+          }
+        }
+      }
+    },
+    "fun.tips.drop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop one in"
+          }
+        }
+      }
+    },
+    "fun.tips.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty the jar"
+          }
+        }
+      }
+    },
+    "fun.tips.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pipette tips only. No money goes anywhere, and there is nothing to buy."
+          }
+        }
+      }
+    },
+    "fun.weather": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab weather"
+          }
+        }
+      }
+    },
+    "fun.weather.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A made up forecast, once a day."
+          }
+        }
+      }
+    },
+    "fun.weather.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudy, with a chance of contamination."
+          }
+        }
+      }
+    },
+    "fun.weather.line.10": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gentle rocking until evening."
+          }
+        }
+      }
+    },
+    "fun.weather.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fog near the dry ice, clearing by lunch."
+          }
+        }
+      }
+    },
+    "fun.weather.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light showers around the wash bottles."
+          }
+        }
+      }
+    },
+    "fun.weather.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scattered tips by late afternoon."
+          }
+        }
+      }
+    },
+    "fun.weather.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A warm front is moving in from the heat block."
+          }
+        }
+      }
+    },
+    "fun.weather.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bright spells whenever someone opens the fridge."
+          }
+        }
+      }
+    },
+    "fun.weather.line.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strong gusts in the hood. Calm everywhere else."
+          }
+        }
+      }
+    },
+    "fun.weather.line.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cold snap by the freezer, same as yesterday."
+          }
+        }
+      }
+    },
+    "fun.weather.line.9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A long dry spell in the glove box. One left, and it is a small."
+          }
+        }
+      }
+    },
+    "fun.weather.madeUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made up. Erlen has never seen the sky."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@. I checked them on my fingers. I have no fingers."
+          }
+        }
+      }
+    },
+    "meet.diary.calculations.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations kept: %@. My favorite part was the units."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@. I did not peek. I peeked."
+          }
+        }
+      }
+    },
+    "meet.diary.notes.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes written: %@. I would like to be mentioned in the next one."
+          }
+        }
+      }
+    },
+    "meet.diary.quiet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing written down today. I practiced being a flask."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@. I stood very still and helped with all of them."
+          }
+        }
+      }
+    },
+    "meet.diary.steps.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol steps done: %@. I would have carried something, but... no arms."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@. I jumped every time."
+          }
+        }
+      }
+    },
+    "meet.diary.timers.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers that rang: %@. I was awake for most of it."
+          }
+        }
+      }
+    },
+    "meet.friend.bottle.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close my lid when you're done! I get chatty."
+          }
+        }
+      }
+    },
+    "meet.friend.bottle.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I was full once. It was a good Monday."
+          }
+        }
+      }
+    },
+    "meet.friend.centrifuge.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody understands what I go through. ROUND AND ROUND!"
+          }
+        }
+      }
+    },
+    "meet.friend.centrifuge.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I gave it everything. Now I need to lie down."
+          }
+        }
+      }
+    },
+    "meet.friend.clipboard.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I hold everything together. Mostly paper."
+          }
+        }
+      }
+    },
+    "meet.friend.clipboard.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has anyone seen my pen? It was on a string."
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is that the first stop or the second stop?! Don't tell me. TELL me!"
+          }
+        }
+      }
+    },
+    "meet.friend.pipette.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What if I drip? I won't drip. What if I drip?!"
+          }
+        }
+      }
+    },
+    "meet.friend.plate.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shhh. They're growing."
+          }
+        }
+      }
+    },
+    "meet.friend.plate.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I sleep upside down. It's a whole thing."
+          }
+        }
+      }
+    },
+    "meet.friend.timer.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I only have one joke... wait for it..."
+          }
+        }
+      }
+    },
+    "meet.friend.timer.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't mean to shout. It's just how I'm built!"
+          }
+        }
+      }
+    },
+    "meet.friend.tube.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I've been on ice all morning. I'm FINE."
+          }
+        }
+      }
+    },
+    "meet.friend.tube.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somebody wrote on my lid. I think it says 4. Or 9."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

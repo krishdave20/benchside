@@ -139,6 +139,7 @@ import Testing
         let note = try #require(said("lastTime"))
         let day = F.start.formatted(.dateTime.day().month(.wide).year())
         #expect(note.text == "On \(day) you wrote: Use the BLUE pen, not red")
+        #expect(note.openText?.contains("BLUE") == false)
         #expect(note.due == F.at(2 * 86_400))
         try desk.next(run)
         #expect(said("lastTime") == nil)

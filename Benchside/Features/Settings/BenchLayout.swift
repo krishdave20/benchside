@@ -1,10 +1,12 @@
 import CoreGraphics
 
-/// Something on the shelf that can be picked up.
+/// Something on the shelf, or on the hook beside him, that can be picked up.
 enum BenchThing: Hashable {
     case gear(FlaskOutfit), dropper(FlaskLiquid)
 
-    static let all = [BenchThing.gear(.goggles), .gear(.partyHat)] + FlaskLiquid.allCases.map { .dropper($0) }
+    static let onShelf = [BenchThing.gear(.goggles), .gear(.partyHat)] + FlaskLiquid.allCases.map { .dropper($0) }
+    /// The coat hangs up, because a seventh thing on the shelf would be too small to tap.
+    static let all = onShelf + [.gear(.labCoat)]
 }
 
 /// Where everything is on Erlen's bench. Only sums, so it can be tested without a screen.
@@ -28,21 +30,26 @@ struct BenchLayout: Equatable {
     // MARK: The shelf
 
     /// Things stand closer together on a wide screen than the screen would allow.
-    private var slotWidth: CGFloat { min(width, 420) / CGFloat(BenchThing.all.count) }
+    private var slotWidth: CGFloat { min(width, 420) / CGFloat(BenchThing.onShelf.count) }
+
+    /// On the wall to his left.
+    var hook: CGRect { CGRect(x: max(0, flaskFrame.minX - 92), y: Self.benchTop - 130, width: 56, height: 80) }
 
     func slot(_ thing: BenchThing) -> CGRect {
-        let index = CGFloat(BenchThing.all.firstIndex(of: thing) ?? 0)
-        let left = (width - slotWidth * CGFloat(BenchThing.all.count)) / 2
+        if thing == .gear(.labCoat) { return hook }
+        let index = CGFloat(BenchThing.onShelf.firstIndex(of: thing) ?? 0)
+        let left = (width - slotWidth * CGFloat(BenchThing.onShelf.count)) / 2
         return CGRect(x: left + index * slotWidth, y: Self.shelfTop - 80, width: slotWidth, height: 92)
     }
 
     /// How much smaller something to wear is drawn on the shelf than on Erlen.
     func shelfScale(_ gear: FlaskOutfit) -> CGFloat {
         let size = CGSize(width: gear.box.width * Self.scale, height: gear.box.height * Self.scale)
-        return min(1, (slotWidth - 6) / max(size.width, 1), 58 / max(size.height, 1))
+        return min(1, (slot(.gear(gear)).width - 6) / max(size.width, 1), 58 / max(size.height, 1))
     }
 
     func onShelf(_ gear: FlaskOutfit) -> CGPoint {
+        if gear == .labCoat { return CGPoint(x: hook.midX, y: hook.midY) }
         let half = gear.box.height * Self.scale * shelfScale(gear) / 2
         return CGPoint(x: slot(.gear(gear)).midX, y: Self.shelfTop - half)
     }

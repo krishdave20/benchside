@@ -80,6 +80,7 @@ enum PictureLook: String, CaseIterable {
         window.traitOverrides.preferredContentSizeCategory = look.textSize
         #if targetEnvironment(macCatalyst)
         window.tintAdjustmentMode = .normal
+        // The idiom stays the Mac's. A stepper crashes there if it is told that it is on a phone.
         window.traitOverrides.horizontalSizeClass = .compact
         window.traitOverrides.verticalSizeClass = .regular
         #endif

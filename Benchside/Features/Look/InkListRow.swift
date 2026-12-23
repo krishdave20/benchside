@@ -40,8 +40,6 @@ private struct SheetSlice: ViewModifier {
     let isFirst: Bool
     let isLast: Bool
     let hasIcon: Bool
-    /// How far the sheet goes on past the row, out of sight.
-    private let beyond: CGFloat = -40
     /// From this sheet up to whatever is above it.
     private let gap: CGFloat = 12
 
@@ -53,16 +51,51 @@ private struct SheetSlice: ViewModifier {
     }
 
     private var sheet: some View {
-        let shape = SketchBox(hasStraightSides: !(isFirst && isLast))
-        return shape
+        SketchSlice(isFirst: isFirst, isLast: isLast, isClosed: true)
             .fill(Look.card)
-            .overlay { shape.stroke(Look.ink, lineWidth: Look.line) }
-            .padding(.top, isFirst ? gap : beyond)
-            .padding(.bottom, isLast ? 2 : beyond)
+            .overlay { SketchSlice(isFirst: isFirst, isLast: isLast).stroke(Look.ink, lineWidth: Look.line) }
+            .padding(.top, isFirst ? gap : 0)
+            .padding(.bottom, isLast ? 2 : 0)
             .padding(.horizontal, 20)
-            .clipped()
             .overlay(alignment: .bottom) {
                 if !isLast { Look.ink.opacity(0.14).frame(height: 1.5).padding(.leading, hasIcon ? 74 : 38).padding(.trailing, 38) }
             }
+    }
+}
+
+/// One row's part of a `SketchBox`. The sides bow inside each row and are back in the same place at
+/// its ends, so the outline goes on unbroken from one row to the next.
+private struct SketchSlice: Shape {
+    let isFirst: Bool
+    let isLast: Bool
+    /// For the paper itself. The outline has no line where two rows meet.
+    var isClosed = false
+
+    func path(in rect: CGRect) -> Path {
+        let c = min(20, rect.width / 2, rect.height / 2)
+        let bow = min(1.5, rect.height / 40)
+        let (l, r, t, b) = (rect.minX, rect.maxX, rect.minY, rect.maxY)
+        // Up the left side, over the top and down the right.
+        let (top, bottom) = (isFirst ? t + c : t, isLast ? b - c : b)
+        var path = Path()
+        path.move(to: CGPoint(x: l, y: bottom))
+        path.addQuadCurve(to: CGPoint(x: l, y: top), control: CGPoint(x: l - bow, y: rect.midY))
+        if isFirst {
+            path.addQuadCurve(to: CGPoint(x: l + c, y: t + bow), control: CGPoint(x: l, y: t + bow))
+            path.addQuadCurve(to: CGPoint(x: r - c * 0.8, y: t), control: CGPoint(x: rect.midX, y: t - bow))
+            path.addQuadCurve(to: CGPoint(x: r, y: top), control: CGPoint(x: r, y: t))
+        } else if isClosed {
+            path.addLine(to: CGPoint(x: r, y: top))
+        } else {
+            path.move(to: CGPoint(x: r, y: top))
+        }
+        path.addQuadCurve(to: CGPoint(x: r, y: bottom), control: CGPoint(x: r + bow, y: rect.midY))
+        if isLast {
+            path.addQuadCurve(to: CGPoint(x: r - c, y: b), control: CGPoint(x: r, y: b))
+            path.addQuadCurve(to: CGPoint(x: l + c * 0.8, y: b - bow), control: CGPoint(x: rect.midX, y: b + bow))
+            path.addQuadCurve(to: CGPoint(x: l, y: bottom), control: CGPoint(x: l, y: b - bow))
+        }
+        if isClosed { path.closeSubpath() }
+        return path
     }
 }

@@ -2378,6 +2378,17 @@
         }
       }
     },
+    "idle.title.named" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's on the bench, %@?"
+          }
+        }
+      }
+    },
     "issue.ambiguousTime" : {
       "extractionState" : "manual",
       "localizations" : {

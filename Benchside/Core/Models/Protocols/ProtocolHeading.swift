@@ -5,6 +5,8 @@ import Foundation
 struct ProtocolHeading: Hashable {
     let text: String
     let isMarkdown: Bool
+    /// Only the capitals say that it is a heading.
+    var isOnlyLoud = false
 
     /// `line` has no list marker.
     init?(_ line: String) {
@@ -21,6 +23,7 @@ struct ProtocolHeading: Hashable {
         guard StepReader.waits(in: line).isEmpty, StepReader.temperature(in: line) == .none, StepReader.speed(in: line) == .none
         else { return nil }
         self.init(text: line, isMarkdown: false)
+        isOnlyLoud = !isKnown && !isPart && !line.hasSuffix(":")
     }
 
     private init(text: String, isMarkdown: Bool) {

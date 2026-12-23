@@ -205,7 +205,10 @@ private struct MathParser {
                 guard left.measure.dimensions == right.measure.dimensions else {
                     throw BenchMath.Problem.differentKinds(left.text, right.text)
                 }
+                let larger = max(abs(left.measure.value), abs(right.measure.value))
                 left.measure.value += direction * right.measure.value
+                // 0.3 - 0.1 - 0.2 is nothing, and not a tiny bit less.
+                if abs(left.measure.value) < larger * 1e-12 { left.measure.value = 0 }
                 left.text = "\(left.inside) \(sign.text) \(right.inside)"
             }
             left.isSum = true
