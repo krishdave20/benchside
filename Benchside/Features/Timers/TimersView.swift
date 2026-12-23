@@ -78,7 +78,7 @@ struct TimersView: View {
     }
 }
 
-private struct TimerCard: View {
+struct TimerCard: View {
     let run: TimerRun
     let date: Date
     let board: TimerBoard

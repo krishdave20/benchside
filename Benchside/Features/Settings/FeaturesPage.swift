@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// Extras will have their switches here, off at first. None is built yet, so nothing is said of them.
 enum Feature: String, CaseIterable, Identifiable {
-    case sessions, calculators, voice, timers, stocks, notes
+    case sessions, protocols, calculators, voice, timers, stocks, notes
 
     /// Where it is: a tab, or a page that opens on top of this one.
     enum Place {
@@ -16,6 +16,7 @@ enum Feature: String, CaseIterable, Identifiable {
     var place: Place {
         switch self {
         case .sessions, .voice: .tab(.bench)
+        case .protocols: .tab(.protocols)
         case .calculators: .tools
         case .timers: .tab(.timers)
         case .stocks: .stocks
@@ -26,6 +27,7 @@ enum Feature: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .sessions: "flask"
+        case .protocols: "list.clipboard"
         case .calculators: "function"
         case .voice: "mic"
         case .timers: "timer"

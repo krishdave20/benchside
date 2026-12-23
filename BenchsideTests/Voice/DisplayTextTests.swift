@@ -128,7 +128,7 @@ import Testing
     }
 
     /// The rules in docs/COPY.md that a machine can check.
-    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15)])
+    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15), ("Protocols", 60)])
     func copyFollowsTheRules(table: String, atLeast: Int) throws {
         let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: "en.lproj")
             ?? Bundle.main.url(forResource: table, withExtension: "strings"))
@@ -142,16 +142,18 @@ import Testing
         let cheerful = [
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
-            "handsFree.goAhead", "notebook.empty.", "notes.empty.", "wrap.done.line.",
-            "stock.empty.", "stock.shelf.line.", "about.tap.", "about.poke",
+            "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
+            "stock.empty.", "stock.shelf.line.", "about.tap.", "about.poke", "calc.group.line.",
+            "voice.basicOnly.body", "look.loud.detail",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {
                 #expect(!text.contains(character), "\(key): \(text)")
             }
-            // Friendly lines may cheer, once. Errors, questions and numbers stay plain.
-            let cheers = text.filter { $0 == "!" }.count
-            #expect(cheers <= (cheerful.contains { key.hasPrefix($0) } ? 1 : 0), "\(key): \(text)")
+            // Friendly lines may be as loud as the website. Errors, questions and numbers stay plain.
+            if !cheerful.contains(where: { key.hasPrefix($0) }) {
+                #expect(!text.contains("!") && !text.contains("..."), "\(key): \(text)")
+            }
             #expect(!text.unicodeScalars.contains { $0.properties.isEmojiPresentation }, "\(key): \(text)")
             // "where was I" is something the person says, not the app.
             guard !key.hasPrefix("command.") else { continue }

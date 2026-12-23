@@ -5,13 +5,15 @@ import Foundation
 enum Copy {
     static func text(_ key: String, _ arguments: String...) -> String {
         let format = (Jokes.shared.isOn ? nil : plain(key)) ?? lookup(key) ?? key
+        // Only the app's own words are turned down, never a name or note that someone typed.
+        let words = Jokes.shared.isLoud ? format : Calm.down(format)
         // Only strings are ever passed in, so a value can never be read as the wrong type.
-        return String(format: format, arguments: arguments)
+        return String(format: words, arguments: arguments)
     }
 
     /// Nil if the files have no such entry.
     static func lookup(_ key: String) -> String? {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols"] {
             if let found = find(key, in: table) { return found }
         }
         return nil

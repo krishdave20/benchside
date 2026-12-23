@@ -1,0 +1,73 @@
+import Foundation
+
+/// A step while it is being typed. Numbers stay as text until the step is done, so half a
+/// number is not an error yet.
+struct StepForm: Identifiable, Hashable {
+    enum Problem: Error, Hashable { case noName, time, temperature, speed }
+    enum SpeedUnit: String, CaseIterable { case force = "× g", rpm }
+
+    let id: UUID
+    var name = ""
+    var notes = ""
+    var time = ""
+    var timeUnit = TimeSpan.Unit.minutes
+    var temperature = ""
+    var speed = ""
+    var speedUnit = SpeedUnit.force
+    /// A timer with several parts. It is kept as it is, since this form has room for one time.
+    var program: TimerProgram?
+
+    init() { id = UUID() }
+
+    init(_ step: ProtocolStep, locale: Locale = .autoupdatingCurrent) {
+        id = step.id
+        name = step.name
+        notes = step.notes
+        if let single = step.timer?.singleTime {
+            // The unit that gives the shortest number: 90 min and not 5400 s.
+            let parts = FileQuantity.write(single).split(separator: " ")
+            timeUnit = parts.last.flatMap { TimeSpan.Unit(rawValue: String($0)) } ?? .seconds
+            time = NumberEntry.text(single.value(in: timeUnit), locale: locale)
+        } else {
+            program = step.timer
+        }
+        if let celsius = step.temperature { temperature = NumberEntry.text(celsius.value(in: .celsius), locale: locale) }
+        switch step.speed {
+        case .rpm(let value): (speed, speedUnit) = (NumberEntry.text(value.value(in: .rpm), locale: locale), .rpm)
+        case .force(let value): (speed, speedUnit) = (NumberEntry.text(value.value(in: .timesGravity), locale: locale), .force)
+        case nil: break
+        }
+    }
+
+    func step(locale: Locale = .autoupdatingCurrent) throws(Problem) -> ProtocolStep {
+        guard !name.isBlank else { throw .noName }
+        var step = ProtocolStep(id: id, name: name.trimmed, notes: notes.trimmed, timer: program)
+        if program == nil, !time.isBlank {
+            guard let number = NumberEntry.read(time, locale: locale), number > 0 else { throw .time }
+            step.timer = .single(TimeSpan(number, timeUnit))
+        }
+        if !temperature.isBlank {
+            guard let number = Self.signed(temperature, locale) else { throw .temperature }
+            step.temperature = Temperature(number, .celsius)
+        }
+        if !speed.isBlank {
+            guard let number = NumberEntry.read(speed, locale: locale) else { throw .speed }
+            step.speed = speedUnit == .rpm
+                ? .rpm(RotationalSpeed(number, .rpm)) : .force(CentrifugalForce(number, .timesGravity))
+        }
+        switch step.problem {
+        case nil: return step
+        case .noName: throw .noName
+        case .badTimer: throw .time
+        case .badTemperature: throw .temperature
+        case .badSpeed: throw .speed
+        }
+    }
+
+    /// Only temperatures go below zero.
+    private static func signed(_ text: String, _ locale: Locale) -> Double? {
+        let text = text.trimmed
+        guard let first = text.first, "-−–".contains(first) else { return NumberEntry.read(text, locale: locale) }
+        return NumberEntry.read(String(text.dropFirst()), locale: locale).map { -$0 }
+    }
+}

@@ -353,6 +353,28 @@
         }
       }
     },
+    "feature.protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "feature.protocols.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a protocol or write it out, then follow it one big step at a time. It keeps your place if you close the app."
+          }
+        }
+      }
+    },
     "feature.sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -436,7 +458,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask for a calculation out loud. Tap the microphone, or turn on \"Hey Erlen\" and start with those two words."
+            "value": "Ask for a calculation, set a timer or keep a note out loud. Tap the microphone, or turn on \"Hey Erlen\" and start with those two words."
           }
         }
       }
@@ -569,6 +591,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        }
+      }
+    },
+    "look.loud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra excitement"
+          }
+        }
+      }
+    },
+    "look.loud.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many, MANY exclamation marks!!! Off keeps the jokes, in an indoor voice."
           }
         }
       }
@@ -760,6 +804,28 @@
         }
       }
     },
+    "news.protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "news.protocols.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste one in and it is split into steps. Check them, then follow along at the bench with a timer on each timed step."
+          }
+        }
+      }
+    },
     "news.sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -822,6 +888,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save a bottle once, and the dilution calculators can use what its label says."
+          }
+        }
+      }
+    },
+    "news.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers and notes by voice"
+          }
+        }
+      }
+    },
+    "news.voice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say \"set a timer for five minutes\" or \"note, colonies looked small\" and it is done."
           }
         }
       }

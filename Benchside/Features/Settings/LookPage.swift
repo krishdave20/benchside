@@ -28,10 +28,19 @@ struct LookPage: View {
     }
 
     private var jokes: some View {
-        Toggle(isOn: Binding(get: { Jokes.shared.isOn }, set: { Jokes.shared.isOn = $0 })) {
+        VStack(spacing: 20) {
+            fun("look.jokes", Binding(get: { Jokes.shared.isOn }, set: { Jokes.shared.isOn = $0 }))
+            // The plain lines have nothing to turn down.
+            fun("look.loud", Binding(get: { Jokes.shared.isLoud }, set: { Jokes.shared.isLoud = $0 }))
+                .disabled(!Jokes.shared.isOn)
+        }
+    }
+
+    private func fun(_ name: String, _ isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(Copy.text("look.jokes"))
-                Text(Copy.text("look.jokes.detail")).font(.subheadline).foregroundStyle(Look.faintInk)
+                Text(Copy.text(name))
+                Text(Copy.text("\(name).detail")).font(.subheadline).foregroundStyle(Look.faintInk)
             }
         }
         .tint(Look.accent)

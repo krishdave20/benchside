@@ -2,7 +2,7 @@ import Foundation
 
 /// Words for sessions and the entries in them.
 struct SessionText {
-    static let doneLines = 4
+    static let doneLines = 6
     var calculations = CalculationText()
     var timers = TimerText()
 

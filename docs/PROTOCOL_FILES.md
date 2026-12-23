@@ -53,7 +53,7 @@ The names and numbers are placeholders. This is not a real protocol.
 
 A material has a `name`, and can have an `amount`, a `concentration` and `notes`.
 
-A step has a `name`, and can have `notes` and a `timer`.
+A step has a `name`, and can have `notes`, a `timer`, a `temperature` and a centrifuge `speed`.
 
 A timer is either one time, such as `"5 min"`, or a list of `stages` for a program with
 several parts. Each stage has:
@@ -72,10 +72,12 @@ A quantity is a number, a space and a unit, in quotes: `"5 mL"`. Use a point for
 |---|---|
 | `time`, `timer` | s, min, h, d |
 | `temperature` | °C |
+| `speed` | rpm, × g |
 | `amount` | L, mL, µL, nL, kg, g, mg, µg, ng, pg, mol, mmol, µmol, nmol, pmol, fmol, U |
 | `concentration` | M, mM, µM, nM, pM, g/L, mg/mL, µg/µL, µg/mL, ng/µL, ng/mL, X, % w/v, % v/v, U/µL, U/mL, cells/mL, OD600 |
 
-Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`.
+Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`. `x g` works
+for `× g`. Erlen never turns rpm into × g, since that depends on the rotor.
 
 Erlen does not guess units. `"5"`, `"5 m"` and `"5 %"` are errors, because each could
 mean more than one thing.

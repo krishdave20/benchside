@@ -35,14 +35,18 @@ Fun by default. The joke comes from real lab life, never from generic cheer.
 ## Do not
 
 - No em dashes, emoji or sparkle icons
-- Exclamation marks are welcome in friendly lines: idle screens, empty screens, finished
-  timers and invitations to tap. One per line. Never in numbers, questions about values,
-  errors, safety notes or the record.
+- Friendly lines are punctuated like the website: "!!!", "?!", "...", a word in CAPS, a small
+  aside in brackets. That means idle screens, empty screens, finished timers, invitations to
+  tap and jokes. Mix loud lines with quiet ones, or none of them is loud.
+- None of that in numbers, questions about values, errors, safety notes or the record.
+- No CAPS in a line that is said aloud, because a voice may spell the word out.
+- Each of these lines has a plain version in `Plain.xcstrings`, for when Jokes is off.
+- With Extra excitement off, `Calm` turns the punctuation and CAPS down and keeps the joke.
 - No greetings, praise or cheerleading: "Great job", "You're all set", "Let's get started"
 - No "I" or "we" from the app. The personality is in the lines, not a mascot.
 - No filler: "simply", "easily", "effortlessly", "smart", "unlock", "elevate", "journey",
   "dive in", "delve", "ensure", "comprehensive", "your all-in-one"
-- No "not just X, but Y", no lists of three for rhythm, no rhetorical questions
+- No "not just X, but Y", no lists of three for rhythm, no rhetorical questions in plain text
 - No bold lead-in on every bullet, and no closing line that repeats what was just said
 - No vague hedging. If a number is an estimate, say "estimate" once, next to it.
 

@@ -199,6 +199,39 @@
         }
       }
     },
+    "alert.finished.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer has ended."
+          }
+        }
+      }
+    },
+    "alert.finished.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer has ended."
+          }
+        }
+      }
+    },
+    "alert.finished.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer has ended."
+          }
+        }
+      }
+    },
     "calc.bench.title": {
       "extractionState": "manual",
       "localizations": {
@@ -206,6 +239,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Or tap in the numbers"
+          }
+        }
+      }
+    },
+    "calc.group.line.cells": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counting, splitting and seeding."
+          }
+        }
+      }
+    },
+    "calc.group.line.cultures": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OD, doubling time and colonies."
+          }
+        }
+      }
+    },
+    "calc.group.line.dna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gels, ligations and primers."
+          }
+        }
+      }
+    },
+    "calc.group.line.solutions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilutions and weighing."
+          }
+        }
+      }
+    },
+    "calc.group.line.spins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed and force."
           }
         }
       }
@@ -239,28 +327,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fill in the blanks to see the result."
-          }
-        }
-      }
-    },
-    "empty.protocols.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protocols aren't built yet."
-          }
-        }
-      }
-    },
-    "empty.protocols.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No protocols yet."
           }
         }
       }
@@ -320,6 +386,61 @@
         }
       }
     },
+    "idle.title.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you running?"
+          }
+        }
+      }
+    },
+    "idle.title.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you running?"
+          }
+        }
+      }
+    },
+    "idle.title.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you running?"
+          }
+        }
+      }
+    },
+    "idle.title.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you running?"
+          }
+        }
+      }
+    },
+    "idle.title.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you running?"
+          }
+        }
+      }
+    },
     "listen.listening": {
       "extractionState": "manual",
       "localizations": {
@@ -338,6 +459,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap and talk"
+          }
+        }
+      }
+    },
+    "look.loud.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra exclamation marks and capital letters. Needs Jokes on."
           }
         }
       }
@@ -364,6 +496,17 @@
         }
       }
     },
+    "notes.empty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the pencil to write something down."
+          }
+        }
+      }
+    },
     "notes.empty.title": {
       "extractionState": "manual",
       "localizations": {
@@ -382,6 +525,149 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech stays on this phone"
+          }
+        }
+      }
+    },
+    "protocol.empty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the steps, or write them out one at a time."
+          }
+        }
+      }
+    },
+    "protocol.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No protocols yet"
+          }
+        }
+      }
+    },
+    "protocol.run.finished.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
+    "protocol.run.finished.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
+    "protocol.run.finished.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
+    "said.timer.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
+          }
+        }
+      }
+    },
+    "said.timer.line.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is running."
           }
         }
       }
@@ -464,6 +750,28 @@
       }
     },
     "stock.shelf.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a bottle to change its label."
+          }
+        }
+      }
+    },
+    "stock.shelf.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a bottle to change its label."
+          }
+        }
+      }
+    },
+    "stock.shelf.line.5": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -563,6 +871,28 @@
       }
     },
     "wrap.done.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The record is in the Notebook tab."
+          }
+        }
+      }
+    },
+    "wrap.done.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The record is in the Notebook tab."
+          }
+        }
+      }
+    },
+    "wrap.done.line.6": {
       "extractionState": "manual",
       "localizations": {
         "en": {

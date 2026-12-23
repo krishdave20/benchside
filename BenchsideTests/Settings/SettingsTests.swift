@@ -33,7 +33,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols"] {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -48,6 +48,27 @@ import Testing
         #expect(MyNamePage.saved("Ada ") == "Ada ")
         #expect(MyNamePage.saved("  ") == nil)
         #expect(MyNamePage.saved("") == nil)
+    }
+
+    @Test func anIndoorVoiceKeepsTheJoke() {
+        #expect(Calm.down("WHAT is beeping?! This. This is beeping!") == "What is beeping? This. This is beeping!")
+        #expect(Calm.down("Gloves off... SNACK TIME!!!") == "Gloves off... snack time!")
+        #expect(Calm.down("OD, doubling time and DNA.") == "OD, doubling time and DNA.")
+        #expect(Calm.down("%1$@: %2$@ left.") == "%1$@: %2$@ left.")
+    }
+
+    /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
+    @Test func everyLoudLineCanBeTurnedDown() throws {
+        let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB"]
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols"] {
+            for (key, text) in try strings(table) {
+                let calm = Calm.down(text)
+                #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")
+                for word in calm.split(whereSeparator: { !$0.isLetter }) where word.count > 1 && word.allSatisfy(\.isUppercase) {
+                    #expect(names.contains(String(word)), "\(key): \(calm)")
+                }
+            }
+        }
     }
 
     @Test func theWebsiteAddressIsSafe() {

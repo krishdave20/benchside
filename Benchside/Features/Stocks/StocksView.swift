@@ -7,7 +7,7 @@ struct StocksView: View {
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editing: StockDraft?
-    @State private var line = Int.random(in: 1...3)
+    @State private var line = Int.random(in: 1...5)
 
     var body: some View {
         ScrollView {

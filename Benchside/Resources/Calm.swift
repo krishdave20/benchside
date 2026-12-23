@@ -1,0 +1,21 @@
+import Foundation
+
+/// Says a loud line in an indoor voice: one mark at the end instead of five, and no shouting.
+enum Calm {
+    /// The words that get shouted. DNA and OD are always in capitals, so this has to be a list.
+    static let shouted: Set<String> = [
+        "BIG", "DING", "EVER", "FAST", "FIFTY", "FIRST", "GREAT", "HUNGRY", "MANY", "READ", "SNACK", "SO", "TIME", "WHAT",
+    ]
+
+    static func down(_ text: String) -> String {
+        guard text.contains(where: { "!?".contains($0) }) || text.contains(where: \.isUppercase) else { return text }
+        let marks = text.replacing(/[!?]{2,}/) { $0.output.contains("?") ? "?" : "!" }
+        var startsSentence = true
+        return marks.replacing(/[A-Za-z']+|\.{3}|[.!?]/) { match in
+            let word = String(match.output)
+            defer { startsSentence = ".!?".contains(word) }
+            guard shouted.contains(word) else { return word }
+            return startsSentence ? word.capitalized : word.lowercased()
+        }
+    }
+}
