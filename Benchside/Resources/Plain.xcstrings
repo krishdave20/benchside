@@ -1,112 +1,57 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "about.poke": {
+    "about.badAt.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap the flask."
+            "value": "Holding a pipette."
           }
         }
       }
     },
-    "about.tap.bloop": {
+    "about.dislikes.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Still a flask."
+            "value": "Being called a beaker."
           }
         }
       }
     },
-    "about.tap.dizzy": {
+    "about.goodAt.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Still a flask."
+            "value": "Dilutions and timers."
           }
         }
       }
     },
-    "about.tap.goggles": {
+    "about.name.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Still a flask."
+            "value": "Short for Erlenmeyer flask, the one with the flat bottom and the narrow neck. Emil Erlenmeyer, a German chemist, came up with it around 1860."
           }
         }
       }
     },
-    "about.tap.party": {
+    "about.parents.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Still a flask."
-          }
-        }
-      }
-    },
-    "about.tap.settle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still a flask."
-          }
-        }
-      }
-    },
-    "about.tap.squash": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still a flask."
-          }
-        }
-      }
-    },
-    "about.tap.swirl": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still a flask."
-          }
-        }
-      }
-    },
-    "about.tap.tickle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still a flask."
-          }
-        }
-      }
-    },
-    "about.tap.twenty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still a flask."
+            "value": "Raised by a scientist who kept losing count of their tubes."
           }
         }
       }
@@ -419,6 +364,204 @@
         }
       }
     },
+    "meet.hello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen, the flask."
+          }
+        }
+      }
+    },
+    "meet.pick.gfp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GFP."
+          }
+        }
+      }
+    },
+    "meet.pick.goggles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goggles on."
+          }
+        }
+      }
+    },
+    "meet.pick.lbBroth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LB broth."
+          }
+        }
+      }
+    },
+    "meet.pick.normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to normal."
+          }
+        }
+      }
+    },
+    "meet.pick.partyHat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Party hat on."
+          }
+        }
+      }
+    },
+    "meet.pick.phenolRed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phenol red."
+          }
+        }
+      }
+    },
+    "meet.poke.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.10": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "news.settings.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flask is at the top of the page. Change its liquid and what it wears."
+          }
+        }
+      }
+    },
     "notebook.empty.title": {
       "extractionState": "manual",
       "localizations": {
@@ -613,6 +756,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "It is running."
+          }
+        }
+      }
+    },
+    "settings.foot.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
           }
         }
       }
@@ -855,6 +1042,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Numbers are read back in this voice. The rest are in Settings."
+          }
+        }
+      }
+    },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the flask looks all over the app."
           }
         }
       }

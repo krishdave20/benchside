@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import Benchside
@@ -10,7 +11,7 @@ import Testing
         return try #require(NSDictionary(contentsOf: url) as? [String: String])
     }
 
-    @Test func everythingListedHasText() {
+    @Test @MainActor func everythingListedHasText() {
         var keys = Feature.allCases.flatMap { ["feature.\($0.rawValue)", "feature.\($0.rawValue).body"] }
         keys += News.allCases.flatMap { ["news.\($0.rawValue)", "news.\($0.rawValue).body"] }
         keys += PageStyle.allCases.map { "look.page.\($0.rawValue)" }
@@ -18,7 +19,7 @@ import Testing
         keys += FlaskLiquid.allCases.flatMap { ["look.liquid.\($0.rawValue)", "look.liquid.\($0.rawValue).color"] }
         keys += FlaskOutfit.allCases.map { "look.outfit.\($0.rawValue)" }
         keys += (1...SettingsFooter.lines).map { "settings.foot.\($0)" }
-        keys += (Trick.all + [.surprise]).map { "about.tap.\($0.name)" }
+        keys += Reply.all.map(\.key)
         for key in keys { #expect(Copy.lookup(key) != nil, "\(key)") }
     }
 
@@ -42,6 +43,12 @@ import Testing
             #expect(!text.contains("!"), "\(key): \(text)")
             #expect(Copy.lookup(key) != nil, "\(key) replaces nothing")
         }
+    }
+
+    @Test @MainActor func aNameIsKeptAsTyped() {
+        #expect(MyNamePage.saved("Ada ") == "Ada ")
+        #expect(MyNamePage.saved("  ") == nil)
+        #expect(MyNamePage.saved("") == nil)
     }
 
     @Test func anIndoorVoiceKeepsTheJoke() {
@@ -69,10 +76,27 @@ import Testing
         #expect(AppFacts.website?.scheme == "https")
     }
 
-    @Test func theFlaskHasATrickForEveryTap() {
-        #expect(Trick.after(taps: 0) == nil)
-        #expect(Trick.after(taps: 1) == Trick.all.first)
-        #expect(Trick.after(taps: Trick.all.count + 1) == Trick.all.first)
-        #expect(Trick.after(taps: 20) == .surprise)
+    @Test func pokesGoRoundInTheWebsitesOrder() {
+        #expect(Reply.pokes.count == 10)
+        #expect((0..<10).map(Reply.poke) == Reply.pokes)
+        #expect(Reply.poke(10) == Reply.pokes[0])
+        #expect(Reply.pokes[6].move == .spin)
+        #expect(Reply.pokes[8].mood == .asleep)
+    }
+
+    /// The bubble keeps room for `Reply.all`, so a line missing there could make the page jump.
+    @Test func everyChoiceGetsAnAnswer() {
+        for outfit in FlaskOutfit.allCases { #expect(Reply.all.contains(Reply.wearing(outfit)), "\(outfit)") }
+        for liquid in FlaskLiquid.allCases { #expect(Reply.all.contains(Reply.filled(with: liquid)), "\(liquid)") }
+        #expect(Reply.wearing(.none) == Reply.filled(with: .copperSulfate))
+        #expect(Set(Reply.all.map(\.key)).count == Reply.all.count)
+    }
+
+    @Test func littleMovementsAreOnUntilTurnedOff() {
+        var values = EnvironmentValues()
+        #expect(values.littleMovements)
+        #expect(values.staysStill == values.accessibilityReduceMotion)
+        values.littleMovements = false
+        #expect(values.staysStill)
     }
 }

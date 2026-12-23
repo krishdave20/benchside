@@ -346,19 +346,25 @@ stays easy to read.
 
 Built so far (23 December 2026):
 
-- **First page.** Erlen on the bench with the app's name, then My lab (My stocks), Erlen (Look and
-  fun, Voice, About Erlen), Features and What's new. The foot of the page has a link to the website,
+- **First page.** Erlen stands on his bench under a speech bubble, as on the website. A poke gets
+  the website's next reply, with its face and move. Under him are what he wears (plain, goggles,
+  party hat) and four liquids. Then My lab (My name, My stocks), and Erlen (About Erlen, Look and
+  fun, Voice, Features, What's new). The foot of the page has the app's name, a link to the website,
   a privacy line, one joke, and the version and build.
+- **My name.** A name and initials, both optional. The initials come from the name until others are
+  typed.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
   in `AppFacts.swift` only.
-- **Look and fun.** Page color, paper (grid, lined, dots), four colors for the flask, goggles or a
-  party hat, the same as on the website. The flask on the page shows each change.
+- **Look and fun.** Page color, paper (grid, lined, dots), and three switches: jokes, extra
+  excitement and little movements.
+- **Little movements.** Hops, wobbles and sloshing, on at first. Off keeps the drawings still, the
+  same as Reduce Motion, which always wins. Anything playful asks `staysStill` in `Features/Look`.
 - **Jokes.** One switch on that page, on at first. Off swaps every friendly line for a plain one,
   kept in `Plain.xcstrings` under the same name. A test fails if a line that cheers has no plain one.
-- **About Erlen.** A flask to tap, the name, the parents, privacy, and what the app is for.
+- **About Erlen.** The name, the parents, what he is good and bad at, privacy, and what the app is for.
 - **Features and What's new.** Only what works. No extra is built yet, so there are no switches.
 
-Not yet: the person's name and initials, lab coat, the flask's own name, accent color, app icon,
+Not yet: lab coat, the flask's own name, accent color, app icon,
 choosing the tools on each home screen, sounds and haptics, how chatty Erlen is, fields, usual units
 and values.
 

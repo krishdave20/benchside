@@ -41,31 +41,30 @@ struct FeaturesPage: View {
     let open: (AppTab) -> Void
 
     var body: some View {
-        List(Feature.allCases) { feature in
-            row(feature).listRowBackground(Look.card)
+        SettingsScroll(title: "settings.features") {
+            RuledRows(items: Feature.allCases) { row($0) }.buttonStyle(PressStyle())
         }
-        .settingsPage("settings.features")
     }
 
     @ViewBuilder private func row(_ feature: Feature) -> some View {
         switch feature.place {
-        case .tab(let tab):
-            Button { open(tab) } label: { label(feature).contentShape(Rectangle()) }.buttonStyle(.plain)
+        case .tab(let tab): Button { open(tab) } label: { label(feature) }
         case .tools: NavigationLink(value: HomePage.tools) { label(feature) }
         case .stocks: NavigationLink(value: BenchTool.stocks) { label(feature) }
         }
     }
 
     private func label(_ feature: Feature) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 0) {
             Image(systemName: feature.symbol)
-                .font(.title3)
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(Look.accent)
-                .frame(minWidth: 32)
+                .frame(width: 38)
+                .padding(.trailing, 12)
                 .accessibilityHidden(true)
             SettingsText(
                 title: Copy.text("feature.\(feature.rawValue)"), text: Copy.text("feature.\(feature.rawValue).body"))
         }
-        .accessibilityElement(children: .combine)
+        .contentShape(Rectangle())
     }
 }

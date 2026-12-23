@@ -113,6 +113,12 @@ import Testing
         #expect(!opens(false) && !opens(timers: 1) && !opens(session: true) && !opens(protocols: 1))
     }
 
+    @Test func aNameIsKeptAsTyped() {
+        #expect(ProfileLine.saved("Ada ") == "Ada ")
+        #expect(ProfileLine.saved("  ") == nil)
+        #expect(ProfileLine.saved("") == nil)
+    }
+
     @Test func aChosenVoiceIsAlwaysInTheShortList() {
         let voices = (1...6).map { VoiceOption(id: "\($0)", name: "Voice \($0)", language: "en-US", quality: .basic) }
         #expect(VoiceStep.shortlist(voices, chosen: nil).map(\.id) == ["1", "2", "3", "4"])

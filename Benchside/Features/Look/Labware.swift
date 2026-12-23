@@ -9,7 +9,7 @@ struct Labware: View {
     var mood: Mood = .calm
     /// The outline. Changes where the drawing sits on a colored panel.
     var line: Color = Look.ink
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
 
     /// For small drawings in a list. Twenty of them blinking would be a distraction.
     var isStill = false
@@ -25,8 +25,8 @@ struct Labware: View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
         let (wearing, color) = (outfit ?? chosenOutfit, liquid.color)
-        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: reduceMotion || isStill)) { clock in
-            let time = reduceMotion || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
+        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: staysStill || isStill)) { clock in
+            let time = staysStill || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
             Canvas { context, size in
                 let scale = min(size.width / 100, size.height / 120)
                 context.translateBy(x: (size.width - 100 * scale) / 2, y: (size.height - 120 * scale) / 2)
@@ -37,7 +37,7 @@ struct Labware: View {
         }
         .aspectRatio(100 / 120, contentMode: .fit)
         .rotationEffect(.degrees(mood == .listening ? 6 : 0), anchor: .bottom)
-        .animation(reduceMotion ? nil : .bouncy, value: mood)
+        .animation(staysStill ? nil : .bouncy, value: mood)
         .accessibilityHidden(true)
     }
 }
