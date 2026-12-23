@@ -20,7 +20,8 @@ struct RecordView: View {
             if showsResult { results }
             if showsResult { rule }
             inputs
-            if showsResult {
+            // A plate map has none.
+            if showsResult, !record.formula.isEmpty {
                 rule
                 section("record.formula") { Text(record.formula).font(.system(.callout, design: .serif)).italic() }
             }

@@ -727,6 +727,61 @@
         }
       }
     },
+    "plate.done.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every well is in."
+          }
+        }
+      }
+    },
+    "plate.done.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every well is in."
+          }
+        }
+      }
+    },
+    "plate.done.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every well is in."
+          }
+        }
+      }
+    },
+    "plate.empty.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plates or racks yet."
+          }
+        }
+      }
+    },
+    "plate.empty.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plates or racks yet."
+          }
+        }
+      }
+    },
     "protocol.empty.body": {
       "extractionState": "manual",
       "localizations": {

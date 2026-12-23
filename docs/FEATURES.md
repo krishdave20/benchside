@@ -236,6 +236,8 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
+   - Built (23 December 2026), as one tool with the plate map: "Plates and tubes" on the Tools page.
+     With no samples painted on, every well counts. Not yet: voice.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
@@ -254,6 +256,10 @@ Then:
 
 - **Plate map you can follow.** Paint samples onto a plate, then go well by well while
   pipetting. It shares its grid with number 2.
+  - Built (23 December 2026), with number 2. Any plate from 6 to 384 wells, or a rack of the person's
+    own size. Samples are typed or pasted, then placed in order with their replicates, or painted by
+    well, row or column. A filled well cannot be painted over. The ticks can be cleared for the next
+    reagent. A plate goes in the Notebook when every well is in. It holds no volume per well.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
   - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount

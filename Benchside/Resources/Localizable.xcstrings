@@ -959,6 +959,17 @@
         }
       }
     },
+    "field.columns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns"
+          }
+        }
+      }
+    },
     "field.componentMass" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1234,6 +1245,17 @@
         }
       }
     },
+    "field.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
     "field.liquidVolume" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1461,6 +1483,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotor radius"
+          }
+        }
+      }
+    },
+    "field.rows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows"
           }
         }
       }
@@ -1934,6 +1967,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wells"
+          }
+        }
+      }
+    },
+    "field.wells" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wells"
+          }
+        }
+      }
+    },
+    "field.wellsFilled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wells filled"
           }
         }
       }
@@ -2539,6 +2594,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Percent solution"
+          }
+        }
+      }
+    },
+    "kind.plateMap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate map"
           }
         }
       }

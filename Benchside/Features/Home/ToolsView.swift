@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools, plan, pipettes, masterMix
+    case tools, plan, pipettes, masterMix, plates
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -14,10 +14,12 @@ struct ToolsView: View {
         let recent = Array(RecentCalculators.read(saved).prefix(2))
         ScrollView {
             VStack(alignment: .leading, spacing: 34) {
-                InkSheet(items: ToolRow.all) { row in
-                    switch row {
-                    case .tool(let tool): NavigationLink(value: tool) { label("tool.\(tool.rawValue)", tool.labware) }
-                    case .masterMix: NavigationLink(value: HomePage.masterMix) { label("mix.title", .tube) }
+                InkSheet(items: BenchTool.allCases) { tool in
+                    NavigationLink(value: tool) { label("tool.\(tool.rawValue)", tool.labware) }
+                }
+                section(Copy.text("tools.bench")) {
+                    InkSheet(items: AtBench.allCases) { tool in
+                        NavigationLink(value: tool.page) { label("\(tool.rawValue).title", tool.labware) }
                     }
                 }
                 if !recent.isEmpty { section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) } }
@@ -49,17 +51,23 @@ struct ToolsView: View {
     }
 }
 
-/// The first sheet on the page. The master mix is no `BenchTool`, because those are listed in
-/// Settings too.
-private enum ToolRow: Identifiable {
-    case tool(BenchTool), masterMix
+/// What is used while the pipette is in your hand. They are no `BenchTool`, because those are listed
+/// in Settings too. The raw value starts the name of the title in the string files.
+private enum AtBench: String, CaseIterable, Identifiable {
+    case plate, mix
+    var id: Self { self }
 
-    static let all = BenchTool.allCases.map(ToolRow.tool) + [.masterMix]
-
-    var id: String {
+    var page: HomePage {
         switch self {
-        case .tool(let tool): tool.id
-        case .masterMix: "masterMix"
+        case .plate: .plates
+        case .mix: .masterMix
+        }
+    }
+
+    var labware: Labware.Kind {
+        switch self {
+        case .plate: .plate
+        case .mix: .tube
         }
     }
 }
@@ -123,6 +131,7 @@ extension View {
             case .plan: DayPlanView()
             case .pipettes: PipettesView()
             case .masterMix: MasterMixView()
+            case .plates: PlatesPage()
             }
         }
         .navigationDestination(for: CalculatorPage.self) { page in

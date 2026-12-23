@@ -16,6 +16,7 @@ struct BenchsideApp: App {
     @State private var pipettes: ItemKeeper<Pipette>
     @State private var tubes: ItemKeeper<Tube>
     @State private var mixes: ItemKeeper<MixSheet>
+    @State private var plates: ItemKeeper<PlateSheet>
     @State private var profile: ProfileKeeper
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
@@ -58,6 +59,8 @@ struct BenchsideApp: App {
         _tubes = State(initialValue: ItemKeeper(store: tubeStore))
         let mixStore = (try? ItemFile.mixes.container(inMemory: Self.isForScreenshots)).map { ItemStore<MixSheet>(container: $0) }
         _mixes = State(initialValue: ItemKeeper(store: mixStore))
+        let plateStore = (try? ItemFile.plates.container(inMemory: Self.isForScreenshots)).map { ItemStore<PlateSheet>(container: $0) }
+        _plates = State(initialValue: ItemKeeper(store: plateStore))
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
         let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
@@ -90,6 +93,7 @@ struct BenchsideApp: App {
                     .environment(pipettes)
                     .environment(tubes)
                     .environment(mixes)
+                    .environment(plates)
                     .environment(profile)
                     .environment(voices)
                     .environment(log)

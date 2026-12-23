@@ -65,6 +65,8 @@ enum CalculationKind: String, Codable, Sendable, CaseIterable {
     case seeding, split
     case absorbance, nucleicAcidAmount, ligation, digest
     case meltingTemperature, primerResuspension
+    // Bench tools. They go in the same record.
+    case plateMap
 }
 
 extension RecordedValue {
