@@ -12,7 +12,7 @@ struct CompareView: View {
             if let run = desk[id], let other = other(than: run) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(CompareText.moment(run)).font(.headline)
-                    QuietMenu("compare.with", value: Binding { other.id } set: { picked = $0 }, choices: desk.comparable(to: run).map(\.id)) { id in
+                    QuietMenu("compare.with", value: Binding { other.id } set: { picked = $0 }, choices: desk.comparable(to: run).map(\.id), canBreak: true) { id in
                         desk[id].map(CompareText.moment) ?? ""
                     }
                     Text(Copy.text("compare.about")).font(.callout).foregroundStyle(Look.faintInk)
