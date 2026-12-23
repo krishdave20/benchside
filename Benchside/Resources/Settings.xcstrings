@@ -1167,6 +1167,28 @@
         }
       }
     },
+    "news.backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A copy of everything"
+          }
+        }
+      }
+    },
+    "news.backup.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save all of it to one file and put it back on any phone. The file is not locked, so keep it somewhere safe."
+          }
+        }
+      }
+    },
     "news.book": {
       "extractionState": "manual",
       "localizations": {
@@ -1339,6 +1361,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open a protocol and talk your way through it: next, go back, read me the step, start the timer. Nothing is marked done unless you say so."
+          }
+        }
+      }
+    },
+    "news.fun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silly things, if you want them"
+          }
+        }
+      }
+    },
+    "news.fun.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingo, a rotor game, a victory stamp and labware friends. All off until you turn them on in Settings, under Features."
           }
         }
       }
@@ -1607,6 +1651,28 @@
         }
       }
     },
+    "news.speaking": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen can speak up"
+          }
+        }
+      }
+    },
+    "news.speaking.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let him tell you when a timer ends or a step needs you: only in headphones, all the time, or never. It starts as never. Choose in Settings, under Voice."
+          }
+        }
+      }
+    },
     "news.stocks": {
       "extractionState": "manual",
       "localizations": {
@@ -1625,6 +1691,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save a bottle once, and the dilution calculators can use what its label says."
+          }
+        }
+      }
+    },
+    "news.toolbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plates, rotors and quick math"
+          }
+        }
+      }
+    },
+    "news.toolbox.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in a plate map, balance a rotor, count colonies, and type 3 x 1.5 mL + 10%. More calculators too, all on the Tools page."
           }
         }
       }
@@ -1691,6 +1779,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Say \"set a timer for five minutes\" or \"note, colonies looked small\" and it is done."
+          }
+        }
+      }
+    },
+    "news.writeUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it up"
+          }
+        }
+      }
+    },
+    "news.writeUp.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn a session into a page for your lab notebook, compare two runs of a protocol, or get the week on one page. Ask the Notebook a question and it shows the entries that match, with their dates."
+          }
+        }
+      }
+    },
+    "news.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make it yours!"
+          }
+        }
+      }
+    },
+    "news.yours.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name the flask, give him a lab coat, and pick your colors, icon, sounds and usual units. Pin what you use most to the Bench page. Shake the phone to tell Erlen something."
           }
         }
       }

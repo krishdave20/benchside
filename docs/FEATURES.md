@@ -775,6 +775,8 @@ The model handles language, and our own code handles numbers and science.
   the person's own sessions first, and the model may only phrase what was found. Every answer shows
   the entry and date it came from. No match means it says so. It never answers from general
   knowledge. Without the model, it shows the matching entries.
+  - Built without the model: a question in the Notebook's search shows the matching entries with their
+    values and dates, and says when only some of the words were found.
 - **Follow-ups.** "Now do that for 50 mL" and "what about the other one?" refer to the last thing
   done in this session. Erlen reads back the full request, and asks if more than one thing fits.
 - **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain
