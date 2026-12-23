@@ -38,7 +38,9 @@ extension VoiceFlow {
                 }
             }
             if request.action == .open { outcome.open?() }
-            return .init(outcome.message, spoken: outcome.spoken)
+            var reply = Conversation.Reply(outcome.message, spoken: outcome.spoken)
+            reply.offer = outcome.offer
+            return reply
         } catch {
             return .init(Copy.text("kept.changed"))
         }
@@ -56,6 +58,7 @@ extension VoiceFlow {
             _ = replaced?()
         case .ask(let command): conversation.askFirst(command)
         case .open(let request): conversation.phase = .thing(.plan(request))
+        case .work(let request): conversation.workOut(request)
         case nil:
             let reply = carryOut?(intent).map { withGap($0, for: intent) }
             undo = reply == nil ? nil : takeBackLast?()

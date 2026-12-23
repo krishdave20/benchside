@@ -26,6 +26,10 @@ enum CommandRules {
             "start the timer", "start timer", "start this timer", "start its timer", "start the step timer",
             "start the timer for this step", "start a timer for this step", "start the timer please",
         ],
+        .workOut: [
+            "work it out", "work this out", "work that out", "help me work it out", "help me with the math", "help with the math",
+            "do the math", "do the math for me", "help me calculate", "help me calculate this", "calculate it", "calculate this",
+        ],
         .finishRun: [
             "finish the protocol", "finish this protocol", "finish protocol", "end the protocol", "end this protocol",
             "i'm done with the protocol", "i'm done with this protocol", "the protocol is done",

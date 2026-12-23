@@ -24,6 +24,14 @@ enum PictureData {
             ProtocolStep(name: "Write down what you see"),
         ])
 
+    /// Its times and numbers are only in the words.
+    static let wordy = ProtocolContent(
+        name: "Example in words",
+        steps: [
+            ProtocolStep(name: "Dilute the blue stock to 2 mM", notes: "Mix well, then wait 5 minutes."),
+            ProtocolStep(name: "Let it stand", notes: "Leave on the bench for 20 to 30 min."),
+            ProtocolStep(name: "Store", notes: "Leave overnight."),
+        ])
     static let other = ProtocolContent(name: "Another example", steps: [ProtocolStep(name: "Step A"), ProtocolStep(name: "Step B")])
     static let longName = ProtocolContent(
         name: "An example with a much longer name than most, for the second plate", steps: [ProtocolStep(name: "Step A")])

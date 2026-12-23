@@ -33,6 +33,11 @@ extension View {
     }
 }
 
+extension EnvironmentValues {
+    /// Gets the answer when a calculator that was opened for something, such as a step, is left.
+    @Entry var workedOut: (@MainActor @Sendable (LoggedCalculation) -> Void)?
+}
+
 private struct RecordsAnswer: ViewModifier {
     /// Long enough to put a wrong unit right first. This app's own choice.
     private static let settling = Duration.seconds(3)
@@ -42,6 +47,7 @@ private struct RecordsAnswer: ViewModifier {
     @Binding var kept: NotebookMark
     @Environment(SessionLog.self) private var log
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.workedOut) private var workedOut
 
     /// Any change to one of these starts the wait again.
     private struct Moment: Equatable {
@@ -58,7 +64,10 @@ private struct RecordsAnswer: ViewModifier {
                 if !Task.isCancelled { kept.finish(answer, in: log) }
             }
             .onChange(of: scenePhase) { _, phase in if phase == .background { kept.finish(answer, in: log) } }
-            .onDisappear { kept.finish(answer, in: log) }
+            .onDisappear {
+                kept.finish(answer, in: log)
+                if let answer { workedOut?(answer) }
+            }
     }
 }
 

@@ -446,6 +446,23 @@ and one place decides whether to say them. Everything said also shows on screen.
 - **Still there?** Once, if a timer ended and nobody has come back to it. Never a second time.
 - **How it went:** at the end, offers to take a note about it, and files it with the run.
 
+**Timers, calculators and answers from a step's own words** (23 December 2026)
+- Works for every protocol: ready-made, pasted or saved long ago. It is worked out when the step is
+  shown, and the protocol itself never changes.
+- **Timers:** each time in a step's name and notes is one tap to start, on the step and in the
+  overview. "20 to 30 min" gives both ends and picks neither. "Overnight" asks for a time. Skipped:
+  "within 15 min", "every 20 min", totals, and anything that only looks back. A cycler program counts
+  only if every part of it is clear.
+- **Calculators:** at most two in a step, filled in only with numbers the step states. The answer
+  stays with the step, and goes into the session if one is open. Fixed rules, no model.
+- **On arriving by voice:** the step's name and one thing: the wait, something to work out, or the
+  temperature or speed. "Yes" does what was offered. For a range, say which: "the 20 minute one".
+- **Ask:** "how long", "what temperature", "how fast", "how much of the buffer", "what do I need",
+  "which step has the wash", "how many steps left", "work it out". The answer is the saved text.
+- The on-device model may choose which saved sentence answers a question. It only gives the sentence's
+  place in the list, so none of its own words are said. If nothing fits, Erlen says so.
+- By voice, a master mix, a digest and other long forms open on the page, to fill in there.
+
 **Everywhere**
 - **On my way in:** starting a session gives what is on for today and what was left open.
 - **While I was gone:** coming back to the bench gives what finished and what is waiting.

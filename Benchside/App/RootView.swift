@@ -54,6 +54,7 @@ struct RootView: View {
         .offersAccount()
         .opensOnShake(isAsking: (isBenchInFront || showsStrip) && (flow.isListening || flow.conversation.phase.needsAnswer))
         .environment(undo)
+        .environment(\.lexicon, lexicon)
         .environment(\.littleMovements, littleMovements)
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
             Task { await voices.refresh() }

@@ -14,6 +14,8 @@ import Observation
         /// Has to be planned and read back first, such as a reminder. With runs under way and none on
         /// screen, this opens one or asks which.
         case open(ThingRequest)
+        /// Goes through the ordinary calculation, which asks for what is missing.
+        case work(CalculationRequest)
     }
 
     /// Reads back a reminder with a clock time, or one that repeats.
@@ -24,11 +26,13 @@ import Observation
     var opening: UUID?
     /// The run in front of the person.
     private(set) var onScreen: UUID?
+    /// The calculator to open over the step, for `StepHelpRow`.
+    var calculating: StepCalculation?
 
     let desk: ProtocolDesk
     let library: ItemKeeper<SavedProtocol>
     private let board: TimerBoard
-    private let now: () -> Date
+    let now: () -> Date
     let words = StepWords()
 
     init(desk: ProtocolDesk, library: ItemKeeper<SavedProtocol>, board: TimerBoard, now: @escaping () -> Date = { .now }) {
@@ -50,6 +54,10 @@ import Observation
     func carryOut(_ intent: Intent, isAgreed: Bool) -> Result? {
         switch intent {
         case .note(let text): return shown.flatMap { note(text, in: $0) }
+        case .startTimer(let program):
+            guard let shown, let step = shown.run.current?.step, StepHelps.of(step).offers.contains(program) else { return nil }
+            return startTimer(shown, program)
+        case .startNamedTimer(let name, let time?): return shown.flatMap { startTimer(time, named: name, in: $0) }
         case .remind(let reminder): return reminders?.request(for: reminder).map { .open($0) }
         case .command(let command):
             guard Self.commands.contains(command) else { return nil }
@@ -72,7 +80,7 @@ import Observation
 
     private static let commands: Set<RunCommand> = [
         .next, .back, .skip, .redo, .reopen, .repeatStep, .readStep, .stepTime, .stepTimer, .whereWasI, .whatsNext,
-        .holdPlace, .finishRun,
+        .holdPlace, .finishRun, .workOut,
     ]
 
     private func carryOut(_ command: RunCommand, in item: FollowedRun, isAgreed: Bool) -> Result? {
@@ -93,8 +101,11 @@ import Observation
         case .holdPlace: return .said(words.place(run, after: Copy.text("steps.held")))
         case .whatsNext: return .said(run.current == nil ? words.end : words.next(run.upNext?.step))
         case .readStep, .repeatStep: return .said(run.current.map { words.whole($0.step, in: run) } ?? words.end)
-        case .stepTime: return .said(run.current.map { words.time($0.step) } ?? words.end)
+        case .stepTime:
+            guard run.current != nil else { return .said(words.end) }
+            return .said(StepAnswers(item).answer(.howLong(about: [])) ?? .init(Copy.text("steps.noTime")))
         case .stepTimer: return startTimer(item)
+        case .workOut: return workOut(item)
         case .finishRun:
             guard isAgreed else { return .ask(.finishRun) }
             return (try? desk.finish(item.id)).map { .said(.init(Copy.text("steps.finished", item.name))) }
@@ -131,31 +142,32 @@ import Observation
 
     /// Where things stand after a move. It offers the timer and never starts it. The desk may have, if
     /// the person wants timers to start with their step.
-    private func arrived(_ id: UUID) -> Conversation.Reply {
+    func arrived(_ id: UUID) -> Conversation.Reply {
         guard let item = desk[id] else { return .init(Copy.text("kept.changed")) }
         guard let step = item.run.current else { return words.end }
-        let timer = timer(of: step, in: item)
-        let isOffered = step.step.timer != nil && !step.isSettled && timer == nil
-        let isRunning = timer?.phase(at: now()) == .running
-        let ending = isOffered ? "steps.offerTimer" : isRunning ? "steps.timer.running" : nil
-        var reply = words.place(item.run, ending: ending.map { Copy.text($0) })
-        if isOffered { reply.offer = .command(.stepTimer) }
+        let most = highlight(step, in: item)
+        var reply = words.place(item.run, ending: most?.screen, spokenEnding: most?.spoken)
+        reply.offer = most?.offer
         return desk.isNotSaved ? .init(reply.text, spoken: reply.spoken, warning: Copy.text("protocol.notice.notSaved")) : reply
     }
 
     // MARK: Timer and notes
 
-    private func timer(of step: RunStep, in item: FollowedRun) -> TimerRun? {
+    func timer(of step: RunStep, in item: FollowedRun) -> TimerRun? {
         item.timers[step.id].flatMap { board.timers[$0] }
     }
 
     /// Nil if the step has no time, so that it is asked for.
-    private func startTimer(_ item: FollowedRun) -> Result? {
-        guard let step = item.run.current, let program = step.step.timer else { return nil }
+    func startTimer(_ item: FollowedRun, _ found: TimerProgram? = nil) -> Result? {
+        guard let step = item.run.current,
+            let program = found ?? step.step.timer ?? StepHelps.of(step.step).onlyTime
+        else { return nil }
         if step.isSettled { return .said(.init(Copy.text("steps.marked"))) }
         // Saying it twice must not start a second one.
-        if timer(of: step, in: item) != nil { return .said(.init(Copy.text("steps.timer.already"))) }
-        guard (try? desk.startTimer(item.id)) != nil, desk[item.id]?.timers[step.id] != nil else {
+        if let timer = timer(of: step, in: item), found == nil || timer.program == found {
+            return .said(.init(Copy.text("steps.timer.already")))
+        }
+        guard (try? desk.startTimer(item.id, program)) != nil, desk[item.id]?.timers[step.id] != nil else {
             return .said(.init(Copy.text("later.timers")))
         }
         let time = words.protocols.timer(program)

@@ -467,6 +467,12 @@ struct Conversation {
         }
     }
 
+    /// A calculation that a step asks for. Its numbers were read and not said, so it always needs a yes.
+    mutating func workOut(_ request: CalculationRequest) {
+        isAgreed = false
+        propose(request, [], wasAnswered: true)
+    }
+
     /// Whether one more answer is enough, or the whole request has to be said again.
     private static func isSettledByAnswer(_ request: CalculationRequest, _ issues: [ParseIssue]) -> Bool {
         issues.allSatisfy { issue in

@@ -37,8 +37,8 @@ extension StepGuide: ThingHandler {
             throw ThingDesk.NoOwner()
         }
         if onScreen != id { opening = id }
-        let place = words.place(item.run)
-        return ThingOutcome(message: "\(item.name). \(place.text)", spoken: "\(item.name). \(place.spoken)")
+        let place = arrived(id)
+        return ThingOutcome(message: "\(item.name). \(place.text)", spoken: "\(item.name). \(place.spoken)", offer: place.offer)
     }
 
     // MARK: Finding it

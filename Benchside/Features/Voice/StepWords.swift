@@ -8,11 +8,13 @@ struct StepWords {
     var end: Conversation.Reply { .init(Copy.text("steps.end")) }
 
     /// "Step 3 of 8. Spin. 1 min.", with a line before or after it.
-    func place(_ item: ProtocolRun, after opening: String? = nil, ending: String? = nil) -> Conversation.Reply {
+    func place(
+        _ item: ProtocolRun, after opening: String? = nil, ending: String? = nil, spokenEnding: String? = nil
+    ) -> Conversation.Reply {
         guard let step = item.current else { return end }
         let time = step.step.timer.map(protocols.timer)
-        func line(_ time: String?) -> String { join([opening, run.place(item), step.step.name, time, ending]) }
-        return .init(line(time?.screen), spoken: line(time?.spoken))
+        func line(_ time: String?, _ ending: String?) -> String { join([opening, run.place(item), step.step.name, time, ending]) }
+        return .init(line(time?.screen, ending), spoken: line(time?.spoken, spokenEnding ?? ending))
     }
 
     /// The whole step, for "read me the step".
@@ -40,16 +42,19 @@ struct StepWords {
         return parts.isEmpty ? [text] : parts
     }
 
+    /// Saved sentences as they are, the long ones in parts.
+    func sentences(_ screen: [String?], spoken: [String?]? = nil) -> Conversation.Reply {
+        let parts = Self.parts(join(spoken ?? screen))
+        var reply = Conversation.Reply(join(screen), spoken: parts.first)
+        reply.rest = Array(parts.dropFirst())
+        return reply
+    }
+
     func next(_ step: ProtocolStep?) -> Conversation.Reply {
         guard let step else { return .init(Copy.text("protocol.run.end") + ".") }
         let time = step.timer.map(protocols.timer)
         func line(_ time: String?) -> String { join([Copy.text("protocol.run.upNext", step.name), time]) }
         return .init(line(time?.screen), spoken: line(time?.spoken))
-    }
-
-    func time(_ step: ProtocolStep) -> Conversation.Reply {
-        guard let time = step.timer.map(protocols.timer) else { return .init(Copy.text("steps.noTime")) }
-        return .init(Copy.text("steps.time", time.screen), spoken: Copy.text("steps.time", time.spoken))
     }
 
     /// Each part as a sentence of its own, so that the voice stops between them.

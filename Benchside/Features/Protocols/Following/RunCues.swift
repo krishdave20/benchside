@@ -39,7 +39,7 @@ import Foundation
 }
 
 /// The lines for one run at one moment.
-struct RunCueText {
+@MainActor struct RunCueText {
     /// How long before a timer ends to say what is next, for timers that are long enough for it.
     static let headsUp: TimeInterval = 120
     static let shortest: TimeInterval = 240

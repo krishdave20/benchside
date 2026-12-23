@@ -4,7 +4,7 @@ import SwiftUI
 struct StepPage: View {
     let item: FollowedRun
     let step: RunStep
-    let start: () -> Void
+    let start: (TimerProgram) -> Void
     let reopen: () -> Void
     @Environment(TimerBoard.self) private var board
     @Environment(ProtocolDesk.self) private var desk
@@ -28,6 +28,11 @@ struct StepPage: View {
             }
             .sketchCard()
             timer
+            ForEach(item.workedOut?[step.id] ?? [], id: \.self) { made in
+                let words = SessionText()
+                Label("\(words.title(.calculation(made))). \(words.detail(.calculation(made)) ?? "")", systemImage: "function")
+                    .accessibilityLabel("\(words.title(.calculation(made))). \(words.detail(.calculation(made), spoken: true) ?? "")")
+            }
             if let earlier = desk.everyRun.note(on: step.step.id, before: item.run) {
                 Label(RunCueText.lastTime(earlier), systemImage: "clock.arrow.circlepath")
             }
@@ -48,8 +53,16 @@ struct StepPage: View {
 
     @ViewBuilder private var timer: some View {
         let run = item.timers[step.id].flatMap { board.timers[$0] }
-        if let program = run?.program ?? step.step.timer {
-            StepTimer(program: program, run: run, isSettled: step.isSettled, next: item.run.upNext?.step.name, start: start)
+        let help = StepHelps.of(step.step)
+        let main = run?.program ?? step.step.timer ?? help.onlyTime
+        if !step.isSettled {
+            StepHelpRow(step: step.step, offers: help.offers.filter { $0 != main }, followsVoice: true, start: start) { [desk, id = item.id, step = step.id] in
+                desk.keep($0, on: step, in: id)
+            }
+        }
+        // Below the small buttons, or its size would push them off the screen.
+        if let main {
+            StepTimer(program: main, run: run, isSettled: step.isSettled, next: item.run.upNext?.step.name) { start(main) }
         }
     }
 }

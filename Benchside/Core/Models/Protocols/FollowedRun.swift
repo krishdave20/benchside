@@ -10,9 +10,15 @@ struct FollowedRun: Identifiable, Hashable, Codable, Sendable {
     /// What was ticked off for this run only, by `ReadyAhead.id` or the ID of a material. Optional, so
     /// runs saved before this still read.
     var gotReady: Set<String>?
+    /// Timers of a step that got another one since, such as the first of two waits. Optional, like the above.
+    var earlierTimers: Set<TimerRun.ID>?
+    /// What was worked out in a step, by `RunStep.id`. Optional, like the above.
+    var workedOut: [RunStep.ID: [LoggedCalculation]]?
 
     var id: UUID { run.id }
     var name: String { run.original.name }
+
+    var allTimers: Set<TimerRun.ID> { Set(timers.values).union(earlierTimers ?? []) }
 
     func isReady(_ id: String) -> Bool { gotReady?.contains(id) ?? false }
 }

@@ -155,11 +155,24 @@ import Observation
         }
     }
 
-    /// Starts the timer of the step on screen. Does nothing if that step has none.
-    func startTimer(_ id: UUID) throws {
-        guard let step = runs[id]?.run.current, !step.isSettled, let program = step.step.timer else { return }
+    /// Starts the timer of the step on screen, or `program`, a time from the step's words. Does nothing
+    /// if there is neither. The step itself stays as it was saved.
+    func startTimer(_ id: UUID, _ program: TimerProgram? = nil) throws {
+        guard let step = runs[id]?.run.current, !step.isSettled, let program = program ?? step.step.timer else { return }
         let timer = try timers.start(name: step.step.name, program: program)
-        try change(id) { item, _ in item.timers[step.id] = timer }
+        try change(id) { item, _ in
+            if let earlier = item.timers[step.id] { item.earlierTimers = (item.earlierTimers ?? []).union([earlier]) }
+            item.timers[step.id] = timer
+        }
+    }
+
+    /// Keeps an answer with the step it was worked out for. A new answer to the same thing takes its place.
+    func keep(_ answer: LoggedCalculation, on step: RunStep.ID, in id: UUID) {
+        try? change(id) { item, _ in
+            var answers = item.workedOut?[step] ?? []
+            answers.removeAll { $0.record.kind == answer.record.kind }
+            item.workedOut = (item.workedOut ?? [:]).merging([step: answers + [answer]]) { $1 }
+        }
     }
 
     /// After a move to another step. Going back, or coming back to the app, never starts anything, and

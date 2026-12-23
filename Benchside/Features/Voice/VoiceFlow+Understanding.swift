@@ -5,6 +5,7 @@ extension VoiceFlow {
     func understand(_ text: String) async {
         activity = .preparing
         if repeatSpeakingUp(text) { return }
+        if await answerAboutStep(text) || Task.isCancelled { return }
         if isContested, let rival, conversation.offerChoice(text, rival) { return }
         let isPick = if case .choosing(let readings) = conversation.phase {
             Conversation.choice(in: text, from: readings.options) != nil
@@ -39,8 +40,13 @@ extension VoiceFlow {
     private func answer(from interpreter: any Interpreting, to text: String) async -> String? {
         // The model is bad at turning words into numbers, and the parser is good at it.
         let request = conversation.parser.withDigits(text)
-        let (answers, continuation) = AsyncStream<String?>.makeStream()
-        let model = Task { continuation.yield(await interpreter.command(for: request)) }
+        return await limited { await interpreter.command(for: request) }
+    }
+
+    /// What `ask` finds, or nil once `Wait.understanding` has passed.
+    func limited<Answer: Sendable>(_ ask: @escaping @Sendable () async -> Answer?) async -> Answer? {
+        let (answers, continuation) = AsyncStream<Answer?>.makeStream()
+        let model = Task { continuation.yield(await ask()) }
         startTimer(.understanding) { _ in continuation.yield(nil) }
         defer {
             stopTimer()

@@ -160,6 +160,16 @@ extension PictureScreen {
             let run = try world.run(steps: 1)
             return FollowView(id: run)
         },
+        PictureScreen(name: "protocol-page-help") { world in
+            let id = try world.protocols.add(PictureData.wordy)
+            return Pushed { ProtocolPage(id: id, path: .constant([])) { _ in } }
+        },
+        PictureScreen(name: "protocol-follow-help") { world in
+            FollowView(id: try world.wordyRun(steps: 0))
+        },
+        PictureScreen(name: "protocol-follow-range") { world in
+            FollowView(id: try world.wordyRun(steps: 1))
+        },
         PictureScreen(name: "day-plan") { world in
             world.dayBook.change { $0.toggle(world.example.id) }
             return Pushed { DayPlanView() }

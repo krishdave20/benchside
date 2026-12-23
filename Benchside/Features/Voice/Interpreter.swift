@@ -9,6 +9,8 @@ protocol Interpreting: Sendable {
     func warmUp() async
     /// Nil if the model is not there, is too slow or does not see a request.
     func command(for transcript: String) async -> String?
+    /// See `Interpreter+Steps.swift`.
+    func sentence(answering question: String, among sentences: [String]) async -> Int?
 }
 
 /// Apple's language model on the phone. Nothing is sent anywhere, and nothing is kept: each
@@ -17,7 +19,7 @@ protocol Interpreting: Sendable {
 actor OnDeviceInterpreter: Interpreting {
     // The model only rewords what was said. This setting is Apple's for that, and it stops
     // words such as "kill the timer" from being refused.
-    private let model = SystemLanguageModel(guardrails: .permissiveContentTransformations)
+    let model = SystemLanguageModel(guardrails: .permissiveContentTransformations)
     private var next: LanguageModelSession?
 
     /// Nil on phones without Apple Intelligence, or with it turned off.

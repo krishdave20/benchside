@@ -47,6 +47,8 @@ enum RunCommand: String, Codable, Sendable, CaseIterable {
     case reopen
     /// The step on screen: read all of it, say how long it takes, start its timer.
     case readStep, stepTime, stepTimer
+    /// "Work it out": the calculation the step on screen calls for.
+    case workOut
     case finishRun
     /// "Not now": no more speaking up in this session.
     case quiet
