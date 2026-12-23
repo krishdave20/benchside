@@ -1,10 +1,15 @@
 import Foundation
 
-/// Who uses this phone. Both parts are optional, and nothing waits for them.
+/// Who uses this phone. Every part is optional, and nothing waits for them. It stays on the phone.
 struct Profile: Hashable, Codable, Sendable {
     var name: String?
     /// Typed by hand. These win over the ones worked out from the name.
     var typedInitials: String?
+    /// Empty if none were picked.
+    var fields: Set<LabField> = []
+    var experience: ResearchExperience?
+    /// True once the person has made an account. A name typed in Settings alone does not make one.
+    var isAccount = false
 
     var initials: String? { typedInitials ?? name.flatMap(Self.initials) }
 
@@ -19,5 +24,18 @@ struct Profile: Hashable, Codable, Sendable {
             letters += first.uppercased()
         }
         return letters.isEmpty ? nil : letters
+    }
+}
+
+extension Profile {
+    /// Written by hand because a profile saved by an older version has only some of these, and one
+    /// from a newer version could hold a field this one does not know. Neither may lose the name.
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        name = try values.decodeIfPresent(String.self, forKey: .name)
+        typedInitials = try values.decodeIfPresent(String.self, forKey: .typedInitials)
+        fields = Set((try values.decodeIfPresent([String].self, forKey: .fields) ?? []).compactMap(LabField.init))
+        experience = try values.decodeIfPresent(String.self, forKey: .experience).flatMap(ResearchExperience.init)
+        isAccount = try values.decodeIfPresent(Bool.self, forKey: .isAccount) ?? false
     }
 }

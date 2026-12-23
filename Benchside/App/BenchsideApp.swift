@@ -56,6 +56,7 @@ struct BenchsideApp: App {
                     .environment(stocks)
                     .environment(locations)
                     .environment(profile)
+                    .environment(voices)
                     .environment(log)
                     .environment(protocols)
                     .environment(desk)

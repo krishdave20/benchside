@@ -1,0 +1,103 @@
+import Foundation
+import Lexicon
+import Testing
+
+@testable import Benchside
+
+struct LocationPhraseTests {
+    private let fridge = Location(name: "4°C fridge")
+    private let freezer = Location(name: "Freezer 2")
+    private let cold = Location(name: "-80")
+    private let door: Location
+    private let boxA: Location
+    private let boxB: Location
+    private let otherA: Location
+    private let list: LocationList
+
+    init() {
+        door = Location(name: "Door", inside: fridge.id)
+        boxA = Location(name: "Box A", inside: freezer.id)
+        boxB = Location(name: "Box B", inside: freezer.id)
+        otherA = Location(name: "Box A", inside: cold.id)
+        list = LocationList([fridge, freezer, cold, door, boxA, boxB, otherA])
+    }
+
+    @Test(arguments: [
+        "the door of the 4 degree fridge", "door", "Door, 4°C fridge", "the four degree fridge door", "door in the 4 degree",
+    ]) func theDoorIsFound(phrase: String) {
+        #expect(list.matching(phrase) == [door])
+    }
+
+    @Test(arguments: ["freezer 2", "freezer two", "the freezer", "Freezer  2"]) func theFreezerIsNotItsBoxes(phrase: String) {
+        #expect(list.matching(phrase) == [freezer])
+    }
+
+    @Test(arguments: ["minus eighty", "the -80", "minus 80", "−80"]) func aMinusCounts(phrase: String) {
+        #expect(list.matching(phrase) == [cold])
+    }
+
+    @Test func aPlainEightyIsNotMinusEighty() { #expect(list.matching("80").isEmpty) }
+
+    @Test func twoBoxesWithOneNameAreAQuestion() {
+        #expect(list.matching("box A") == [boxA, otherA])
+        #expect(list.matching("box a in freezer 2") == [boxA])
+        #expect(list.matching("box A in the minus eighty") == [otherA])
+        #expect(list.matching("a box in freezer 2") == [boxA, boxB])
+    }
+
+    @Test(arguments: ["", "the", "shelf", "box C", "door of freezer 2"]) func nothingIsGuessed(phrase: String) {
+        #expect(list.matching(phrase).isEmpty)
+    }
+}
+
+struct KeptFinderTests {
+    private let freezer = Location(name: "Freezer 2")
+    private let box: Location
+    private let kan: Stock
+    private let amp: Stock
+    private let dye: Stock
+    private let finder: KeptFinder
+
+    init() throws {
+        box = Location(name: "Box A", inside: freezer.id)
+        func stock(_ name: String, _ location: UUID?, _ day: Int?) throws -> Stock {
+            Stock(
+                name: name, concentration: try LabelConcentration(50, .milligramsPerMilliliter), location: location,
+                made: day.flatMap { CalendarDay(year: 2026, month: 12, day: $0) })
+        }
+        kan = try stock("Kan", box.id, 15)
+        amp = try stock("amp", freezer.id, 21)
+        dye = try stock("6X loading dye", nil, nil)
+        finder = KeptFinder(stocks: [kan, amp, dye], places: LocationList([freezer, box]), lexicon: try .bundled())
+    }
+
+    @Test func aBottleIsFoundByAnyOfItsNames() {
+        #expect(finder.find(KeptQuery(name: "kanamycin")) == .found([.stock(kan)]))
+        #expect(finder.find(KeptQuery(name: "my loading dye")) == .found([.stock(dye)]))
+        #expect(finder.find(KeptQuery(name: "tetracycline")) == .found([]))
+    }
+
+    @Test func aLocationHoldsWhatIsDeeperInside() {
+        #expect(finder.find(KeptQuery(location: "freezer two")) == .found([.stock(amp), .stock(kan), .location(box)]))
+        #expect(finder.find(KeptQuery(kinds: [.stock], location: "box a")) == .found([.stock(kan)]))
+        #expect(finder.find(KeptQuery(location: "shelf 9")) == .noSuchLocation("shelf 9"))
+    }
+
+    @Test func bottlesWithNoDateAreNotPartOfLastWeek() throws {
+        let first = try #require(CalendarDay(year: 2026, month: 12, day: 14))
+        let last = try #require(CalendarDay(year: 2026, month: 12, day: 20))
+        #expect(finder.find(KeptQuery(made: first...last)) == .found([.stock(kan)]))
+    }
+
+    @Test func aSharedNameAsksWhichLocation() throws {
+        let other = Location(name: "box a")
+        let two = KeptFinder(stocks: [kan], places: LocationList([freezer, box, other]), lexicon: finder.lexicon)
+        #expect(two.find(KeptQuery(location: "box A")) == .whichLocation([box, other]))
+    }
+
+    /// A close name is fine to show, but must never fill in a concentration.
+    @Test func aCloseNameIsNotALookup() {
+        #expect(finder.bottles(named: "loading dye") == [dye])
+        #expect(StockFinder(stocks: finder.stocks, lexicon: finder.lexicon).bottles(of: "loading dye") == .none)
+    }
+}
