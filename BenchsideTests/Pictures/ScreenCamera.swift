@@ -73,7 +73,7 @@ enum PictureLook: String, CaseIterable {
         // A Mac has no text size of its own to override.
         let page = UIHostingController(rootView: AnyView(view.dynamicTypeSize(DynamicTypeSize(look.textSize) ?? .large)))
         window.tintAdjustmentMode = .normal
-        window.traitOverrides.userInterfaceIdiom = .phone
+        // The idiom stays the Mac's. A stepper crashes there if it is told that it is on a phone.
         window.traitOverrides.horizontalSizeClass = .compact
         window.traitOverrides.verticalSizeClass = .regular
         #else
