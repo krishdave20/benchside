@@ -750,9 +750,9 @@ At the bench:
     tap away, on the usual note page.
 - **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
+  Built as one thing with the handoff card.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
   - Built for touch, on the Timers tab while there is something to count. It counts to the end of
-  Built as one thing with the handoff card.
     the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
     waits nothing is timing are named and not counted.
 - **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
@@ -856,12 +856,12 @@ separate features.
   Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
   sound is deleted once the steps are checked unless kept. Anything unclear is marked.
 - **Explain this step** (protocols). The "why" the person or their mentor wrote.
+  - Built: a Why field on each step. While following, "Why this step?" unfolds it, and a step without
+    one shows nothing. Erlen never writes one. It is not read aloud and not in a session's record.
 - **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
 - **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
   or hear the plate plan one well at a time.
   - Counting is built (23 December 2026), on the Tools page. The count is saved on every tap, and goes
-  - Built: a Why field on each step. While following, "Why this step?" unfolds it, and a step without
-    one shows nothing. Erlen never writes one. It is not read aloud and not in a session's record.
     in the Notebook after Finish. Reading the plate plan aloud is not built.
 - **Tip jar, lab horoscope, Erlen's side-eye** (fun). The side-eye is a look, never a message.
 
