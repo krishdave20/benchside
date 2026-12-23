@@ -1,6 +1,61 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "about.badAt.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holding a pipette."
+          }
+        }
+      }
+    },
+    "about.dislikes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being called a beaker."
+          }
+        }
+      }
+    },
+    "about.goodAt.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilutions and timers."
+          }
+        }
+      }
+    },
+    "about.name.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short for Erlenmeyer flask, the one with the flat bottom and the narrow neck. Emil Erlenmeyer, a German chemist, came up with it around 1860."
+          }
+        }
+      }
+    },
+    "about.parents.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raised by a scientist who kept losing count of their tubes."
+          }
+        }
+      }
+    },
     "about.poke": {
       "extractionState": "manual",
       "localizations": {
@@ -287,6 +342,17 @@
         }
       }
     },
+    "news.settings.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Look and fun page changes the paper, refills the flask and finds him some goggles."
+          }
+        }
+      }
+    },
     "notebook.empty.title": {
       "extractionState": "manual",
       "localizations": {
@@ -316,6 +382,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech stays on this phone"
+          }
+        }
+      }
+    },
+    "settings.foot.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
+          }
+        }
+      }
+    },
+    "settings.foot.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For research and teaching."
           }
         }
       }

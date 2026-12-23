@@ -10,34 +10,18 @@ struct LookPage: View {
     @State private var taps = 0
 
     var body: some View {
-        List {
-            Section {
-                ErlenOnBench(taps: $taps, height: 150, mood: isPleased ? .happy : .calm).onThePage()
-            }
-            Section {
-                choices("look.page", $style, PageStyle.allCases)
-            } header: { SettingsHeader("look.page") }
-            .listRowBackground(Look.card)
-            Section {
-                choices("look.paper", $paper, PaperStyle.allCases)
-            } header: { SettingsHeader("look.paper") }
-            .listRowBackground(Look.card)
-            Section {
-                Picker(Copy.text("look.liquid"), selection: $liquid) {
-                    ForEach(FlaskLiquid.allCases, id: \.self) { swatch($0).tag($0) }
+        SettingsScroll(title: "settings.look") {
+            ErlenOnBench(taps: $taps, height: 150, mood: isPleased ? .happy : .calm)
+            SettingsSection(title: "look.page") { choices("look.page", $style, PageStyle.allCases) }
+            SettingsSection(title: "look.paper") { choices("look.paper", $paper, PaperStyle.allCases) }
+            SettingsSection(title: "look.liquid") {
+                InkSheet(items: FlaskLiquid.allCases) { choice in
+                    ChoiceRow(isChosen: choice == liquid) { liquid = choice } label: { swatch(choice) }
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            } header: { SettingsHeader("look.liquid") }
-            .listRowBackground(Look.card)
-            Section {
-                choices("look.outfit", $outfit, FlaskOutfit.allCases)
-            } header: { SettingsHeader("look.outfit") }
-            .listRowBackground(Look.card)
-            Section { jokes } header: { SettingsHeader("look.fun") }
-            .listRowBackground(Look.card)
+            }
+            SettingsSection(title: "look.outfit") { choices("look.outfit", $outfit, FlaskOutfit.allCases) }
+            SettingsSection(title: "look.fun") { jokes.sketchCard() }
         }
-        .settingsPage("settings.look")
         .sensoryFeedback(.selection, trigger: picked)
         // A new choice cancels the last smile and starts another.
         .task(id: picked) { await smile() }
@@ -63,14 +47,14 @@ struct LookPage: View {
         if !Task.isCancelled { isPleased = false }
     }
 
-    private func choices<Choice: Hashable & RawRepresentable>(
+    private func choices<Choice: Identifiable & Equatable & RawRepresentable>(
         _ name: String, _ selection: Binding<Choice>, _ all: [Choice]
     ) -> some View where Choice.RawValue == String {
-        Picker(Copy.text(name), selection: selection) {
-            ForEach(all, id: \.self) { Text(Copy.text("\(name).\($0.rawValue)")).tag($0) }
+        InkSheet(items: all) { choice in
+            ChoiceRow(isChosen: choice == selection.wrappedValue) { selection.wrappedValue = choice } label: {
+                Text(Copy.text("\(name).\(choice.rawValue)"))
+            }
         }
-        .pickerStyle(.inline)
-        .labelsHidden()
     }
 
     /// The color has its name next to it, so nobody has to tell two of them apart by eye.
@@ -87,6 +71,5 @@ struct LookPage: View {
                     .foregroundStyle(Look.faintInk)
             }
         }
-        .accessibilityElement(children: .combine)
     }
 }

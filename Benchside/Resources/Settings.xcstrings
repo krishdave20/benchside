@@ -1,6 +1,50 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "about.badAt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad at"
+          }
+        }
+      }
+    },
+    "about.badAt.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holding a pipette. Holding... anything, really."
+          }
+        }
+      }
+    },
+    "about.dislikes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dislikes"
+          }
+        }
+      }
+    },
+    "about.dislikes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being called a beaker?!?!?!"
+          }
+        }
+      }
+    },
     "about.flask": {
       "extractionState": "manual",
       "localizations": {
@@ -8,6 +52,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erlen the flask"
+          }
+        }
+      }
+    },
+    "about.goodAt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good at"
+          }
+        }
+      }
+    },
+    "about.goodAt.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilutions! Waiting... Looking busy!"
           }
         }
       }
@@ -29,7 +95,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Short for Erlenmeyer flask, the one with the flat bottom and the narrow neck. Emil Erlenmeyer, a German chemist, came up with it around 1860."
+            "value": "Short for Erlenmeyer flask, after Emil Erlenmeyer, a chemist who came up with the shape around 1860. The short version was his own idea, and he's very (VERY!) proud of it."
           }
         }
       }
@@ -51,7 +117,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Raised by a scientist who kept losing count of their tubes."
+            "value": "Raised by a scientist who kept losing count of their tubes... 14? 15?!"
           }
         }
       }
@@ -95,7 +161,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloop!"
+            "value": "Bloop!!!"
           }
         }
       }
@@ -106,7 +172,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Give it a second to stop sloshing."
+            "value": "Give it a second to stop... sloshing."
           }
         }
       }
@@ -128,7 +194,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Somebody got a single clean band!"
+            "value": "A single clean band?!?! Party hat!"
           }
         }
       }
@@ -139,7 +205,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shh. Letting the precipitate settle."
+            "value": "Shh... the precipitate is settling."
           }
         }
       }
@@ -150,7 +216,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borosilicate is not supposed to do that."
+            "value": "Borosilicate is NOT supposed to do that?!"
           }
         }
       }
@@ -161,7 +227,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swirled, not shaken!"
+            "value": "Swirled, not shaken."
           }
         }
       }
@@ -172,7 +238,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Careful, that meniscus is ticklish!"
+            "value": "Hey!! That meniscus is ticklish!"
           }
         }
       }
@@ -183,7 +249,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That makes twenty taps. Call it a replicate!"
+            "value": "Twenty taps!!! Call it a replicate."
           }
         }
       }
@@ -639,6 +705,61 @@
         }
       }
     },
+    "me.initials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initials"
+          }
+        }
+      }
+    },
+    "me.initials.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken from the name. Type others to use those."
+          }
+        }
+      }
+    },
+    "me.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "me.optional": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        }
+      }
+    },
+    "me.privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both stay on your phone, and in the phone's backup if you make one. The app works the same without them."
+          }
+        }
+      }
+    },
     "news.sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -678,7 +799,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Look and fun page changes the paper, refills the flask and finds him some goggles."
+            "value": "The Look and fun page changes the paper, refills the flask... and finds him some goggles!"
           }
         }
       }
@@ -744,7 +865,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Corresponding author: Erlen. Has no hands."
+            "value": "Corresponding author: Erlen. Does not correspond. Has no hands!"
           }
         }
       }
@@ -766,7 +887,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timer says they contributed equally."
+            "value": "Timer says they contributed equally... Erlen wants this footnote smaller."
           }
         }
       }
@@ -788,7 +909,18 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funded by nobody. Accepts pipette tips."
+            "value": "Funded by nobody!!! Accepts tips. (Pipette tips.)"
+          }
+        }
+      }
+    },
+    "settings.foot.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address: the bench. Before that? Honestly... unclear."
           }
         }
       }
@@ -811,6 +943,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look and fun"
+          }
+        }
+      }
+    },
+    "settings.me": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My name"
           }
         }
       }

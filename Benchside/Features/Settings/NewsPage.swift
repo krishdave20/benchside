@@ -9,10 +9,10 @@ enum News: String, CaseIterable, Identifiable {
 
 struct NewsPage: View {
     var body: some View {
-        List(News.allCases) { entry in
-            SettingsText(title: Copy.text("news.\(entry.rawValue)"), text: Copy.text("news.\(entry.rawValue).body"))
-                .listRowBackground(Look.card)
+        SettingsScroll(title: "settings.news") {
+            InkSheet(items: News.allCases) { entry in
+                SettingsText(title: Copy.text("news.\(entry.rawValue)"), text: Copy.text("news.\(entry.rawValue).body"))
+            }
         }
-        .settingsPage("settings.news")
     }
 }

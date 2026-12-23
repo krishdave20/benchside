@@ -10,6 +10,7 @@ struct BenchsideApp: App {
     @State private var board: TimerBoard
     @State private var log: SessionLog
     @State private var stocks: ItemKeeper<Stock>
+    @State private var profile = ProfileKeeper()
     private let lexicon: LabLexicon?
 
     init() {
@@ -37,6 +38,7 @@ struct BenchsideApp: App {
                     // between having to pass them on.
                     .environment(stocks)
                     .environment(log)
+                    .environment(profile)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }

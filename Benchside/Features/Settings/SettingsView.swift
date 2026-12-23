@@ -1,8 +1,21 @@
 import Lexicon
 import SwiftUI
 
-enum SettingsPage: String, Hashable {
-    case look, voice, about, features, news
+enum SettingsPage: String, Identifiable {
+    case me, look, voice, about, features, news
+
+    var id: Self { self }
+
+    var symbol: String {
+        switch self {
+        case .me: "person"
+        case .look: "paintbrush"
+        case .voice: "speaker.wave.2"
+        case .about: "flask"
+        case .features: "list.bullet"
+        case .news: "newspaper"
+        }
+    }
 }
 
 /// A short first page: who this is, a few rows, and the small print.
@@ -12,37 +25,32 @@ struct SettingsView: View {
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
     @State private var taps = 0
-    @Environment(ItemKeeper<Stock>.self) private var shelf
 
     var body: some View {
         NavigationStack(path: $path) {
-            List {
-                Section { header.onThePage() }
-                // The person's name and initials join My lab here, once the saved profile exists.
-                Section {
-                    NavigationLink(value: BenchTool.stocks) {
-                        row("tool.stocks", "waterbottle", value: String(shelf.items.count))
+            SettingsScroll(title: "tab.settings") {
+                header
+                SettingsSection(title: "settings.lab") {
+                    InkSheet(items: LabRow.all) { row in
+                        switch row {
+                        case .page(let page): link(page)
+                        case .tool(let tool):
+                            NavigationLink(value: tool) {
+                                InkRow(title: Copy.text("tool.\(tool.rawValue)")) {
+                                    Labware(kind: tool.labware, isStill: true).frame(height: 46)
+                                }
+                            }
+                        }
                     }
-                } header: { SettingsHeader("settings.lab") }
-                .listRowBackground(Look.card)
-                Section {
-                    NavigationLink(value: SettingsPage.look) { row("settings.look", "paintbrush") }
-                    NavigationLink(value: SettingsPage.voice) {
-                        row("settings.voice", "speaker.wave.2", value: voices.current?.name ?? "")
-                    }
-                    NavigationLink(value: SettingsPage.about) { row("settings.about", "flask") }
-                } header: { SettingsHeader("settings.erlen") }
-                .listRowBackground(Look.card)
-                Section {
-                    NavigationLink(value: SettingsPage.features) { row("settings.features", "list.bullet") }
-                    NavigationLink(value: SettingsPage.news) { row("settings.news", "newspaper") }
                 }
-                .listRowBackground(Look.card)
-                Section { SettingsFooter().onThePage() }
+                SettingsSection(title: "settings.erlen") { rows([.look, .voice, .about]) }
+                rows([.features, .news])
+                SettingsFooter()
             }
-            .settingsPage("tab.settings")
+            .buttonStyle(PressStyle())
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
+                case .me: MyNamePage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()
@@ -66,6 +74,7 @@ struct SettingsView: View {
             ErlenOnBench(taps: $taps)
             VStack(spacing: 4) {
                 Text(Copy.text("app.name")).font(Look.title(.largeTitle)).accessibilityAddTraits(.isHeader)
+                DrawnLine().frame(width: 120)
                 Text(Copy.text("app.line")).foregroundStyle(Look.faintInk)
             }
             .multilineTextAlignment(.center)
@@ -73,15 +82,23 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private func row(_ title: String, _ symbol: String, value: String = "") -> some View {
-        LabeledContent {
-            Text(value).monospacedDigit().foregroundStyle(Look.faintInk)
-        } label: {
-            Label {
-                Text(Copy.text(title))
-            } icon: {
-                Image(systemName: symbol).foregroundStyle(Look.accent)
-            }
+    private func rows(_ pages: [SettingsPage]) -> some View { InkSheet(items: pages) { link($0) } }
+
+    private func link(_ page: SettingsPage) -> some View {
+        NavigationLink(value: page) { InkRow(title: Copy.text("settings.\(page.rawValue)"), symbol: page.symbol) }
+    }
+}
+
+/// My lab opens both kinds of page from one sheet.
+private enum LabRow: Identifiable {
+    case page(SettingsPage), tool(BenchTool)
+
+    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) }
+
+    var id: String {
+        switch self {
+        case .page(let page): page.rawValue
+        case .tool(let tool): tool.id
         }
     }
 }
@@ -106,8 +123,6 @@ struct SettingsFooter: View {
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
-                // A row with a plain link would open it from anywhere in the row.
-                .buttonStyle(.borderless)
                 .accessibilityHint(Copy.text("settings.website.hint"))
             }
             Text(Copy.text("settings.privacy"))

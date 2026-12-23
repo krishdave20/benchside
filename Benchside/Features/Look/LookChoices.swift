@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Light page, dark page, or whatever the phone does.
-enum PageStyle: String, CaseIterable {
+enum PageStyle: String, CaseIterable, Identifiable {
+    var id: Self { self }
     case system, light, dark
 
     static let key = "page.style"
@@ -17,7 +18,8 @@ enum PageStyle: String, CaseIterable {
 }
 
 /// What is printed on the page behind every screen.
-enum PaperStyle: String, CaseIterable {
+enum PaperStyle: String, CaseIterable, Identifiable {
+    var id: Self { self }
     case grid, lined, dots
 
     static let key = "paperStyle"
@@ -25,7 +27,8 @@ enum PaperStyle: String, CaseIterable {
 
 /// What is in the flask. The colors are the same as on the website. Only the flask changes, never a
 /// button or a warning.
-enum FlaskLiquid: String, CaseIterable {
+enum FlaskLiquid: String, CaseIterable, Identifiable {
+    var id: Self { self }
     case copperSulfate, phenolRed, gfp, lbBroth
 
     static let key = "flaskLiquid"
@@ -40,7 +43,8 @@ enum FlaskLiquid: String, CaseIterable {
     }
 }
 
-enum FlaskOutfit: String, CaseIterable {
+enum FlaskOutfit: String, CaseIterable, Identifiable {
+    var id: Self { self }
     case none, goggles, partyHat
 
     static let key = "flaskOutfit"

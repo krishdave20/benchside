@@ -44,6 +44,12 @@ import Testing
         }
     }
 
+    @Test @MainActor func aNameIsKeptAsTyped() {
+        #expect(MyNamePage.saved("Ada ") == "Ada ")
+        #expect(MyNamePage.saved("  ") == nil)
+        #expect(MyNamePage.saved("") == nil)
+    }
+
     @Test func theWebsiteAddressIsSafe() {
         #expect(AppFacts.website?.scheme == "https")
     }

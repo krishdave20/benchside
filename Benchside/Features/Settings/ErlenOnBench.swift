@@ -15,6 +15,7 @@ struct ErlenOnBench: View {
             Button(action: tap) {
                 Labware(kind: .flask, mood: trick?.mood ?? mood, outfit: trick?.outfit)
                     .frame(height: height)
+                    .lands()
                     .rotationEffect(.degrees(pose.turn))
                     .scaleEffect(x: 1, y: pose.stretch, anchor: .bottom)
                     .offset(y: pose.lift)

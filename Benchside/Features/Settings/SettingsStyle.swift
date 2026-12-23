@@ -1,12 +1,32 @@
 import SwiftUI
 
-/// A section title in the textbook face, as written and not in capitals.
-struct SettingsHeader: View {
-    let key: String
-    init(_ key: String) { self.key = key }
+/// A page of settings: sheets on the notebook page, with room between them.
+struct SettingsScroll<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
 
     var body: some View {
-        Text(Copy.text(key)).font(Look.title(.headline)).foregroundStyle(Look.ink).textCase(nil)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 34) { content }
+                .padding(20)
+        }
+        .background { PageBackground() }
+        .foregroundStyle(Look.ink)
+        .navigationTitle(Copy.text(title))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// A title with a sheet under it.
+struct SettingsSection<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(Copy.text(title)).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
+            content
+        }
     }
 }
 
@@ -16,30 +36,43 @@ struct SettingsText: View {
     let text: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(title).font(Look.title(.headline))
-            Text(text).font(.subheadline)
+            Text(text)
         }
+        .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
         .accessibilityElement(children: .combine)
     }
 }
 
-extension View {
-    /// A list on the notebook page. The first page and the ones it opens all have this look.
-    func settingsPage(_ title: String) -> some View {
-        foregroundStyle(Look.ink)
-            .scrollContentBackground(.hidden)
-            .background { PageBackground() }
-            .navigationTitle(Copy.text(title))
-            .navigationBarTitleDisplayMode(.inline)
-    }
+/// One of several choices. The one in use has a check mark.
+struct ChoiceRow<Label: View>: View {
+    let isChosen: Bool
+    let choose: () -> Void
+    @ViewBuilder let label: Label
 
-    /// For a row that sits on the page itself, with no sheet under it.
-    func onThePage() -> some View {
-        listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets())
+    var body: some View {
+        Button(action: choose) {
+            HStack(spacing: 14) {
+                label
+                Spacer(minLength: 8)
+                Image(systemName: "checkmark")
+                    .fontWeight(.bold)
+                    .foregroundStyle(Look.accent)
+                    .opacity(isChosen ? 1 : 0)
+                    .accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 }
