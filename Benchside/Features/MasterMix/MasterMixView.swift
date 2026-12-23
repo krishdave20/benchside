@@ -33,6 +33,8 @@ struct MasterMixView: View {
             .padding(20)
         }
         .scrollDismissesKeyboard(.interactively)
+        // Counts only while the list to tick is up. `FillState` checks that.
+        .filledByVoice(.mix(mix.id))
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if mix.isMixing, case .done(let plan) = outcome { MixNext(sheet: sheet, plan: plan) }
         }
@@ -41,7 +43,12 @@ struct MasterMixView: View {
         .animation(reduceMotion ? nil : .snappy, value: mix.isMixing)
         .navigationTitle(Copy.text("mix.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { if !mix.isBlank { more(mix) } } }
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if mix.isMixing { TalkButton() }
+                if !mix.isBlank { more(mix) }
+            }
+        }
         .offersUndo($offer)
         .recordsAnswer(answer(mix, outcome), isTyping: isTyping, kept: sheet.kept)
     }

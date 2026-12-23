@@ -3,7 +3,7 @@ import Foundation
 extension LabHandler {
     func lowItem(_ request: ThingRequest) -> Decision? {
         let list = lab.lowList
-        if request.action == .find {
+        if request.action == .find, request.name == nil {
             guard !list.items.isEmpty else { return answer { _ in Copy.text("low.empty") } }
             return answer { _ in Copy.text("low.answer", list.names) }
         }
@@ -28,7 +28,10 @@ extension LabHandler {
                 lab.low.remove(there.id)
                 return done(Copy.text("low.removed", there.name), isSaved: lab.low.notice != .notSaved) { [self] in lab.low.put(there) }
             }
-        case .change, .find, .open, .start, .end: return nil
+        case .find:
+            // Only the list is known, not what is in the drawer.
+            return answer { _ in there.map { Copy.text("low.already", $0.name) } ?? Copy.text("low.unknown", said) }
+        case .change, .open, .start, .end: return nil
         }
     }
 }

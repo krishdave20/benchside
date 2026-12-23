@@ -65,6 +65,9 @@ extension StepGuide: ThingHandler {
         return targets.filter { $0.id == id }
     }
 
+    /// Those under way, for "which one?".
+    var runChoices: [ThingRequest.Choice] { desk.underWay.map { choice(Target(saved: nil, run: $0)) } }
+
     private func choice(_ target: Target) -> ThingRequest.Choice {
         let detail = target.run.map { RunText().place($0.run) }
             ?? words.protocols.stepCount(target.saved?.content.steps.count ?? 0)

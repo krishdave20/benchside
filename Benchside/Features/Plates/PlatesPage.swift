@@ -107,11 +107,16 @@ struct PlatePage: View {
                     switch sheet.stage {
                     case .setup: PlateSetup(sheet: saved, offer: $offer)
                     case .painting: PlatePainting(sheet: saved)
-                    case .filling: PlateFilling(sheet: saved)
+                    case .filling: PlateFilling(sheet: saved).filledByVoice(.plate(id))
                     }
                 }
                 .navigationTitle(PlateText().title(sheet.map))
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { if !sheet.map.marks.isEmpty { again(saved) } } }
+                .toolbar {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        if sheet.stage == .filling { TalkButton() }
+                        if !sheet.map.marks.isEmpty { again(saved) }
+                    }
+                }
                 .recordsAnswer(sheet.map.record.map { LoggedCalculation($0) }, isTyping: sheet.stage != .filling, kept: saved.kept)
             }
         }

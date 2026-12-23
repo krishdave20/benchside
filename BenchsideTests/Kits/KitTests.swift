@@ -32,6 +32,14 @@ import Testing
     @Test(arguments: [
         ("I added ethanol to the miniprep kit", ThingRequest.Action.change, "miniprep", "ethanol"),
         ("I added RNase A to buffer P1 to the miniprep kit", .change, "miniprep", "RNase A to buffer P1"),
+        ("ethanol added to the miniprep kit", .change, "miniprep", "ethanol"),
+        ("The ethanol was added to the miniprep kit.", .change, "miniprep", "ethanol"),
+        ("RNase A has been added to the miniprep kit", .change, "miniprep", "RNase A"),
+        ("I just opened the miniprep kit", .change, "miniprep", "opened"),
+        ("when did I open the miniprep kit?", .find, "miniprep", "opened"),
+        ("when was the miniprep kit opened", .find, "miniprep", "opened"),
+        ("when did I add ethanol to the miniprep kit", .find, "miniprep", "ethanol"),
+        ("when was ethanol added to the miniprep kit", .find, "miniprep", "ethanol"),
         ("add a kit called gel extraction", .make, "gel extraction", nil),
         ("add a miniprep kit", .make, "miniprep", nil),
         ("what did I add to the miniprep kit", .find, "miniprep", nil),
@@ -43,6 +51,43 @@ import Testing
         let heard = request(said)
         #expect(heard?.kind == .kit && heard?.action == action && heard?.name == name, "\(said): \(String(describing: heard))")
         #expect(heard?.details[.text] == text.map { .words($0) })
+    }
+
+    /// Plans, conditions, questions and half sentences write nothing.
+    @Test(arguments: [
+        "ethanol should be added to the miniprep kit", "ethanol needs to be added to the miniprep kit",
+        "once ethanol is added to the miniprep kit", "was ethanol added to the miniprep kit",
+        "how much ethanol was added to the miniprep kit", "ethanol was not added to the miniprep kit",
+        "no ethanol added to the miniprep kit", "I haven't opened the miniprep kit", "should I open the miniprep kit",
+        "remind me to open the miniprep kit tomorrow at 9 am", "note ethanol added to the miniprep kit",
+        "ethanol added to the lysis buffer", "added to the miniprep kit", "open the miniprep kit", "when did I open the window",
+    ])
+    func otherSentencesWriteNothing(said: String) {
+        guard let heard = request(said) else { return }
+        #expect(heard.kind != .kit || heard.action == .find || heard.action == .open, "\(said): \(heard)")
+    }
+
+    @Test func theOpeningDayIsKeptAndAnswered() throws {
+        lab.kits.put(ReagentKit(name: "Miniprep").adding("Ethanol added", on: day.adding(-3)))
+        let ask = try #require(request("when did I open the miniprep kit"))
+        let unknown = try #require(readBack(ask))
+        #expect(!unknown.needsYes && unknown.words.hasPrefix(Copy.text("kit.noDay")), "The ethanol says nothing about that.")
+        let said = try #require(request("I opened the miniprep kit yesterday"))
+        let words = try #require(readBack(said))
+        #expect(words.needsYes && words.words.contains("Opened") && words.words.contains("22"))
+        #expect(lab.kits.items[0].setup.count == 1)
+        _ = try handler.carryOut(said)
+        #expect(lab.kits.items[0].setup.map(\.text) == ["Ethanol added", "Opened"])
+        let answer = try #require(readBack(ask)).words
+        #expect(answer.contains("Opened") && answer.contains("22") && !answer.contains("Ethanol"))
+        let asked = try #require(request("when was ethanol added to the miniprep kit"))
+        let ethanol = try #require(readBack(asked)).words
+        #expect(ethanol.contains("20") && !ethanol.contains("Opened"))
+    }
+
+    @Test func theDayCanBeCorrectedBeforeTheYes() throws {
+        let said = try #require(request("ethanol added to the miniprep kit"))
+        #expect(parser.things.correct(said, with: "no, yesterday")?.details[.madeOn] == .day(day.adding(-1)))
     }
 
     @Test func aNoteIsReadBackSavedAndTakenBack() throws {

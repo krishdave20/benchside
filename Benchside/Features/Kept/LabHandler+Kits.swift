@@ -23,13 +23,23 @@ extension LabHandler {
             }
             var day = today()
             if case .day(let said)? = request.details[.madeOn] { day = said }
-            let line = Copy.text("kit.added", what.prefix(1).uppercased() + what.dropFirst())
+            let line = words == LabRules.opened
+                ? Copy.text("kit.opened") : Copy.text("kit.added", what.prefix(1).uppercased() + what.dropFirst())
             // Not saved yet: the read-back says that a new kit would be made.
             guard let old = kits.first else { return add(ReagentKit(name: Self.title(name)).adding(line, on: day)) }
             return change(old, to: old.adding(line, on: day))
         case .find:
             guard let kit = kits.first else { return refused(Copy.text("kit.unknown", name)) }
-            return answer { KitText().label(kit, spoken: $0) }
+            guard case .words(let what)? = request.details[.text] else { return answer { KitText().label(kit, spoken: $0) } }
+            // Only what somebody wrote down. The first "Ethanol added" says nothing about being opened.
+            let lines = kit.setup.filter { Self.isAbout(what, $0.text) }
+            return answer { spoken in
+                let all = KitText().label(kit, spoken: spoken)
+                guard lines.isEmpty else {
+                    return "\(kit.name): \(lines.map { KitText().line($0, spoken: spoken) }.joined(separator: "; "))"
+                }
+                return kit.setup.isEmpty ? all : "\(Copy.text("kit.noDay")) \(all)"
+            }
         case .remove:
             guard let kit = kits.first else { return refused(Copy.text("kit.unknown", name)) }
             return ready({ Copy.text("kept.delete", KitText().label(kit, spoken: $0)) }) { [self] in
@@ -66,6 +76,12 @@ extension LabHandler {
 
     private func finished(_ words: String, undo: @escaping @MainActor () -> Void) -> ThingOutcome {
         done(words, isSaved: lab.kits.notice != .notSaved, undo: undo)
+    }
+
+    /// Every word that was said is on the line, so "ethanol" finds "Ethanol added".
+    private static func isAbout(_ said: String, _ line: String) -> Bool {
+        let words = Set(Tokenizer.tokens(in: line).map(\.word))
+        return Tokenizer.tokens(in: said).allSatisfy { words.contains($0.word) }
     }
 
     /// "miniprep" is written "Miniprep". Capitals somebody already has stay.
