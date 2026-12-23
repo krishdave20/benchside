@@ -51,7 +51,7 @@ private struct Squash {
 }
 
 private extension View {
-    func squashed(_ squash: Squash) -> some View {
+    nonisolated func squashed(_ squash: Squash) -> some View {
         scaleEffect(x: squash.width, y: squash.height, anchor: .bottom).offset(y: squash.lift)
     }
 }
