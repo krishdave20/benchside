@@ -6,14 +6,10 @@ import Testing
 /// The protocols that ship in `Benchside/Resources/Starters`. A file the reader refuses is left out
 /// of the app without a word, so this is where it gets noticed.
 @Suite struct BundledStarterTests {
-    /// Read from the source folder, so the test needs no copy step and sees what is about to ship.
-    private static let folder = URL(filePath: #filePath)
-        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appending(path: "Benchside/Resources/Starters")
-
+    /// From the app itself, so this checks what people get, and it works on a phone too.
     private static func files() throws -> [URL] {
-        try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-            .filter { $0.lastPathComponent.hasSuffix(Starter.fileEnding) }
+        let files = try #require(Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil))
+        return files.filter { $0.lastPathComponent.hasSuffix(Starter.fileEnding) }
     }
 
     @Test func everyFileIsRead() throws {
