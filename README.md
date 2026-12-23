@@ -42,7 +42,14 @@ already uses. It does not try to replace one.
 
 ## Building it
 
-Needs Xcode with Swift 6. The app targets iOS 17 and has no outside dependencies. Open
+Needs Xcode with Swift 6. The app targets iOS 17. It has one outside dependency, ONNX Runtime (MIT, by
+Microsoft), for a trial of natural voices. Get it once, before opening the project:
+
+```bash
+sh Benchside/Core/SpeechRuntime/fetch-runtime.sh
+```
+
+Then open
 `Benchside.xcodeproj` and run the `Benchside` scheme (Benchside was the first name). Cmd-U runs the app tests. The lexicon
 has its own:
 
