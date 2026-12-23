@@ -39,7 +39,7 @@ the few tools below. None gets its own tab, home screen button or settings page 
 | **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
 | **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
 | **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
-| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+| **Settings** | You, My lab, Erlen, Features, What's new | You: the account and the backup. My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
 
 How to keep it that way:
 
@@ -83,6 +83,35 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 - Moving or renaming a box keeps what is in it. Deleting it keeps the things and clears their spots.
 - All moves go through `LocationBook+Spots`. `WellGrid` is the one grid, also for tubes and plates.
 - Not yet: voice.
+
+## Backup (asked for by the user, 23 December 2026)
+
+Someone's lab record has to survive a lost phone. Settings, You, Backup saves everything to one file
+and puts such a file back.
+
+- The file goes out through the system's save sheet or share sheet. No network code and no account.
+- It is not encrypted, and the page says so. It begins with a line that has the format number and a
+  checksum. The rest is JSON.
+- It holds everything in `ItemFile`, the timers, the profile, settings and drafts. Saved things are
+  copied as the exact text in their files, also the ones this version can't read.
+- A restore checks the whole file first and shows what is in it next to what is on the phone. It
+  offers to save a backup, then asks. A damaged file, a file from a newer Erlen or any other file
+  changes nothing.
+- A restore replaces and never mixes. A kind of thing that an old backup doesn't know about stays.
+- What was there before goes into a copy that stays on the Backup page until the person deletes it.
+- A restore that is cut off is finished at the next launch. If the phone is full, the old things go
+  back. If that fails too, the app says so and waits, because anything added then would get lost.
+- Nothing reminds anyone to make a backup.
+- `ErlenApp` closes every screen during a restore and makes a new `BenchsideApp` afterwards, so
+  nothing old in memory is written over it.
+
+For whoever adds something that is saved: a new `ItemFile` is backed up by itself and won't compile
+until `ItemFile.canRead` and `BackupFixtures` know what is in it. A new setting has to be named in
+`SavedSettings`. `BackupCoverageTests` reads the source and fails if one is missing, or if a file is
+written anywhere else. That test needs the source, so run it on a Mac or in the simulator. On a phone
+it only checks that every file in the app's folder is known.
+
+Not yet: a password, opening a backup straight from Files or Mail, and backups by themselves.
 
 ## Date made and initials (asked for by the user, 23 December 2026)
 

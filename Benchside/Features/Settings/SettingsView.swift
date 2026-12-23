@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, steps, look, voice, about, features, news
+    case me, backup, locations, steps, look, voice, about, features, news
 
     var id: Self { self }
 
@@ -18,6 +18,7 @@ enum SettingsPage: String, Identifiable {
     var symbol: String {
         switch self {
         case .me: "person"
+        case .backup: "externaldrive"
         case .locations: "mappin.and.ellipse"
         case .steps: "list.clipboard"
         case .look: "paintbrush"
@@ -41,6 +42,7 @@ struct SettingsView: View {
         NavigationStack(path: $path) {
             SettingsScroll(title: "tab.settings") {
                 MeetErlen()
+                SettingsSection(title: "settings.you") { rows([.me, .backup]) }
                 SettingsSection(title: "settings.lab") {
                     RuledRows(items: LabRow.all) { row in
                         switch row {
@@ -65,6 +67,7 @@ struct SettingsView: View {
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
                 case .me: AccountPage()
+                case .backup: BackupPage()
                 case .locations: LocationsView()
                 case .steps: StepsPage()
                 case .look: LookPage()
@@ -96,7 +99,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .tool(.reference)]
+    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .tool(.reference)]
 
     var id: String {
         switch self {

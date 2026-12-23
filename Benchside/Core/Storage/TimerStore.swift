@@ -36,14 +36,19 @@ struct SavedTimers: Hashable, Sendable {
     }
 
     /// `cloudKitDatabase: .none` keeps SwiftData from ever syncing, whatever the project allows.
-    static func container(inMemory: Bool = false) throws -> ModelContainer {
+    /// Tests name a folder of their own, to stay out of the app's real files.
+    static func container(inMemory: Bool = false, in folder: URL? = nil) throws -> ModelContainer {
         let schema = Schema([StoredTimer.self])
-        return try ModelContainer(
-            for: schema,
-            configurations: ModelConfiguration(
-                // The app's first name. Changing it would lose the timers people already have.
-                "Benchside", schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
+        let place = if let folder {
+            ModelConfiguration(name, schema: schema, url: folder.appending(path: "\(name).store"), cloudKitDatabase: .none)
+        } else {
+            ModelConfiguration(name, schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
+        }
+        return try ModelContainer(for: schema, configurations: place)
     }
+
+    /// The app's first name. Changing it would lose the timers people already have.
+    nonisolated static let name = "Benchside"
 
     func load() throws -> SavedTimers {
         let rows = try context.fetch(FetchDescriptor<StoredTimer>(sortBy: [SortDescriptor(\.order)]))

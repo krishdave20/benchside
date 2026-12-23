@@ -35,7 +35,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Backup"] {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -62,7 +62,7 @@ import Testing
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
         let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF"]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Backup"] {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)
                 #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")

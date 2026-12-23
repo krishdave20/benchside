@@ -1,8 +1,9 @@
 import Lexicon
 import SwiftUI
 
-@main
-struct BenchsideApp: App {
+/// The whole app, from its files to its tabs. `ErlenApp` makes one at launch, and a new one after a
+/// restore, so that everything is read from the files again.
+struct BenchsideApp: View {
     /// `@State` keeps one flow alive for as long as the app runs. A plain property would be
     /// rebuilt whenever SwiftUI makes the struct again.
     @State private var flow: VoiceFlow?
@@ -79,8 +80,8 @@ struct BenchsideApp: App {
         Self.useSerifTitles()
     }
 
-    var body: some Scene {
-        WindowGroup {
+    var body: some View {
+        Group {
             if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
                     // Any screen under this one can ask for the shelf and the log, without each screen in
@@ -102,6 +103,8 @@ struct BenchsideApp: App {
                     .environment(leaving)
                     .environment(shelf)
                     .environment(board)
+                    // After a restore the app is in front already, and the alerts are still the old ones.
+                    .task { board.refresh() }
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }

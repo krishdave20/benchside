@@ -66,6 +66,7 @@ struct DeleteAccountPage: View {
     @Environment(TopicBook.self) private var topics
     @Environment(MyWeek.self) private var week
     @Environment(ItemKeeper<SavedProtocol>.self) private var protocols
+    @Environment(LabDoor.self) private var door
 
     private var eraser: AccountEraser {
         AccountEraser(
@@ -80,6 +81,7 @@ struct DeleteAccountPage: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(Copy.text("account.delete.clears"))
                     Text(Copy.text("account.delete.keeps"))
+                    if !door.restorer.copies.isEmpty { Text(Copy.text("backup.copies.account")) }
                 }
                 .sketchCard()
                 AccountSection(title: Copy.text("account.delete.more"), detail: Copy.text("account.delete.more.detail")) {
