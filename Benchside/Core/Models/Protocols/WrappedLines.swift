@@ -9,6 +9,16 @@ enum WrappedLines {
         return joined(lines, width: width(of: lines))
     }
 
+    /// For typed or pasted text, where most lines end because someone ended them. The length of a
+    /// line only says something if many lines are cut off at the same place.
+    static func joinPaste(_ text: String) -> String {
+        let lines = text.components(separatedBy: .newlines)
+        let width = width(of: lines).flatMap { width in
+            width <= 110 && lines.count(where: { Double($0.trimmed.count) > Double(width) * 0.8 }) >= 3 ? width : nil
+        }
+        return joined(lines, width: width)
+    }
+
     static func joined(_ lines: [String], width: Int?) -> String {
         var result: [String] = []
         // The length of the last line as it was on the page, since joining makes it longer.
@@ -47,11 +57,16 @@ enum WrappedLines {
             // "incubate at", then "37. Mix": a number that is not the next in the list ends a sentence.
             return isDangling && marker != lastNumber + 1 && marker != 1
         }
-        if next.contains(/^(?:[-*+•◦▪‣·]|\(?[A-Za-z][.)]|\(?[ivx]{1,4}[.)]|[Ss]tep\s+\d{1,3}[.):])(?:\s|$)/) { return false }
+        if next.contains(/^(?:[-*+•◦▪‣·]|\(?[a-z][.)]|\(?[ivx]{1,4}[.)]|[Ss]tep\s+\d{1,3}[.):]|\d{1,2}(?:\.\d{1,2})+\s+[A-Z])(?:\s|$|\w)/) { return false }
+        // "Mix with", then "E. coli": the name of a species, unless the line above was complete.
+        if !isDangling, next.contains(/^\(?[A-Z][.)](?:\s|$)/) { return false }
         // The marker was on a line of its own.
         if end.contains(/^(?:[-*+•◦▪‣·]|\d{1,3}[.)]|\(?[A-Za-z][.)]|\(?[ivx]{1,4}[.)]|[Ss]tep\s+\d{1,3}[.):])$/) { return true }
         if isDangling { return true }
-        guard let width, !end.contains(/[.:;!?]["')\]]?$/) else { return false }
+        guard !end.contains(/[.:;!?]["')\]]?$/) else { return false }
+        // Under a numbered step, a line that starts small goes on with the step.
+        if end.contains(/^\d{1,3}[.)]\s/), next.first?.isLowercase == true { return true }
+        guard let width else { return false }
         // If the next word had fitted, someone ended the line there on purpose. Letters differ
         // in width, so this leaves some room.
         let word = next.prefix { !$0.isWhitespace }.count

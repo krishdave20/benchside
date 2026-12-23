@@ -575,7 +575,11 @@ Built so far:
   duplicate, delete and favorite are in one menu, the same on the list and on the page.
 - **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
   Markdown heading becomes the name, later headings and lines under a list item become notes. The
-  line itself is kept word for word.
+  line itself is kept word for word. A numbered step that wraps is joined. "a.", "ii." and "1.2"
+  become steps of their own, and "E. coli" keeps its E. A table becomes steps if its first column
+  counts 1, 2, 3, and otherwise goes into the notes of the step above it. A materials list before
+  the steps becomes the protocol's notes, and one tap on the check screen turns it into steps. If a
+  step's number changes, the check screen shows the old one.
 - **Files.** PDFs that contain real text, plain text, Markdown and RTF, from the file picker or the
   share sheet. Lines that a page broke in the middle of a sentence are joined, and nothing is left
   out. A PDF can have 25 MB and 100 pages, and pages without text are named on the check screen. A

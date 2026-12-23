@@ -28,6 +28,10 @@ struct StepCheckView: View {
                     if draft.unclearSteps > 0 {
                         ProblemLabel(text: text.counted("protocol.check.unclear", draft.unclearSteps))
                     }
+                    if draft.hasMovedReferences {
+                        Label(Copy.text("protocol.check.moved"), systemImage: "arrow.left.arrow.right").font(.subheadline)
+                    }
+                    if let materials = draft.materials { MaterialsCard(list: materials, draft: $draft) }
                     ForEach(Array(draft.steps.enumerated()), id: \.element.id) { index, step in
                         CheckCard(step: binding(step), number: index + 1) {
                             removed = .take(step.id, from: &draft.steps)
@@ -95,6 +99,25 @@ struct StepCheckView: View {
     }
 }
 
+/// A list of what to get, which was kept out of the steps. One tap puts it in, and another takes it out.
+private struct MaterialsCard: View {
+    let list: MaterialsList
+    @Binding var draft: ProtocolDraft
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(Copy.text(list.areNotes ? "protocol.check.materials" : "protocol.check.materials.steps"), systemImage: "list.bullet")
+                .font(.headline)
+            if list.areNotes { Text(list.text).font(.subheadline) }
+            Button(Copy.text(list.areNotes ? "protocol.check.materials.toSteps" : "protocol.check.materials.toNotes")) {
+                if list.areNotes { draft.makeMaterialsSteps() } else { draft.makeMaterialsNotes() }
+            }
+            .buttonStyle(InkButtonStyle())
+        }
+        .sketchCard()
+    }
+}
+
 /// One line of the text, and what was read from it.
 private struct CheckCard: View {
     @Binding var step: DraftStep
@@ -108,6 +131,9 @@ private struct CheckCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(step.name).font(.headline)
                     .accessibilityLabel("\(Copy.text("protocol.step.number", String(number))), \(step.name)")
+                if let label = step.label, label != String(number) {
+                    Text(Copy.text("protocol.check.label", label)).font(.footnote).foregroundStyle(Look.faintInk)
+                }
                 if !step.notes.isBlank { Text(step.notes).font(.subheadline).foregroundStyle(Look.faintInk) }
                 ReadingView(reading: $step.time, question: "protocol.check.time", fact: text.fact)
                 ReadingView(reading: $step.temperature, question: "protocol.check.temperature", fact: text.fact)

@@ -78,6 +78,72 @@
         }
       }
     },
+    "protocol.check.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %@ in the original"
+          }
+        }
+      }
+    },
+    "protocol.check.materials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This looks like a materials list. It is saved as notes, not as steps."
+          }
+        }
+      }
+    },
+    "protocol.check.materials.steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The materials list is in the steps now."
+          }
+        }
+      }
+    },
+    "protocol.check.materials.toNotes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it as notes instead"
+          }
+        }
+      }
+    },
+    "protocol.check.materials.toSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make these steps"
+          }
+        }
+      }
+    },
+    "protocol.check.moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A step mentions another step by its number. Some numbers are different here, so check which one it means."
+          }
+        }
+      }
+    },
     "protocol.check.name": {
       "extractionState": "manual",
       "localizations": {
