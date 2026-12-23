@@ -673,6 +673,8 @@ separate features.
   made twice. Steps with no time set are left out and named.
 - **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
   shared stocks, and shows the person's own photos side by side. It never names a cause.
+  - Built: two runs of one protocol, opened from a session. It lists steps, outcomes, numbers and notes
+    that differ, and the saved bottles both sessions used. Photos are still to come.
 - **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
   Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
   sound is deleted once the steps are checked unless kept. Anything unclear is marked.

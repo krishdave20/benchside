@@ -82,7 +82,7 @@ struct AgainView: View {
     }
 }
 
-private struct DifferenceRow: View {
+struct DifferenceRow: View {
     let difference: ProtocolDifference
 
     var body: some View {

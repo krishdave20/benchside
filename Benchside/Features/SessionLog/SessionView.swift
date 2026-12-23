@@ -36,6 +36,7 @@ struct SessionView: View {
                         .onSheet(row: 1, of: 2)
                 }
                 AgainRows(runs: desk.finished(in: session)) { again = RunLink(id: $0) }
+                CompareRows(runs: desk.finished(in: session).filter { !desk.comparable(to: $0).isEmpty })
                 SheetTitle("session.timeline")
                 if session.entries.isEmpty {
                     Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
