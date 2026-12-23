@@ -155,7 +155,7 @@ full. It is never the only way to do something.
 
 1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
    digest and a master mix still need forms, because they take a sequence or a list.
-   Protocols need a library, an editor and a screen to follow.
+   Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
    with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
    the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
@@ -270,7 +270,7 @@ Not yet:
 
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
-- Notes and timers by voice, protocol steps, photos and tubes in the record
+- Notes and timers by voice, photos and tubes in the record
 - Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session
 
@@ -548,9 +548,19 @@ Built so far:
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
+- **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  "Something went wrong" saves a note, with or without starting the step again. A step marked done
+  by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
+  closes, and a protocol has one run under way at a time.
+- **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
+  only. The last page offers to save them to the protocol or as a new one.
+- **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
+  During a bench session, each settled step and note goes into the session too.
 
-Not built yet: running a protocol, sending and opening protocol files, recently run, and changing a
-timer that has several parts.
+Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+was done.
 
 The plan:
 

@@ -485,6 +485,39 @@
         }
       }
     },
+    "protocol.run.finished.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
+    "protocol.run.finished.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
+    "protocol.run.finished.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every step is done."
+          }
+        }
+      }
+    },
     "said.timer.line.1": {
       "extractionState": "manual",
       "localizations": {
