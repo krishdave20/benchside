@@ -76,6 +76,7 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 - Boxes, racks and plates have rows and columns, once the person picks them. The size used last is
   offered first, and none is assumed. A size that would lose a spot in use is refused, with the reason.
 - A thing can have a spot, such as C4. Two never share one: a spot in use offers to swap.
+  "Move it" on a bottle's own page opens its box, and a tap on a spot moves it there, with an undo.
 - Choosing goes step by step: the fridge, the box in it, a spot in the box. Any step can be the last.
 - An open box is drawn from above. Tap a cap to open it, tap a ring to fill it, or drag a cap. While
   spots are drawn small, a tap only comes closer, so a glove cannot hit the wrong one.
