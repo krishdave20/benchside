@@ -650,61 +650,6 @@
         }
       }
     },
-    "me.initials": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Initials"
-          }
-        }
-      }
-    },
-    "me.initials.detail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taken from the name. Type others to use those."
-          }
-        }
-      }
-    },
-    "me.name": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
-          }
-        }
-      }
-    },
-    "me.optional": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional"
-          }
-        }
-      }
-    },
-    "me.privacy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Both stay on your phone, and in the phone's backup if you make one. The app works the same without them."
-          }
-        }
-      }
-    },
     "meet.hello": {
       "extractionState": "manual",
       "localizations": {
@@ -1228,7 +1173,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My name"
+            "value": "My account"
           }
         }
       }

@@ -127,7 +127,7 @@ struct Onboarding: View {
                 .foregroundStyle(Look.faintInk)
             Spacer()
             Button(Copy.text(keeper.profile.isAccount ? "account.close" : "welcome.skip")) {
-                if !keeper.profile.isAccount { keeper.turnDownAccount() }
+                if !keeper.profile.isAccount { keeper.turnDownAccount(keeping: draft) }
                 dismiss()
             }
             .frame(minWidth: 44, minHeight: 44)

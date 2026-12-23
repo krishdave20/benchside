@@ -52,7 +52,7 @@ struct SettingsView: View {
             .buttonStyle(PressStyle())
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
-                case .me: MyNamePage()
+                case .me: AccountPage()
                 case .locations: LocationsView()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)

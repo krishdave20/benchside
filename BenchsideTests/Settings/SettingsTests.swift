@@ -45,12 +45,6 @@ import Testing
         }
     }
 
-    @Test @MainActor func aNameIsKeptAsTyped() {
-        #expect(MyNamePage.saved("Ada ") == "Ada ")
-        #expect(MyNamePage.saved("  ") == nil)
-        #expect(MyNamePage.saved("") == nil)
-    }
-
     @Test func anIndoorVoiceKeepsTheJoke() {
         #expect(Calm.down("WHAT is beeping?! This. This is beeping!") == "What is beeping? This. This is beeping!")
         #expect(Calm.down("Gloves off... SNACK TIME!!!") == "Gloves off... snack time!")
