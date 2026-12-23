@@ -17,6 +17,15 @@ struct PlanText {
 
     func spokenMinutes(_ seconds: Int) -> String { ProtocolText().counted("plan.minutes.spoken", (seconds + 59) / 60) }
 
+    /// Why somebody is needed, in their own names for things.
+    func reason(_ reason: BenchBreak.Reason) -> String {
+        switch reason {
+        case .timer(_, let name): TimerText().name(name)
+        case .step(let step, let name): Copy.text("break.step", name, step)
+        case .planned(let name): Copy.text("break.planned", name)
+        }
+    }
+
     /// The steps of one stretch of work, in their own words.
     func steps(_ group: [DayPlanner.Placed]) -> String { group.map(\.block.name).joined(separator: "\n") }
 }

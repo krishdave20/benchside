@@ -4,18 +4,20 @@ import SwiftUI
 /// time. Everything shown is worked out again each minute and after each change.
 struct DayPlanView: View {
     @Environment(DayBook.self) private var book
+    @Environment(LeavingBook.self) private var leavingBook
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sheet: Sheet?
     @State private var following: RunLink?
     private let text = PlanText()
 
     private enum Sheet: Identifiable {
-        case pick, times(UUID), move(UUID)
+        case pick, times(UUID), move(UUID), leaving
         var id: String {
             switch self {
             case .pick: "pick"
             case .times(let id): "times \(id)"
             case .move(let id): "move \(id)"
+            case .leaving: "leaving"
             }
         }
     }
@@ -26,6 +28,7 @@ struct DayPlanView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     if day.rows.isEmpty { empty } else { planned(day) }
+                    leaving
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
@@ -41,6 +44,7 @@ struct DayPlanView: View {
             case .pick: PlanPicker()
             case .times(let id): StepTimesView(id: id)
             case .move(let id): MoveSheet(id: id)
+            case .leaving: LeavingEditor()
             }
         }
         .fullScreenCover(item: $following) { FollowView(id: $0.id) }
@@ -61,6 +65,29 @@ struct DayPlanView: View {
             Label(Copy.text(words), systemImage: "checklist").frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle(isProminent: isProminent))
+    }
+
+    /// The way to the person's own list, whether or not anything is planned.
+    private var leaving: some View {
+        let count = leavingBook.list.items.count
+        let words = switch count {
+        case 0: Copy.text("leave.count.none")
+        case 1: Copy.text("leave.count.one", "1")
+        default: Copy.text("leave.count.other", String(count))
+        }
+        return Button { sheet = .leaving } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Copy.text("leave.title")).font(Look.title(.headline))
+                    Text(words).font(.subheadline).foregroundStyle(Look.faintInk)
+                }
+                Spacer(minLength: 12)
+                Image(systemName: "chevron.forward").foregroundStyle(Look.faintInk).accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sketchCard()
     }
 
     // MARK: A day with something in it

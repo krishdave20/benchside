@@ -749,6 +749,17 @@
         }
       }
     },
+    "timers.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the next one"
+          }
+        }
+      }
+    },
     "timers.notSaved": {
       "extractionState": "manual",
       "localizations": {

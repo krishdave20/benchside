@@ -26,6 +26,9 @@ struct Session: Identifiable, Hashable, Codable, Sendable {
     /// Timers with a deleted entry. Without this the same line would be written down again while
     /// the timer is still on the board. Optional, so sessions saved before it can be read.
     private(set) var forgottenTimers: Set<TimerRun.ID>?
+    /// Its divider in the Notebook. Nil is a loose page, and so is every session from before topics.
+    private(set) var topic: UUID?
+    private var topicChosen: Bool?
 
     init(id: UUID = UUID(), startedAt: Date) {
         self.id = id
@@ -35,6 +38,8 @@ struct Session: Identifiable, Hashable, Codable, Sendable {
     subscript(id: LogEntry.ID) -> LogEntry? { entries.first { $0.id == id } }
 
     var isEnded: Bool { endedAt != nil }
+    /// The person put it where it is, so nothing else may move it.
+    var isTopicChosen: Bool { topicChosen ?? false }
 
     /// The last thing known to have happened.
     var lastActivity: Date { [startedAt, entries.last?.at, confirmedAt].compactMap(\.self).max() ?? startedAt }
@@ -92,6 +97,11 @@ struct Session: Identifiable, Hashable, Codable, Sendable {
 
     /// Blank takes the title away.
     mutating func rename(_ title: String) { self.title = title.nilIfBlank }
+
+    mutating func file(in topic: UUID?, isChosen: Bool) {
+        self.topic = topic
+        topicChosen = isChosen ? true : nil
+    }
 
     mutating func end(at date: Date) throws {
         guard !isEnded else { throw Problem.ended }

@@ -48,6 +48,8 @@ import Observation
         let steps: [ProtocolStep]
         let missing: [ProtocolStep]
         let notBefore: Date?
+        /// The timer of the step in hand, if it was started and is still on the board.
+        var timer: TimerRun.ID?
         /// Empty if it is done, or if a time is missing.
         var placed: [DayPlanner.Placed] = []
     }
@@ -105,7 +107,7 @@ import Observation
             let left = run.run.isEnded ? [] : run.run.steps.filter { !$0.isSettled }.map(\.step)
             return Row(
                 id: item.id, name: run.name, state: run.run.isEnded ? .done : .underWay(run.id), steps: left,
-                missing: plan.missing(left), notBefore: nil)
+                missing: plan.missing(left), notBefore: nil, timer: timer(run)?.id)
         }
         guard let saved = library[item.protocolID] else { return nil }
         let steps = saved.content.steps
@@ -116,11 +118,14 @@ import Observation
 
     /// What is left on the timer of the step in hand, in seconds. Nil if it has none running.
     private func timeLeft(_ id: UUID, at date: Date) -> Int? {
-        guard let item = desk[id], let step = item.run.steps.first(where: { !$0.isSettled }),
-            let timer = item.timers[step.id].flatMap(board.timer)
-        else { return nil }
+        guard let timer = desk[id].flatMap(timer) else { return nil }
         if timer.phase(at: date) == .finished { return 0 }
         return timer.estimatedFinish(at: date).map { Int($0.timeIntervalSince(date).rounded(.up)) }
+    }
+
+    /// The timer of the step in hand.
+    private func timer(_ item: FollowedRun) -> TimerRun? {
+        item.run.steps.first { !$0.isSettled }.flatMap { item.timers[$0.id] }.flatMap(board.timer)
     }
 
     // MARK: Doing

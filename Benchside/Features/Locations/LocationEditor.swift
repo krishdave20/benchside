@@ -9,6 +9,7 @@ struct LocationEditor: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isNaming: Bool
     @State private var problem: LocationDraft.Problem?
+    @AppStorage(SizeField.lastKey) private var lastSize = ""
     private let text = LocationText()
 
     var body: some View {
@@ -28,6 +29,10 @@ struct LocationEditor: View {
                                 selection: draft.inside, title: "place.inside", none: "place.inside.none",
                                 pickerTitle: "place.inside.title", placing: draft.id
                             ) { draft.inside = $0 }
+                        }
+                        field("place.kind", hint: "place.kind.hint") { KindField(kind: $draft.kind) }
+                        if draft.kind?.hasSpots == true {
+                            field("place.size", hint: "place.size.hint") { SizeField(grid: $draft.grid) }
                         }
                     }
                     .sketchCard()
@@ -63,8 +68,9 @@ struct LocationEditor: View {
 
     private func save() {
         do {
-            let location = try draft.location(in: book.list)
+            let location = try draft.location(in: book.list, filled: Set(book.filled(in: draft.id).keys))
             book.put(location)
+            if let grid = location.grid { lastSize = grid.text }
             dismiss()
             saved(location)
         } catch {

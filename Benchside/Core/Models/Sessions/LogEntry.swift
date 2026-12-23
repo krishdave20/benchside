@@ -110,4 +110,6 @@ struct StepEvent: Hashable, Codable, Sendable {
     let run: ProtocolRun.ID
     let protocolName: String
     let step: RunStep
+    /// The saved protocol, whatever it is called now. Nil in steps from before this was kept.
+    var protocolID: UUID?
 }

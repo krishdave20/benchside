@@ -1,180 +1,117 @@
+import Lexicon
 import SwiftUI
 
-enum NotebookPage: Hashable {
-    case session(Session.ID)
-    case calculation(LoggedCalculation)
-    case notes
-}
+/// What the Notebook is divided into. A new part gets a case here, a color and a name.
+enum NotebookDivider: String, CaseIterable, Identifiable {
+    case sessions, week, stocks
 
-extension View {
-    func notebookPages() -> some View {
-        navigationDestination(for: NotebookPage.self) { page in
-            switch page {
-            case .session(let id): SessionView(id: id)
-            case .notes: NotesView()
-            case .calculation(let made):
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        RecordView(record: made.record, reagent: made.reagent)
-                        if let bottle = made.bottle { Text(Copy.text("entry.bottle", bottle.name)) }
-                    }
-                    .sketchCard()
-                    .padding(20)
-                }
-                .background { PageBackground() }
-                .foregroundStyle(Look.ink)
-            }
+    var id: Self { self }
+
+    var color: Color {
+        switch self {
+        case .sessions: Look.liquid
+        case .week: Look.blush
+        case .stocks: Look.agar
         }
     }
 }
 
-/// The Notebook tab: this session, the ones before it, and the notes.
+/// The Notebook tab: the sessions, the bottles, and one search through all of it.
 struct NotebookView: View {
-    @State private var toDelete: Session?
+    let lexicon: LabLexicon
+    @State private var divider = NotebookDivider.sessions
+    @State private var typed = ""
     @Environment(SessionLog.self) private var log
-    private let text = SessionText()
+    @Environment(TopicBook.self) private var topics
+    @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var places
 
     var body: some View {
         NavigationStack {
-            List {
-                LogNotice().onPage()
-                NavigationLink(value: NotebookPage.notes) {
-                    Label {
-                        Text(Copy.text("home.notes")).font(.system(.title3, design: .rounded, weight: .semibold))
-                    } icon: {
-                        Image(systemName: "pencil").foregroundStyle(Look.accent)
-                    }
-                    .badge(log.notes.count)
-                    .frame(minHeight: 44)
-                }
-                .onSheet(row: 0, of: 2)
-                MyWeekLink().onSheet(row: 1, of: 2)
-                if let session = log.current {
-                    SheetTitle("notebook.now")
-                    row(session).onSheet()
-                }
-                if !log.past.isEmpty {
-                    SheetTitle("home.past")
-                    ForEach(Array(log.past.enumerated()), id: \.element.id) { index, session in
-                        row(session).onSheet(row: index, of: log.past.count)
-                    }
-                } else if !log.isInSession {
-                    EmptyPage(name: "notebook", labware: .plate).frame(maxWidth: .infinity).onPage()
+            Group {
+                if !typed.isBlank {
+                    NotebookSearch(typed: typed, lexicon: lexicon)
+                } else {
+                    page.safeAreaInset(edge: .top, spacing: 0) { DividerTabs(chosen: $divider) }
                 }
             }
-            .notebookList()
             .navigationTitle(Copy.text("tab.notebook"))
-            .askToDelete($toDelete)
+            .modifier(Searchable(isOn: !isEmpty, typed: $typed))
             .notebookPages()
         }
     }
 
-    private func row(_ session: Session) -> some View {
-        NavigationLink(value: NotebookPage.session(session.id)) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(session.title ?? text.moment(session.startedAt)).font(.system(.headline, design: .serif))
-                if session.title != nil { Text(text.moment(session.startedAt)).font(.subheadline) }
-                Text("\(text.duration(session.duration(at: .now))), \(text.count("session.entries", session.entries.count))")
-                    .font(.subheadline)
-                    .monospacedDigit()
-                    .foregroundStyle(Look.faintInk)
-                    .accessibilityLabel(
-                        "\(text.duration(session.duration(at: .now), spoken: true)), \(text.count("session.entries", session.entries.count))")
-            }
-            .padding(.vertical, 4)
+    @ViewBuilder private var page: some View {
+        switch divider {
+        case .sessions: SessionsPage()
+        case .week: MyWeekView()
+        // The same page as in Tools, with the same bottles.
+        case .stocks: StocksView(lexicon: lexicon)
         }
-        .swipeActions {
-            // Not marked as destructive: that would take the row away before anyone has said yes.
-            Button { toDelete = session } label: { Label(Copy.text("entry.delete"), systemImage: "trash") }.tint(.red)
-        }
+    }
+
+    private var isEmpty: Bool {
+        log.all.isEmpty && log.notes.isEmpty && topics.list.all.isEmpty && shelf.items.isEmpty && places.list.all.isEmpty
     }
 }
 
-/// Notes from every session, and the ones written between them.
-struct NotesView: View {
-    @State private var isWriting = false
-    @State private var tag: Note.Tag?
-    @Environment(SessionLog.self) private var log
+/// There is nothing to search in an empty Notebook, so it shows no field.
+private struct Searchable: ViewModifier {
+    let isOn: Bool
+    @Binding var typed: String
 
-    private var shown: [LogEntry] {
-        guard let tag else { return log.notes }
-        return log.notes.filter { $0.note?.tags.contains(tag) == true }
+    func body(content: Content) -> some View {
+        if isOn { content.searchable(text: $typed, prompt: Text(Copy.text("notebook.search"))) } else { content }
     }
+}
+
+/// Dividers standing up from the page. The chosen one is part of the page below it.
+private struct DividerTabs: View {
+    @Binding var chosen: NotebookDivider
 
     var body: some View {
-        List {
-            if log.notes.isEmpty {
-                EmptyPage(name: "notes", labware: .clipboard)
-                    .frame(maxWidth: .infinity)
-                    .onPage()
-            }
-            if !log.notes.isEmpty {
-                Picker(Copy.text("notes.show"), selection: $tag) {
-                    Text(Copy.text("notes.all")).tag(Note.Tag?.none)
-                    ForEach(Note.Tag.allCases, id: \.self) { Text(Copy.text("note.tag.\($0.rawValue)")).tag(Optional($0)) }
+        HStack(alignment: .bottom, spacing: 4) {
+            ForEach(NotebookDivider.allCases) { divider in
+                let isChosen = divider == chosen
+                Button { chosen = divider } label: {
+                    Text(Copy.text("divider.\(divider.rawValue)"))
+                        .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: isChosen ? 50 : 44)
+                        .background { DividerTab().fill(isChosen ? Look.card : divider.color.opacity(0.55)) }
+                        .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
+                        .overlay(alignment: .top) {
+                            // A strip of its color stays on the chosen one, too.
+                            if isChosen { Capsule().fill(divider.color).frame(height: 5).padding(.horizontal, 14).padding(.top, 7) }
+                        }
+                        .contentShape(Rectangle())
                 }
-                .tint(Look.accent)
-                .onSheet()
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isChosen ? .isSelected : [])
             }
-            if shown.isEmpty, !log.notes.isEmpty {
-                Text(Copy.text("notes.none")).foregroundStyle(Look.faintInk).onPage()
-            }
-            if !shown.isEmpty { SheetTitle(tag.map { "note.tag.\($0.rawValue)" } ?? "notes.all") }
-            ForEach(Array(shown.enumerated()), id: \.element.id) { index, entry in
-                EntryRow(entry: entry, showsDay: true).onSheet(row: index, of: shown.count)
-            }
+            Spacer(minLength: 0)
         }
-        .notebookList()
-        .navigationTitle(Copy.text("home.notes"))
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button { isWriting = true } label: { Label(Copy.text("home.write"), systemImage: "square.and.pencil") }
-            }
-        }
-        .sheet(isPresented: $isWriting) { NoteSheet() }
-    }
-}
-
-/// Said wherever the record is shown, because it changes what someone writes down on paper.
-struct LogNotice: View {
-    @Environment(SessionLog.self) private var log
-
-    var body: some View {
-        if log.isNotSaved { label(Copy.text("log.notSaved")) }
-        if log.unreadable > 0 { label(SessionText().count("log.unreadable", log.unreadable)) }
-    }
-
-    private func label(_ words: String) -> some View {
-        Label(words, systemImage: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor).font(.callout)
-    }
-}
-
-private struct EmptyPage: View {
-    let name: String
-    let labware: Labware.Kind
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Labware(kind: labware, mood: .asleep).frame(height: 150).lands()
-            Text(Copy.text("\(name).empty.title")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
-            Text(Copy.text("\(name).empty.body")).foregroundStyle(Look.faintInk)
-        }
-        .multilineTextAlignment(.center)
         .foregroundStyle(Look.ink)
-        .padding(.vertical, 20)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .background(alignment: .bottom) { Look.ink.frame(height: Look.line).offset(y: Look.line / 2) }
+        .background(Look.page)
+        .sensoryFeedback(.selection, trigger: chosen)
     }
 }
 
-/// A heading between two sheets.
-struct SheetTitle: View {
-    let key: String
-    init(_ key: String) { self.key = key }
-
-    var body: some View {
-        Text(Copy.text(key)).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage()
+/// Round at the top and open at the foot.
+private struct DividerTab: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
+            path.addLine(to: CGPoint(x: rect.minX + 3, y: rect.minY + 12))
+            path.addQuadCurve(to: CGPoint(x: rect.minX + 15, y: rect.minY), control: CGPoint(x: rect.minX + 3, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX - 15, y: rect.minY + 1))
+            path.addQuadCurve(to: CGPoint(x: rect.maxX - 3, y: rect.minY + 12), control: CGPoint(x: rect.maxX - 3, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        }
     }
-}
-
-extension View {
-    func notebookList() -> some View { inkList().undoBar() }
 }

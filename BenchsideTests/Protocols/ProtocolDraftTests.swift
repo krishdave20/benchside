@@ -53,4 +53,17 @@ import Testing
         #expect(draft.unclearSteps == 2)
         #expect(draft.content(named: "Example").steps.allSatisfy { $0.timer == nil && $0.temperature == nil })
     }
+
+    @Test func timesInTheNotesAreOnlyOffered() {
+        let step = ProtocolDraft("1. Wait 5 min\n   - rest 5 min\n   - tap for 1 to 2 min").steps[0]
+        #expect(step.notedWaits == [1, 2].map { StepWait(time: TimeSpan($0, .minutes)) })
+        #expect(step.step.timer == ProtocolFixtures.minutes(5))
+    }
+
+    @Test func severalTimesBecomeOneTimerThatWaitsInBetween() throws {
+        let draft = ProtocolDraft("Spin 1 min, then wash 3 x 5 min")
+        let timer = try #require(draft.steps[0].step.timer)
+        #expect(timer.waits == [StepWait(time: TimeSpan(1, .minutes)), StepWait(time: TimeSpan(5, .minutes), count: 3)])
+        #expect(draft.content(named: "Example").steps[0].problem == nil)
+    }
 }

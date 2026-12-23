@@ -116,4 +116,39 @@ import Testing
         first.change { $0.toggle(tea) }
         #expect(book().plan == first.plan)
     }
+
+    // MARK: Leaving the bench
+
+    private func look(_ book: DayBook) -> BenchBreak {
+        book.benchBreak(TimerSet(runs: Array(timers.runs.values)), at: clock.now)
+    }
+
+    @Test func aBreakLastsUntilTheStepAfterTheWait() throws {
+        let book = book()
+        book.change { $0.toggle(tea) }
+        // Not begun, so nothing needs anybody.
+        #expect(look(book).isEmpty)
+        let run = try #require(try book.start(tea))
+        // The wait has no timer yet, so nobody can say how long it is.
+        #expect(look(book).uncounted == [.step("Steep", of: "Tea")])
+        #expect(look(book).next == nil)
+        try desk.startTimer(run)
+        clock.now = F.at(240)
+        // "Pour" has no time of its own, and that does not matter here.
+        #expect(look(book).next == .init(reason: .step("Pour", of: "Tea"), date: F.at(600), isEstimate: false))
+        #expect(look(book).coming.count == 1)
+        clock.now = F.at(700)
+        #expect(look(book).now == [.step("Pour", of: "Tea")])
+        try desk.next(run)
+        #expect(look(book).now.contains(.step("Pour", of: "Tea")))
+    }
+
+    @Test func aProtocolPlannedForLaterCounts() {
+        let book = book()
+        book.change { $0.toggle(toast); $0.items[0].notBefore = F.at(3600) }
+        let next = look(book).next
+        #expect(next?.reason == .planned("Toast"))
+        #expect(next?.isEstimate == true)
+        #expect(abs((next?.date ?? .distantPast).timeIntervalSince(F.at(3600))) <= 60)
+    }
 }

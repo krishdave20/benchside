@@ -12,6 +12,8 @@ import Observation
     /// The last thing deleted, for as long as Undo is offered. It is already gone from the file, so
     /// closing the app makes it final.
     private(set) var removed: Removed?
+    /// Called once a session is over. The topics use it to file the session.
+    @ObservationIgnored var whenEnded: (Session) -> Void = { _ in }
 
     /// Pass nil for a file that could not be opened. The log still works, and says it can't save.
     init(
@@ -30,6 +32,9 @@ import Observation
     var current: Session? { sessions.items.last { !$0.isEnded } }
     /// Newest first.
     var past: [Session] { sessions.items.filter(\.isEnded).sorted { $0.startedAt > $1.startedAt } }
+
+    /// The running one too. Newest first.
+    var all: [Session] { sessions.items.sorted { $0.startedAt > $1.startedAt } }
 
     /// Every note, in a session or not, newest first. Calculations kept outside a session are here too.
     var notes: [LogEntry] {
@@ -160,6 +165,14 @@ import Observation
         sessions.put(session)
     }
 
+    /// Use `TopicBook`, which knows the topics.
+    func file(_ id: Session.ID, in topic: UUID?, isChosen: Bool) {
+        guard var session = sessions[id] else { return }
+        let old = session
+        session.file(in: topic, isChosen: isChosen)
+        if session != old { sessions.put(session) }
+    }
+
     /// Nil for a note written outside a session.
     func session(with entry: LogEntry.ID) -> Session? { sessions.items.first { $0[entry] != nil } }
 
@@ -179,6 +192,7 @@ import Observation
     /// Ends the session, now or at an earlier moment for one that was forgotten.
     @discardableResult func end(at date: Date? = nil) -> Session? {
         guard let id = current?.id, change({ try $0.end(at: date ?? $1) }) else { return nil }
+        sessions[id].map(whenEnded)
         return sessions[id]
     }
 

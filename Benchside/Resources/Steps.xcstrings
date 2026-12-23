@@ -177,6 +177,17 @@
         }
       }
     },
+    "steps.timer.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its timer is running."
+          }
+        }
+      }
+    },
     "steps.timer.started": {
       "extractionState": "manual",
       "localizations": {
