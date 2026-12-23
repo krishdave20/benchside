@@ -1015,8 +1015,8 @@ Built so far:
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
   During a bench session, each settled step and note goes into the session too.
 - **Ready-made protocols.** 84 in all eight fields, converted from the user's guide of common protocols
-  by field. They are never on the Protocols page: "Add a protocol", then "Ready-made protocols", then a
-  field. Opening one makes the person's own copy, with its source on the page. The copy can be edited,
+  by field. One button on the Protocols page opens the list, with the person's fields first and a
+  search. Opening one makes the person's own copy, with its source on the page. The copy can be edited,
   deleted and put back as it was when opened. Each names its
   source. The user or someone who has run the protocol reviews it before a release.
 

@@ -1932,7 +1932,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "84 common ones across eight fields, each with its source. They stay out of your list until you want one: add a protocol, then open Ready-made protocols."
+            "value": "84 common ones across eight fields, each with its source. They stay out of your own list until you open one. The button is on the Protocols page."
           }
         }
       }

@@ -7,7 +7,7 @@ private struct AddLink: Identifiable {
 }
 
 /// The library: the person's own protocols, with search and favorites. The ones that come with the app are
-/// behind "Add a protocol", so that they never crowd this page.
+/// behind one button here, so that they never crowd this page.
 struct ProtocolsView: View {
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @Environment(ProtocolDesk.self) private var desk
@@ -16,6 +16,7 @@ struct ProtocolsView: View {
     @State private var path: [UUID] = []
     @State private var search = ""
     @State private var adding: AddLink?
+    @State private var isBrowsing = false
     @Environment(ProtocolInbox.self) private var inbox
     @State private var following: RunLink?
     private let text = ProtocolText()
@@ -39,6 +40,7 @@ struct ProtocolsView: View {
             }
         }
         .sheet(item: $adding) { link in QuickAddView(arrival: link.arrival) { path = [$0] } }
+        .sheet(isPresented: $isBrowsing) { StarterBrowser { path = [$0] } }
         // `initial` because a file may have opened the app, before this screen was there.
         .onChange(of: inbox.ready, initial: true) { _, ready in
             if ready != nil { adding = AddLink(arrival: inbox.take()) }
@@ -59,12 +61,20 @@ struct ProtocolsView: View {
                 Text(Copy.text("protocol.empty.body")).font(.title3).foregroundStyle(Look.faintInk)
                 Button { adding = AddLink() } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
                     .buttonStyle(InkButtonStyle(isProminent: true))
+                browse
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(28)
         }
         .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var browse: some View {
+        Button { isBrowsing = true } label: {
+            Label(Copy.text("protocol.starters"), systemImage: "books.vertical").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(InkButtonStyle())
     }
 
     @ViewBuilder private var notice: some View {
@@ -83,6 +93,7 @@ struct ProtocolsView: View {
                 section("protocol.favorites", found.filter(\.isFavorite))
                 section(found.contains(where: \.isFavorite) ? "protocol.others" : nil, found.filter { !$0.isFavorite })
                 if found.isEmpty, !search.isBlank { nothingFound }
+                browse.padding(.top, 10)
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
