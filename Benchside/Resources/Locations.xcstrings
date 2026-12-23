@@ -2651,6 +2651,28 @@
           }
         }
       }
+    },
+    "place.move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move it"
+          }
+        }
+      }
+    },
+    "place.moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ moved: %2$@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -59,6 +59,23 @@ import Testing
         #expect(shelf[kan.id] == kan)
     }
 
+    /// "Move it" on the bottle's page. The open form follows, so Save cannot put it back.
+    @Test func movingFromItsOwnPageTakesTheFormAlong() throws {
+        var draft = StockDraft(kan)
+        draft.note = "door"
+        var places: [Place] = []
+        let c5 = Place(box.id, Well(row: 2, column: 4))
+        let offer = try #require(book.movingNow(kan, to: c5) { places.append($0) })
+        #expect(spot(kan) == c5 && places == [c5] && offer.words.contains("C5"))
+        draft.place = try #require(places.last)
+        #expect(try draft.stock(among: shelf.items).place == c5)
+        offer.undo()
+        #expect(spot(kan) == kan.place && places == [c5, kan.place])
+        // The same spot again is no move, so there is nothing to undo.
+        #expect(book.movingNow(kan, to: kan.place) { places.append($0) } == nil)
+        #expect(places.count == 2)
+    }
+
     @Test func twoThingsNeverShareASpot() throws {
         #expect(throws: LocationBook.SpotProblem.taken(amp.id)) { try book.move(kan.id, to: amp.place) }
         #expect(throws: LocationBook.SpotProblem.noSuchSpot) { try book.move(kan.id, to: Place(rack.id, Well(row: 8, column: 8))) }

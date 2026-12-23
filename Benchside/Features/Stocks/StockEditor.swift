@@ -18,6 +18,7 @@ struct StockEditor: View {
     @FocusState private var focus: Entry?
     @State private var problem: StockDraft.Problem?
     @State private var isLooking = false
+    @State private var offer: UndoOffer?
     private let text = StockText()
 
     var body: some View {
@@ -49,6 +50,7 @@ struct StockEditor: View {
                 .padding(20)
             }
             .scrollDismissesKeyboard(.interactively)
+            .offersUndo($offer)
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text(draft.id == nil ? "stock.new" : "stock.edit"))
@@ -129,18 +131,34 @@ struct StockEditor: View {
             TapeLine(title: Copy.text("place.location")) {
                 PlaceField(selection: draft.place, thing: draft.id) { draft.place = $0 }
             }
-            if book.list.spot(of: draft.place) != nil {
-                Button { isLooking = true } label: {
-                    Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse")
-                        .font(Tape.marker(20))
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
+            if book.list[draft.place.location]?.grid != nil {
+                // Side by side when they fit.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 24) { look; move }
+                    VStack(alignment: .leading, spacing: 4) { look; move }
                 }
-                .foregroundStyle(Tape.pen)
-                .sheet(isPresented: $isLooking) { WhereIsIt(name: draft.name, place: draft.place) }
             }
             expires
             line("stock.note", .note, text: $draft.note, size: 22, hint: "stock.note.example").submitLabel(.done)
+        }
+    }
+
+    @ViewBuilder private var look: some View {
+        if book.list.spot(of: draft.place) != nil {
+            Button { isLooking = true } label: {
+                Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse")
+                    .font(Tape.marker(20))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .foregroundStyle(Tape.pen)
+            .sheet(isPresented: $isLooking) { WhereIsIt(name: draft.name, place: draft.place) }
+        }
+    }
+
+    @ViewBuilder private var move: some View {
+        if let bottle = draft.id.flatMap({ shelf[$0] }) {
+            MoveButton(bottle: bottle, moved: { draft.place = $0 }, offer: $offer)
         }
     }
 
