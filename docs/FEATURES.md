@@ -16,8 +16,9 @@ This rule covers every feature in this file and wins over anything written below
 
 - **The core is small:** timers, calculators, protocols, bench sessions and their record, by touch
   or by voice. Everything else is an extra.
-- **Extras wait to be found.** They live in one "Extras" list in Settings, each with a plain
-  sentence and a switch, and are off until the person turns one on. An extra that is off leaves no
+- **Extras are mentioned once.** The first launch has one step to switch on any that appeal, and it
+  can be skipped. After that they wait on the Features page in Settings, each with a plain sentence
+  and a switch, and are off until the person turns one on. An extra that is off leaves no
   button, empty card or gap anywhere else.
 - **No selling.** No pop-ups, tours, badges, red dots, "try this" cards, "new" labels or
   notifications about features. No asking again after a no.
@@ -137,16 +138,29 @@ time and reacts to each answer. About a minute, by tapping or typing.
 4. "How chatty should I be?" Quiet, friendly or full of jokes, with a sample line for each.
 5. "Pick my color!" The flask changes as you tap.
 
+6. "Want any of these?" A few extras that suit the answers so far, each with a switch, all off, and
+   a way to see the rest. "Not now" is as easy to tap as "Done". This is the only time Erlen brings
+   them up.
+
 It ends on the home screen, already set up, with the flask using the person's name.
 
 - Every question can be skipped, and so can the whole chat. Skipping it all gives good defaults, and
   Erlen never asks again. "Get to know Erlen" stays in Settings to do or change later.
-- It does not list features, sell extras or ask for permissions. The microphone is asked about the
+- Only extras that are built are shown. There is no tour of the core and no asking for permissions. The microphone is asked about the
   first time it is needed.
 - Answers stay on the phone. The name is used now and then, such as in a hello or when a long run
   ends. It is never in warnings, numbers or an export unless the person adds it.
 - This replaces the separate field question in stage 7. The new to research question joins it when
   that mode is built.
+
+## Features and What's new, in Settings (asked for by the user, 22 December 2026)
+
+- **Features:** everything Erlen can do, core first, each with a plain sentence and a way to open
+  it. Extras have their switches here, so there is one list and not two. Only what is built is
+  listed.
+- **What's new:** what changed in each update, newest first, in a few friendly lines. It ships with
+  the app and needs no network.
+- Neither has a badge, a dot or a pop-up after an update. They are there for people who look.
 
 ## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
 
