@@ -134,16 +134,18 @@ import Testing
     }
 
     /// Fifteen and fifty sound alike, and only one of them is what was said.
-    @Test func aTimeThatCouldBeAnotherNeedsAYes() async {
+    @Test func aTimeThatCouldBeAnotherIsAskedAbout() async {
         flow.setHandsFree(true)
         await until { flow.activity == .waiting && listener.isOpen }
         listener.hear(
             "Hey Erlen set a timer for fifteen minutes", isFinal: true,
             guesses: ["Hey Erlen set a timer for fifteen minutes", "Hey Erlen set a timer for fifty minutes"])
-        await until { if case .suggested = flow.conversation.phase { true } else { false } }
+        await until { if case .choosing = flow.conversation.phase { true } else { false } }
+        guard case .choosing(let readings) = flow.conversation.phase else { return #expect(Bool(false), "did not ask") }
+        #expect(readings.options.count == 2 && readings.options[0].contains("15"), "both are offered: \(readings.options)")
         #expect(board.timers.runs.isEmpty)
         flow.setHandsFree(false)
-        flow.confirm()
+        flow.choose(0)
         await until { !board.timers.runs.isEmpty }
         #expect(lengths == [900])
     }

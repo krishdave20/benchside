@@ -4,7 +4,11 @@ import Foundation
 /// this right.
 extension StepGuide: ThingHandler {
     var kinds: Set<ThingRequest.Kind> { [.savedProtocol] }
-    var names: [String] { library.items.map(\.content.name) }
+    /// With the step in front of the person, unless its name is a whole sentence.
+    var names: [String] {
+        let step = shown?.run.current?.step.name
+        return library.items.map(\.content.name) + [step].compactMap(\.self).filter { $0.split(separator: " ").count <= 4 }
+    }
 
     func plan(_ request: ThingRequest) -> ThingPlan? {
         guard request.kind == .savedProtocol else { return nil }

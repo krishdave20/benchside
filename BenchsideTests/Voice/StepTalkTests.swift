@@ -72,6 +72,15 @@ import Testing
         if case .suggested(let suggestion) = flow.conversation.phase { suggestion.intent == .command(command) } else { false }
     }
 
+    /// The step in front is listened for by name, and no longer once it is off the screen.
+    @Test func theShownStepIsListenedFor() throws {
+        #expect(guide.names == ["Miniprep"])
+        let id = try follow()
+        #expect(guide.names == ["Miniprep", "Step A"])
+        guide.disappear(id)
+        #expect(guide.names == ["Miniprep"])
+    }
+
     // MARK: Moving
 
     @Test func nextMarksOneStepAndNamesTheNewOne() async throws {
