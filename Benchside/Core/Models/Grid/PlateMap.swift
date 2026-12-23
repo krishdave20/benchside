@@ -97,8 +97,12 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
 
     /// One name, or several pasted at once with commas or on their own lines.
     @discardableResult mutating func addSamples(_ text: String) -> [Sample] {
-        let names = text.split(whereSeparator: { ",;\t".contains($0) || $0.isNewline }).compactMap { String($0).nilIfBlank }
-        let new = names.map { Sample(name: $0) }
+        addSamples(named: text.split(whereSeparator: { ",;\t".contains($0) || $0.isNewline }).map(String.init))
+    }
+
+    /// Names that are already apart, such as tube labels. A comma in one stays in it.
+    @discardableResult mutating func addSamples(named names: [String]) -> [Sample] {
+        let new = names.compactMap(\.nilIfBlank).map { Sample(name: $0) }
         samples += new
         return new
     }
@@ -125,8 +129,7 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
 
     /// Gives every sample that has no wells yet the next free ones, in filling order.
     mutating func layOut(copies: Int) throws {
-        let placed = Set(painted.values)
-        let waiting = samples.filter { !placed.contains($0.id) }
+        let waiting = unplaced
         guard !waiting.isEmpty, copies > 0 else { throw Problem.nothingToPlace }
         let filled = filled
         let free = shape.wells(direction).filter { painted[$0] == nil && !filled.contains($0) }
@@ -150,24 +153,6 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
     }
 
     private static func inOrder(_ wells: Set<Well>) -> [Well] { wells.sorted { ($0.row, $0.column) < ($1.row, $1.column) } }
-
-    // MARK: The record
-
-    /// Once every well on the map is filled: how many, and what is in which.
-    var record: CalculationRecord? {
-        guard isDone, !plan.isEmpty else { return nil }
-        let count = RecordedItem(.wellsFilled, .count(plan.count))
-        let contents = samples.compactMap { sample -> RecordedItem? in
-            let wells = painted.filter { $0.value == sample.id }.map(\.key)
-            return wells.isEmpty ? nil : RecordedItem(.wells, .text(WellRanges.text(wells)), name: sample.name)
-        }
-        let label = name.nilIfBlank.map { [RecordedItem(.label, .text($0))] } ?? []
-        let each = volume.map { [RecordedItem(.volumePerWell, $0)] } ?? []
-        return CalculationRecord(
-            kind: .plateMap,
-            inputs: label + [RecordedItem(.rows, .count(shape.rows)), RecordedItem(.columns, .count(shape.columns))] + each,
-            formula: "", results: [count] + contents, warnings: [])
-    }
 }
 
 /// "A1 to A12, C3" in place of thirteen names.
