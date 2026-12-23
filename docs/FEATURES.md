@@ -232,6 +232,18 @@ Then:
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
 
+## My day and my PI: the priority now (decided by the user, 23 December 2026)
+
+- **My day.** Plan my day, before you leave, leaving the bench, fits in the gap, thaw reminders.
+- **Presenting at lab meeting.** Set the date, gather what is in the record since the last one, and
+  put it in order as talking points. Practice them one at a time with a clock. It lists gaps in the
+  notes that someone might ask about, and never judges the experiment.
+- **Questions for my PI, by voice too.** "Ask my PI about the smeared gel" saves the exact words and
+  what the person was working on. Go through them in the meeting, and write down the answers.
+- **Around it.** Brain dump, Monday catch-up and the methods draft.
+
+They share one "My week" page and one "My day" button, so the app stays uncluttered.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
