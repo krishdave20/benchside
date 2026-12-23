@@ -1398,6 +1398,28 @@
         }
       }
     },
+    "news.dumping": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longer brain dumps"
+          }
+        }
+      }
+    },
+    "news.dumping.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk for several minutes and stop to think. If you called Erlen by name, he checks with you before he saves it."
+          }
+        }
+      }
+    },
     "news.filing": {
       "extractionState": "manual",
       "localizations": {
@@ -1416,6 +1438,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notes can go in topics, and sort by topic or kind. The Notebook has pages for Sessions, Notes, Lab meeting and My stocks. The Bench tab shows what is coming up."
+          }
+        }
+      }
+    },
+    "news.filling": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill a plate without looking up"
+          }
+        }
+      }
+    },
+    "news.filling.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a plate or a master mix and say \"next\". Erlen reads out the well, the sample and the volume, and marks it when you say \"next\" again. \"Back\" undoes one. Tell him what you added to a kit, or what runs low."
           }
         }
       }

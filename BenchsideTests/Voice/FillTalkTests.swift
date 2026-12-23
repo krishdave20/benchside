@@ -83,6 +83,10 @@ import Testing
     private var reply: String {
         if case .done(let reply) = flow.conversation.phase { reply.text.replacingOccurrences(of: "\u{00A0}", with: " ") } else { "" }
     }
+    /// What he would say aloud.
+    private var spoken: String {
+        if case .done(let reply) = flow.conversation.phase { reply.spoken.replacingOccurrences(of: "\u{00A0}", with: " ") } else { "" }
+    }
     private var choices: [ThingRequest.Choice] {
         if case .thing(.ask(let question)) = flow.conversation.phase { question.choices } else { [] }
     }
@@ -97,7 +101,7 @@ import Testing
         #expect(reply.contains("A1, Control, 10 µL") && reply.contains(Copy.text("fill.sayNext")))
         await type("next")
         #expect(filled(id) == ["A1"] && reply == "A1 is in. Next, A2, Blank, 10 µL.")
-        #expect(speaker.said.last?.contains("10 microliters") == true)
+        #expect(spoken.contains("10 microliters") && speaker.said.isEmpty, "Typed phrases get a silent answer.")
         await type("in")
         #expect(filled(id) == ["A1", "A2"] && reply == "A2 is in. Next, A3, Mutant, 10 µL.")
     }
