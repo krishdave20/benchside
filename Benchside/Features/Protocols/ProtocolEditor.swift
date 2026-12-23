@@ -11,6 +11,7 @@ struct ProtocolEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editing: StepForm?
+    @State private var removed: RemovedStep<ProtocolStep>?
     @State private var problem: String?
     @State private var isAskingToDiscard = false
     @FocusState private var isTyping: Bool
@@ -33,7 +34,7 @@ struct ProtocolEditor: View {
                         row(step, index)
                     }
                     .onMove { content.steps.move(fromOffsets: $0, toOffset: $1) }
-                    .onDelete { content.steps.remove(atOffsets: $0) }
+                    .onDelete { offsets in offsets.map { content.steps[$0].id }.forEach(remove) }
                     Button { editing = StepForm() } label: {
                         Label(Copy.text("protocol.step.add"), systemImage: "plus").frame(maxWidth: .infinity)
                     }
@@ -47,6 +48,9 @@ struct ProtocolEditor: View {
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .animation(reduceMotion ? nil : .default, value: content.steps)
+            .safeAreaInset(edge: .bottom) {
+                StepUndoBar(removed: $removed, steps: $content.steps).padding(.horizontal, 16).padding(.bottom, 8)
+            }
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text("protocol.editor.title"))
@@ -108,7 +112,7 @@ struct ProtocolEditor: View {
                 Button(Copy.text("protocol.step.down"), systemImage: "arrow.down") { content.steps.swapAt(index, index + 1) }
                     .disabled(index == content.steps.count - 1)
                 Button(Copy.text("protocol.delete"), systemImage: "trash", role: .destructive) {
-                    content.steps.removeAll { $0.id == step.id }
+                    remove(step.id)
                 }
             } label: {
                 Image(systemName: "ellipsis").font(.headline).foregroundStyle(Look.accent)
@@ -119,6 +123,8 @@ struct ProtocolEditor: View {
         }
         .sketchCard()
     }
+
+    private func remove(_ id: UUID) { removed = .take(id, from: &content.steps) }
 
     private func put(_ step: ProtocolStep) {
         if let index = content.steps.firstIndex(where: { $0.id == step.id }) {

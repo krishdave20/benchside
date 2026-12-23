@@ -6,6 +6,7 @@ struct StepCheckView: View {
     @State var name: String
     let saved: (UUID) -> Void
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @State private var removed: RemovedStep<DraftStep>?
     @State private var problem: String?
     @FocusState private var isNaming: Bool
     private let text = ProtocolText()
@@ -26,7 +27,7 @@ struct StepCheckView: View {
                     }
                     ForEach(Array(draft.steps.enumerated()), id: \.element.id) { index, step in
                         CheckCard(step: binding(step), number: index + 1) {
-                            draft.steps.removeAll { $0.id == step.id }
+                            removed = .take(step.id, from: &draft.steps)
                         }
                         .id(step.id)
                     }
@@ -49,6 +50,7 @@ struct StepCheckView: View {
 
     private func saveBar(_ page: ScrollViewProxy) -> some View {
         VStack(spacing: 10) {
+            StepUndoBar(removed: $removed, steps: $draft.steps)
             if let problem { ProblemLabel(text: problem) }
             Button { save(page) } label: { Text(Copy.text("protocol.save")).frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle(isProminent: true))

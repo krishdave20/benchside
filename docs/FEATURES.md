@@ -507,7 +507,8 @@ Built so far:
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
   saved until each is settled. Volumes and concentrations are not read, only shown in the text.
 - **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
-  an optional time, temperature and speed. One save is one new version. rpm and × g are never turned
+  an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
+  seconds. One save is one new version. rpm and × g are never turned
   into each other.
 
 Not built yet: running a protocol, sending and opening protocol files, recently run, and changing a

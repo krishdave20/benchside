@@ -749,6 +749,17 @@
         }
       }
     },
+    "protocol.step.deleted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %@ deleted."
+          }
+        }
+      }
+    },
     "protocol.step.down": {
       "extractionState": "manual",
       "localizations": {
@@ -954,6 +965,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ steps"
+          }
+        }
+      }
+    },
+    "protocol.undo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
           }
         }
       }
