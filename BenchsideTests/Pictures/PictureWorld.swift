@@ -38,6 +38,7 @@ import SwiftUI
     let reminders: ReminderBook
     let voices: VoiceCatalog
     let flow: VoiceFlow
+    let materials: MaterialDesk
 
     // Things that screens are opened on.
     let freezer = Location(name: "Freezer 2", kind: .freezer)
@@ -102,6 +103,7 @@ import SwiftUI
         }
         protocols = ItemKeeper(store: library)
         desk = ProtocolDesk(runs: FakeItemStore(), library: protocols, timers: board, log: log, startsTimers: { false })
+        materials = MaterialDesk(desk: desk, library: protocols, shelf: stocks, book: locations, lab: lab, lexicon: lexicon)
         dayBook = DayBook(library: protocols, desk: desk, board: board, defaults: defaults)
         leaving = LeavingBook(defaults: defaults)
         defaults.set(["work"], forKey: "calendars.ticked")
@@ -162,6 +164,32 @@ import SwiftUI
         return id
     }
 
+    /// Materials that show each kind of row: saved, near its expiry date, low, several, and not saved.
+    func addMaterials() throws {
+        guard var item = protocols[example.id] else { return }
+        _ = try item.bench.edit {
+            $0.materials += [Material(name: "Kanamycin"), Material(name: "Tris"), Material(name: "Control"), Material(name: "Ice")]
+        }
+        protocols.put(item)
+        for (name, days) in [("Kanamycin", 12), ("Control", -4)] {
+            guard var bottle = stocks.items.first(where: { $0.name == name }) else { continue }
+            bottle.expires = CalendarDay.today.adding(days)
+            stocks.put(bottle)
+        }
+        stocks.put(Stock(name: "Tris", concentration: try LabelConcentration(0.5, .molar), location: box.id, spot: Well(row: 7, column: 7)))
+    }
+
+    /// A run that is over, with the bottles it used.
+    func finishedRun() throws -> UUID {
+        try addMaterials()
+        guard let item = protocols[example.id] else { throw CancellationError() }
+        let id = try desk.start(item)
+        for row in materials.list(.run(id)).rows { materials.toggle(row, .run(id)) }
+        for _ in item.content.steps { try desk.next(id) }
+        try desk.finish(id)
+        return id
+    }
+
     /// The view with everything it can ask for around it, the way `BenchsideApp` and `RootView` do it.
     func around(_ view: some View) -> AnyView {
         AnyView(
@@ -170,7 +198,7 @@ import SwiftUI
                 .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
-                .environment(thaw).environment(reminders).environment(flow).environment(plates).environment(undo)
+                .environment(thaw).environment(reminders).environment(flow).environment(plates).environment(undo).environment(materials)
                 .environment(Self.door)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.

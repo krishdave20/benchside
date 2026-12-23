@@ -10,6 +10,8 @@ struct FollowedRun: Identifiable, Hashable, Codable, Sendable {
     /// What was ticked off for this run only, by `ReadyAhead.id` or the ID of a material. Optional, so
     /// runs saved before this still read.
     var gotReady: Set<String>?
+    /// The saved bottles that were taken for it. Optional, so runs saved before this still read.
+    var bottles: [UsedBottle]?
 
     var id: UUID { run.id }
     var name: String { run.original.name }

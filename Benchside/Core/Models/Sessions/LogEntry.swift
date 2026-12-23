@@ -124,4 +124,6 @@ struct StepEvent: Hashable, Codable, Sendable {
     let step: RunStep
     /// The saved protocol, whatever it is called now. Nil in steps from before this was kept.
     var protocolID: UUID?
+    /// The bottles taken for the run, as far as they were picked by then. Nil in older steps.
+    var bottles: [UsedBottle]?
 }

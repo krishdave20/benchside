@@ -26,7 +26,7 @@ struct ProtocolPage: View {
                 if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
                 PastRunsButton(protocolID: item.id)
                 if !item.content.notes.isBlank { Text(item.content.notes) }
-                if !item.content.materials.isEmpty { MaterialsCard(materials: item.content.materials) }
+                if !item.content.materials.isEmpty { MaterialsCard(materials: item.content.materials, protocolID: item.id) }
                 BeforeStartCard(content: item.content)
                 if item.content.steps.isEmpty {
                     Button { isEditing = true } label: {
@@ -80,6 +80,8 @@ struct ProtocolPage: View {
 /// What a protocol needs, with the amounts.
 struct MaterialsCard: View {
     let materials: [Material]
+    /// Nil where nothing is saved yet, or where it is only looked over.
+    var protocolID: UUID?
     private let text = ProtocolText()
 
     var body: some View {
@@ -96,7 +98,9 @@ struct MaterialsCard: View {
                     if !material.notes.isBlank { Text(material.notes).font(.subheadline).foregroundStyle(Look.faintInk) }
                 }
                 .accessibilityElement(children: .combine)
+                if protocolID != nil { MaterialBottleLine(material: material) }
             }
+            if let protocolID { GetOutButton(protocolID: protocolID) }
         }
         .sketchCard()
     }

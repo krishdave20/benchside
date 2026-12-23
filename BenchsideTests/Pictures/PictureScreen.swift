@@ -142,6 +142,24 @@ extension PictureScreen {
         PictureScreen(name: "protocol-page") { world in
             Pushed { ProtocolPage(id: world.example.id, path: .constant([])) { _ in } }
         },
+        PictureScreen(name: "protocol-get-out") { world in
+            try world.addMaterials()
+            return PlanSheet(title: Copy.text("getout.open")) { GetOutRows(source: .saved(world.example.id)) }
+        },
+        PictureScreen(name: "protocol-materials") { world in
+            try world.addMaterials()
+            return Pushed {
+                ScrollView { MaterialsCard(materials: world.protocols[world.example.id]?.content.materials ?? [], protocolID: world.example.id).padding(20) }
+                    .background { PageBackground() }.foregroundStyle(Look.ink)
+            }
+        },
+        PictureScreen(name: "protocol-done-low", atBench: true) { world in
+            FollowView(id: try world.finishedRun())
+        },
+        PictureScreen(name: "protocol-past-bottles") { world in
+            let run = try world.finishedRun()
+            return Pushed { PastRunPage(id: run) }
+        },
         PictureScreen(name: "protocol-add") { _ in QuickAddView { _ in } },
         PictureScreen(name: "protocol-ready-made") { _ in StarterBrowser { _ in } },
         PictureScreen(name: "protocol-check") { _ in

@@ -91,6 +91,7 @@ struct PastRunPage: View {
             }
             .buttonStyle(InkButtonStyle())
         }
+        UsedBottles(bottles: item.bottles ?? [])
         if item.run.hasNoteOnRun { notes(item.run.notesOnRun).sketchCard() }
         ForEach(item.run.steps) { step in
             VStack(alignment: .leading, spacing: 8) {

@@ -13,14 +13,18 @@ struct LastTime: Hashable, Codable, Sendable {
     let startedAt: Date
     let calculations: [LoggedCalculation]
     let timers: [OwnTimer]
+    /// To see which bottles they were. The new run starts without any. Nil if none were picked, and in
+    /// runs saved before this.
+    let bottles: [UsedBottle]?
 
-    var isEmpty: Bool { calculations.isEmpty && timers.isEmpty }
+    var isEmpty: Bool { calculations.isEmpty && timers.isEmpty && bottles == nil }
 
     /// Looks through the sessions this run was part of. If a session had other runs too, only what
     /// happened during this one counts.
     init(of item: FollowedRun, in sessions: [Session]) {
         run = item.id
         startedAt = item.run.startedAt
+        bottles = item.bottles.flatMap { $0.isEmpty ? nil : $0 }
         let stepTimers = Set(item.timers.values)
         var calculations: [LoggedCalculation] = []
         var timers: [OwnTimer] = []

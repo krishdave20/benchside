@@ -11,6 +11,7 @@ struct LastTimeCards: View {
     private let text = SessionText()
 
     var body: some View {
+        UsedBottles(bottles: last.bottles ?? [], title: "getout.lastTime")
         if !last.calculations.isEmpty {
             heading("again.calculations", "again.calculations.body")
             ForEach(last.calculations, id: \.self) { made in

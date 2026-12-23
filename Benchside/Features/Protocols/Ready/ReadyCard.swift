@@ -94,7 +94,7 @@ struct BeforeStartSheet: View {
                     let before = BeforeStart(item.run)
                     VStack(alignment: .leading, spacing: 8) {
                         TimesRows(times: before.times)
-                        section("protocol.materials", before.materials, item)
+                        if !before.materials.isEmpty { GetOutRows(source: .run(id)).padding(.top, 10) }
                         section("protocol.ready.title", before.ready, item)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

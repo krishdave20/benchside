@@ -69,6 +69,29 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   and by being named in `BenchsideApp`.
 - The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
+### Materials and My stocks (23 December 2026)
+
+A protocol's materials are joined to the person's own bottles, so nobody has to look twice.
+
+- A material that clearly matches a saved bottle shows its strength and where it is, in one quiet
+  line. An expiry date that has passed or is near and the running low list are added, and nothing
+  else. A tap opens the bottle. If several fit, it says how many. If none do, the row stays as it was.
+- A doubtful match is no match. "Tris" fits neither Tris base nor Tris-HCl, 10X is not 1X, and mg/mL is
+  never compared with mM. A stronger bottle that could be diluted is not offered either.
+- "Get it all out" is a list to tick, by freezer, fridge or shelf, then box by box. The first step of a
+  run has the same list. The app does not know the room, so places come in the order of the list of
+  places. What is not in My stocks comes last, and can go on the running low list.
+- The bottle that was ticked or picked goes into the record of the run, with its label as it was that
+  day: name, strength, note, date made and expiry date. A bottle has no field for a lot, so a lot
+  number belongs in its note. "Repeat this run" shows last time's bottles and picks none.
+- An expiry date that has passed is stated. It never blocks anything, and the app does not say whether
+  a reagent is still good.
+- After a run, one question asks if any of its bottles is running low. It can be put away, and it is
+  off when suggestions are off.
+- By voice: "do I have everything for the miniprep", "what do I need to get out" and "where's the
+  ethanol for this". The answers come from saved data only.
+- Nothing is ever subtracted from a bottle.
+
 ### Boxes with spots (asked for by the user, 23 December 2026)
 
 - A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or

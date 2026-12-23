@@ -22,9 +22,16 @@ struct SessionPaper {
         var parts = entries.map { part($0, in: session) }
         if entries.isEmpty { parts.append(.init(lines: [Copy.text("session.nothing")])) }
         if !session.bottlesUsed.isEmpty {
-            parts.append(.init(heading: Copy.text("session.bottles"), lines: session.bottlesUsed.map(\.name), isList: true))
+            parts.append(.init(heading: Copy.text("session.bottles"), lines: bottles(session), isList: true))
         }
         return Paper(title: session.title ?? Copy.text("paper.title"), subtitle: about.joined(separator: "\n"), parts: parts)
+    }
+
+    /// One that was picked for a run brings its label along, once for each material.
+    private func bottles(_ session: Session) -> [String] {
+        let picked = session.runBottles
+        return picked.map { UsedBottleText().line($0) }
+            + session.bottlesUsed.filter { bottle in !picked.contains { $0.bottle == bottle.id } }.map(\.name)
     }
 
     /// With the day in front if it was not the day the session began.
