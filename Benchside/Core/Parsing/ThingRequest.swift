@@ -14,7 +14,7 @@ struct ThingRequest: Hashable, Sendable {
 
     enum Kind: String, Hashable, Sendable, CaseIterable {
         case stock, location, tubes, plate, freezerBox, session, savedProtocol, note
-        case kit, lowItem
+        case kit, lowItem, recipe
     }
 
     let action: Action

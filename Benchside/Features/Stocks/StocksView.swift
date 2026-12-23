@@ -39,7 +39,7 @@ struct StocksView: View {
         .animation(reduceMotion ? nil : .snappy, value: order)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { more } }
         .navigationDestination(isPresented: $showsLocations) { LocationsView() }
-        .shelfPages($page)
+        .shelfPages($page, lexicon: lexicon)
         .offersUndo($offer)
         .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
         .sheet(item: $looking) { WhereIsIt(name: $0.name, place: $0.place) }

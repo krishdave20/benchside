@@ -38,7 +38,7 @@ import Testing
         ("did I add ethanol to the miniprep kit", .find, "miniprep", nil),
         ("is the miniprep kit set up", .find, "miniprep", nil),
         ("delete the miniprep kit", .remove, "miniprep", nil),
-    ])
+    ] as [(String, ThingRequest.Action, String, String?)])
     func hearsKits(said: String, action: ThingRequest.Action, name: String, text: String?) {
         let heard = request(said)
         #expect(heard?.kind == .kit && heard?.action == action && heard?.name == name, "\(said): \(String(describing: heard))")
