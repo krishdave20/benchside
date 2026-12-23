@@ -36,7 +36,7 @@ private struct DeletesLocation: ViewModifier {
                 }
                 Button(Copy.text("place.delete.keep"), role: .cancel) {}
             } message: { location in
-                Text(LocationText().deleteMessage(things: things(location), inner: inner(location)))
+                Text(LocationText().deleteMessage(things: things(location), inner: inner(location), hasSpots: location.grid != nil))
             }
             .sheet(item: $emptying) { location in
                 // `placing` keeps the location that is going away out of the list.

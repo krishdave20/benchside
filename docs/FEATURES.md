@@ -69,6 +69,21 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   and by being named in `BenchsideApp`.
 - The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
+### Boxes with spots (asked for by the user, 23 December 2026)
+
+- A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or
+  something else. Each has a small drawing. Leaving it out is fine, and older locations have none.
+- Boxes, racks and plates have rows and columns, once the person picks them. The size used last is
+  offered first, and none is assumed. A size that would lose a spot in use is refused, with the reason.
+- A thing can have a spot, such as C4. Two never share one: a spot in use offers to swap.
+- Choosing goes step by step: the fridge, the box in it, a spot in the box. Any step can be the last.
+- An open box is drawn from above. Tap a cap to open it, tap a ring to fill it, or drag a cap. While
+  spots are drawn small, a tap only comes closer, so a glove cannot hit the wrong one.
+- "Where is it?" on a bottle opens its box with the spot marked.
+- Moving or renaming a box keeps what is in it. Deleting it keeps the things and clears their spots.
+- All moves go through `LocationBook+Spots`. `WellGrid` is the one grid, also for tubes and plates.
+- Not yet: voice.
+
 ## Date made and initials (asked for by the user, 23 December 2026)
 
 Each bottle in My stocks has the date it was made and the maker's initials, like a real label.
