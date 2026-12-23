@@ -63,6 +63,19 @@ extension ProtocolFile {
             return try items.enumerated().map { try Fields($1, at: place + ["\(each) \($0 + 1)"]) }
         }
 
+        /// A list of text, with at least one entry and none of them blank.
+        func names(_ field: String) throws -> [String] {
+            guard case .array(let items) = try required(field) else {
+                throw error(field, .wrongKind(expected: .list))
+            }
+            guard !items.isEmpty else { throw error(field, .blank) }
+            return try items.map { item in
+                guard case .text(let text) = item else { throw error(field, .wrongKind(expected: .text)) }
+                guard !text.isBlank else { throw error(field, .blank) }
+                return text
+            }
+        }
+
         // MARK: Quantities
 
         /// Nil if the field is not there.

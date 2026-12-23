@@ -22,6 +22,22 @@ extension ItemKeeper where Item == SavedProtocol {
         return copy.id
     }
 
+    /// Opens a starter as the person's own copy. If they already have one, that is the one opened.
+    @discardableResult func open(_ starter: Starter) throws -> UUID {
+        if let copy = items.first(where: { $0.origin?.starter == starter.id }) { return copy.id }
+        var item = SavedProtocol(bench: try BenchProtocol(starter.content))
+        item.origin = .init(
+            starter: starter.id, version: starter.version, source: starter.source, content: starter.content)
+        put(item)
+        return item.id
+    }
+
+    /// Puts back what the starter said when it was opened, as a new version.
+    func restore(_ id: UUID) throws {
+        guard let origin = self[id]?.origin else { return }
+        try edit(id) { $0 = origin.content }
+    }
+
     func toggleFavorite(_ id: UUID) {
         guard var item = self[id] else { return }
         item.isFavorite.toggle()
