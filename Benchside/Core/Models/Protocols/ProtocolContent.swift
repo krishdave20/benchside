@@ -66,10 +66,13 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
     /// What to get ready for it, once the person has changed the list. Nil means nobody has, and then
     /// `toGetReady` finds it in the step. Steps saved before this existed have none.
     var ready: [Preparation]?
+    /// Why the step is there, as somebody wrote it. Steps saved before this existed have none.
+    var why: String?
 
     init(
         id: UUID = UUID(), name: String, notes: String = "", timer: TimerProgram? = nil,
-        temperature: Temperature? = nil, speed: SpinSpeed? = nil, ready: [Preparation]? = nil
+        temperature: Temperature? = nil, speed: SpinSpeed? = nil, ready: [Preparation]? = nil,
+        why: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -78,6 +81,7 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
         self.temperature = temperature
         self.speed = speed
         self.ready = ready
+        self.why = why?.nilIfBlank
     }
 
     var problem: Problem? {

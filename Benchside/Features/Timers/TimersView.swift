@@ -113,7 +113,7 @@ struct TimerCard: View {
     var body: some View {
         let phase = run.phase(at: date)
         VStack(alignment: .leading, spacing: 8) {
-            Text(text.name(run.name)).font(Look.title(.title3))
+            TimerTitle(run: run, date: date)
             VStack(alignment: .leading, spacing: 4) {
                 if phase != .finished, let left = run.timeLeftInStep(at: date) {
                     Text(TimerClock.text(left))

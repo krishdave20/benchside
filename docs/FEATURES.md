@@ -688,6 +688,9 @@ In a bench session:
 - **Lab soundtrack.** Your own music dips when a timer ends, then comes back.
 - **Handoff card.** "My gel comes out at 3:15" as a picture to send through the share sheet. The
   person picks who gets it, and Erlen sends nothing itself.
+  - Built, together with the shared equipment card: the share button on a running timer. It has the
+    timer's name, the time and the day, and a line if they type one. A name is on it only if they put
+    it there. A timer that is paused, or waits for someone, has no time to give and no button.
 
 Out of the lab:
 
@@ -743,8 +746,11 @@ protocols exist.
 At the bench:
 
 - **Glove notes.** One giant scratchpad that opens at once and saves to the session.
+  - Built: the Note button during a session opens it. Closing it saves it. Tags and topics are one
+    tap away, on the usual note page.
 - **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
+  Built as one thing with the handoff card.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
   - Built for touch, on the Timers tab while there is something to count. It counts to the end of
     the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
@@ -782,6 +788,10 @@ The model handles language, and our own code handles numbers and science.
 - **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain
   counting on the phone, with no model. A suggestion is marked as one, is never filled in silently,
   and can be cleared or turned off in Settings.
+  - Built for touch, in the calculators, and on at first. The last 12 values of a field are kept, for
+    each calculator and reagent. One used at least three times, and at least half the time, is offered
+    under the empty field. Only choices count, such as a volume or a target. Readings, counts and stock
+    strengths never do. The switch is in Settings, My lab, Usual units.
 - **Tidy voice notes.** Pulls out the sample, the problem and what to do next. The exact words stay
   underneath and are what the record keeps.
 
@@ -851,6 +861,8 @@ separate features.
   Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
   sound is deleted once the steps are checked unless kept. Anything unclear is marked.
 - **Explain this step** (protocols). The "why" the person or their mentor wrote.
+  - Built: a Why field on each step. While following, "Why this step?" unfolds it, and a step without
+    one shows nothing. Erlen never writes one. It is not read aloud and not in a session's record.
 - **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
 - **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
   or hear the plate plan one well at a time.

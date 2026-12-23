@@ -14,6 +14,7 @@ struct UnitsPage: View {
                     UsualUnits.molarConcentrations.map(\.rawValue) + UsualUnits.massConcentrations.map(\.rawValue))
             }
             SettingsSection(title: "units.mass") { choices($units.mass, UsualUnits.masses.map(\.rawValue)) }
+            SettingsSection(title: "habits.title") { HabitChoices().sketchCard() }
         }
         .onChange(of: units) { units.save() }
         .buzzes(.selection, trigger: units)

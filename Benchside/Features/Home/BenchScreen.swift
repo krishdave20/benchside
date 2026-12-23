@@ -35,7 +35,7 @@ struct BenchScreen: View {
         .sheet(item: $wrapUp) { stage in
             WrapUpView(stage: stage, timers: board.timers) { path.append(NotebookPage.session($0)) }
         }
-        .sheet(isPresented: $isWriting) { NoteSheet() }
+        .sheet(isPresented: $isWriting) { GlovePad() }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif
