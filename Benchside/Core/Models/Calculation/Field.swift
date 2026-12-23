@@ -30,5 +30,5 @@ enum Field: String, Codable, Sendable, CaseIterable {
     // Bench tools
     case label, rows, columns, wells, wellsFilled
     case rotorPlaces, tubes, tubePlaces, balanceTubes, balancePlaces
-    case typedLine, answer
+    case typedLine, answer, counted
 }

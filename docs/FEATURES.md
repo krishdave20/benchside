@@ -677,6 +677,8 @@ separate features.
 - **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
 - **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
   or hear the plate plan one well at a time.
+  - Counting is built (23 December 2026), on the Tools page. The count is saved on every tap, and goes
+    in the Notebook after Finish. Reading the plate plan aloud is not built.
 - **Tip jar, lab horoscope, Erlen's side-eye** (fun). The side-eye is a look, never a message.
 
 ### Camera and on-device AI

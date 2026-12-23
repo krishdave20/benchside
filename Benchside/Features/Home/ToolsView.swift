@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools, plan, pipettes, masterMix, plates, rotor, benchMath
+    case tools, plan, pipettes, masterMix, plates, rotor, benchMath, count
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -58,7 +58,7 @@ struct ToolsView: View {
 /// What is used while the pipette is in your hand. They are no `BenchTool`, because those are listed
 /// in Settings too. The raw value starts the name of the title in the string files.
 private enum AtBench: String, CaseIterable, Identifiable {
-    case plate, mix, rotor
+    case plate, mix, rotor, count
     var id: Self { self }
 
     var page: HomePage {
@@ -66,6 +66,7 @@ private enum AtBench: String, CaseIterable, Identifiable {
         case .plate: .plates
         case .mix: .masterMix
         case .rotor: .rotor
+        case .count: .count
         }
     }
 
@@ -74,6 +75,7 @@ private enum AtBench: String, CaseIterable, Identifiable {
         case .plate: .plate
         case .mix: .tube
         case .rotor: .timer
+        case .count: .clipboard
         }
     }
 }
@@ -155,6 +157,7 @@ extension View {
             case .plates: PlatesPage()
             case .rotor: RotorView()
             case .benchMath: BenchMathView()
+            case .count: CountView()
             }
         }
         .navigationDestination(for: CalculatorPage.self) { page in

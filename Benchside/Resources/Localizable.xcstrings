@@ -1058,6 +1058,17 @@
         }
       }
     },
+    "field.counted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counted"
+          }
+        }
+      }
+    },
     "field.deadCells" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2561,6 +2572,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colony count"
+          }
+        }
+      }
+    },
+    "kind.count" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count"
           }
         }
       }
