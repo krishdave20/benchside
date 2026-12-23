@@ -544,12 +544,18 @@ Built so far (23 December 2026):
   entry about a timer leaves the timer running, and the entry is not written down again. Notes can
   be edited, which keeps what they said before, and a session can have a name.
 
+- **Listening on every tab.** The first session explains it and asks. After a yes, "Hey Erlen" works
+  on every tab and page while a session runs. A line above the tab bar says what the microphone is
+  doing, with a button to mute it, and shows what was heard and read back there, so nobody is moved
+  off the page they are on. A sheet covers that line. A mute lasts until the session ends, also after
+  the app was closed. The choice is in Settings, Voice. Listening stops while that page is open.
+- **The screen stays on** for the whole session, also when muted. After six quiet hours with no timer
+  it may go dark.
+
 Not yet:
 
 - Notes and timers by voice, photos and tubes in the record
-- Sharing, and adding a note to a past session, on screen
 - Topics suggested by the on-device model
-- Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
 

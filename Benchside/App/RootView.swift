@@ -17,6 +17,10 @@ struct RootView: View {
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
+    /// The first page of the Bench tab, which has its own microphone and read-back.
+    @State private var isBenchInFront = false
+    @State private var showsReply = false
+    @AppStorage(SessionEar.Wish.key) private var wish = SessionEar.Wish.unasked
     @State private var undo = UndoDesk()
     @Environment(SessionLog.self) private var log
     @Environment(ProtocolInbox.self) private var inbox
@@ -25,19 +29,19 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            BenchScreen(flow: flow, lexicon: lexicon, board: board) { tab = $0 }
+            withStrip(BenchScreen(flow: flow, lexicon: lexicon, board: board, isInFront: $isBenchInFront) { tab = $0 })
                 .tabItem { Label(Copy.text("tab.bench"), systemImage: "flask.fill") }
                 .tag(AppTab.bench)
-            TimersView(board: board)
+            withStrip(TimersView(board: board))
                 .tabItem { Label(Copy.text("tab.timers"), systemImage: "timer") }
                 .tag(AppTab.timers)
-            ProtocolsView()
+            withStrip(ProtocolsView())
                 .tabItem { Label(Copy.text("tab.protocols"), systemImage: "list.clipboard.fill") }
                 .tag(AppTab.protocols)
-            NotebookView(lexicon: lexicon)
+            withStrip(NotebookView(lexicon: lexicon))
                 .tabItem { Label(Copy.text("tab.notebook"), systemImage: "book.closed.fill") }
                 .tag(AppTab.notebook)
-            SettingsView(voices: voices, lexicon: lexicon) { tab = $0 }
+            withStrip(SettingsView(voices: voices, lexicon: lexicon) { tab = $0 })
                 .tabItem { Label(Copy.text("tab.settings"), systemImage: "gearshape.fill") }
                 .tag(AppTab.settings)
         }
@@ -47,7 +51,7 @@ struct RootView: View {
         .preferredColorScheme(style.colorScheme)
         // Inside the line below, so the first screens follow the Little movements switch too.
         .offersAccount()
-        .opensOnShake(isAsking: tab == .bench && (flow.isListening || flow.conversation.phase.needsAnswer))
+        .opensOnShake(isAsking: (isBenchInFront || showsStrip) && (flow.isListening || flow.conversation.phase.needsAnswer))
         .environment(undo)
         .environment(\.littleMovements, littleMovements)
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
@@ -59,6 +63,7 @@ struct RootView: View {
         .followsCalendars()
         .task { await flow.resumeAfterInterruptions() }
         .modifier(SpeakingUpHere(speaking: speaking, cues: cues))
+        .modifier(ListeningEverywhere(flow: flow, board: board, isBenchInFront: isBenchInFront, showsReply: $showsReply))
         // Timers go into the session's record from here, whichever screen they were started on.
         .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
         .task(id: board.timers) { await followTimers() }
@@ -70,6 +75,24 @@ struct RootView: View {
             guard phase == .active else { return }
             board.refresh()
             Task { await voices.refresh() }
+        }
+    }
+
+    /// Not over the steps of a protocol, which have a bar of their own.
+    private var showsStrip: Bool {
+        log.isInSession && wish == .yes && flow.isHandsFree && !isBenchInFront && flow.front != .steps
+    }
+
+    /// Below the page instead of over it, so it never covers the last row.
+    private func withStrip(_ page: some View) -> some View {
+        VStack(spacing: 0) {
+            page
+            if showsStrip {
+                ListeningStrip(flow: flow, showsReply: showsReply) {
+                    showsReply = false
+                    flow.cancel()
+                }
+            }
         }
     }
 
