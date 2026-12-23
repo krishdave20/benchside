@@ -780,6 +780,8 @@ Saving thinking:
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.
+  - Built: "Send a copy" in a protocol's menu. The steps, the materials and the notes that are part of
+    the protocol go. Notes written during a run, past runs and the star stay.
 
 Extras, just for fun:
 
@@ -918,7 +920,7 @@ Built so far:
   protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
   the content comes from the user, with sources.
 
-Not built yet: voice for protocols, sending and opening protocol files, and
+Not built yet: voice for protocols and
 changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 

@@ -1,6 +1,16 @@
 import Foundation
 
 extension ProtocolFile {
+    static let ending = "erlenprotocol"
+
+    /// The protocol's name, without what a file name cannot have.
+    static func fileName(for name: String) -> String {
+        let safe = String(name.map { "/:\\".contains($0) || $0.isNewline ? "-" : $0 }.prefix(80)).trimmed
+        // A name that begins with a dot is a hidden file.
+        let shown = safe.drop { $0 == "." }
+        return "\(shown.isEmpty ? "Protocol" : String(shown)).\(ending)"
+    }
+
     /// Leaves out the ID and the version, which belong to this device's library.
     static func write(_ saved: BenchProtocol) throws -> Data {
         let content = saved.content
