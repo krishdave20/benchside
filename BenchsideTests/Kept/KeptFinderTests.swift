@@ -116,6 +116,33 @@ struct KeptFinderTests {
         #expect(all.find(KeptQuery(name: "mini")) == .found([]))
     }
 
+    @Test func aSearchFindsProtocolsRunsPlatesAndMeetings() throws {
+        let saved = SavedProtocol(bench: try ProtocolFixtures.saved(["Spin", "Elute"]))
+        var item = FollowedRun(run: try ProtocolRun(of: saved.bench, at: ProtocolFixtures.start))
+        try item.run.next(at: ProtocolFixtures.at(5))
+        try item.run.note("Tube cracked", at: ProtocolFixtures.at(9))
+        try item.run.skip(reason: "no buffer", at: ProtocolFixtures.at(10))
+        let untouched = FollowedRun(run: try ProtocolRun(of: saved.bench, at: ProtocolFixtures.start))
+        var plate = PlateMap(shape: GridShape(rows: 2, columns: 2))
+        plate.addSamples("Knockout 3")
+        var meeting = LabMeeting(day: try WeekFixtures.day(2026, 12, 3))
+        meeting.add(.init(.saw, "The gel smeared"))
+        var all = finder
+        (all.protocols, all.runs, all.plates, all.meetings) = ([saved], [untouched, item], [plate], [meeting])
+        #expect(all.search("elute") == [.savedProtocol(saved), .run(item)])
+        #expect(all.search("cracked") == [.run(item)])
+        #expect(all.search("no buffer") == [.run(item)])
+        #expect(all.search("knock") == [.plate(plate)])
+        #expect(all.search("smeared") == [.meeting(meeting)])
+        // Its session already tells about it.
+        var session = Session(startedAt: ProtocolFixtures.start)
+        try session.add(LogEntry(.step(StepEvent(run: item.id, protocolName: "Example", step: item.run.steps[0])), at: session.startedAt))
+        all.sessions = [session]
+        #expect(all.search("spin") == [.savedProtocol(saved), .session(session)])
+        #expect(all.search("cracked") == [.run(item)])
+        #expect(all.find(KeptQuery(name: "elute")) == .found([]))
+    }
+
     @Test func everyKindHasATitle() {
         for kind in KeptThing.Kind.allCases { #expect(Copy.lookup("notebook.found.\(kind.rawValue)") != nil, "\(kind)") }
     }

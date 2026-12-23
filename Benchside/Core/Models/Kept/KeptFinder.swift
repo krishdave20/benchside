@@ -10,9 +10,13 @@ struct KeptFinder: Sendable {
     var sessions: [Session] = []
     var notes: [LogEntry] = []
     var topics = TopicList()
-    /// Only the typed search looks through these two.
+    /// Only the typed search looks through the rest.
     var kits: [ReagentKit] = []
     var recipes: [Recipe] = []
+    var protocols: [SavedProtocol] = []
+    var runs: [FollowedRun] = []
+    var plates: [PlateMap] = []
+    var meetings: [LabMeeting] = []
 
     func find(_ query: KeptQuery) -> KeptAnswer {
         guard let words = query.location else { return .found(things(query, in: nil)) }
@@ -49,10 +53,23 @@ struct KeptFinder: Sendable {
         guard !words.isEmpty else { return [] }
         let same = Set(bottles(named: typed).map(\.id))
         let bottles = stocks.filter { same.contains($0.id) || words.fit([$0.name, $0.note].compactMap(\.self)) }
-        return record(KeptQuery(name: typed), in: nil) + sorted(bottles).map(KeptThing.stock)
-            + places.outline.map(\.location).filter { words.fit([$0.name]) }.map(KeptThing.location)
-            + named(kits, \.name) { words.fit([$0.name] + $0.setup.map(\.text)) }.map(KeptThing.kit)
-            + named(recipes, \.name) { words.fit([$0.name] + $0.parts.map(\.name)) }.map(KeptThing.recipe)
+        var found = named(protocols, \.content.name) { words.fit($0.content.searchTexts) }.map(KeptThing.savedProtocol)
+        let record = record(KeptQuery(name: typed), in: nil)
+        // A run is listed by itself unless a session it has steps in is already here.
+        let told: Set<ProtocolRun.ID> = record.reduce(into: []) { ids, thing in
+            if case .session(let session) = thing { ids.formUnion(session.runs) }
+        }
+        found += runs.filter { $0.hasRecord && !told.contains($0.id) && words.fit($0.searchTexts) }
+            .sorted { $0.run.startedAt > $1.run.startedAt }.map(KeptThing.run)
+        found += record
+        found += meetings.filter { words.fit($0.points.map(\.words) + [$0.heard].compactMap(\.self)) }
+            .sorted { $1.isBefore($0) }.map(KeptThing.meeting)
+        found += named(plates, \.name) { words.fit([$0.name] + $0.samples.map(\.name)) }.map(KeptThing.plate)
+        found += sorted(bottles).map(KeptThing.stock)
+        found += places.outline.map(\.location).filter { words.fit([$0.name]) }.map(KeptThing.location)
+        found += named(kits, \.name) { words.fit([$0.name] + $0.setup.map(\.text)) }.map(KeptThing.kit)
+        found += named(recipes, \.name) { words.fit([$0.name] + $0.parts.map(\.name)) }.map(KeptThing.recipe)
+        return found
     }
 
     /// The ones that fit, in order of name.
@@ -109,6 +126,22 @@ struct KeptFinder: Sendable {
             }
             return a.name.lowercased().localizedStandardCompare(b.name.lowercased()) == .orderedAscending
         }
+    }
+}
+
+private extension ProtocolContent {
+    var searchTexts: [String] { [name, notes] + materials.map(\.name) + steps.flatMap { [$0.name, $0.notes] } }
+}
+
+private extension FollowedRun {
+    /// Its name, its steps, and everything the person wrote during it.
+    var searchTexts: [String] {
+        [name] + run.steps.flatMap { step -> [String] in
+            switch step.outcome {
+            case .skipped(let why?, _), .stopped(let why?, _): [step.step.name, why]
+            default: [step.step.name]
+            }
+        } + run.changes.compactMap { if case .noted(_, let text) = $0.kind { text } else { nil } }
     }
 }
 
