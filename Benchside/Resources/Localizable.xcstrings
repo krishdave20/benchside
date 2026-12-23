@@ -882,6 +882,28 @@
         }
       }
     },
+    "field.balancePlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance tubes go in"
+          }
+        }
+      }
+    },
+    "field.balanceTubes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance tubes"
+          }
+        }
+      }
+    },
     "field.bufferConcentration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1476,6 +1498,17 @@
         }
       }
     },
+    "field.rotorPlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Places in the rotor"
+          }
+        }
+      }
+    },
     "field.rotorRadius" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1857,6 +1890,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformation efficiency"
+          }
+        }
+      }
+    },
+    "field.tubePlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tubes go in"
+          }
+        }
+      }
+    },
+    "field.tubes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tubes"
           }
         }
       }
@@ -2627,6 +2682,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipe"
+          }
+        }
+      }
+    },
+    "kind.rotorBalance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotor balance"
           }
         }
       }

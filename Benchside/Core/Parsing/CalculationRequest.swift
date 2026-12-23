@@ -59,7 +59,7 @@ struct CalculationRequest: Hashable, Sendable {
         case .split: return [.suspensionVolume, .splitRatio, .finalVolume]
         case .primerResuspension: return [.amount, .targetConcentration]
         case .recipe, .hemocytometer, .transformationEfficiency, .seeding, .absorbance,
-            .nucleicAcidAmount, .ligation, .digest, .meltingTemperature, .plateMap:
+            .nucleicAcidAmount, .ligation, .digest, .meltingTemperature, .plateMap, .rotorBalance:
             // The parser never makes these. They have too many inputs to say in one go.
             return []
         }

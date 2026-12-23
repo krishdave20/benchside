@@ -29,4 +29,5 @@ enum Field: String, Codable, Sendable, CaseIterable {
     case sequence, strandConcentration, sodium, meltingTemperature
     // Bench tools
     case label, rows, columns, wells, wellsFilled
+    case rotorPlaces, tubes, tubePlaces, balanceTubes, balancePlaces
 }

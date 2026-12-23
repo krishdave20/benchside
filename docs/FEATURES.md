@@ -636,6 +636,9 @@ Catching mistakes:
 - **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
   go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
   hand, and point to the rotor's manual.
+  - Built (23 December 2026), on the Tools page, for one ring of 2 to 48 evenly spaced places. Every
+    layout is checked with whole numbers, not decimals, before it is shown. Every size was compared
+    with a search through all ways to fill it. The app remembers the rotor and never the tubes.
 - **Change one thing.** Two runs side by side, with only the differences shown.
 
 Saving thinking:

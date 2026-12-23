@@ -683,6 +683,160 @@
         }
       }
     },
+    "rotor.add.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ can't balance here. Add a balance tube of equal mass."
+          }
+        }
+      }
+    },
+    "rotor.add.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ can't balance here. Add %2$@ balance tubes of equal mass."
+          }
+        }
+      }
+    },
+    "rotor.balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance tubes go in, marked B"
+          }
+        }
+      }
+    },
+    "rotor.balanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These balance by themselves."
+          }
+        }
+      }
+    },
+    "rotor.manual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rotor's manual comes first. This is for a rotor with one ring of evenly spaced places. Swing buckets have rules of their own."
+          }
+        }
+      }
+    },
+    "rotor.mass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place 1 is at the top. All tubes need the same mass, with their caps. The same volume of a different liquid is not enough."
+          }
+        }
+      }
+    },
+    "rotor.problem.noLayout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No checked layout for these numbers. Use the rotor's manual."
+          }
+        }
+      }
+    },
+    "rotor.problem.noTubes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There has to be at least one tube."
+          }
+        }
+      }
+    },
+    "rotor.problem.places": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This works for rotors with %1$@ to %2$@ places."
+          }
+        }
+      }
+    },
+    "rotor.problem.tooMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That rotor has only %@ places."
+          }
+        }
+      }
+    },
+    "rotor.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance the rotor"
+          }
+        }
+      }
+    },
+    "rotor.tubes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tubes go in"
+          }
+        }
+      }
+    },
+    "rotor.waiting.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many places does the rotor have, and how many tubes are going in?"
+          }
+        }
+      }
+    },
+    "rotor.waiting.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in both, and the seating plan appears."
+          }
+        }
+      }
+    },
     "tools.bench": {
       "extractionState": "manual",
       "localizations": {

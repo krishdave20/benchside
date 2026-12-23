@@ -25,6 +25,7 @@ enum Formula {
     static let hemocytometer = "cells/mL = count / squares × dilution / volume per square"
     static let colonyCount = "CFU/mL = colonies × dilution / volume plated"
     static let transformation = "CFU/µg = colonies / DNA (µg) / fraction plated"
+    static let rotorBalance = "the pulls of all tubes add up to zero"
     static let seeding = "suspension = cells/cm² × area / cells/mL"
     static let split = "suspension moved = suspension / ratio"
     static let nucleicAcidAbsorbance = "concentration = A260 × factor × dilution / path (cm)"
