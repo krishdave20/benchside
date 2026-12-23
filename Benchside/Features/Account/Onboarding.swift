@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// "Get to know Erlen": a few short screens. The account is made by the last button only, and Skip
-/// on any screen closes this. A look or voice that was picked is a setting, so it stays.
+/// "Get to know Erlen": a short chat, one question at a time. The account is made by the last button
+/// only. Every question can be left empty, and the button at the top skips the rest. A look, a voice
+/// or how chatty he is are settings, so those stay.
 struct Onboarding: View {
     /// In order.
-    private enum Step: Int, CaseIterable { case hello, dress, voice, field, tour }
+    enum Step: Int, CaseIterable { case hello, field, work, experience, chatty, dress, voice }
 
-    @State private var step = Step.hello
+    @State private var step: Step
     /// Starts with what is already saved, so a name typed in Settings is not asked for again.
     @State private var draft: Profile
     @AccessibilityFocusState private var isOnTitle: Bool
@@ -14,24 +15,19 @@ struct Onboarding: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.staysStill) private var staysStill
 
-    init(profile: Profile) { _draft = State(initialValue: profile) }
+    init(profile: Profile, step: Step = .hello) {
+        _draft = State(initialValue: profile)
+        _step = State(initialValue: step)
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                switch step {
-                case .hello: hello
-                case .dress: dress
-                case .voice: voice
-                case .field: field
-                case .tour: tour
-                }
-            }
-            // His bench in `MeetErlen` runs past exactly this margin, to the edge of the screen.
-            .padding(.horizontal, SettingsStyle.margin)
-            .padding(.vertical, 24)
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 28) { question }
+                // His bench in `MeetErlen` runs past exactly this margin, to the edge of the screen.
+                .padding(.horizontal, SettingsStyle.margin)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
         }
         // A new screen starts at the top, not where the last one was scrolled to.
         .id(step)
@@ -43,78 +39,62 @@ struct Onboarding: View {
         .onChange(of: step) { isOnTitle = true }
     }
 
-    // MARK: Screens
+    // MARK: Questions
 
-    private var hello: some View {
-        Group {
-            Labware(kind: .flask, mood: .happy).frame(height: 150).lands().frame(maxWidth: .infinity).accessibilityHidden(true)
-            heading("welcome.hello.title", "welcome.hello.body")
+    @ViewBuilder private var question: some View {
+        switch step {
+        case .hello:
+            asks("hello", answer: draft.callName)
+            Text(Copy.text("welcome.hello.body"))
             ProfileLine(title: Copy.text("welcome.name"), prompt: Copy.text("account.optional"), text: $draft.name)
                 .textContentType(.name)
                 .textInputAutocapitalization(.words)
             Text(Copy.text("account.privacy")).foregroundStyle(Look.faintInk)
-        }
-    }
-
-    /// The same view as at the top of Settings, saving to the same place.
-    private var dress: some View {
-        Group {
-            heading("welcome.dress.title", "welcome.dress.body")
+        case .field:
+            asks("field", answer: draft.fields.isEmpty ? nil : "")
+            Text(Copy.text("welcome.field.body"))
+            FieldPicker(fields: $draft.fields)
+        case .work:
+            asks("work", answer: draft.work.isEmpty ? nil : "")
+            Text(Copy.text("account.work.detail"))
+            WorkPicker(work: $draft.work)
+        case .experience:
+            asks("experience", answer: draft.experience.map { _ in "" })
+            ExperiencePicker(experience: $draft.experience)
+        case .chatty:
+            asks("chatty")
+            Text(Copy.text("welcome.chatty.body"))
+            ChattyPicker()
+        case .dress:
+            // The same view as at the top of Settings, saving to the same place.
+            VStack(alignment: .leading, spacing: 8) {
+                Text(Copy.text("welcome.dress.title"))
+                    .font(Look.title(.largeTitle))
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($isOnTitle)
+                Text(Copy.text("welcome.dress.body")).font(.title3)
+            }
             MeetErlen()
-        }
-    }
-
-    private var voice: some View {
-        Group {
-            heading("welcome.voice.title", "welcome.voice.body")
+        case .voice:
+            asks("voice")
+            Text(Copy.text("welcome.voice.body"))
             VoiceStep()
         }
     }
 
-    private var field: some View {
-        Group {
-            heading("welcome.field.title", "welcome.field.body")
-            FieldPicker(fields: $draft.fields)
-            AccountSection(title: Copy.text("account.experience")) { ExperiencePicker(experience: $draft.experience) }
-        }
+    /// He asks, and has something to say to the answer. Nil means there is none yet.
+    private func asks(_ name: String, answer: String? = nil) -> some View {
+        ChatQuestion(name: name, answer: answer).accessibilityFocused($isOnTitle)
     }
 
-    private var tour: some View {
-        Group {
-            heading("welcome.tour.title", "welcome.tour.body")
-            InkSheet(items: Ability.all) { ability in
-                HStack(alignment: .top, spacing: 16) {
-                    Labware(kind: ability.kind, mood: .calm).frame(width: 40, height: 52).accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(Copy.text("welcome.\(ability.id).title")).font(Look.title(.headline))
-                        Text(Copy.text("welcome.\(ability.id).body"))
-                    }
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 14)
-                .accessibilityElement(children: .combine)
-            }
-            Text(Copy.text("account.privacy")).foregroundStyle(Look.faintInk)
-        }
-    }
-
-    private struct Ability: Identifiable {
-        let id: String
-        let kind: Labware.Kind
-        static let all = [
-            Ability(id: "math", kind: .tube), Ability(id: "timers", kind: .timer), Ability(id: "protocols", kind: .clipboard),
-            Ability(id: "stocks", kind: .bottle),
-        ]
-    }
-
-    private func heading(_ title: String, _ body: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(Copy.text(title))
-                .font(Look.title(.largeTitle))
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused($isOnTitle)
-            Text(Copy.text(body)).font(.title3)
+    /// Nothing filled in, so the button says that going on skips it.
+    private var isUnanswered: Bool {
+        switch step {
+        case .hello: draft.callName == nil
+        case .field: draft.fields.isEmpty
+        case .work: draft.work.isEmpty
+        case .experience: draft.experience == nil
+        case .chatty, .dress, .voice: false
         }
     }
 
@@ -145,7 +125,8 @@ struct Onboarding: View {
             }
             Spacer()
             if let after = Step(rawValue: step.rawValue + 1) {
-                Button(Copy.text("welcome.next")) { go(to: after) }.buttonStyle(InkButtonStyle(isProminent: true))
+                Button(Copy.text(isUnanswered ? "welcome.skipOne" : "welcome.next")) { go(to: after) }
+                    .buttonStyle(InkButtonStyle(isProminent: !isUnanswered))
             } else {
                 Button(Copy.text(keeper.profile.isAccount ? "account.save" : "account.create")) {
                     keeper.makeAccount(draft)
@@ -162,9 +143,51 @@ struct Onboarding: View {
     private func go(to next: Step) { withAnimation(staysStill ? nil : .snappy) { step = next } }
 }
 
+/// Erlen with a question in his bubble. An answer gets a hop and another line.
+struct ChatQuestion: View {
+    /// The lines are `meet.chat.<name>` and `meet.chat.<name>.answer`.
+    let name: String
+    let answer: String?
+
+    var body: some View {
+        let ask = Copy.text("meet.chat.\(name)")
+        let reply = answer.map { Copy.text("meet.chat.\(name).answer", $0) }
+        VStack(spacing: 14) {
+            SpeechBubble(words: reply ?? ask, others: [ask]).accessibilityAddTraits(.isHeader)
+            Labware(kind: .flask, mood: reply == nil ? .calm : .happy)
+                .frame(height: 130)
+                .hops(on: reply == nil)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 extension View {
     /// Opens "Get to know Erlen" once, at a launch when nothing is running.
     func offersAccount() -> some View { modifier(AccountOffer()) }
+
+    /// Shows "Get to know Erlen" over everything.
+    func getsToKnowErlen(isPresented: Binding<Bool>) -> some View { modifier(OnboardingCover(isPresented: isPresented)) }
+}
+
+/// Hands the chat every shared object that it and the views in it read. A cover normally gets them from
+/// the screen under it, but on a first launch it can be built before they arrive, which is a crash.
+/// Anything new that a question reads with `@Environment` has to be added here.
+private struct OnboardingCover: ViewModifier {
+    @Binding var isPresented: Bool
+    @Environment(ProfileKeeper.self) private var keeper
+    @Environment(VoiceCatalog.self) private var voices
+    @Environment(\.littleMovements) private var littleMovements
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(isPresented: $isPresented) {
+            Onboarding(profile: keeper.profile)
+                .environment(keeper)
+                .environment(voices)
+                .environment(\.littleMovements, littleMovements)
+        }
+    }
 }
 
 private struct AccountOffer: ViewModifier {
@@ -177,7 +200,7 @@ private struct AccountOffer: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .fullScreenCover(isPresented: $isOpen) { Onboarding(profile: keeper.profile) }
+            .getsToKnowErlen(isPresented: $isOpen)
             .onAppear {
                 // Looked at once per launch. A timer that ends later must not bring this up.
                 guard !hasLooked else { return }

@@ -13,7 +13,7 @@ struct MeetErlen: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            SpeechBubble(key: said.key)
+            SpeechBubble(words: Copy.text(said.key), others: Reply.all.map { Copy.text($0.key) })
             ErlenScene(said: said, reactions: reactions, react: react)
             LiquidName(liquid: liquid)
         }
@@ -30,13 +30,16 @@ struct MeetErlen: View {
 }
 
 /// What he says in the bubble. It is always as high as his longest line, so nothing under it moves.
-private struct SpeechBubble: View {
-    let key: String
+struct SpeechBubble: View {
+    let words: String
+    /// Everything else he may say here.
+    var others: [String] = []
 
     var body: some View {
         ZStack {
-            ForEach(Reply.all, id: \.key) { Text(Copy.text($0.key)).hidden() }
-            Text(Copy.text(key))
+            // By place, because two plain lines can be the same.
+            ForEach(Array(others.enumerated()), id: \.offset) { Text($0.element).hidden() }
+            Text(words)
         }
         .font(.system(.title3, design: .serif, weight: .medium))
         .multilineTextAlignment(.center)

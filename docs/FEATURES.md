@@ -458,6 +458,17 @@ It ends on the home screen, already set up, with the flask using the person's na
 - This replaces the separate field question in stage 7. The new to research question joins it when
   that mode is built.
 
+Built (23 December 2026): name, field, what they do most, how long they have been at it, how chatty,
+dressing him up, and his voice. One question to a screen, and he says something back to an answer.
+
+- Every question has "Skip this one", and "Skip the rest" is always at the top. What was filled in is
+  kept either way. It only opens by itself at a quiet launch, until an account is made or turned down.
+- What they do most puts those calculators first in Tools. It does not sort protocols yet.
+- How chatty he is has three steps: quiet is jokes off, friendly is jokes in an indoor voice, and full
+  has everything. They replace the two switches in Look and fun, which were the same settings.
+- The list of what he can do is gone from here, because there is no tour.
+- Now and then the Bench screen uses the person's first name.
+
 ## Features and What's new, in Settings (asked for by the user, 22 December 2026)
 
 - **Features:** everything Erlen can do, core first, each with a plain sentence and a way to open

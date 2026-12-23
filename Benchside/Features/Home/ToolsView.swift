@@ -9,9 +9,11 @@ enum HomePage: Hashable {
 /// short, and the last two used are one tap away.
 struct ToolsView: View {
     @AppStorage(RecentCalculators.key) private var saved = ""
+    @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
         let recent = Array(RecentCalculators.read(saved).prefix(2))
+        let work = keeper.profile.work
         ScrollView {
             VStack(alignment: .leading, spacing: 34) {
                 InkSheet(items: ToolRow.all) { row in
@@ -20,9 +22,13 @@ struct ToolsView: View {
                     case .masterMix: NavigationLink(value: HomePage.masterMix) { label("mix.title", .tube) }
                     }
                 }
-                if !recent.isEmpty { section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) } }
+                if !recent.isEmpty {
+                    section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) }
+                } else if !work.isEmpty {
+                    section(Copy.text("account.work")) { CalculatorRows(calculators: Array(Calculator.first(for: work).prefix(2))) }
+                }
                 section(Copy.text("calc.title")) {
-                    InkSheet(items: Calculator.Group.allCases) { group in
+                    InkSheet(items: Calculator.Group.inOrder(for: work)) { group in
                         NavigationLink(value: CalculatorPage.group(group)) {
                             InkRow(title: Copy.text("calc.group.\(group.rawValue)"), symbol: group.symbol)
                         }

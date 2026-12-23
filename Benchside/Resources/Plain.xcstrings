@@ -397,13 +397,112 @@
         }
       }
     },
-    "look.loud.detail": {
+    "meet.chat.chatty": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extra exclamation marks and capital letters. Needs Jokes on."
+            "value": "How chatty should Erlen be?"
+          }
+        }
+      }
+    },
+    "meet.chat.experience": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How new are you to research?"
+          }
+        }
+      }
+    },
+    "meet.chat.experience.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted."
+          }
+        }
+      }
+    },
+    "meet.chat.field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is your field?"
+          }
+        }
+      }
+    },
+    "meet.chat.field.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted."
+          }
+        }
+      }
+    },
+    "meet.chat.hello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should Erlen call you?"
+          }
+        }
+      }
+    },
+    "meet.chat.hello.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, %@."
+          }
+        }
+      }
+    },
+    "meet.chat.sample": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gel is running. 30 min."
+          }
+        }
+      }
+    },
+    "meet.chat.work": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you do most?"
+          }
+        }
+      }
+    },
+    "meet.chat.work.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Those calculators come first."
           }
         }
       }
@@ -1152,39 +1251,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erlen is a bench companion. It keeps time, does dilutions and writes down notes."
-          }
-        }
-      }
-    },
-    "welcome.hello.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is Erlen"
-          }
-        }
-      }
-    },
-    "welcome.tour.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A few things to start with."
-          }
-        }
-      }
-    },
-    "welcome.tour.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What Erlen can do"
           }
         }
       }

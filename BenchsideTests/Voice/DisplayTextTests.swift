@@ -145,7 +145,7 @@ import Testing
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
             "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
             "stock.empty.", "pipette.empty.title", "mix.done.", "stock.shelf.line.", "welcome.", "calc.group.line.", "meet.",
-            "voice.basicOnly.body", "look.loud.detail", "place.empty.title", "about.name.body", "about.parents.body", "about.goodAt.body",
+            "voice.basicOnly.body", "place.empty.title", "about.name.body", "about.parents.body", "about.goodAt.body",
             "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body", "week.empty.", "week.dump.prompt", "week.catchUp.title", "reference.idle.",
         ]
         for (key, text) in strings {

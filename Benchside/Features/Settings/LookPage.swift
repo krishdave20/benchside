@@ -10,19 +10,10 @@ struct LookPage: View {
         SettingsScroll(title: "settings.look") {
             SettingsSection(title: "look.page") { choices("look.page", $style, PageStyle.allCases) }
             SettingsSection(title: "look.paper") { choices("look.paper", $paper, PaperStyle.allCases) }
-            SettingsSection(title: "look.fun") { jokes.sketchCard() }
+            SettingsSection(title: "look.chatty") { ChattyPicker() }
+            SettingsSection(title: "look.fun") { fun("look.moves", $littleMovements).sketchCard() }
         }
         .sensoryFeedback(.selection, trigger: picked)
-    }
-
-    private var jokes: some View {
-        VStack(spacing: 20) {
-            fun("look.jokes", Binding(get: { Jokes.shared.isOn }, set: { Jokes.shared.isOn = $0 }))
-            // The plain lines have nothing to turn down.
-            fun("look.loud", Binding(get: { Jokes.shared.isLoud }, set: { Jokes.shared.isLoud = $0 }))
-                .disabled(!Jokes.shared.isOn)
-            fun("look.moves", $littleMovements)
-        }
     }
 
     private func fun(_ name: String, _ isOn: Binding<Bool>) -> some View {

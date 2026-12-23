@@ -342,35 +342,24 @@
         }
       }
     },
+    "look.chatty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How chatty he is"
+          }
+        }
+      }
+    },
     "look.fun": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fun"
-          }
-        }
-      }
-    },
-    "look.jokes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jokes"
-          }
-        }
-      }
-    },
-    "look.jokes.detail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Off gives you the plain version. Facts stay the same."
+            "value": "Movement"
           }
         }
       }
@@ -470,28 +459,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink. Out of the incubator too long."
-          }
-        }
-      }
-    },
-    "look.loud": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extra excitement"
-          }
-        }
-      }
-    },
-    "look.loud.detail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Many, MANY exclamation marks!!! Off keeps the jokes, in an indoor voice."
           }
         }
       }
