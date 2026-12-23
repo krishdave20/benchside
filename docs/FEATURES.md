@@ -90,6 +90,22 @@ Rules:
 - It uses the names the person gave their own bottles, locations and protocols.
 - What it made by voice opens in the same form as by touch, to check or finish by hand.
 
+### Talk outside the lab: brain dump (asked for by the user, 23 December 2026)
+
+Erlen can be spoken to anywhere, not only in a session. Out of the lab the person can ramble for
+minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
+
+- One tap starts it, and it keeps going through pauses until the person says or taps done.
+- The exact words are always saved as a note first. They are saved as they come, so a call or a
+  crash loses little.
+- Then Erlen offers to sort it: to-dos, things for plan my day, questions for my PI, ideas, and
+  plain notes. The person keeps, changes or drops each one. Nothing is filed without a yes.
+- Sorting uses Apple's on-device model. On a phone without it, the note is saved and can be tagged by
+  hand. A sorted item keeps the person's meaning and adds no numbers or facts.
+- "Let me ramble" and "brain dump" start it by voice. Commands inside a brain dump are not carried
+  out. They become suggestions.
+- It lives in the Notebook with the other notes. The sound is not kept.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
