@@ -30,6 +30,9 @@ import Observation
 
     subscript(id: UUID) -> FollowedRun? { runs[id] }
 
+    /// Finished ones too, for looking back.
+    var everyRun: [FollowedRun] { runs.items }
+
     /// Newest first.
     var underWay: [FollowedRun] {
         runs.items.filter { !$0.run.isEnded }.sorted { $0.run.startedAt > $1.run.startedAt }
@@ -49,6 +52,55 @@ import Observation
         runs.put(followed)
         return followed.id
     }
+
+    // MARK: Same as last time
+
+    /// What starting again would copy, to look over before it is started.
+    struct Again: Hashable {
+        /// The steps as they were in the end, with any changes made on the way.
+        let content: ProtocolContent
+        let last: LastTime
+        /// Nil if the protocol was deleted.
+        let saved: SavedProtocol?
+        /// How the saved protocol differs from last time.
+        let differences: [ProtocolDifference]
+        let underWay: UUID?
+    }
+
+    func again(_ id: UUID) -> Again? {
+        guard let item = runs[id] else { return nil }
+        let content = item.run.editedContent
+        let saved = library[item.run.protocolID]
+        return Again(
+            content: content, last: LastTime(of: item, in: sessions), saved: saved,
+            differences: saved?.content.differences(from: content) ?? [], underWay: underWay(of: item.run.protocolID)?.id)
+    }
+
+    /// The last finished run of a protocol.
+    func lastRun(of protocolID: UUID) -> FollowedRun? {
+        runs.items.filter { $0.run.isEnded && $0.run.protocolID == protocolID }.max { $0.run.startedAt < $1.run.startedAt }
+    }
+
+    /// The finished runs that a session has steps of.
+    func finished(in session: Session) -> [FollowedRun] { session.runs.compactMap { runs[$0] }.filter(\.run.isEnded) }
+
+    /// Starts again with the steps from last time, or with the protocol as it is saved now. Returns
+    /// the run already under way if there is one.
+    func startAgain(_ id: UUID, asSavedNow: Bool = false) throws -> UUID? {
+        guard let item = runs[id], let again = again(id) else { return nil }
+        if let open = again.underWay { return open }
+        let run = if let saved = again.saved, asSavedNow || again.differences.isEmpty {
+            try ProtocolRun(of: saved.bench, at: now())
+        } else {
+            try ProtocolRun(repeating: item.run, at: now())
+        }
+        runs.put(FollowedRun(run: run, last: again.last))
+        return run.id
+    }
+
+    private var sessions: [Session] { log.past + [log.current].compactMap(\.self) }
+
+    // MARK: Moving through the steps
 
     func next(_ id: UUID) throws { try change(id) { try $0.run.next(at: $1) } }
     func back(_ id: UUID) throws { try change(id) { item, _ in try item.run.back() } }

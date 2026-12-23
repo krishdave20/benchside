@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools
+    case tools, plan
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -99,7 +99,12 @@ private extension Calculator.Group {
 extension View {
     /// The pages the Bench tab opens. It makes the calculator pages itself, to note which was used.
     func homePages(lexicon: LabLexicon) -> some View {
-        navigationDestination(for: HomePage.self) { _ in ToolsView() }
+        navigationDestination(for: HomePage.self) { page in
+            switch page {
+            case .tools: ToolsView()
+            case .plan: DayPlanView()
+            }
+        }
             .navigationDestination(for: CalculatorPage.self) { page in
                 switch page {
                 case .all: ToolsView()

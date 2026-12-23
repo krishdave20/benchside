@@ -14,6 +14,7 @@ import Testing
     @Test @MainActor func everythingListedHasText() {
         var keys = Feature.allCases.flatMap { ["feature.\($0.rawValue)", "feature.\($0.rawValue).body"] }
         keys += News.allCases.flatMap { ["news.\($0.rawValue)", "news.\($0.rawValue).body"] }
+        keys += ReleaseStage.allCases.flatMap { ["release.\($0.rawValue)", "release.\($0.rawValue).body"] }
         keys += PageStyle.allCases.map { "look.page.\($0.rawValue)" }
         keys += PaperStyle.allCases.map { "look.paper.\($0.rawValue)" }
         keys += FlaskLiquid.allCases.flatMap { ["look.liquid.\($0.rawValue)", "look.liquid.\($0.rawValue).color"] }
@@ -34,7 +35,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek"] {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -61,7 +62,7 @@ import Testing
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
         let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB"]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek"] {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)
                 #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")

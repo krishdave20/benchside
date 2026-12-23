@@ -224,6 +224,16 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
+   - Built (23 December 2026). One button on the out-of-lab side of the Bench tab. `DayPlanner` in
+     Core places the steps with plain rules and no AI. A protocol that has not begun is moved as a
+     whole, so its waits are never longer than written. One under way stays put. If two need hands
+     at once, the later one waits and the plan says by how long.
+   - A time written in the protocol counts as waiting, and a step without one as hands-on, until the
+     person says otherwise. A protocol with a missing time stays off the timeline and is named. The
+     answers are kept for next time and do not change the protocol.
+   - The times are worked out again every minute, so a late start moves the rest. Starting an item
+     opens it in follow-along. Starting its timers is still a tap there.
+   - Not yet: machines that are free or taken, passive time overnight, and "fits in the gap".
 
 Then:
 
@@ -252,6 +262,61 @@ Then:
 - **Around it.** Brain dump, Monday catch-up and the methods draft.
 
 They share one "My week" page and one "My day" button, so the app stays uncluttered.
+
+## Erlen speaks up (asked for by the user, 23 December 2026)
+
+One setting, "Erlen speaks up", on the voice page: **Never**, **Headphones only** or **All the time**.
+It is Never until the person picks another. Onboarding asks once, on the step where they pick his voice.
+
+- He speaks up about things the person set up: a timer that is nearly done or done, the next step
+  after a timer, something due in My day, a sample that is due.
+- Short, one thing at a time, and never over the person. Things that come together are said together.
+- Headphones only means silent as soon as they are taken out or disconnect. It never moves to the
+  phone's speaker.
+- "Not now" or "quiet" stops him for the rest of the session. A tap does the same.
+- Never still answers when spoken to, and timers still ring.
+- Numbers and names come from saved data. Nothing is said about how an experiment is going.
+
+### More of it, in protocols and everywhere (asked for by the user, 23 December 2026)
+
+All of this follows the one setting above. Each part of the app gives its lines as `SpokenUpdate`s,
+and one place decides whether to say them. Everything said also shows on screen.
+
+**Protocols**
+- **Before you start:** offers to read out what the protocol lists, one thing at a time, and waits
+  for "got it". Says how long the timed steps add up to, and how many steps have no time.
+- **Heads up:** what the next step needs, a little before the timer ends. "Two minutes left. Next
+  one says ice."
+- **Read it as I go:** a long step in parts, one for each "go on". "Say that again" repeats one part.
+- **Last time you wrote:** the person's own note from an earlier run of this step, in their words.
+- **Still there?** Once, if a timer ended and nobody has come back to it. Never a second time.
+- **How it went:** at the end, offers to take a note about it, and files it with the run.
+
+**Everywhere**
+- **On my way in:** starting a session gives what is on for today and what was left open.
+- **While I was gone:** coming back to the bench gives what finished and what is waiting.
+- **Two at once:** two timers that will end close together are pointed out early.
+- **Bottles:** "That's the last of the kan" is noted, and shown the next time it is looked up.
+- **Heading out:** ending a session gives anything still running, then the person's own list.
+- **On the way to the PI:** the open questions, read out before the meeting if they ask for it.
+
+- **Get ready** (added by the user): "Step 6 needs the heat block at 42 °C." He looks ahead for ice,
+  preheating, chilling and thawing, using only what the protocol says, and warns early enough by a
+  lead time the person sets.
+
+## Ask Erlen anything, privately (asked for by the user, 23 December 2026)
+
+Random questions at the bench: "What's the formula for table salt?" "What does EDTA stand for?"
+Everything is answered on the phone, so no question ever leaves it.
+
+- **Facts he can look up** come from a reference list that ships in the app: names, formulas and molar
+  masses, each with its source. It works with no signal.
+- **A formula someone gives him** is added up by code from standard atomic weights.
+- **Their own things** come first: their bottles, protocols and notes.
+- **Explaining** ("why is it called a Northern blot?") uses Apple's on-device model where the phone has
+  it. The answer is marked as Erlen's own words, and it gives no amounts, formulas or safety advice.
+- If he doesn't know, he says so and offers to keep the question for later. He never guesses.
+- An online lookup would send the question to someone else's server. It is not planned.
 
 ## Camera features: later (decided by the user, 23 December 2026)
 
@@ -446,6 +511,12 @@ protocols exist.
    copied as printed, and anything unclear is marked and asked about.
 3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
    what is different. It shows what it copied before starting.
+   - Built (23 December 2026), from a protocol's page and from a past session that has steps of a
+     finished run. The steps come as they were in the end, with changes made on the way. If the saved
+     protocol is different now, each difference is listed and the person picks which steps to use.
+   - Calculations and separate timers come along to look at and to start. They are not written into
+     the new record, because nobody has worked them out again. A session without a protocol cannot
+     be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
 
