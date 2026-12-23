@@ -1,0 +1,269 @@
+# Pronunciations written by hand for Erlen, from how the words are said at the bench. Nothing here
+# comes from a dictionary. MIT licensed like the rest of the app.
+#
+# A line is: the word, the American sounds, the British sounds, with tabs between them.
+# "= some words" instead of sounds means: read those words. A name with a capital in it is matched
+# exactly, a name in small letters also matches "Kan" and "KAN". The endings -s, -ed and -ing are
+# added by rule. A question mark after the last tab marks a word to check with someone who says it.
+#
+# Sounds, as the voice model wants them. ˈ goes right before the vowel of the loudest syllable, ˌ
+# before a weaker one. A = day, I = my, W = now, Y = boy, O = go (US), Q = go (GB), ʤ = j, ʧ = ch,
+# ɹ = r, ɾ = the quick t in "water" (US), ᵊ = the faint vowel in "bottle".
+
+# Letters
+A	ˈA	ˈA
+B	bˈi	bˈiː
+C	sˈi	sˈiː
+D	dˈi	dˈiː
+E	ˈi	ˈiː
+F	ˈɛf	ˈɛf
+G	ʤˈi	ʤˈiː
+H	ˈAʧ	ˈAʧ
+I	ˈI	ˈI
+J	ʤˈA	ʤˈA
+K	kˈA	kˈA
+L	ˈɛl	ˈɛl
+M	ˈɛm	ˈɛm
+N	ˈɛn	ˈɛn
+O	ˈO	ˈQ
+P	pˈi	pˈiː
+Q	kjˈu	kjˈuː
+R	ˈɑɹ	ˈɑː
+S	ˈɛs	ˈɛs
+T	tˈi	tˈiː
+U	jˈu	jˈuː
+V	vˈi	vˈiː
+W	dˈʌbəlju	dˈʌbəljuː
+X	ˈɛks	ˈɛks
+Y	wˈI	wˈI
+Z	zˈi	zˈɛd
+
+# Antibiotics and inducers
+kan	kˈæn	kˈan
+kana	kˈænə	kˈanə
+chlor	klˈɔɹ	klˈɔː
+chloramphenicol	klˌɔɹæmfˈɛnəkˌɔl	klˌɔːɹamfˈɛnɪkɒl
+tet	tˈɛt	tˈɛt
+gentamicin	ʤˌɛntəmˈIsɪn	ʤˌɛntəmˈIsɪn
+gentamycin	ʤˌɛntəmˈIsɪn	ʤˌɛntəmˈIsɪn
+spectino	spˈɛktənˌO	spˈɛktɪnˌQ
+carbenicillin	kˌɑɹbənəsˈɪlɪn	kˌɑːbɛnɪsˈɪlɪn
+anhydrotetracycline	ænhˌIdɹOtˌɛtɹəsˈIklˌin	anhˌIdɹQtˌɛtɹəsˈIkliːn
+aTc	= A T C
+ara	ˈæɹə	ˈaɹə
+tris	tɹˈɪs	tɹˈɪs
+trizma	tɹˈɪzmə	tɹˈɪzmə
+
+# Reagents and media
+HCl	= H C L
+NaCl	= N A C L
+KCl	= K C L
+NaOH	= N A O H
+CoA	= co A
+ddH2O	= D D H two O
+dH2O	= D H two O
+dNTP	= D N T P
+dodecyl	dˈOdəsˌɪl	dˈQdɪsˌIl
+dimethyl	dImˈɛθəl	dImˈiːθIl
+sulfoxide	sʌlfˈɑksˌId	sʌlfˈɒksId
+dithiothreitol	dˌIθˌIOθɹˈiətˌɔl	dˌIθˌIQθɹˈiːɪtɒl	?
+mercaptoethanol	məɹkˌæptOˈɛθənˌɔl	məkˌaptQˈɛθənɒl
+luria	lˈʊɹiə	lˈʊəɹɪə
+bertani	bəɹtˈɑni	bɜːtˈɑːni	?
+lysogeny	lIsˈɑʤəni	lIsˈɒʤəni
+trypan	tɹˈɪpæn	tɹˈɪpan	?
+trypsinize	tɹˈɪpsənˌIz	tɹˈɪpsɪnˌIz
+trypsinise	tɹˈɪpsənˌIz	tɹˈɪpsɪnˌIz
+mastermix	mˈæstəɹmˌɪks	mˈɑːstəmˌɪks
+lauryl	lˈɔɹəl	lˈɒɹɪl
+disodium	dIsˈOdiəm	dIsˈQdiəm
+monobasic	mˌɑnəbˈAsɪk	mˌɒnQbˈAsɪk
+dihydrate	dIhˈIdɹˌAt	dIhˈIdɹAt
+pentahydrate	pˌɛntəhˈIdɹˌAt	pˌɛntəhˈIdɹAt
+hexahydrate	hˌɛksəhˈIdɹˌAt	hˌɛksəhˈIdɹAt
+heptahydrate	hˌɛptəhˈIdɹˌAt	hˌɛptəhˈIdɹAt
+dihydrochloride	dIhˌIdɹəklˈɔɹˌId	dIhˌIdɹəklˈɔːɹId
+ethylenediaminetetraacetic	ˌɛθəlˌindIˌæmintˌɛtɹəəsˈiɾɪk	ˌɛθɪliːndIˌamiːntˌɛtɹəəsˈiːtɪk
+hepes	hˈɛpˌiz	hˈɛpiːz
+coomassie	kumˈæsi	kuːmˈasi
+triton	tɹˈItən	tɹˈItən
+eppendorf	ˈɛpəndˌɔɹf	ˈɛpəndˌɔːf
+
+# Enzymes
+taq	tˈæk	tˈak
+phusion	fjˈuʒən	fjˈuːʒən
+DpnI	= D P N one
+dpn	= D P N
+ligase	lˈIɡˌAs	lˈIɡAz
+EcoRI	= eco R one
+EcoRV	= eco R five
+BamHI	= bam H one
+HindIII	= hin D three
+hin	hˈɪn	hˈɪn
+NdeI	= N D E one
+XhoI	= zho one		?
+zho	ʒˈO	ʒˈQ
+NotI	= not one
+XbaI	= X B A one
+SalI	= sal one
+KpnI	= K P N one
+PstI	= P S T one
+NcoI	= N C O one
+NheI	= N H E one
+SacI	= sack one
+SpeI	= spee one
+spee	spˈi	spˈiː
+SmaI	= sma one
+sma	smˈɑ	smˈɑː
+BsaI	= B S A one
+BglII	= bagel two		?
+rnase	ˌɑɹˌɛnˈAs	ˌɑːɹˌɛnˈAz
+dnase	dˌiˌɛnˈAs	dˌiːˌɛnˈAz
+
+# Techniques and instruments
+miniprep	mˈɪnipɹˌɛp	mˈɪnipɹˌɛp
+midiprep	mˈɪdipɹˌɛp	mˈɪdipɹˌɛp
+maxiprep	mˈæksipɹˌɛp	mˈaksipɹˌɛp
+gibson	ɡˈɪbsən	ɡˈɪbsən
+cycler	sˈIkləɹ	sˈIklə
+thermocycler	θˈɜɹmOsˌIkləɹ	θˈɜːmQsˌIklə
+nanodrop	nˈænOdɹˌɑp	nˈanQdɹˌɒp
+microfuge	mˈIkɹəfjˌuʤ	mˈIkɹəfjˌuːʤ
+minifuge	mˈɪnifjˌuʤ	mˈɪnifjˌuːʤ
+hemocytometer	hˌiməsItˈɑməɾəɹ	hˌiːməsItˈɒmɪtə
+haemocytometer	hˌiməsItˈɑməɾəɹ	hˌiːməsItˈɒmɪtə
+hemacytometer	hˌiməsItˈɑməɾəɹ	hˌiːməsItˈɒmɪtə
+confluency	kˈɑnfluənsi	kˈɒnfluːənsi
+resuspension	ɹˌisəspˈɛnʃən	ɹˌiːsəspˈɛnʃən
+transfection	tɹænsfˈɛkʃən	tɹansfˈɛkʃən
+qPCR	= Q P C R
+elisa	əlˈIzə	ɪlˈIzə
+labware	lˈæbwˌɛɹ	lˈabwˌɛː
+labmate	lˈæbmˌAt	lˈabmˌAt
+deduct	dədˈʌkt	dɪdˈʌkt
+deduction	dədˈʌkʃən	dɪdˈʌkʃən
+deductible	dədˈʌktəbəl	dɪdˈʌktɪbəl
+deduce	dədˈus	dɪdjˈuːs
+
+# Organisms and cells
+coli	kˈOlˌI	kˈQlI
+escherichia	ˌɛʃəɹˈɪkiə	ˌɛʃəɹˈɪkɪə
+aeruginosa	ɛɹˌuʤənˈOsə	ɛːɹˌuːʤɪnˈQsə	?
+hek	hˈɛk	hˈɛk
+dh	= D H
+hela	hˈilə	hˈiːlə
+
+# Units and amounts
+microliter	mˈIkɹəlˌiɾəɹ	mˈIkɹQlˌiːtə
+microlitre	mˈIkɹəlˌiɾəɹ	mˈIkɹQlˌiːtə
+nanoliter	nˈænəlˌiɾəɹ	nˈanQlˌiːtə
+nanolitre	nˈænəlˌiɾəɹ	nˈanQlˌiːtə
+picoliter	pˈikOlˌiɾəɹ	pˈiːkQlˌiːtə
+picolitre	pˈikOlˌiɾəɹ	pˈiːkQlˌiːtə
+nanometer	nˈænəmˌiɾəɹ	nˈanQmˌiːtə
+nanometre	nˈænəmˌiɾəɹ	nˈanQmˌiːtə
+picogram	pˈikəɡɹˌæm	pˈiːkəɡɹam
+millimolar	mˌɪləmˈOləɹ	mˌɪlɪmˈQlə
+micromolar	mˌIkɹOmˈOləɹ	mˌIkɹQmˈQlə
+nanomolar	nˌænOmˈOləɹ	nˌanQmˈQlə
+picomolar	pˌikOmˈOləɹ	pˌiːkQmˈQlə
+millimole	mˈɪləmˌOl	mˈɪlɪmˌQl
+micromole	mˈIkɹəmˌOl	mˈIkɹQmˌQl
+nanomole	nˈænəmˌOl	nˈanQmˌQl
+picomole	pˈikəmˌOl	pˈiːkQmˌQl
+femtomole	fˈɛmtəmˌOl	fˈɛmtQmˌQl
+kilodalton	kˈɪlədˌɔltən	kˈɪlədˌɔːltən
+mig	mˈɪɡ	mˈɪɡ
+mls	mˈɪlz	mˈɪlz
+mol	= mole
+fourty	= forty
+rpm	= R P M
+rcf	= R C F
+milli	mˈɪli	mˈɪli
+centi	sˈɛnti	sˈɛnti
+deci	dˈɛsi	dˈɛsi
+deca	dˈɛkə	dˈɛkə
+deka	dˈɛkə	dˈɛkə
+hecto	hˈɛktO	hˈɛktQ
+giga	ɡˈɪɡə	ɡˈɪɡə
+tera	tˈɛɹə	tˈɛɹə
+peta	pˈɛɾə	pˈɛtə
+exa	ˈɛksə	ˈɛksə
+zetta	zˈɛɾə	zˈɛtə
+yotta	jˈɑɾə	jˈɒtə
+ronna	ɹˈɑnə	ɹˈɒnə
+pico	pˈikO	pˈiːkQ
+femto	fˈɛmtO	fˈɛmtQ
+atto	ˈætO	ˈatQ
+zepto	zˈɛptO	zˈɛptQ
+yocto	jˈɑktO	jˈɒktQ
+ronto	ɹˈɑntO	ɹˈɒntQ
+
+# Elements the dictionary does not have
+caesium	sˈiziəm	sˈiːziəm
+cesium	sˈiziəm	sˈiːziəm
+moscovium	mɑskˈOviəm	mɒskˈQviəm
+nihonium	nihˈOniəm	niːhˈQniəm
+oganesson	ˌOɡənˈɛsˌɑn	ˌɒɡənˈɛsɒn	?
+tennessine	tˈɛnəsˌin	tˈɛnəsiːn
+
+# Read as letters, though some look like words
+OD	= O D
+PI	= P I
+MB	= M B
+LB	= L B
+SOC	= S O C
+GC	= G C
+MG	= M G
+TAE	= T A E
+TBE	= T B E
+BSA	= B S A
+PDF	= P D F
+DNA	= D N A
+RNA	= R N A
+PCR	= P C R
+EDTA	= E D T A
+PBS	= P B S
+SDS	= S D S
+IPTG	= I P T G
+DMSO	= D M S O
+DTT	= D T T
+BME	= B M E
+FBS	= F B S
+DMEM	= D M E M
+RPMI	= R P M I
+CFU	= C F U
+BSC	= B S C
+GFP	= G F P
+RTF	= R T F
+KOH	= K O H
+
+# Names and everyday words
+erlen	ˈɜɹlən	ˈɜːlən
+erlenmeyer	ˈɜɹlənmˌIəɹ	ˈɜːlənmˌIə
+emil	ˈAmil	ˈAmiːl	?
+boltzmann	bˈOltsmən	bˈQltsmən
+planck	plˈæŋk	plˈaŋk
+microsoft	mˈIkɹəsˌɔft	mˈIkɹəsˌɒft
+iphone	ˈIfˌOn	ˈIfˌQn
+ipad	ˈIpˌæd	ˈIpˌad
+iOS	= I O S
+pubchem	pˈʌbkˌɛm	pˈʌbkˌɛm
+nist	nˈɪst	nˈɪst
+went	wˈɛnt	wˈɛnt
+nicer	nˈIsəɹ	nˈIsə
+earlier	ˈɜɹliəɹ	ˈɜːliə
+hehe	hˌihˈi	hˌiːhˈiː
+shhh	ʃˈʌʃ	ʃˈʊʃ
+zzz	zˈiz	zˈiːz
+
+# Short forms
+e.g.	= for example
+i.e.	= that is
+etc	ɛtsˈɛtəɹə	ɛtsˈɛtɹə
+vs	= versus
+approx	= approximately
+w/v	= weight per volume
+v/v	= volume per volume
+and/or	= and or
+w/o	= without
