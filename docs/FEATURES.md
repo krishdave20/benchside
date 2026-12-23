@@ -373,6 +373,18 @@ It is Never until the person picks another. Onboarding asks once, on the step wh
 - Never still answers when spoken to, and timers still ring.
 - Numbers and names come from saved data. Nothing is said about how an experiment is going.
 
+Built so far (23 December 2026), and not yet tried on a phone:
+
+- `SpeakingRules` decides, with the time and the headphones passed in. `SpeakingUp` asks every source.
+- Timers: two minutes left, done, still there, two at once, and what ended while the app was closed.
+  Protocol runs and My week give their own lines.
+- He waits two seconds, so a timer rings first. He also waits for a pause, for an answer and for the
+  end of a call. The microphone is closed while he speaks.
+- What he had to keep quiet about is let go and not said later.
+- iOS doesn't say whether a Bluetooth device is headphones or a speaker. Both count, and the setting says so.
+- Only while the app is open. There is no background audio, so a locked phone rings and says nothing.
+- Not yet: "say that again", "got it" and "go on", and lines from My day and samples.
+
 ### More of it, in protocols and everywhere (asked for by the user, 23 December 2026)
 
 All of this follows the one setting above. Each part of the app gives its lines as `SpokenUpdate`s,

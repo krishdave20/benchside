@@ -252,7 +252,7 @@ struct Conversation {
         // Stopping is always safe, so "no no" counts even though it may be an echo.
         case .reject where isWaiting: reject()
         case .cancel: cancel()
-        case .undo where isWaiting: cancel()
+        case .undo where isWaiting, .quiet where isWaiting: cancel()
         case .confirm where isWaiting:
             switch phase {
             case .proposed where confidence == .high, .suggested where confidence == .high,
@@ -283,7 +283,7 @@ struct Conversation {
     /// What the last reply offered to do.
     var offer: Intent? { if case .done(let reply) = phase { reply.offer } else { nil } }
 
-    private var isWaiting: Bool {
+    var isWaiting: Bool {
         switch phase {
         case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing: true
         default: false

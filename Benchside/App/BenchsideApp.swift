@@ -25,6 +25,8 @@ struct BenchsideApp: View {
     @State private var desk: ProtocolDesk
     @State private var inbox = ProtocolInbox()
     @State private var guide: StepGuide
+    @State private var speaking: SpeakingUp?
+    @State private var cues: TimerCues
     @State private var dayBook: DayBook
     @State private var leaving = LeavingBook()
     @State private var thaw: ThawBook
@@ -95,6 +97,12 @@ struct BenchsideApp: View {
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
         flow?.guide = guide
+        let cues = TimerCues(timers: { board.timers })
+        _cues = State(initialValue: cues)
+        let runCues = RunCues(desk: desk, board: board)
+        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, week], flow: $0, sound: PhoneSound()) }
+        _speaking = State(initialValue: speaking)
+        flow?.quiet = { speaking?.quiet() }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
@@ -107,8 +115,8 @@ struct BenchsideApp: View {
         Group {
             if PictureRun.isOn {
                 Color.clear
-            } else if let flow, let lexicon {
-                RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
+            } else if let flow, let lexicon, let speaking {
+                RootView(flow: flow, voices: voices, board: board, lexicon: lexicon, speaking: speaking, cues: cues)
                     // Any screen under this one can ask for the shelf and the log, without each screen in
                     // between having to pass them on.
                     .environment(stocks)
@@ -126,6 +134,7 @@ struct BenchsideApp: View {
                     .environment(calendar)
                     .environment(protocols)
                     .environment(guide)
+                    .environment(speaking)
                     .environment(flow)
                     .environment(desk)
                     .environment(inbox)

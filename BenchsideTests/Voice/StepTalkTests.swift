@@ -6,7 +6,10 @@ import Testing
 
 /// Following a protocol by voice, from the words to the run that is saved.
 @MainActor @Suite struct StepTalkTests {
-    private final class Clock { var now = ProtocolFixtures.start }
+    private final class Clock {
+        var now = ProtocolFixtures.start
+        var startsTimers = false
+    }
     private let clock = Clock()
     private let library = ItemKeeper<SavedProtocol>(store: FakeItemStore<SavedProtocol>())
     private let log: SessionLog
@@ -27,8 +30,9 @@ import Testing
         content.steps[1].timer = ProtocolFixtures.minutes(5)
         content.steps[1].notes = "Add 350 µL of N3. Mix 6 times."
         miniprep = try #require(library[try library.add(content)])
-        desk = ProtocolDesk(runs: FakeItemStore<FollowedRun>(), library: library, timers: board, log: log, now: { clock.now })
-        guide = StepGuide(desk: desk, library: library, board: board)
+        desk = ProtocolDesk(runs: FakeItemStore<FollowedRun>(), library: library, timers: board, log: log, now: { clock.now },
+            startsTimers: { clock.startsTimers })
+        guide = StepGuide(desk: desk, library: library, board: board, now: { clock.now })
         let waits = FakeClock()
         flow = VoiceFlow(
             parser: IntentParser(lexicon: try LabLexicon.bundled()), listener: listener, speaker: speaker, phrases: [],
@@ -195,6 +199,17 @@ import Testing
         await type("start the timer")
         #expect(board.timers.runs.count == 1)
         #expect(reply == Copy.text("steps.timer.already"))
+    }
+
+    /// Someone can choose that timers start with their step. Then there is nothing to offer.
+    @Test func aTimerThatStartedWithItsStepIsNotOffered() async throws {
+        clock.startsTimers = true
+        _ = try follow()
+        await type("next")
+        #expect(board.timers.runs.count == 1)
+        #expect(reply == "Step 2 of 3. Step B. 5 min. Its timer is running.")
+        await type("yes")
+        #expect(board.timers.runs.count == 1)
     }
 
     @Test func otherTalkEndsTheOffer() async throws {

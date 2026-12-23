@@ -7,6 +7,9 @@ extension VoiceFlow {
         while true {
             switch conversation.phase {
             case .ready(.command(.undo)): takeBack()
+            case .ready(.command(.quiet)):
+                quiet?()
+                conversation.finish(.init(Copy.text("speaksUp.quiet")))
             case .ready(let intent): carryOut(intent)
             case .thing(.plan(let request)): conversation.take(things?.plan(request), for: request)
             case .thing(.act(let request)):

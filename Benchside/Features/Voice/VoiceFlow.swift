@@ -49,6 +49,13 @@ import Observation
     /// Told once about each calculation that went ahead, whichever screen is in front.
     @ObservationIgnored var didAnswer: (@MainActor (Conversation.Answer) -> Void)?
     @ObservationIgnored var toldAnswer: Conversation.Answer?
+    /// The last sound of anybody talking near the open microphone. Never what was said.
+    @ObservationIgnored var lastTalk: Date?
+    /// He speaks without having been asked.
+    @ObservationIgnored var isSpeakingUp = false
+    @ObservationIgnored var speakingUpEnded: Once?
+    /// "Not now."
+    @ObservationIgnored var quiet: (@MainActor () -> Void)?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -138,7 +145,8 @@ import Observation
     /// The app went to the background. Nothing may happen that the person cannot see.
     func leaveScreen() {
         isAway = true
-        closeMicrophone()
+        // The microphone is already closed while he speaks up, and `restart` leaves it closed.
+        if isSpeakingUp { conversation.requireYes() } else { closeMicrophone() }
     }
 
     var front: Place? { places.last }
@@ -192,7 +200,7 @@ import Observation
             await body(self)
             // A cancelled task has been replaced, and its successor owns the state now.
             guard !Task.isCancelled else { return }
-            if self.isHandsFree, !self.isMuted, !self.isHeld { await self.waitForName() }
+            if self.isHandsFree, !self.isMuted, !self.isHeld, !self.isAway { await self.waitForName() }
             guard !Task.isCancelled else { return }
             self.activity = .still
             self.listener.release()
@@ -208,6 +216,8 @@ import Observation
         speaker.stop()
         listener.release()
         activity = .still
+        // Whatever cut him off, nobody waits for the rest.
+        if isSpeakingUp { endSpeakingUp() }
     }
 
     func stop(with problem: ListenProblem) {

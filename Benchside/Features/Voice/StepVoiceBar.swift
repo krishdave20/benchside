@@ -29,9 +29,12 @@ private struct StepsByVoice: ViewModifier {
 /// Smaller than the bar on the Bench tab, because the step needs the room.
 private struct StepVoiceBar: View {
     let flow: VoiceFlow
+    @Environment(SpeakingUp.self) private var speaking: SpeakingUp?
 
     var body: some View {
         VStack(spacing: 10) {
+            // This screen covers the banner on the tabs.
+            if let speaking { SpeakingBanner(speaking: speaking) }
             reply
             if let bar = ConfirmBar(flow: flow) { bar }
             HStack(spacing: 12) {

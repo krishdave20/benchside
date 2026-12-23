@@ -33,6 +33,8 @@ enum RunCommand: String, Codable, Sendable, CaseIterable {
     /// The step on screen: read all of it, say how long it takes, start its timer.
     case readStep, stepTime, stepTimer
     case finishRun
+    /// "Not now": no more speaking up in this session.
+    case quiet
     /// The tally counter: add one, or take the last action back.
     case count, undo
     case whereWasI, whatsNext, holdPlace, lastEntry, finishTime, wentWrong

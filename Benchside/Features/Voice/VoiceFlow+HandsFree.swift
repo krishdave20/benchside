@@ -23,7 +23,7 @@ extension VoiceFlow {
     /// The Bench screen is in front again. `isOn` is what the person chose last time.
     func returnToScreen(handsFree isOn: Bool) {
         isAway = false
-        guard isOn, !listener.hasToAskPermission, activity == .still else { return }
+        guard isOn, !listener.hasToAskPermission else { return }
         isHandsFree = true
         resumeWaiting()
     }
@@ -106,6 +106,7 @@ extension VoiceFlow {
         do {
             for try await transcript in stream {
                 guard !Task.isCancelled else { return .nobody }
+                if !transcript.text.isEmpty { lastTalk = .now }
                 // Later guesses can lose the name again. The last one that had it stands.
                 let commands = transcript.readings.compactMap {
                     WakeName.command(in: $0, wasHeard: transcript.hasName)
