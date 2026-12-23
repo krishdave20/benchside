@@ -1,13 +1,7 @@
 import SwiftUI
 
-/// The one way in. Put it in a list that is inside a `NavigationStack` with `notebookPages()`.
-struct MyWeekLink: View {
-    var body: some View {
-        NavigationLink { MyWeekView() } label: { WeekRow(title: Copy.text("week.title"), symbol: "calendar") }
-    }
-}
-
-/// Getting ready for the PI, on one page.
+/// Getting ready for the PI, on one page. It is a divider in the Notebook, so it has no
+/// `NavigationStack` of its own.
 struct MyWeekView: View {
     @Environment(MyWeek.self) private var week
 

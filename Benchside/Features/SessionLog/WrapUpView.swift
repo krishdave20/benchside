@@ -14,6 +14,7 @@ struct WrapUpView: View {
     @State private var stage: Stage
     @State private var line = Int.random(in: 1...SessionText.doneLines)
     @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -65,6 +66,9 @@ struct WrapUpView: View {
                 }
             }
             SessionCounts(session: session).sketchCard()
+            if let topic = topics.list.label(session.topic) {
+                Label(Copy.text("topic.filed", topic), systemImage: "bookmark.fill").font(.headline).sketchCard()
+            }
         }
     }
 

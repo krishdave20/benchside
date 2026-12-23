@@ -35,6 +35,7 @@ enum ItemFile: String {
     case stocks = "Stocks"
     case sessions = "Sessions"
     case notes = "Notes"
+    case topics = "Topics"
     case locations = "Locations"
     case protocols = "Protocols"
     case runs = "ProtocolRuns"

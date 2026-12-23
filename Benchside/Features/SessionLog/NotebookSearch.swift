@@ -1,0 +1,58 @@
+import Lexicon
+import SwiftUI
+
+/// Everything that fits the words, one sheet for each kind. A result is the saved thing itself, so
+/// opening or changing it here is the same as anywhere else.
+struct NotebookSearch: View {
+    let typed: String
+    let lexicon: LabLexicon
+    @State private var label: StockDraft?
+    @State private var offer: UndoOffer?
+    @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
+    @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var places
+
+    var body: some View {
+        let found = finder.search(typed)
+        List {
+            if found.isEmpty { Text(Copy.text("notebook.search.none", typed)).foregroundStyle(Look.faintInk).onPage() }
+            ForEach(KeptThing.Kind.allCases, id: \.self) { kind in
+                let things = found.filter { $0.kind == kind }
+                if !things.isEmpty { SheetTitle("notebook.found.\(kind.rawValue)") }
+                ForEach(Array(things.enumerated()), id: \.element.id) { index, thing in
+                    row(thing).onSheet(row: index, of: things.count)
+                }
+            }
+        }
+        .notebookList()
+        .offersUndo($offer)
+        .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+    }
+
+    private var finder: KeptFinder {
+        KeptFinder(
+            stocks: shelf.items, places: places.list, lexicon: lexicon, sessions: log.all, notes: log.notes, topics: topics.list)
+    }
+
+    @ViewBuilder private func row(_ thing: KeptThing) -> some View {
+        switch thing {
+        case .session(let session): SessionRow(session: session)
+        case .note(let note): EntryRow(entry: note, showsDay: true)
+        case .topic(let topic):
+            NavigationLink(value: NotebookPage.topic(topic.id)) { name(topics.list.label(topic.id) ?? topic.name, "bookmark.fill") }
+        case .stock(let stock):
+            Button { label = StockDraft(stock) } label: { BottleRow(stock: stock, twins: 1) }
+                .buttonStyle(.plain)
+                .accessibilityHint(Copy.text("stock.edit.hint"))
+        case .location(let location):
+            NavigationLink { LocationPage(id: location.id) { offer = $0 } } label: {
+                name(places.list.label(location.id) ?? location.name, "mappin.and.ellipse")
+            }
+        }
+    }
+
+    private func name(_ words: String, _ symbol: String) -> some View {
+        Label(words, systemImage: symbol).font(.system(.title3, design: .rounded, weight: .semibold)).frame(minHeight: 44)
+    }
+}

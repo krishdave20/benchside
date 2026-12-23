@@ -1200,6 +1200,28 @@
         }
       }
     },
+    "news.topics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A notebook with dividers"
+          }
+        }
+      }
+    },
+    "news.topics.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My stocks is in the Notebook too, and one search looks through everything. Sessions can go in topics, and one that runs a saved protocol files itself."
+          }
+        }
+      }
+    },
     "news.versions": {
       "extractionState": "manual",
       "localizations": {
