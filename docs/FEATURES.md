@@ -285,6 +285,20 @@ and one place decides whether to say them. Everything said also shows on screen.
   preheating, chilling and thawing, using only what the protocol says, and warns early enough by a
   lead time the person sets.
 
+## Ask Erlen anything, privately (asked for by the user, 23 December 2026)
+
+Random questions at the bench: "What's the formula for table salt?" "What does EDTA stand for?"
+Everything is answered on the phone, so no question ever leaves it.
+
+- **Facts he can look up** come from a reference list that ships in the app: names, formulas and molar
+  masses, each with its source. It works with no signal.
+- **A formula someone gives him** is added up by code from standard atomic weights.
+- **Their own things** come first: their bottles, protocols and notes.
+- **Explaining** ("why is it called a Northern blot?") uses Apple's on-device model where the phone has
+  it. The answer is marked as Erlen's own words, and it gives no amounts, formulas or safety advice.
+- If he doesn't know, he says so and offers to keep the question for later. He never guesses.
+- An online lookup would send the question to someone else's server. It is not planned.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
