@@ -19,7 +19,7 @@ struct PictureScreen: Sendable, CustomTestStringConvertible {
         return world.around(AnyView(try view(world)).environment(\.atBench, atBench))
     }
 
-    static let all = tabs + tools + protocols + notebook + places + settings + newTools + shelf + records + keeping + later
+    static let all = tabs + tools + protocols + notebook + places + settings + newTools + shelf + records + keeping + later + pasting
 }
 
 /// A page the way it looks when it was opened from another one.

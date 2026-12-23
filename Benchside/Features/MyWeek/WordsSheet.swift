@@ -9,6 +9,9 @@ struct WordsRequest: Identifiable {
     var words = ""
     /// Saving a blank page takes the old words away.
     var allowsBlank = false
+    /// For a list that several can be pasted into at once.
+    var list: PasteJob?
+    var pasted: @MainActor (UndoOffer?) -> Void = { _ in }
     let save: @MainActor (String) -> Void
 }
 
@@ -52,14 +55,22 @@ struct WordsSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button(Copy.text("note.close")) { dismiss() } }
             }
             .safeAreaInset(edge: .bottom) {
-                Button {
-                    request.save(words)
-                    dismiss()
-                } label: { Text(Copy.text("note.save")).frame(maxWidth: .infinity) }
-                    .buttonStyle(InkButtonStyle(isProminent: true))
-                    .disabled(!canSave)
-                    .opacity(canSave ? 1 : 0.5)
-                    .padding([.horizontal, .bottom], 16)
+                VStack(spacing: 4) {
+                    if let list = request.list, words.isBlank {
+                        PasteLink(job: list) { offer in
+                            request.pasted(offer)
+                            dismiss()
+                        }
+                    }
+                    Button {
+                        request.save(words)
+                        dismiss()
+                    } label: { Text(Copy.text("note.save")).frame(maxWidth: .infinity) }
+                        .buttonStyle(InkButtonStyle(isProminent: true))
+                        .disabled(!canSave)
+                        .opacity(canSave ? 1 : 0.5)
+                }
+                .padding([.horizontal, .bottom], 16)
             }
         }
         .tint(Look.accent)

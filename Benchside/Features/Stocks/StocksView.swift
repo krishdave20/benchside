@@ -42,7 +42,7 @@ struct StocksView: View {
         .navigationDestination(isPresented: $showsLocations) { LocationsView() }
         .shelfPages($page, lexicon: lexicon)
         .offersUndo($offer)
-        .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }, takesLists: true) }
         .sheet(item: $looking) { WhereIsIt(name: $0.name, place: $0.place) }
     }
 

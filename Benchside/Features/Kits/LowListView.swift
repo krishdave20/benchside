@@ -8,6 +8,7 @@ struct LowListView: View {
     @State private var typed = ""
     @State private var renaming: LowItem?
     @State private var newName = ""
+    @State private var newNote = ""
     @State private var offer: UndoOffer?
 
     var body: some View {
@@ -24,6 +25,7 @@ struct LowListView: View {
                 Button(action: add) { Label(Copy.text("low.add"), systemImage: "plus").frame(maxWidth: .infinity) }
                     .buttonStyle(InkButtonStyle(isProminent: true))
                     .disabled(typed.isBlank)
+                if typed.isBlank { PasteLink(job: .low(lab)) { offer = $0 } }
             }
             .onPage()
             let items = lab.low.items
@@ -42,6 +44,7 @@ struct LowListView: View {
         .offersUndo($offer)
         .alert(Copy.text("low.edit"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } }), presenting: renaming) { item in
             TextField(Copy.text("low.name"), text: $newName)
+            TextField(Copy.text("low.note"), text: $newNote)
             Button(Copy.text("low.save")) { rename(item) }
             Button(Copy.text("pipette.cancel"), role: .cancel) {}
         }
@@ -50,11 +53,12 @@ struct LowListView: View {
     private func row(_ item: LowItem) -> some View {
         HStack(spacing: 12) {
             Button {
-                newName = item.name
+                (newName, newNote) = (item.name, item.note ?? "")
                 renaming = item
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.name).font(Look.title(.headline)).multilineTextAlignment(.leading)
+                    if let note = item.note { Text(note).font(.subheadline).multilineTextAlignment(.leading) }
                     Text(StockText().day(item.day)).font(.subheadline).monospacedDigit().foregroundStyle(Look.faintInk)
                 }
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -84,6 +88,7 @@ struct LowListView: View {
         guard let name = newName.nilIfBlank else { return }
         var changed = item
         changed.name = name
+        changed.note = newNote.nilIfBlank
         lab.low.put(changed)
     }
 }

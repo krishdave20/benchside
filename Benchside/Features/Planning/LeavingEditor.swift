@@ -16,7 +16,7 @@ struct LeavingEditor: View {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     row(item).onSheet(row: index, of: items.count, hasIcon: false)
                 }
-                Button { writing = WordsRequest(title: Copy.text("leave.add")) { words in book.change { $0.add(words) } } } label: {
+                Button { write() } label: {
                     Label(Copy.text("leave.add"), systemImage: "plus").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(InkButtonStyle(isProminent: true))
@@ -31,6 +31,14 @@ struct LeavingEditor: View {
             .asksForWords($writing)
         }
         .tint(Look.accent)
+    }
+
+    private func write() {
+        let list = PasteJob.words({ book.list.items.map(\.words) }) { lines in
+            let new = lines.compactMap { line in book.change { $0.add(line) } }
+            return { for id in new { book.change { $0.remove(id) } } }
+        }
+        writing = WordsRequest(title: Copy.text("leave.add"), list: list, pasted: { offer = $0 }) { words in book.change { $0.add(words) } }
     }
 
     private func row(_ item: LeavingList.Item) -> some View {

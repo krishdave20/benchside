@@ -21,7 +21,7 @@ struct LocationsView: View {
         .placeSheets(title: Copy.text("place.title"))
         .deletesLocation($toDelete) { offer = $0 }
         .offersUndo($offer)
-        .sheet(item: $editing) { LocationEditor(draft: $0) }
+        .sheet(item: $editing) { draft in LocationEditor(draft: draft, pasted: { offer = $0 }) }
     }
 
     private var empty: some View {

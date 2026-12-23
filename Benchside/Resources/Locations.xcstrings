@@ -1761,6 +1761,39 @@
         }
       }
     },
+    "kit.contents": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in it"
+          }
+        }
+      }
+    },
+    "kit.contents.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One thing on each line"
+          }
+        }
+      }
+    },
+    "kit.note.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
     "kit.setup": {
       "extractionState": "manual",
       "localizations": {
@@ -1966,6 +1999,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "What's running low"
+          }
+        }
+      }
+    },
+    "low.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
           }
         }
       }

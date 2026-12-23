@@ -28,6 +28,7 @@ struct RecipeEditor: View {
                         Label(Copy.text("recipe.part.add"), systemImage: "plus").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(InkButtonStyle())
+                    if draft.parts.allSatisfy(\.isBlank) { PasteLink(job: ingredients) }
                     if let problem {
                         Label(Copy.text("recipe.problem.\(problem.rawValue)"), systemImage: "exclamationmark.triangle.fill")
                             .font(.headline)
@@ -64,6 +65,14 @@ struct RecipeEditor: View {
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
         .buzzes(.warning, trigger: problem) { _, new in new != nil }
+    }
+
+    /// They go into the form, and are saved with the recipe.
+    private var ingredients: PasteJob {
+        .parts(.ingredients, names: { draft.parts.map(\.name).filter { !$0.isBlank } }) { parts in
+            draft.parts = draft.parts.filter { !$0.isBlank } + parts.compactMap { RecipeDraft.Part(pasted: $0.name, $0.number, $0.unit) }
+            return nil
+        }
     }
 
     private func part(_ part: Binding<RecipeDraft.Part>) -> some View {

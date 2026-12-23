@@ -77,7 +77,11 @@ struct QuestionRows: View {
     }
 
     private func write() {
-        asking.writing = WordsRequest(title: Copy.text("week.pi.add")) { week.addQuestion($0) }
+        let list = PasteJob.words({ week.openQuestions.map(\.words) }) { lines in
+            for line in lines { week.addQuestion(line) }
+            return nil
+        }
+        asking.writing = WordsRequest(title: Copy.text("week.pi.add"), list: list) { week.addQuestion($0) }
     }
 }
 

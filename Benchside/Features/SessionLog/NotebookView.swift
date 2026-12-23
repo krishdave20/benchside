@@ -14,6 +14,7 @@ struct NotebookView: View {
     @State private var isWriting = false
     @State private var meeting: LabMeeting?
     @State private var bottle: StockDraft?
+    @State private var offer: UndoOffer?
     @Environment(MyWeek.self) private var week
     @Environment(ProfileKeeper.self) private var profile
 
@@ -64,7 +65,8 @@ struct NotebookView: View {
         .onChange(of: divider) { _, new in opened.insert(new) }
         .sheet(isPresented: $isWriting) { NoteSheet() }
         .sheet(item: $meeting) { MeetingEditor(meeting: $0) }
-        .sheet(item: $bottle) { StockEditor(draft: $0, deleted: { _ in }) }
+        .sheet(item: $bottle) { StockEditor(draft: $0, deleted: { offer = $0 }, takesLists: true) }
+        .offersUndo($offer)
     }
 
     @ViewBuilder private func page(_ divider: NotebookDivider) -> some View {

@@ -61,7 +61,7 @@ struct BoxPage: View {
         .sheet(item: $page) { page in
             switch page {
             case .filling(let well): SpotFiller(location: location, spot: well, isNew: { add(at: well) }, picked: { move($0, to: well) })
-            case .bottle(let draft): StockEditor(draft: draft, deleted: { offer = $0 })
+            case .bottle(let draft): StockEditor(draft: draft, deleted: { offer = $0 }, takesLists: true)
             case .others: OtherThings(location: location)
             }
         }

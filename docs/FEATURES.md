@@ -1270,11 +1270,28 @@ First, files and sharing, which need no network or account:
 
 - Bring a protocol in by pasting, sharing or opening a text or Markdown file, then check the steps.
   It uses the same checking screen as printed protocols.
-- Bring in a storage list as CSV. The person matches their columns to ours once, because every lab
-  names them differently, and Erlen remembers.
+- Bring in a list by pasting it. Built, see below. Opening a CSV file and remembering a lab's columns
+  are not built.
 - Send a finished session out as text to paste, Markdown or PDF.
 - Test it with made-up files in the shapes these systems export. Never put a real lab's protocols
   or storage list in the repository.
+
+### Pasting a list (built, not seen on a phone yet)
+
+- "Paste a list" is on the add screen of bottles, kits and locations, under the add button of the
+  running low list, and in a new recipe, a new mix, a plate without samples, to-dos, questions for the
+  PI and the Before you leave list. It goes away once something is typed there.
+- It reads a copied Notion table or spreadsheet (tabs), Markdown tables, CSV with quotes, bullets,
+  boxes to tick, numbers and plain lines. A title row is matched by common names, in any order.
+- The check screen shows each row as it was understood. The person can change what a column is, skip
+  rows and fill in what is missing. Nothing is saved while a row still needs something.
+- Asked, never guessed: a date such as 03/04/26, a number without a unit, % without w/v or v/v, and
+  numbers such as 1,000 or 5-10. A row for something that is saved already starts skipped.
+- What fits no field goes in the note with its column title, or is listed as not added. New locations
+  are made if the person leaves that on. One Undo takes the whole list back.
+- At most 300 rows and 100,000 characters at a time. The screen says so if a list is longer.
+- Kits have a list of what is in them and a note. Running low items have a note.
+- The reader is `Core/Parsing/Paste`, with one plan for each kind of list. `Features/Paste` has the screens.
 
 ## Needs a decision before building
 

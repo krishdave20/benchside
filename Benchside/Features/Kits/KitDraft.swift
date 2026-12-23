@@ -11,6 +11,9 @@ struct KitDraft: Equatable, Identifiable {
     var day = CalendarDay.today
     /// Never filled in for the person.
     var expires: CalendarDay?
+    /// One thing on each line.
+    var contents = ""
+    var note = ""
     let id: UUID
     let isNew: Bool
 
@@ -25,6 +28,8 @@ struct KitDraft: Equatable, Identifiable {
         name = kit.name
         setup = kit.setup
         expires = kit.expires
+        contents = kit.contents?.joined(separator: "\n") ?? ""
+        note = kit.note ?? ""
     }
 
     mutating func addLine() {
@@ -42,7 +47,10 @@ struct KitDraft: Equatable, Identifiable {
         let setup = draft.setup.compactMap { line in
             line.text.nilIfBlank.map { ReagentKit.Setup(id: line.id, text: $0, day: line.day) }
         }
-        return ReagentKit(id: id, name: name, setup: setup.inOrder, expires: expires)
+        // A list from somewhere else can be pasted in here with its bullets.
+        let contents = PastedTable.words(contents)
+        return ReagentKit(
+            id: id, name: name, setup: setup.inOrder, expires: expires, contents: contents.isEmpty ? nil : contents, note: note.nilIfBlank)
     }
 }
 
@@ -54,8 +62,13 @@ struct KitText {
 
     /// "Miniprep: Ethanol added, Dec 3, 2026; RNase added, Dec 4, 2026"
     func label(_ kit: ReagentKit, spoken: Bool = false) -> String {
-        let expiry = kit.expires.map { StockText().expiry($0, spoken: spoken) }
-        guard !kit.setup.isEmpty || expiry != nil else { return Copy.text("kit.nothing", kit.name) }
-        return "\(kit.name): \((kit.setup.map { line($0, spoken: spoken) } + [expiry].compactMap(\.self)).joined(separator: "; "))"
+        let details = details(kit, spoken: spoken)
+        return details.isEmpty ? Copy.text("kit.nothing", kit.name) : "\(kit.name): \(details.joined(separator: "; "))"
+    }
+
+    /// What was done, the expiry date, what is in it and the note.
+    func details(_ kit: ReagentKit, spoken: Bool = false) -> [String] {
+        kit.setup.map { line($0, spoken: spoken) }
+            + [kit.expires.map { StockText().expiry($0, spoken: spoken) }, kit.contents?.joined(separator: ", "), kit.note].compactMap(\.self)
     }
 }
