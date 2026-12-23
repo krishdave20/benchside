@@ -15,8 +15,9 @@ enum PictureRun {
 }
 
 /// Sets no alerts and removes none.
-@MainActor final class NoAlerts: AlertScheduling {
+@MainActor final class NoAlerts: AlertScheduling, ThawAlerting {
     func permission() async -> AlertPermission { .notAsked }
     func askPermission() async -> AlertPermission { .notAsked }
     func replaceAll(with requests: [AlertRequest]) async -> Int { 0 }
+    func replace(with reminder: ThawReminder?) async -> Bool { true }
 }
