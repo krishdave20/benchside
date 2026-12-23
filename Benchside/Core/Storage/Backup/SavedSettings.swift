@@ -20,7 +20,7 @@ enum SavedSettings {
         // What he already said. It goes by the names of timers and runs, which are in the backup too.
         "voice.speaksUp.settled",
         // What was picked last, hidden or turned down
-        "recentCalculators", "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder",
+        "habits", "habitsOff", "recentCalculators", "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder",
         "starters.hidden", "leaving.declined",
         "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession",
     ]

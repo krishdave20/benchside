@@ -786,6 +786,10 @@ The model handles language, and our own code handles numbers and science.
 - **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain
   counting on the phone, with no model. A suggestion is marked as one, is never filled in silently,
   and can be cleared or turned off in Settings.
+  - Built for touch, in the calculators, and on at first. The last 12 values of a field are kept, for
+    each calculator and reagent. One used at least three times, and at least half the time, is offered
+    under the empty field. Only choices count, such as a volume or a target. Readings, counts and stock
+    strengths never do. The switch is in Settings, My lab, Usual units.
 - **Tidy voice notes.** Pulls out the sample, the problem and what to do next. The exact words stay
   underneath and are what the record keeps.
 

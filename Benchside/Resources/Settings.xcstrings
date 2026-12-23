@@ -342,6 +342,83 @@
         }
       }
     },
+    "habits.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculators count the values you put in, on this phone only. A suggestion goes in when you tap it."
+          }
+        }
+      }
+    },
+    "habits.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear suggestions"
+          }
+        }
+      }
+    },
+    "habits.clear.no": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep them"
+          }
+        }
+      }
+    },
+    "habits.clear.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget the values counted so far?"
+          }
+        }
+      }
+    },
+    "habits.clear.yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget them"
+          }
+        }
+      }
+    },
+    "habits.switch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest what you often use"
+          }
+        }
+      }
+    },
+    "habits.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        }
+      }
+    },
     "look.accent": {
       "extractionState": "manual",
       "localizations": {
