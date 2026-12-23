@@ -36,7 +36,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Backup", "Bench", "Tools", "Steps", "Fun"] {
+        for table in Copy.tables {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -50,7 +50,7 @@ import Testing
     /// The first file that has a key wins, so a key in two files puts one page's words on another.
     @Test func noTwoFilesShareAKey() throws {
         var owner: [String: String] = [:]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Steps"] {
+        for table in Copy.tables {
             for key in try strings(table).keys {
                 #expect(owner[key] == nil, "\(key) is in \(owner[key] ?? "") and \(table)")
                 owner[key] = table
@@ -74,7 +74,7 @@ import Testing
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
         let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB", "PI", "PDF", "IUPAC", "EDTA", "NH", "SO", "OK", "RTF", "IT", "PCR", "GC"]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek", "Reference", "Planning", "Calendars", "Backup", "Bench", "Tools", "Steps", "Fun"] {
+        for table in Copy.tables {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)
                 #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")
