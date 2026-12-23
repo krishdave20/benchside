@@ -12,6 +12,7 @@ struct CalculationRules: Sendable {
     private static let openings = [
         "how much", "how many", "what is", "what's", "whats", "what rpm", "what speed", "what force", "what volume",
         "what mass", "how fast", "how do i", "how would i", "work out", "figure out", "what concentration", "what rcf",
+        "what do i add", "what should i add", "what do i put", "what do i need",
     ]
 
     func parse(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {

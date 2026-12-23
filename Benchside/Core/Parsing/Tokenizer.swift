@@ -68,8 +68,8 @@ enum Tokenizer {
             add(rest.index(end, offsetBy: -4), .word)
         }
         // Recognizers run a short name into the X before it: "one x TAE" comes back
-        // as "1 XTAE".
-        if word.count > 3, word.hasPrefix("x"), joinedToX.contains(String(word.dropFirst())) {
+        // as "1 XTAE", and "5000 x g" as "5000 XG".
+        if word == "xg" || word.count > 3 && word.hasPrefix("x") && joinedToX.contains(String(word.dropFirst())) {
             add(rest.index(after: rest.startIndex), .word)
         }
         add(end, .word)
@@ -108,6 +108,14 @@ enum Tokenizer {
         let startsWithPoint = character(0) == "." && character(1).map(isDigit) ?? false
         guard startsWithPoint || character(0).map(isDigit) ?? false else { return nil }
         takeDigits()
+        // Recognizers write "three hundred" as "3 00" and "one thousand" as "1 000". Nobody says
+        // "00" as a number of its own, so the two always belong together.
+        while !digits.contains("."), character(0) == " ", let zeros = [3, 2].first(where: { count in
+            (1...count).allSatisfy { character($0) == "0" } && !(character(count + 1).map(isWordCharacter) ?? false)
+        }) {
+            digits += String(repeating: "0", count: zeros)
+            index = text.index(index, offsetBy: zeros + 1)
+        }
         if character(0) == ".", character(1).map(isDigit) ?? false {
             digits += digits.last.map(isDigit) ?? false ? "." : "0."
             index = text.index(after: index)
