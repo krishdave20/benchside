@@ -1640,6 +1640,28 @@
         }
       }
     },
+    "news.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers on the Lock Screen"
+          }
+        }
+      }
+    },
+    "news.outside.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running timers show on the Lock Screen and in the Dynamic Island, so the phone can stay shut. You can also set a reminder for tomorrow at nine, or one that comes back every few hours."
+          }
+        }
+      }
+    },
     "news.passing": {
       "extractionState": "manual",
       "localizations": {

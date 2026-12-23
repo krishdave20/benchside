@@ -303,7 +303,7 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      With no samples painted on, every well counts. Not yet: voice.
    - The next well is named with its sample and volume, over one large button, and "Back" takes the
      last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
-     Bench page has one line, "Where was I?", that goes straight back to it. It is gone once everything
+     Bench page has one line, "Where you left off", that goes straight back to it. It is gone once everything
      is in, or a day after the last tap.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
@@ -1024,7 +1024,9 @@ The plan:
 - Protocol checklists, so a skipped step is visible
 - Preloaded protocols, ready to run on first launch. See "Preloaded protocols" below.
 - PCR view with the temperature steps and the current cycle
-- Time course reminders: "remind me to take an OD every thirty minutes, six times"
+- Time course reminders: "remind me to take an OD every thirty minutes, six times". Built by touch, on
+  the same page as other reminders. iOS holds 64 notifications per app, so the next 15 are set at a
+  time and the page says how many wait until the app is opened again.
 
 ## Preloaded protocols (stage 5)
 
@@ -1080,7 +1082,8 @@ big.
 - Finish time [5]: "if I start now, when am I done?" Uses the step times, and says when
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
-- Tomorrow reminders [5]: "remind me to take the plates out at nine"
+- Tomorrow reminders [5]: "remind me to take the plates out at nine". Built by touch, in Plan my day
+  and Coming up. Not by voice yet.
 - Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set
@@ -1218,6 +1221,13 @@ rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md
 - iOS limits how long a Live Activity can run. Check the current limit in Apple's
   documentation and handle longer runs, such as overnight cultures, with notifications.
 - Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
+- Built, and not seen on a phone yet. One display for all timers, with the three most pressing. Each
+  has a countdown, the time it ends and total cycles. Named steps, such as staggered samples, are
+  listed with their clock times, so the list stays true while the app is suspended.
+- Apple ends a Live Activity after eight hours. A timer that ends later than that is left out until
+  the app is opened within eight hours of its end. Its alert is not affected. Opening the app also
+  renews a display that would run out too early.
+- Swiping the display away keeps it away until another timer starts.
 
 ## Fitting in with a lab's own system
 

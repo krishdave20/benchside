@@ -76,6 +76,7 @@ struct DeleteAccountPage: View {
     @Environment(DayBook.self) private var day
     @Environment(LeavingBook.self) private var leaving
     @Environment(ThawBook.self) private var thaw
+    @Environment(ReminderBook.self) private var reminders
     @Environment(ItemKeeper<Pipette>.self) private var pipettes
     @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(ItemKeeper<MixSheet>.self) private var mixes
@@ -84,7 +85,7 @@ struct DeleteAccountPage: View {
     private var eraser: AccountEraser {
         AccountEraser(
             keeper: keeper, shelf: shelf, places: places, log: log, protocols: protocols, week: week,
-            calendar: calendar, topics: topics, lab: lab, desk: desk, day: day, leaving: leaving, thaw: thaw,
+            calendar: calendar, topics: topics, lab: lab, desk: desk, day: day, leaving: leaving, thaw: thaw, reminders: reminders,
             sheets: .init(pipettes: pipettes, tubes: tubes, mixes: mixes, plates: plates), fun: .shared)
     }
     private let text = AccountText()

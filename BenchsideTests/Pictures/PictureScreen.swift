@@ -156,6 +156,14 @@ extension PictureScreen {
             world.dayBook.change { $0.toggle(world.example.id) }
             return Pushed { DayPlanView() }
         },
+        PictureScreen(name: "reminders") { world in
+            world.reminders.restore(PlannedReminder(words: "Take the plates out", at: PlannedReminder.tomorrowAtNine().at))
+            world.reminders.restore(PlannedReminder(words: "Read the OD", at: .now.addingTimeInterval(1800), gap: 1800, times: 6))
+            return ReminderSheet()
+        },
+        PictureScreen(name: "reminder-time-course") { _ in
+            ReminderEditor(item: PlannedReminder(words: "Read the OD", at: .now.addingTimeInterval(1800), gap: 1800, times: 6), isNew: false)
+        },
         PictureScreen(name: "day-plan-empty", filling: .empty) { _ in Pushed { DayPlanView() } },
     ]
 

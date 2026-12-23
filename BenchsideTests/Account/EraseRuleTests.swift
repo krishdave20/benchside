@@ -58,6 +58,7 @@ import Testing
         #expect(eraser.count(.plans) > 1)
         #expect(eraser.delete(alongWith: [.plans]))
         #expect(day.plan.leave == nil && thaw.list == ThawList() && thaw.reminder == nil && leaving.list.items.isEmpty)
+        #expect(eraser.reminders?.list == ReminderList())
         // A later change does not bring the old ones back.
         day.change { $0.lunch = nil }
         #expect(DayBook(library: eraser.protocols, desk: try #require(eraser.desk), board: TimerBoard(alerts: NoAlerts(), store: nil), defaults: phone.defaults).plan.leave == nil)
@@ -97,6 +98,7 @@ private extension BackupPhone {
             topics: TopicBook(keeper: ItemKeeper(store: try store(.topics)), log: log),
             lab: LabThings(kits: try store(.kits), low: try store(.low), recipes: try store(.recipes)), desk: desk, day: day,
             leaving: LeavingBook(defaults: defaults), thaw: ThawBook(book: day, alerts: NoAlerts(), defaults: defaults),
+            reminders: ReminderBook(alerts: NoAlerts(), defaults: defaults),
             sheets: .init(
                 pipettes: ItemKeeper(store: try store(.pipettes)), tubes: ItemKeeper(store: try store(.tubes)),
                 mixes: ItemKeeper(store: try store(.mixes)), plates: ItemKeeper(store: try store(.plates))),
