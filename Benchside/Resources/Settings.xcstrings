@@ -936,6 +936,28 @@
         }
       }
     },
+    "news.book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A science book"
+          }
+        }
+      }
+    },
+    "news.book.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up elements, formulas, molar masses and constants with no signal, and see where each number came from. It is in Tools and in Settings, with chapters to look through."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
