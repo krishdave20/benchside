@@ -16,7 +16,7 @@ struct BenchsideApp: App {
     @State private var pipettes: ItemKeeper<Pipette>
     @State private var tubes: ItemKeeper<Tube>
     @State private var mixes: ItemKeeper<MixSheet>
-    @State private var profile = ProfileKeeper()
+    @State private var profile: ProfileKeeper
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
     @State private var inbox = ProtocolInbox()
@@ -60,9 +60,15 @@ struct BenchsideApp: App {
         _mixes = State(initialValue: ItemKeeper(store: mixStore))
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
-        _locations = State(initialValue: LocationBook(keeper: ItemKeeper(store: places), holders: [stocks]))
+        let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
+        _locations = State(initialValue: locations)
+        let profile = ProfileKeeper()
+        _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
+        if let lexicon {
+            flow?.things = ThingDesk([ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)])
+        }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)

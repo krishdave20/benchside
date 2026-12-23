@@ -92,7 +92,7 @@ extension VoiceFlow {
         var command: String?
         isContested = false
         activity = .waiting
-        let stream = listener.listen(for: WakeName.phrases + phrases, isHandsFree: true)
+        let stream = listener.listen(for: WakeName.phrases + phrases + (things?.names ?? []), isHandsFree: true)
         // The recognizer has a time limit, so it is stopped and started again before that.
         let limit = Task { [weak self, wait] in
             await wait(.longest)

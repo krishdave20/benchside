@@ -73,6 +73,7 @@ struct IntentText {
             return name.map { Copy.text("understood.timeLeft", $0) } ?? Copy.text("understood.timeLeft.any")
         case .stopTimer(let name):
             return name.map { Copy.text("understood.stop", $0) } ?? Copy.text("understood.stop.any")
+        case .thing(let request): return request.name ?? ""
         case .remind(let reminder):
             let parts = [Optional(reminder.text), reminder.when.map(when)].compactMap(\.self)
             return Copy.text("understood.remind", parts.joined(separator: Copy.text("understood.join")))
@@ -88,7 +89,8 @@ struct IntentText {
         case .startProtocol: Copy.text("later.protocols")
         case .remind: Copy.text("later.reminders")
         case .calculate: Copy.text("later.masterMix")
-        case .command(.count), .command(.undo): Copy.text("later.tally")
+        case .command(.undo): Copy.text("kept.undoNothing")
+        case .command(.count): Copy.text("later.tally")
         case .command(.lastEntry): Copy.text("later.log")
         case .command: Copy.text("later.protocols")
         default: Copy.text("later.timers")
