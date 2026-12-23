@@ -524,7 +524,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hi, I'm Erlen! What should I call you?"
+            "value": "Hi, I'm %@! What should I call you?"
           }
         }
       }

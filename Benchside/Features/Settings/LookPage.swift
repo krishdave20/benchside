@@ -1,19 +1,46 @@
 import SwiftUI
 
-/// Page color, paper, and the switches for the fun. The flask is on the first page of Settings.
+/// His name, the page, the color of buttons, the icon and how lively it all is. The flask himself is on
+/// the first page of Settings.
 struct LookPage: View {
     @AppStorage(PageStyle.key) private var style = PageStyle.system
     @AppStorage(PaperStyle.key) private var paper = PaperStyle.grid
     @AppStorage(LittleMovements.key) private var littleMovements = true
+    @AppStorage(LittleSounds.key) private var littleSounds = false
+    @AppStorage(Haptics.offKey) private var hapticsOff = false
 
     var body: some View {
         SettingsScroll(title: "settings.look") {
+            SettingsSection(title: "look.name") { FlaskNameField() }
             SettingsSection(title: "look.page") { choices("look.page", $style, PageStyle.allCases) }
             SettingsSection(title: "look.paper") { choices("look.paper", $paper, PaperStyle.allCases) }
+            SettingsSection(title: "look.accent") { accents }
+            if UIApplication.shared.supportsAlternateIcons { SettingsSection(title: "look.icon") { AppIconPicker() } }
             SettingsSection(title: "look.chatty") { ChattyPicker() }
-            SettingsSection(title: "look.fun") { fun("look.moves", $littleMovements).sketchCard() }
+            SettingsSection(title: "look.fun") {
+                VStack(spacing: 20) {
+                    fun("look.moves", $littleMovements)
+                    fun("look.haptics", Binding(get: { !hapticsOff }, set: { hapticsOff = !$0 }))
+                    fun("look.sounds", $littleSounds)
+                }
+                .sketchCard()
+            }
         }
-        .sensoryFeedback(.selection, trigger: picked)
+        .buzzes(.selection, trigger: picked)
+    }
+
+    /// Named as well as shown, so nobody has to tell the colors apart by eye.
+    private var accents: some View {
+        InkSheet(items: AccentChoice.allCases) { choice in
+            ChoiceRow(isChosen: choice == Accent.shared.choice) { Accent.shared.choice = choice } label: {
+                HStack(spacing: 14) {
+                    SketchCircle().fill(choice.color).overlay { SketchCircle().stroke(Look.ink, lineWidth: 2) }
+                        .frame(width: 30, height: 30)
+                        .accessibilityHidden(true)
+                    Text(Copy.text("look.accent.\(choice.rawValue)"))
+                }
+            }
+        }
     }
 
     private func fun(_ name: String, _ isOn: Binding<Bool>) -> some View {
@@ -26,7 +53,7 @@ struct LookPage: View {
         .tint(Look.accent)
     }
 
-    private var picked: [String] { [style.rawValue, paper.rawValue] }
+    private var picked: [String] { [style.rawValue, paper.rawValue, Accent.shared.choice.rawValue] }
 
     private func choices<Choice: Identifiable & Equatable & RawRepresentable>(
         _ name: String, _ selection: Binding<Choice>, _ all: [Choice]

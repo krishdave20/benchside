@@ -75,6 +75,10 @@ struct Onboarding: View {
                 Text(Copy.text("welcome.dress.body")).font(.title3)
             }
             MeetErlen()
+            VStack(alignment: .leading, spacing: 8) {
+                Text(Copy.text("look.name")).font(Look.title(.headline)).accessibilityHidden(true)
+                FlaskNameField()
+            }
         case .voice:
             asks("voice")
             Text(Copy.text("welcome.voice.body"))
@@ -150,7 +154,7 @@ struct ChatQuestion: View {
     let answer: String?
 
     var body: some View {
-        let ask = Copy.text("meet.chat.\(name)")
+        let ask = Copy.text("meet.chat.\(name)", FlaskName.current)
         let reply = answer.map { Copy.text("meet.chat.\(name).answer", $0) }
         VStack(spacing: 14) {
             SpeechBubble(words: reply ?? ask, others: [ask]).accessibilityAddTraits(.isHeader)

@@ -9,9 +9,11 @@ enum Look {
     static let faintInk = pair(0x4F5A72, 0xBFCDC3)
     static let grid = pair(0xD3E3CF, 0x29443B)
     static let margin = pair(0xF0B4B0, 0x4A5F52)
-    /// Buttons and anything that can be pressed.
-    static let accent = pair(0xBF3D17, 0xFFD666)
-    /// Text on top of `accent`.
+    /// Buttons and anything that can be pressed. The person picks it, in `AccentChoice`.
+    static var accent: Color { Accent.shared.choice.color }
+    /// The microphone, the listening sign and the drawings. These look the same whatever is picked.
+    static let signal = pair(0xBF3D17, 0xFFD666)
+    /// Text on top of `accent` or `signal`.
     static let onAccent = pair(0xFFFFFF, 0x1D332D)
     static let highlighter = pair(0xFFE45C, 0x6B6A2C)
     static let liquid = pair(0x7CC4EA, 0x4E93B8)
@@ -107,14 +109,17 @@ extension EnvironmentValues {
 struct InkButtonStyle: ButtonStyle {
     var isProminent = false
     @Environment(\.atBench) private var atBench
+    /// Read so that a button on a page that is already open changes color too.
+    @AppStorage(AccentChoice.key) private var accent = AccentChoice.rust
 
     func makeBody(configuration: Configuration) -> some View {
+        let accent = accent.color
         configuration.label
             .font(.system(atBench ? .title3 : .headline, design: .rounded, weight: .bold))
             .padding(.horizontal, 18)
             .frame(minHeight: atBench ? 64 : 48)
             .foregroundStyle(isProminent ? Look.onAccent : Look.ink)
-            .background(isProminent ? Look.accent : Look.card, in: SketchBox(corner: 16))
+            .background(isProminent ? accent : Look.card, in: SketchBox(corner: 16))
             .overlay { SketchBox(corner: 16).stroke(Look.ink, lineWidth: Look.line) }
             .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.75 : 1)

@@ -26,7 +26,7 @@ struct PickRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isPicked ? .isSelected : [])
-        .sensoryFeedback(.selection, trigger: isPicked)
+        .buzzes(.selection, trigger: isPicked)
     }
 }
 

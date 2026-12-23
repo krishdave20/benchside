@@ -7,25 +7,30 @@ import SwiftUI
 /// the bench runs past it to the edges of the screen.
 struct MeetErlen: View {
     @AppStorage(FlaskLiquid.key) private var liquid = FlaskLiquid.copperSulfate
+    @AppStorage(FlaskName.key) private var name = ""
     @State private var said = Reply.hello
     /// Counts every reaction, so the same move can play twice in a row.
     @State private var reactions = 0
 
     var body: some View {
         VStack(spacing: 14) {
-            SpeechBubble(words: Copy.text(said.key), others: Reply.all.map { Copy.text($0.key) })
+            SpeechBubble(words: words(said), others: Reply.all.map(words))
             ErlenScene(said: said, reactions: reactions, react: react)
             LiquidName(liquid: liquid)
         }
         .frame(maxWidth: .infinity)
-        .sensoryFeedback(.impact(weight: .light), trigger: reactions)
+        .buzzes(.impact(weight: .light), trigger: reactions)
     }
+
+    /// Only the hello has his name in it. The other lines ignore it.
+    private func words(_ reply: Reply) -> String { Copy.text(reply.key, FlaskName.shown(name)) }
 
     private func react(_ reply: Reply) {
         said = reply
+        (FlaskLiquid.allCases.map(Reply.filled).contains(reply) ? LittleSounds.plink : .pop).play()
         reactions += 1
         // Said aloud without the capitals, which VoiceOver may spell out.
-        AccessibilityNotification.Announcement(Calm.down(Copy.text(reply.key))).post()
+        AccessibilityNotification.Announcement(Calm.down(words(reply))).post()
     }
 }
 

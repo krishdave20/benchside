@@ -458,7 +458,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What should Erlen call you?"
+            "value": "What should %@ call you?"
           }
         }
       }
@@ -513,7 +513,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlen, the flask."
+            "value": "%@, the flask."
           }
         }
       }
@@ -547,6 +547,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goggles on."
+          }
+        }
+      }
+    },
+    "meet.pick.labCoat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab coat on."
           }
         }
       }

@@ -502,6 +502,13 @@ Built so far (23 December 2026):
   does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
   is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
   page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
+- **More to change.** Look and fun has his name, five button colors, six app icons, haptics and little
+  sounds. The lab coat hangs on a hook beside him. The icons are drawn by the app's own code with
+  `Tools/AppIcons/make.sh`. Every button color passes 4.5 to 1 on paper, on a card and under a
+  button's words, in light and dark, and a test checks it. The microphone and the listening sign keep
+  their color. Sounds are off at first and stay quiet when the phone is on silent.
+- **Usual units.** A page in My lab sets the volume, concentration and mass unit that calculators
+  start with. A unit picked on a calculator stays there.
 - **Your account.** The first row of My lab opens the account page: name, initials, fields and
   experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is

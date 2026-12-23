@@ -52,7 +52,7 @@ struct PlanPicker: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isOn ? .isSelected : [])
-                .sensoryFeedback(.selection, trigger: isOn)
+                .buzzes(.selection, trigger: isOn)
             }
         }
     }
@@ -87,7 +87,7 @@ struct StepTimesView: View {
         }
         // Closing by swiping would lose a number that cannot be read, without saying so.
         .interactiveDismissDisabled()
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     @ViewBuilder private func time(_ step: ProtocolStep) -> some View {

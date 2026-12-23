@@ -39,6 +39,6 @@ struct ChattyPicker: View {
                 }
             }
         }
-        .sensoryFeedback(.selection, trigger: current)
+        .buzzes(.selection, trigger: current)
     }
 }

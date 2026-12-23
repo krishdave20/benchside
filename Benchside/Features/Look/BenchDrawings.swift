@@ -7,11 +7,12 @@ extension FlaskOutfit {
         case .none: .zero
         case .goggles: CGRect(x: 17, y: 72, width: 66, height: 25)
         case .partyHat: CGRect(x: 31, y: -43, width: 38, height: 53)
+        case .labCoat: CGRect(x: 4, y: 41, width: 92, height: 75)
         }
     }
 }
 
-/// The goggles or the hat by themselves, the same drawing as on the flask.
+/// The goggles, the hat or the coat by themselves, the same drawing as on the flask.
 struct GearDrawing: View {
     let gear: FlaskOutfit
     let scale: CGFloat
@@ -26,6 +27,7 @@ struct GearDrawing: View {
             case .none: break
             case .goggles: sketch.goggles()
             case .partyHat: sketch.partyHat()
+            case .labCoat: sketch.labCoat()
             }
         }
         .frame(width: gear.box.width * scale, height: gear.box.height * scale)

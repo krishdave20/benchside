@@ -19,6 +19,7 @@ struct ErlenScene: View {
             furniture
             ForEach(FlaskLiquid.allCases) { bottle($0) }
             flask
+            gear(.labCoat)
             gear(.goggles)
             gear(.partyHat)
             ForEach(FlaskLiquid.allCases) { dropper($0) }
@@ -44,6 +45,11 @@ struct ErlenScene: View {
                 .padding(.horizontal, -SettingsStyle.margin)
                 .offset(y: BenchLayout.benchTop)
             plank(height: 12).offset(y: BenchLayout.shelfTop)
+            Circle()
+                .fill(Look.agar)
+                .overlay { Circle().stroke(Look.ink, lineWidth: 2) }
+                .frame(width: 11, height: 11)
+                .position(x: layout.hook.midX, y: layout.hook.midY - 27)
         }
         .accessibilityHidden(true)
     }
@@ -72,7 +78,7 @@ struct ErlenScene: View {
         Labware(kind: .flask, mood: said.mood, outfit: FlaskOutfit.none, stir: play.stir)
             .modifier(OnErlen(move: said.move, plays: reactions, lean: play.lean, layout: layout))
             .accessibilityElement()
-            .accessibilityLabel(Copy.text("meet.poke"))
+            .accessibilityLabel(Copy.text("meet.poke", FlaskName.current))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { poke() }
             .accessibilityAction(named: Copy.text("meet.swirl")) { if !staysStill { play.swirlOnce() } }

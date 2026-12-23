@@ -41,12 +41,20 @@ struct SettingsScroll<Content: View>: View {
 
 /// A title with a sheet under it.
 struct SettingsSection<Content: View>: View {
-    let title: String
-    @ViewBuilder let content: Content
+    private let words: String
+    private let content: Content
+
+    init(title: String, @ViewBuilder content: () -> Content) { self.init(words: Copy.text(title), content: content) }
+
+    /// For a title that somebody typed.
+    init(words: String, @ViewBuilder content: () -> Content) {
+        self.words = words
+        self.content = content()
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.text(title)).font(Look.title(.title)).accessibilityAddTraits(.isHeader)
+            Text(words).font(Look.title(.title)).accessibilityAddTraits(.isHeader)
             content
         }
     }

@@ -45,8 +45,8 @@ struct MixChecklist: View {
             Button { sheet.isMixing = false } label: { Text(Copy.text("mix.change")).frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
         }
-        .sensoryFeedback(.selection, trigger: sheet.added)
-        .sensoryFeedback(.success, trigger: sheet.isAllIn(plan)) { _, isAllIn in isAllIn }
+        .buzzes(.selection, trigger: sheet.added)
+        .buzzes(.success, trigger: sheet.isAllIn(plan)) { _, isAllIn in isAllIn }
     }
 
     private func stateWords(_ state: MixSheet.State) -> String {

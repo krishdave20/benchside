@@ -45,7 +45,7 @@ enum FlaskLiquid: String, CaseIterable, Identifiable {
 
 enum FlaskOutfit: String, CaseIterable, Identifiable {
     var id: Self { self }
-    case none, goggles, partyHat
+    case none, goggles, partyHat, labCoat
 
     static let key = "flaskOutfit"
 }

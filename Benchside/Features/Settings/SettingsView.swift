@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, steps, look, voice, about, features, news
+    case me, locations, units, steps, look, voice, about, features, news
 
     var id: Self { self }
 
@@ -19,6 +19,7 @@ enum SettingsPage: String, Identifiable {
         switch self {
         case .me: "person"
         case .locations: "mappin.and.ellipse"
+        case .units: "ruler"
         case .steps: "list.clipboard"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
@@ -35,6 +36,7 @@ struct SettingsView: View {
     let lexicon: LabLexicon
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
+    @AppStorage(FlaskName.key) private var flaskName = ""
     @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
@@ -58,7 +60,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .features, .news]) }
+                SettingsSection(words: FlaskName.shown(flaskName)) { rows([.about, .look, .voice, .features, .news]) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
@@ -66,6 +68,7 @@ struct SettingsView: View {
                 switch page {
                 case .me: AccountPage()
                 case .locations: LocationsView()
+                case .units: UnitsPage()
                 case .steps: StepsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
@@ -96,7 +99,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .tool(.reference)]
+    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .tool(.reference)]
 
     var id: String {
         switch self {

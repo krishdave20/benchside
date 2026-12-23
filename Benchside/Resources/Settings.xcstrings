@@ -342,6 +342,72 @@
         }
       }
     },
+    "look.accent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons"
+          }
+        }
+      }
+    },
+    "look.accent.blue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
+    "look.accent.green": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green"
+          }
+        }
+      }
+    },
+    "look.accent.pink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
+          }
+        }
+      }
+    },
+    "look.accent.plum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plum"
+          }
+        }
+      }
+    },
+    "look.accent.rust": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rust, or chalk yellow on the chalkboard"
+          }
+        }
+      }
+    },
     "look.chatty": {
       "extractionState": "manual",
       "localizations": {
@@ -359,7 +425,117 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Movement"
+            "value": "Movement, sound and touch"
+          }
+        }
+      }
+    },
+    "look.haptics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "look.haptics.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small taps you can feel. Timer alerts follow the phone's own settings."
+          }
+        }
+      }
+    },
+    "look.icon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App icon"
+          }
+        }
+      }
+    },
+    "look.icon.classic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic"
+          }
+        }
+      }
+    },
+    "look.icon.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The icon could not be changed. Try again."
+          }
+        }
+      }
+    },
+    "look.icon.gfp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GFP"
+          }
+        }
+      }
+    },
+    "look.icon.goggles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goggles"
+          }
+        }
+      }
+    },
+    "look.icon.labCoat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab coat"
+          }
+        }
+      }
+    },
+    "look.icon.partyHat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Party hat"
+          }
+        }
+      }
+    },
+    "look.icon.phenolRed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phenol red"
           }
         }
       }
@@ -485,6 +661,28 @@
         }
       }
     },
+    "look.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "His name"
+          }
+        }
+      }
+    },
+    "look.name.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call him what you like. To wake him you still say \"Hey Erlen\"."
+          }
+        }
+      }
+    },
     "look.outfit": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +701,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goggles"
+          }
+        }
+      }
+    },
+    "look.outfit.labCoat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab coat"
           }
         }
       }
@@ -617,13 +826,35 @@
         }
       }
     },
+    "look.sounds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Little sounds"
+          }
+        }
+      }
+    },
+    "look.sounds.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pop when you poke him, a plink when you pour. Silent when the phone is."
+          }
+        }
+      }
+    },
     "meet.hello": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hi, I'm Erlen!"
+            "value": "Hi, I'm %@!"
           }
         }
       }
@@ -668,6 +899,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safety first!"
+          }
+        }
+      }
+    },
+    "meet.pick.labCoat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ooh... do I look like I know what I'm doing?!"
           }
         }
       }
@@ -722,7 +964,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poke Erlen"
+            "value": "Poke %@"
           }
         }
       }
@@ -1475,17 +1717,6 @@
         }
       }
     },
-    "settings.erlen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erlen"
-          }
-        }
-      }
-    },
     "settings.features": {
       "extractionState": "manual",
       "localizations": {
@@ -1618,6 +1849,17 @@
         }
       }
     },
+    "settings.units": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usual units"
+          }
+        }
+      }
+    },
     "settings.voice": {
       "extractionState": "manual",
       "localizations": {
@@ -1669,6 +1911,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timers"
+          }
+        }
+      }
+    },
+    "units.any": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to the calculator"
+          }
+        }
+      }
+    },
+    "units.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculators start with these where they fit. If you picked another unit on a calculator, that one stays."
+          }
+        }
+      }
+    },
+    "units.concentration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentration"
+          }
+        }
+      }
+    },
+    "units.mass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mass"
+          }
+        }
+      }
+    },
+    "units.volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
           }
         }
       }
