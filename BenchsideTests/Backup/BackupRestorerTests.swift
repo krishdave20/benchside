@@ -6,7 +6,16 @@ import Testing
 /// A restore that is cut off, at every step, and what is left afterwards.
 @MainActor struct BackupRestorerTests {
     private struct PowerCut: Error {}
-    private nonisolated static let steps = ItemFile.allCases.map(\.rawValue) + [TimerStore.name, "settings"]
+    private nonisolated static let everyStep = ItemFile.allCases.map(\.rawValue) + [TimerStore.name, "settings"]
+    /// The Mac cuts off every step. On a phone each one writes megabytes and holds up the app for half
+    /// a second, and the app was closed twice right after all of them, so there it is three.
+    private nonisolated static var steps: [String] {
+        #if targetEnvironment(macCatalyst)
+        everyStep
+        #else
+        [everyStep[0], everyStep[everyStep.count / 2], everyStep[everyStep.count - 1]]
+        #endif
+    }
 
     private func phones() throws -> (phone: BackupPhone, mine: Backup, wanted: Backup) {
         let (phone, other) = (try BackupPhone(), try BackupPhone())
