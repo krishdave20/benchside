@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Every session, in one of three orders. Only the topics are made by anyone. Months and protocols
+/// The Sessions divider: every session, in one of three orders. Only the topics are made by anyone. Months and protocols
 /// come from the record itself.
 struct SessionsPage: View {
     enum Order: String, CaseIterable { case recent, topics, protocols }
 
-    @State private var order = Order.recent
+    @AppStorage("sessionsOrder") private var order = Order.recent
     @State private var editing: TopicDraft?
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
@@ -23,11 +23,10 @@ struct SessionsPage: View {
                 }
             } else {
                 if !log.past.isEmpty {
-                    Picker(Copy.text("notebook.order"), selection: $order) {
-                        ForEach(Order.allCases, id: \.self) { Text(Copy.text("notebook.order.\($0.rawValue)")).tag($0) }
+                    QuietMenu("notebook.order", value: $order, choices: Order.allCases) {
+                        Copy.text("notebook.order.\($0.rawValue)")
                     }
-                    .pickerStyle(.segmented)
-                    .onPage()
+                    .onPage(.first)
                 }
                 // With no past session there is no switch, so the page must not depend on it.
                 switch log.past.isEmpty ? .recent : order {
@@ -37,7 +36,7 @@ struct SessionsPage: View {
                 }
             }
         }
-        .notebookList()
+        .inkList(drawsPaper: false)
         .sheet(item: $editing) { TopicEditor(draft: $0) }
     }
 
@@ -45,7 +44,7 @@ struct SessionsPage: View {
 
     @ViewBuilder private var recent: some View {
         if let session = log.current {
-            SheetTitle("notebook.now")
+            SheetTitle("notebook.now", isFirst: log.past.isEmpty)
             SessionRow(session: session).onSheet()
         }
         ForEach(months, id: \.name) { month in
@@ -84,8 +83,7 @@ struct SessionsPage: View {
             NavigationLink(value: NotebookPage.loose) {
                 NotebookLine(name: Copy.text("topic.loose"), symbol: "doc", detail: text.contents(loose, notes: notes[nil] ?? 0))
             }
-                .padding(.top, outline.isEmpty ? 0 : 6)
-                .onSheet()
+            .onSheet()
         }
         Button { editing = TopicDraft() } label: {
             Label(Copy.text("topic.new"), systemImage: "plus").frame(maxWidth: .infinity)

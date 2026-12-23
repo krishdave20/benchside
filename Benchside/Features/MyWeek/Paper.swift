@@ -45,16 +45,28 @@ struct Paper: Hashable, Sendable {
         guard let consumer = CGDataConsumer(data: data), let context = CGContext(consumer: consumer, mediaBox: &box, nil) else { return nil }
         let setter = CTFramesetterCreateWithAttributedString(settled)
         var start = 0
+        var pages: [CTFrame] = []
         repeat {
-            context.beginPDFPage(nil)
             let page = CTFramesetterCreateFrame(setter, CFRange(location: start, length: 0), CGPath(rect: frame, transform: nil), nil)
-            CTFrameDraw(page, context)
-            context.endPDFPage()
+            pages.append(page)
             let shown = CTFrameGetVisibleStringRange(page).length
             // A page that takes nothing would go on forever.
             guard shown > 0 else { break }
             start += shown
         } while start < settled.length
+        for (index, page) in pages.enumerated() {
+            context.beginPDFPage(nil)
+            CTFrameDraw(page, context)
+            // Printed pages get mixed up.
+            if pages.count > 1 {
+                let number = NSAttributedString(
+                    string: Copy.text("paper.page", String(index + 1), String(pages.count)),
+                    attributes: [.font: UIFont.systemFont(ofSize: 10), .foregroundColor: UIColor.black])
+                context.textPosition = CGPoint(x: frame.minX, y: Self.margin / 2)
+                CTLineDraw(CTLineCreateWithAttributedString(number), context)
+            }
+            context.endPDFPage()
+        }
         context.closePDF()
         return data as Data
     }

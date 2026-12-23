@@ -199,6 +199,17 @@
         }
       }
     },
+    "stock.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kits and lists"
+          }
+        }
+      }
+    },
     "stock.name": {
       "extractionState": "manual",
       "localizations": {
@@ -371,17 +382,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Newest first"
-          }
-        }
-      }
-    },
-    "stock.page.more": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sorting and locations"
           }
         }
       }

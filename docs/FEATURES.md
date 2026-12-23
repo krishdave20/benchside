@@ -637,6 +637,8 @@ In a bench session:
 Out of the lab:
 
 - **Notebook page.** A session as a clean PDF for a lab notebook, with every number as recorded.
+  - Built: opened from an ended session and shown before it is shared. Results keep six digits, not
+    the four on screen. Brain dumps are left out, and the page says how many.
 - **Gel detective.** Two gel photos side by side with your notes on each. It does not interpret
   the bands.
 - **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.
@@ -706,6 +708,9 @@ Writing it up:
 
 - **Methods draft.** A session as plain sentences, using only what was recorded, with gaps marked.
 - **Lab meeting recap.** The week's sessions, photos and notes on one page.
+  - Built: the last 7, 14 or 30 days, with gaps in the notes listed under a heading of their own. Lines
+    can be left out. No model is used, because every line is already a fact or the person's own words.
+    Photos are still to come.
 
 ### Smarter with use (approved by the user, 22 December 2026)
 
@@ -780,6 +785,8 @@ separate features.
     share are matched by name, and their amounts are shown as written and never added up.
 - **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
   shared stocks, and shows the person's own photos side by side. It never names a cause.
+  - Built: two runs of one protocol, opened from a session. It lists steps, outcomes, numbers and notes
+    that differ, and the saved bottles both sessions used. Photos are still to come.
 - **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
   Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
   sound is deleted once the steps are checked unless kept. Anything unclear is marked.

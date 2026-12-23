@@ -6,7 +6,7 @@ struct WeekTitle: View {
     init(_ words: String) { self.words = words }
 
     var body: some View {
-        Text(words).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage()
+        SheetTitle(words: words)
     }
 }
 

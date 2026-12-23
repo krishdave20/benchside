@@ -25,7 +25,8 @@ struct NotebookSearch: View {
                 }
             }
         }
-        .notebookList()
+        .inkList(drawsPaper: false)
+        .scrollDismissesKeyboard(.immediately)
         .offersUndo($offer)
         .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
     }

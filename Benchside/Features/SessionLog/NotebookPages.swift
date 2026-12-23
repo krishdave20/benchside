@@ -36,7 +36,7 @@ extension View {
     func notebookList() -> some View { inkList().undoBar().modifier(TopicUndo()) }
 }
 
-private struct TopicUndo: ViewModifier {
+struct TopicUndo: ViewModifier {
     @Environment(TopicBook.self) private var topics
 
     func body(content: Content) -> some View {
@@ -110,10 +110,13 @@ struct NotebookLine: View {
 /// A heading between two sheets.
 struct SheetTitle: View {
     private let words: String
-    init(_ key: String) { words = Copy.text(key) }
-    init(words: String) { self.words = words }
+    private let isFirst: Bool
+
+    /// `isFirst` is for one at the very top of a page.
+    init(_ key: String, isFirst: Bool = false) { self.init(words: Copy.text(key), isFirst: isFirst) }
+    init(words: String, isFirst: Bool = false) { (self.words, self.isFirst) = (words, isFirst) }
 
     var body: some View {
-        Text(words).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage()
+        Text(words).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage(isFirst ? .first : .title)
     }
 }
