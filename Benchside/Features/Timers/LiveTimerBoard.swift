@@ -26,14 +26,31 @@ enum LiveStatus: Hashable, Sendable {
     private let text = LiveTimerText()
     private var runs: [TimerRun] = []
     private var last: TimerActivityState?
-    /// The timers there were when it was swiped away. Another one brings it back.
-    private var putAway: Set<TimerRun.ID>?
+    private let defaults: UserDefaults
+    private var shown: Shown? { didSet { if shown != oldValue { save() } } }
     private var work: Task<Void, Never>?
     private var isStale = false
 
-    init(port: any LiveShowing, now: @escaping () -> Date = { .now }) {
+    private static let key = "timers.outside"
+
+    /// The last display. It is saved, because iOS forgets one that was swiped away, and the app may have
+    /// been closed at the time.
+    private struct Shown: Hashable, Codable {
+        /// The timers there were. Another one brings the display back.
+        var timers: Set<TimerRun.ID>
+        var since: Date
+        var isPutAway = false
+    }
+
+    init(port: any LiveShowing, defaults: UserDefaults = .standard, now: @escaping () -> Date = { .now }) {
         self.port = port
+        self.defaults = defaults
         self.now = now
+        shown = defaults.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(Shown.self, from: $0) }
+    }
+
+    private func save() {
+        if let shown { defaults.set(try? JSONEncoder().encode(shown), forKey: Self.key) } else { defaults.removeObject(forKey: Self.key) }
     }
 
     /// One task does the work and starts over if the timers changed meanwhile, so an old picture never
@@ -60,35 +77,43 @@ enum LiveStatus: Hashable, Sendable {
     }
 
     private func showNow() async {
-        guard port.isAllowed else { last = nil; return }
         let date = now()
         guard let state = text.state(for: runs, at: date) else {
-            (last, putAway) = (nil, nil)
-            if port.status != .none { await port.end() }
+            (last, shown) = (nil, nil)
+            // Whatever the status is: one that iOS ended by itself can stay on the Lock Screen for hours.
+            await port.end()
             return
         }
-        let staleAt = state.staleAt
-        switch port.status {
-        case .none: await port.start(state, staleAt: staleAt, now: date)
-        case .shown(let since):
-            // It would be gone before the last timer ends, or within a few hours, so it gets a new life.
-            let need = max(state.rows.compactMap(\.until).max() ?? date, date.addingTimeInterval(LiveTimer.systemLimit / 2))
-            if since.addingTimeInterval(LiveTimer.systemLimit) <= need {
-                await port.start(state, staleAt: staleAt, now: date)
-            } else if state != last {
-                await port.update(state, staleAt: staleAt)
-            }
-        case .putAway:
-            let ids = Set(runs.map(\.id))
-            let known = putAway ?? ids
-            guard ids.isSubset(of: known) else {
-                putAway = nil
-                await port.start(state, staleAt: staleAt, now: date)
-                break
-            }
-            putAway = known
+        // Turned off in Settings, which takes it away too, and that is not the same as a swipe.
+        guard port.isAllowed else { (last, shown) = (nil, nil); return }
+        let ids = Set(runs.map(\.id))
+        let status = port.status
+        if let shown, isPutAway(shown, status: status, at: date), ids.isSubset(of: shown.timers) {
+            self.shown?.isPutAway = true
+        } else if case .shown(let since) = status, !needsNewLife(state, since: since, at: date) {
+            if state != last { await port.update(state, staleAt: state.staleAt) }
+            shown = Shown(timers: ids, since: since)
+        } else {
+            await port.start(state, staleAt: state.staleAt, now: date)
+            // iOS can refuse, and then there is nothing to swipe away.
+            if case .shown(let since) = port.status { shown = Shown(timers: ids, since: since) } else { shown = nil }
         }
         last = state
+    }
+
+    /// Before the limit only a swipe takes it away. Past the limit iOS does.
+    private func isPutAway(_ shown: Shown, status: LiveStatus, at date: Date) -> Bool {
+        switch status {
+        case .shown: false
+        case .putAway: true
+        case .none: shown.isPutAway || shown.since.addingTimeInterval(LiveTimer.systemLimit) > date
+        }
+    }
+
+    /// It would be gone before the last timer ends, or within a few hours.
+    private func needsNewLife(_ state: TimerActivityState, since: Date, at date: Date) -> Bool {
+        let need = max(state.rows.compactMap(\.until).max() ?? date, date.addingTimeInterval(LiveTimer.systemLimit / 2))
+        return since.addingTimeInterval(LiveTimer.systemLimit) <= need
     }
 }
 

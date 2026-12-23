@@ -5,6 +5,10 @@ import Testing
 
 @MainActor @Suite struct LiveTimerTests {
     private let start = Date(timeIntervalSinceReferenceDate: 800_000_000)
+    private let defaults: UserDefaults
+
+    init() throws { defaults = try #require(UserDefaults(suiteName: "LiveTimerTests.\(UUID())")) }
+
     private func at(_ seconds: Double) -> Date { start.addingTimeInterval(seconds) }
 
     private func step(_ name: String?, _ seconds: Double?) -> TimerProgram.Step {
@@ -92,12 +96,14 @@ import Testing
 
     private final class FakeLive: LiveShowing {
         var isAllowed = true
+        var refuses = false
         var status = LiveStatus.none
         var states: [TimerActivityState] = []
         var staleAt: Date?
         var starts = 0, ends = 0
         func start(_ state: TimerActivityState, staleAt: Date?, now: Date) async {
             await Task.yield()
+            if refuses { return }
             (status, self.staleAt) = (.shown(since: now), staleAt)
             states.append(state)
             starts += 1
@@ -114,7 +120,7 @@ import Testing
 
     @Test func itStartsMovesAlongAndEnds() async throws {
         let port = FakeLive(), clock = Clock()
-        let board = LiveTimerBoard(port: port, now: { clock.now })
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
         let tea = try run([step("Boil", 60), step("Steep", 120)])
         await board.show([tea])
         #expect(port.starts == 1 && port.staleAt == at(60) && board.nextChange() == at(60))
@@ -125,14 +131,12 @@ import Testing
         #expect(port.starts == 1 && port.states.last?.rows.first?.coming.isEmpty == true && board.nextChange() == at(180))
         clock.now = at(181)
         await board.show([tea])
-        #expect(port.ends == 1 && board.nextChange() == nil)
-        await board.show([])
-        #expect(port.ends == 1)
+        #expect(port.ends == 1 && port.status == .none && board.nextChange() == nil)
     }
 
     @Test func aDisplayThatWouldRunOutIsRenewed() async throws {
         let port = FakeLive(), clock = Clock()
-        let board = LiveTimerBoard(port: port, now: { clock.now })
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
         let long = try run([step(nil, 10 * 3600)])
         await board.show([long])
         #expect(port.starts == 0)
@@ -146,7 +150,7 @@ import Testing
 
     @Test func swipedAwayItStaysAwayUntilAnotherTimer() async throws {
         let port = FakeLive(), clock = Clock()
-        let board = LiveTimerBoard(port: port, now: { clock.now })
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
         var tea = try run([step(nil, 600)])
         await board.show([tea])
         port.status = .putAway
@@ -157,16 +161,90 @@ import Testing
         #expect(port.starts == 2)
     }
 
+    /// Past the limit the status is none, but iOS can leave the ended one on the Lock Screen.
+    @Test func oneThatIOSEndedIsClearedToo() async throws {
+        let port = FakeLive(), clock = Clock()
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
+        await board.show([try run([step(nil, 7 * 3600)])])
+        clock.now = at(9 * 3600)
+        port.status = .none
+        await board.show([])
+        #expect(port.ends == 1)
+    }
+
+    @Test(arguments: [true, false])
+    func swipedAwayItStaysAwayAfterARelaunch(seen: Bool) async throws {
+        let port = FakeLive(), clock = Clock()
+        let tea = try run([step(nil, 7 * 3600)])
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
+        await board.show([tea])
+        port.status = .putAway
+        // Either the app saw the swipe before it was closed, or it was closed at the time.
+        if seen { await board.show([tea]) }
+
+        // iOS has forgotten it by the next launch.
+        let next = FakeLive()
+        clock.now = at(60)
+        await LiveTimerBoard(port: next, defaults: defaults, now: { clock.now }).show([tea])
+        let again = LiveTimerBoard(port: next, defaults: defaults, now: { clock.now })
+        await again.show([tea])
+        #expect(next.starts == 0)
+        await again.show([tea, try run("Toast", [step(nil, 600)])])
+        #expect(next.starts == 1)
+    }
+
+    @Test func swipedAwayItStaysAwayPastTheLimit() async throws {
+        let port = FakeLive(), clock = Clock()
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
+        var tea = try run([step(nil, 7 * 3600)])
+        await board.show([tea])
+        port.status = .putAway
+        tea.pause(at: at(5))
+        await board.show([tea])
+        port.status = .none
+        clock.now = at(9 * 3600)
+        await board.show([tea])
+        #expect(port.starts == 1)
+    }
+
+    @Test func oneThatRanOutOrWasRefusedIsNotTakenForASwipe() async throws {
+        let port = FakeLive(), clock = Clock()
+        var tea = try run([step(nil, 7 * 3600)])
+        tea.pause(at: at(5))
+        await LiveTimerBoard(port: port, defaults: defaults, now: { clock.now }).show([tea])
+        port.status = .none
+        clock.now = at(9 * 3600)
+        port.refuses = true
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
+        await board.show([tea])
+        #expect(port.starts == 1)
+        port.refuses = false
+        await board.show([tea])
+        #expect(port.starts == 2)
+    }
+
+    @Test func turnedOffAndOnAgainItComesBack() async throws {
+        let port = FakeLive(), clock = Clock()
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
+        let tea = try run([step(nil, 600)])
+        await board.show([tea])
+        (port.isAllowed, port.status) = (false, .none)
+        await board.show([tea])
+        port.isAllowed = true
+        await board.show([tea])
+        #expect(port.starts == 2)
+    }
+
     @Test func turnedOffInSettingsNothingIsSent() async throws {
         let port = FakeLive()
         port.isAllowed = false
-        await LiveTimerBoard(port: port).show([try TimerRun(name: "Tea", duration: TimeSpan(5, .minutes), start: .now)])
+        await LiveTimerBoard(port: port, defaults: defaults).show([try TimerRun(name: "Tea", duration: TimeSpan(5, .minutes), start: .now)])
         #expect(port.states.isEmpty)
     }
 
     @Test func theLatestTimersLandLast() async throws {
         let port = FakeLive(), clock = Clock()
-        let board = LiveTimerBoard(port: port, now: { clock.now })
+        let board = LiveTimerBoard(port: port, defaults: defaults, now: { clock.now })
         let one = try run("One", [step(nil, 60)]), two = try run("Two", [step(nil, 90)])
         async let first: Void = board.show([one])
         async let second: Void = board.show([two])

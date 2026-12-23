@@ -86,6 +86,9 @@ import Observation
         let wanted = list.alerts(after: date)
         let permission = await alerts.permission()
         guard permission == .allowed else {
+            // Old ones may still be waiting from before, and would come if notifications were turned on again
+            // with the app closed. A deleted or changed reminder must not.
+            _ = await alerts.replaceReminders(with: [])
             notice = wanted.isEmpty ? nil : permission == .denied ? .notificationsOff : .notAsked
             return
         }

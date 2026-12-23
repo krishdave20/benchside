@@ -37,8 +37,11 @@ enum SavedSettings {
     /// The `EventLink` in a lab meeting does stay in the backup. It also has the name the calendar's
     /// server gave the event, which is the same on every phone. Where nothing fits, it does nothing.
     ///
-    /// A mute belongs to the session that is running on this phone.
-    static let leftOut: Set<String> = ["backup.lastSaved", "sessionMuted", "calendars.on", "calendars.ticked", "calendars.leftOut"]
+    /// A mute belongs to the session that is running on this phone, and `timers.outside` to what is on its
+    /// Lock Screen.
+    static let leftOut: Set<String> = [
+        "backup.lastSaved", "sessionMuted", "calendars.on", "calendars.ticked", "calendars.leftOut", "timers.outside",
+    ]
 
     /// For taking screenshots and pictures, from the launch and never saved.
     static let leftOutFamilies = ["shot.", "ERLEN_"]
