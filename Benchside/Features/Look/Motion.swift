@@ -1,13 +1,10 @@
 import SwiftUI
 
 // Small movements shared by every screen, with the same timing as on the website. Each one plays
-// once and stops, never waits for a tap or blocks one, and does nothing with Reduce Motion.
+// once and stops, never waits for a tap or blocks one, and does nothing when `staysStill` is set. The moves on the spot are in `Move.swift`.
 // Keep them on drawings and headings. Nothing moves behind a number.
 
 extension View {
-    /// A small jump on the spot, each time the value changes.
-    func hops(on trigger: some Equatable) -> some View { modifier(Hop(trigger: trigger)) }
-
     /// Drops in from above and settles, once, when it first appears. Give each piece of a row a
     /// slightly later start.
     func lands(after delay: Double = 0) -> some View { modifier(Land(delay: delay)) }
@@ -19,11 +16,11 @@ extension View {
 /// A line that draws itself, for under a heading.
 struct DrawnLine: View {
     @State private var end = 0.0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
 
     var body: some View {
         Wobble()
-            .trim(from: 0, to: reduceMotion ? 1 : end)
+            .trim(from: 0, to: staysStill ? 1 : end)
             .stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round))
             .frame(height: 6)
             .accessibilityHidden(true)
@@ -56,43 +53,10 @@ private extension View {
     }
 }
 
-private struct Hop<Trigger: Equatable>: ViewModifier {
-    let trigger: Trigger
-    @State private var hops = 0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        content
-            .keyframeAnimator(initialValue: Squash(), trigger: hops) { view, squash in
-                view.squashed(squash)
-            } keyframes: { _ in
-                KeyframeTrack(\.width) {
-                    CubicKeyframe(1.06, duration: 0.125)
-                    CubicKeyframe(0.97, duration: 0.15)
-                    CubicKeyframe(1.04, duration: 0.135)
-                    CubicKeyframe(1, duration: 0.09)
-                }
-                KeyframeTrack(\.height) {
-                    CubicKeyframe(0.93, duration: 0.125)
-                    CubicKeyframe(1.04, duration: 0.15)
-                    CubicKeyframe(0.96, duration: 0.135)
-                    CubicKeyframe(1, duration: 0.09)
-                }
-                KeyframeTrack(\.lift) {
-                    CubicKeyframe(0, duration: 0.125)
-                    CubicKeyframe(-12, duration: 0.15)
-                    CubicKeyframe(0, duration: 0.135)
-                    CubicKeyframe(0, duration: 0.09)
-                }
-            }
-            .onChange(of: trigger) { if !reduceMotion { hops += 1 } }
-    }
-}
-
 private struct Land: ViewModifier {
     let delay: Double
     @State private var hasStarted = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
 
     func body(content: Content) -> some View {
         content
@@ -121,9 +85,9 @@ private struct Land: ViewModifier {
                 }
             }
             // Out of sight until the drop begins, so it is not seen standing there first.
-            .opacity(hasStarted || reduceMotion ? 1 : 0)
+            .opacity(hasStarted || staysStill ? 1 : 0)
             .task {
-                guard !hasStarted, !reduceMotion else { return }
+                guard !hasStarted, !staysStill else { return }
                 try? await Task.sleep(for: .seconds(delay))
                 hasStarted = true
             }
@@ -132,7 +96,7 @@ private struct Land: ViewModifier {
 
 private struct Swipe: ViewModifier {
     @State private var width = 0.0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
 
     func body(content: Content) -> some View {
         content
@@ -141,7 +105,7 @@ private struct Swipe: ViewModifier {
                     .mask(alignment: .leading) {
                         // Wider than the words, because the stroke starts and ends outside them.
                         GeometryReader { box in
-                            Rectangle().frame(width: (box.size.width + 20) * (reduceMotion ? 1 : width)).offset(x: -10)
+                            Rectangle().frame(width: (box.size.width + 20) * (staysStill ? 1 : width)).offset(x: -10)
                         }
                     }
             }

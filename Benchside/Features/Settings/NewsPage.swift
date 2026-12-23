@@ -2,7 +2,7 @@ import SwiftUI
 
 /// What changed, newest first. A new entry goes at the top, once the change has landed.
 enum News: String, CaseIterable, Identifiable {
-    case protocols, voice, settings, sessions, stocks
+    case deleting, protocols, voice, settings, sessions, stocks
 
     var id: String { rawValue }
 }
@@ -10,7 +10,7 @@ enum News: String, CaseIterable, Identifiable {
 struct NewsPage: View {
     var body: some View {
         SettingsScroll(title: "settings.news") {
-            InkSheet(items: News.allCases) { entry in
+            RuledRows(items: News.allCases) { entry in
                 SettingsText(title: Copy.text("news.\(entry.rawValue)"), text: Copy.text("news.\(entry.rawValue).body"))
             }
         }

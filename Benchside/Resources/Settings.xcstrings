@@ -45,17 +45,6 @@
         }
       }
     },
-    "about.flask": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erlen the flask"
-          }
-        }
-      }
-    },
     "about.goodAt": {
       "extractionState": "manual",
       "localizations": {
@@ -122,17 +111,6 @@
         }
       }
     },
-    "about.poke": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Go on, poke him!"
-          }
-        }
-      }
-    },
     "about.privacy": {
       "extractionState": "manual",
       "localizations": {
@@ -151,105 +129,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your phone turns speech into text by itself. No account, and nothing gets sent anywhere. What you save is in the phone's own backup, if you make one."
-          }
-        }
-      }
-    },
-    "about.tap.bloop": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bloop!!!"
-          }
-        }
-      }
-    },
-    "about.tap.dizzy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give it a second to stop... sloshing."
-          }
-        }
-      }
-    },
-    "about.tap.goggles": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Goggles first, questions later!"
-          }
-        }
-      }
-    },
-    "about.tap.party": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A single clean band?!?! Party hat!"
-          }
-        }
-      }
-    },
-    "about.tap.settle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shh... the precipitate is settling."
-          }
-        }
-      }
-    },
-    "about.tap.squash": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borosilicate is NOT supposed to do that?!"
-          }
-        }
-      }
-    },
-    "about.tap.swirl": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swirled, not shaken."
-          }
-        }
-      }
-    },
-    "about.tap.tickle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hey!! That meniscus is ticklish!"
-          }
-        }
-      }
-    },
-    "about.tap.twenty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Twenty taps!!! Call it a replicate."
           }
         }
       }
@@ -617,6 +496,28 @@
         }
       }
     },
+    "look.moves": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Little movements"
+          }
+        }
+      }
+    },
+    "look.moves.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hops, wobbles and sloshing. Reduce Motion on your phone always turns them off."
+          }
+        }
+      }
+    },
     "look.outfit": {
       "extractionState": "manual",
       "localizations": {
@@ -645,7 +546,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing"
+            "value": "Plain"
           }
         }
       }
@@ -804,6 +705,237 @@
         }
       }
     },
+    "meet.hello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi, I'm Erlen!"
+          }
+        }
+      }
+    },
+    "meet.liquid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "meet.pick.gfp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is this... GFP?!?!"
+          }
+        }
+      }
+    },
+    "meet.pick.goggles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety first!"
+          }
+        }
+      }
+    },
+    "meet.pick.lbBroth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uh... somebody check the pH?!"
+          }
+        }
+      }
+    },
+    "meet.pick.normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to normal... phew!"
+          }
+        }
+      }
+    },
+    "meet.pick.partyHat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WAIT... DID SOMETHING WORK?!?!?!?!?!?!"
+          }
+        }
+      }
+    },
+    "meet.pick.phenolRed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phenol red... classic!"
+          }
+        }
+      }
+    },
+    "meet.poke": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poke Erlen"
+          }
+        }
+      }
+    },
+    "meet.poke.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was MY idea, you know! \"Erlen\"!"
+          }
+        }
+      }
+    },
+    "meet.poke.10": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STILL poking?! Your gel is done!!!"
+          }
+        }
+      }
+    },
+    "meet.poke.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hey!!! That's my glass!"
+          }
+        }
+      }
+    },
+    "meet.poke.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful... this is FULL!"
+          }
+        }
+      }
+    },
+    "meet.poke.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hehe... okay... that tickles!!!"
+          }
+        }
+      }
+    },
+    "meet.poke.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't you have... cells to feed?!"
+          }
+        }
+      }
+    },
+    "meet.poke.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "THIS is why people buy plastic!"
+          }
+        }
+      }
+    },
+    "meet.poke.7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHEEEEEEE!!!!!!!!"
+          }
+        }
+      }
+    },
+    "meet.poke.8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now everything is mixed... was that the plan?!?!?!?!"
+          }
+        }
+      }
+    },
+    "meet.poke.9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zzz... zzz... incubating..."
+          }
+        }
+      }
+    },
+    "news.deleting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossing things out"
+          }
+        }
+      }
+    },
+    "news.deleting.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a note, an entry or a whole session to delete it, with Undo for second thoughts. Notes can be edited, and a session can have a name."
+          }
+        }
+      }
+    },
     "news.protocols": {
       "extractionState": "manual",
       "localizations": {
@@ -854,7 +986,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings, tidied up"
+            "value": "Erlen moved into Settings"
           }
         }
       }
@@ -865,7 +997,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Look and fun page changes the paper, refills the flask... and finds him some goggles!"
+            "value": "He's at the top of the page. Poke him, refill him... find him some goggles!"
           }
         }
       }

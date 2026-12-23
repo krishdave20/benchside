@@ -21,6 +21,8 @@ struct InkSheet<Item: Identifiable, Row: View>: View {
 /// What a row that opens a page shows. Put it in a link or a button.
 struct InkRow<Icon: View>: View {
     let title: String
+    /// Room at the sides. Rows without a sheet around them need less.
+    var inset: CGFloat = 20
     @ViewBuilder let icon: Icon
     @Environment(\.atBench) private var atBench
 
@@ -36,7 +38,7 @@ struct InkRow<Icon: View>: View {
                 .foregroundStyle(Look.faintInk)
                 .accessibilityHidden(true)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, inset)
         .padding(.vertical, 12)
         .frame(minHeight: atBench ? 80 : 70)
         .contentShape(Rectangle())
@@ -44,8 +46,8 @@ struct InkRow<Icon: View>: View {
 }
 
 extension InkRow where Icon == AnyView {
-    init(title: String, symbol: String) {
-        self.init(title: title) {
+    init(title: String, symbol: String, inset: CGFloat = 20) {
+        self.init(title: title, inset: inset) {
             AnyView(Image(systemName: symbol).font(.title2.weight(.semibold)).foregroundStyle(Look.accent))
         }
     }

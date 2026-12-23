@@ -1,5 +1,27 @@
 import SwiftUI
 
+enum SettingsStyle {
+    static let margin: CGFloat = 20
+}
+
+/// Rows between strong ink rules, like the table about Erlen on the website.
+struct RuledRows<Item: Identifiable, Row: View>: View {
+    let items: [Item]
+    @ViewBuilder let row: (Item) -> Row
+
+    var body: some View {
+        VStack(spacing: 0) {
+            rule
+            ForEach(items) { item in
+                row(item)
+                rule
+            }
+        }
+    }
+
+    private var rule: some View { Look.ink.frame(height: Look.line).accessibilityHidden(true) }
+}
+
 /// A page of settings: sheets on the notebook page, with room between them.
 struct SettingsScroll<Content: View>: View {
     let title: String
@@ -7,8 +29,8 @@ struct SettingsScroll<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 34) { content }
-                .padding(20)
+            VStack(alignment: .leading, spacing: 44) { content }
+                .padding(SettingsStyle.margin)
         }
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
@@ -24,7 +46,7 @@ struct SettingsSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.text(title)).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
+            Text(Copy.text(title)).font(Look.title(.title)).accessibilityAddTraits(.isHeader)
             content
         }
     }
@@ -42,8 +64,8 @@ struct SettingsText: View {
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 4)
+        .padding(.vertical, 16)
         .accessibilityElement(children: .combine)
     }
 }

@@ -13,6 +13,7 @@ struct RootView: View {
     let board: TimerBoard
     let lexicon: LabLexicon
     @AppStorage(PageStyle.key) private var style = PageStyle.system
+    @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
     @Environment(SessionLog.self) private var log
     @Environment(\.scenePhase) private var scenePhase
@@ -37,6 +38,7 @@ struct RootView: View {
         }
         .tint(Look.accent)
         .preferredColorScheme(style.colorScheme)
+        .environment(\.littleMovements, littleMovements)
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification)) { _ in
             Task { await voices.refresh() }
         }

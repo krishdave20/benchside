@@ -42,7 +42,7 @@ struct FeaturesPage: View {
 
     var body: some View {
         SettingsScroll(title: "settings.features") {
-            InkSheet(items: Feature.allCases) { row($0) }.buttonStyle(PressStyle())
+            RuledRows(items: Feature.allCases) { row($0) }.buttonStyle(PressStyle())
         }
     }
 
@@ -60,7 +60,7 @@ struct FeaturesPage: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Look.accent)
                 .frame(width: 38)
-                .padding(.leading, 20)
+                .padding(.trailing, 12)
                 .accessibilityHidden(true)
             SettingsText(
                 title: Copy.text("feature.\(feature.rawValue)"), text: Copy.text("feature.\(feature.rawValue).body"))

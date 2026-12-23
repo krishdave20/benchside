@@ -18,33 +18,31 @@ enum SettingsPage: String, Identifiable {
     }
 }
 
-/// A short first page: who this is, a few rows, and the small print.
+/// Erlen himself, a few rows, and the small print.
 struct SettingsView: View {
     let voices: VoiceCatalog
     let lexicon: LabLexicon
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
-    @State private var taps = 0
 
     var body: some View {
         NavigationStack(path: $path) {
             SettingsScroll(title: "tab.settings") {
-                header
+                MeetErlen()
                 SettingsSection(title: "settings.lab") {
-                    InkSheet(items: LabRow.all) { row in
+                    RuledRows(items: LabRow.all) { row in
                         switch row {
                         case .page(let page): link(page)
                         case .tool(let tool):
                             NavigationLink(value: tool) {
-                                InkRow(title: Copy.text("tool.\(tool.rawValue)")) {
+                                InkRow(title: Copy.text("tool.\(tool.rawValue)"), inset: 4) {
                                     Labware(kind: tool.labware, isStill: true).frame(height: 46)
                                 }
                             }
                         }
                     }
                 }
-                SettingsSection(title: "settings.erlen") { rows([.look, .voice, .about]) }
-                rows([.features, .news])
+                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .features, .news]) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
@@ -69,23 +67,10 @@ struct SettingsView: View {
         #endif
     }
 
-    private var header: some View {
-        VStack(spacing: 14) {
-            ErlenOnBench(taps: $taps)
-            VStack(spacing: 4) {
-                Text(Copy.text("app.name")).font(Look.title(.largeTitle)).accessibilityAddTraits(.isHeader)
-                DrawnLine().frame(width: 120)
-                Text(Copy.text("app.line")).foregroundStyle(Look.faintInk)
-            }
-            .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func rows(_ pages: [SettingsPage]) -> some View { InkSheet(items: pages) { link($0) } }
+    private func rows(_ pages: [SettingsPage]) -> some View { RuledRows(items: pages) { link($0) } }
 
     private func link(_ page: SettingsPage) -> some View {
-        NavigationLink(value: page) { InkRow(title: Copy.text("settings.\(page.rawValue)"), symbol: page.symbol) }
+        NavigationLink(value: page) { InkRow(title: Copy.text("settings.\(page.rawValue)"), symbol: page.symbol, inset: 4) }
     }
 }
 
@@ -107,10 +92,16 @@ private enum LabRow: Identifiable {
 struct SettingsFooter: View {
     /// Chosen once for each visit, so it does not change while someone reads it.
     @State private var line = Int.random(in: 1...Self.lines)
-    static let lines = 5
+    static let lines = 6
 
     var body: some View {
         VStack(spacing: 10) {
+            VStack(spacing: 4) {
+                Text(Copy.text("app.name")).font(Look.title(.largeTitle)).accessibilityAddTraits(.isHeader)
+                DrawnLine().frame(width: 120)
+                Text(Copy.text("app.line")).font(.body)
+            }
+            .foregroundStyle(Look.ink)
             if let website = AppFacts.website {
                 Link(destination: website) {
                     HStack(spacing: 6) {
