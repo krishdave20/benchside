@@ -50,6 +50,22 @@ struct PhonemeTokens: Sendable {
         } else if !current.isEmpty {
             pieces.append(current)
         }
-        return pieces
+        return pieces.flatMap(fitting)
+    }
+
+    /// Cuts a sentence that is too long for the model at a comma, or else between two words.
+    private static func fitting(_ piece: String) -> [String] {
+        var rest = Array(piece.unicodeScalars)
+        var parts: [String] = []
+        func text(_ scalars: some Sequence<Unicode.Scalar>) -> String { String(String.UnicodeScalarView(scalars)) }
+        while rest.count > limit {
+            let start = rest.prefix(limit)
+            let pause = start.indices.last { $0 > 0 && start[$0] == " " && ",;:—".unicodeScalars.contains(start[$0 - 1]) }
+            // A comma very early on would leave a scrap, so then any space will do.
+            let cut = pause.flatMap { $0 > limit / 3 ? $0 : nil } ?? start.lastIndex(of: " ") ?? limit
+            parts.append(text(rest[..<cut]))
+            rest = Array(rest[cut...].drop { $0 == " " })
+        }
+        return rest.isEmpty ? parts : parts + [text(rest)]
     }
 }
