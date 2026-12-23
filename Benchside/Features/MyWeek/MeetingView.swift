@@ -49,6 +49,7 @@ struct MeetingView: View {
     private func top(_ meeting: LabMeeting) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(text.when(meeting)).font(Look.title(.title2)).monospacedDigit()
+            MeetingCalendarCard(meeting: meeting)
             Button { isPicking = true } label: {
                 Label(Copy.text("week.pick.record"), systemImage: "book.closed").frame(maxWidth: .infinity)
             }
