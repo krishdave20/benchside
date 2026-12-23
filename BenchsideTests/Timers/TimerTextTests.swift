@@ -20,7 +20,7 @@ import UserNotifications
         ])
         #expect(all[0].body == "Step two, 10\u{00A0}s.")
         #expect(all[6].body == "30\u{00A0}s.")
-        #expect(all[7].body == "On hold until someone stops it.")
+        #expect(all[7].body == "Step five. On hold until someone stops it.")
     }
 
     @Test func aHoldAsksForSomeone() throws {

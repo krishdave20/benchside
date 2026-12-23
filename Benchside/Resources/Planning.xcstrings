@@ -815,6 +815,204 @@
         }
       }
     },
+    "stagger.both": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "stagger.collision": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are only %3$@ apart: %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "stagger.collision.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And %@ more like it."
+          }
+        }
+      }
+    },
+    "stagger.collision.same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These fall at the same moment: %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "stagger.fewer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do %@ at a time"
+          }
+        }
+      }
+    },
+    "stagger.gap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gap: %@"
+          }
+        }
+      }
+    },
+    "stagger.gap.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time you need to handle one sample."
+          }
+        }
+      }
+    },
+    "stagger.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "stagger.order": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In this order"
+          }
+        }
+      }
+    },
+    "stagger.pick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the time each sample needs"
+          }
+        }
+      }
+    },
+    "stagger.pick.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ minutes for each sample"
+          }
+        }
+      }
+    },
+    "stagger.samples": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samples: %@"
+          }
+        }
+      }
+    },
+    "stagger.seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ s"
+          }
+        }
+      }
+    },
+    "stagger.signal.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start sample %@"
+          }
+        }
+      }
+    },
+    "stagger.signal.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop sample %@"
+          }
+        }
+      }
+    },
+    "stagger.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start sample 1 now"
+          }
+        }
+      }
+    },
+    "stagger.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ samples, %2$@ each"
+          }
+        }
+      }
+    },
+    "stagger.tooShort": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not even two samples fit. Set a shorter gap."
+          }
+        }
+      }
+    },
     "thaw.add": {
       "extractionState": "manual",
       "localizations": {
@@ -987,6 +1185,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thaw reminders"
+          }
+        }
+      }
+    },
+    "timers.then": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: %@"
           }
         }
       }

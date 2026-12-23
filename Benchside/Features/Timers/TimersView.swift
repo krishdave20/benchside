@@ -5,6 +5,9 @@ struct TimersView: View {
     let board: TimerBoard
     @State private var name = ""
     @State private var isSettingTime = false
+    @State private var samples = 1
+    @State private var staggering: StaggerRequest?
+    @State private var afterPicker: StaggerRequest?
     @FocusState private var isNaming: Bool
 
     private static let quickMinutes = [1, 5, 10, 15, 30, 60]
@@ -21,6 +24,10 @@ struct TimersView: View {
                             ForEach(board.timers.inOrder(at: moment.date)) { run in
                                 TimerCard(run: run, date: moment.date, board: board)
                             }
+                            ForEach(board.timers.clashes(at: moment.date), id: \.self) { clash in
+                                ProblemLabel(text: text.clash(board.timers[clash.first]?.name, board.timers[clash.second]?.name))
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
                     }
                     BreakButton(board: board)
@@ -32,8 +39,15 @@ struct TimersView: View {
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text("tab.timers"))
-            .sheet(isPresented: $isSettingTime) {
-                TimePicker { start($0) }
+            .sheet(isPresented: $isSettingTime, onDismiss: { (staggering, afterPicker) = (afterPicker, nil) }) {
+                TimePicker(isStaggering: samples > 1) { start($0) }
+            }
+            .sheet(item: $staggering) { request in
+                StaggerSheet(request) { program in
+                    // It always has steps, and each is at least a second long.
+                    _ = try? board.start(name: request.name, program: program)
+                    clear()
+                }
             }
         }
     }
@@ -51,13 +65,14 @@ struct TimersView: View {
                 .focused($isNaming)
                 .inkField(isFocused: isNaming)
                 .accessibilityLabel(Copy.text("timers.name.label"))
-            Text(Copy.text("timers.quick")).foregroundStyle(Look.faintInk)
+            SampleStepper(samples: $samples)
+            Text(Copy.text(samples > 1 ? "stagger.pick" : "timers.quick")).foregroundStyle(Look.faintInk)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
                 ForEach(Self.quickMinutes, id: \.self) { minutes in
                     Button { start(TimeSpan(Double(minutes), .minutes)) } label: {
                         Text(Copy.text("timers.quick.item", String(minutes))).frame(maxWidth: .infinity)
                     }
-                    .accessibilityLabel(Copy.text("timers.quick.label", String(minutes)))
+                    .accessibilityLabel(Copy.text(samples > 1 ? "stagger.pick.label" : "timers.quick.label", String(minutes)))
                 }
             }
             .buttonStyle(InkButtonStyle())
@@ -70,9 +85,20 @@ struct TimersView: View {
     }
 
     private func start(_ duration: TimeSpan) {
+        guard samples == 1 else {
+            let request = StaggerRequest(name: name.nilIfBlank, samples: samples, each: duration)
+            // The time picker has to be gone before another sheet can open.
+            if isSettingTime { afterPicker = request } else { staggering = request }
+            return
+        }
         // Every time offered here is above zero, which is all that `start` can refuse.
         _ = try? board.start(name: name.nilIfBlank, duration: duration)
+        clear()
+    }
+
+    private func clear() {
         name = ""
+        samples = 1
         isNaming = false
     }
 }
@@ -96,6 +122,7 @@ struct TimerCard: View {
                         .accessibilityLabel(Copy.text("timers.left", TimerClock.spoken(left)))
                 }
                 status(phase)
+                steps(phase)
             }
             // One under the other once the words need the width.
             ViewThatFits(in: .horizontal) {
@@ -113,6 +140,16 @@ struct TimerCard: View {
         }
     }
 
+    /// What to do now and next, for a timer with named steps.
+    @ViewBuilder private func steps(_ phase: TimerRun.Phase) -> some View {
+        if phase != .finished, run.program.stages.contains(where: { $0.steps.count > 1 }) {
+            if let now = run.place(at: date)?.step.name { Text(text.name(now)).font(.headline) }
+            if let next = run.nextStepName(at: date) {
+                Text(Copy.text("timers.then", text.name(next))).foregroundStyle(Look.faintInk)
+            }
+        }
+    }
+
     @ViewBuilder private func buttons(_ phase: TimerRun.Phase) -> some View {
         if phase == .running {
             Button(Copy.text("timers.pause")) { board.pause(run.id) }
@@ -121,8 +158,9 @@ struct TimerCard: View {
         } else if run.nextWait(at: date) != nil {
             Button(Copy.text("timers.next")) { board.skip(run.id) }
         }
-        Button(Copy.text(phase == .finished ? "timers.clear" : "timers.stop")) {
-            if phase == .finished { board.remove(run.id) } else { isAskingToStop = true }
+        let isDone = phase == .finished || run.isOnlyWaitingToBeCleared(at: date)
+        Button(Copy.text(isDone ? "timers.clear" : "timers.stop")) {
+            if isDone { board.remove(run.id) } else { isAskingToStop = true }
         }
     }
 
@@ -161,6 +199,7 @@ enum TimerClock {
 }
 
 private struct TimePicker: View {
+    var isStaggering = false
     let start: (TimeSpan) -> Void
     @State private var hours = 0
     @State private var minutes = 20
@@ -178,7 +217,7 @@ private struct TimePicker: View {
             }
             HStack(spacing: 12) {
                 Button(Copy.text("timers.cancel")) { dismiss() }.buttonStyle(InkButtonStyle())
-                Button(Copy.text("timers.start")) {
+                Button(Copy.text(isStaggering ? "stagger.next" : "timers.start")) {
                     start(TimeSpan(Double(total), .seconds))
                     dismiss()
                 }
