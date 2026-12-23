@@ -103,7 +103,7 @@ struct SessionPaperView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(Copy.text("note.close")) { dismiss() } }
-                ToolbarItem(placement: .primaryAction) { if let session = log[id] { SharePaperMenu(paper: paper(session)) } }
+                ToolbarItem(placement: .primaryAction) { if let session = log[id] { SharePaperMenu(paper: paper(session), table: SessionTable().table(session)) } }
             }
         }
         .tint(Look.accent)

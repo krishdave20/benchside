@@ -1805,6 +1805,17 @@
         }
       }
     },
+    "week.share.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy for Notion or Docs"
+          }
+        }
+      }
+    },
     "week.share.pdf": {
       "extractionState": "manual",
       "localizations": {
@@ -1812,6 +1823,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "As a PDF"
+          }
+        }
+      }
+    },
+    "week.share.table": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As a spreadsheet"
           }
         }
       }

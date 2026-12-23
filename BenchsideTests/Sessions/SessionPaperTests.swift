@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
+import UIKit
 
 @testable import Benchside
 
@@ -33,6 +34,49 @@ import Testing
             #expect(words.contains(value), "\(value) in \(words)")
         }
         #expect(!words.contains("paper.") && !words.contains("%"))
+    }
+
+    /// One number to a cell, as a computer writes it, so a formula works wherever the phone is from.
+    @Test func theSpreadsheetHasEveryNumberAlone() throws {
+        let record = CalculationRecord(
+            kind: .dilution,
+            inputs: [
+                RecordedItem(.stockConcentration, MassConcentration(100, .milligramsPerMilliliter)),
+                RecordedItem(.finalVolume, Volume(5, .milliliters)),
+            ],
+            formula: "C1V1 = C2V2", results: [RecordedItem(.stockVolume, Volume(5.12345, .microliters), isEstimate: true)], warnings: [])
+        let table = SessionTable().table(try W.session([
+            .calculation(LoggedCalculation(record, reagent: "ampicillin")),
+            .reading(LoggedValue("annealing temperature", .temperature(Temperature(58.5, .celsius)))),
+            W.note("=2+2, \"faint\"\nlane 3"), W.note("so tired", [.dump]),
+        ]))
+        #expect(table.rows.allSatisfy { $0.count == 7 })
+        #expect(table.rows.map { Array($0[4...5]) } == [
+            ["Number", "Unit"], ["100", "mg/mL"], ["5", "mL"], ["5.12345", "µL"], ["58.5", "°C"], ["", ""],
+        ])
+        #expect(table.rows[3][6].isEmpty == false)
+        #expect(table.rows[1][0].wholeMatch(of: /\d{4}-\d\d-\d\d/) != nil && table.rows[1][1].wholeMatch(of: /\d\d:\d\d/) != nil)
+        // Not worked out as a formula, and still one cell.
+        #expect(table.csv.contains("\" =2+2, \"\"faint\"\"\nlane 3\""))
+        #expect(!table.csv.contains("so tired") && !table.csv.contains("table."))
+    }
+
+    /// Two in the morning in Greenwich is still the evening before in Chicago.
+    @Test func aLateEntryStaysOnItsDay() throws {
+        let date = Date(timeIntervalSince1970: 1_798_077_600)
+        #expect(SessionTable.when(date, in: try #require(TimeZone(identifier: "UTC"))) == ["2026-12-24", "02:00"])
+        #expect(SessionTable.when(date, in: try #require(TimeZone(identifier: "America/Chicago"))) == ["2026-12-23", "20:00"])
+    }
+
+    @MainActor @Test func aCopiedPageHasItsHeadings() throws {
+        let page = SessionPaper().paper(try W.session([W.note("5 < 6 & *rising*")]))
+        #expect(page.markdown.hasPrefix("# ") && page.markdown.contains("\n## "))
+        #expect(page.markdown.contains("5 < 6 & *rising*"))
+        #expect(page.html.contains("<h2>") && page.html.contains("5 &lt; 6 &amp; *rising*"))
+        let board = UIPasteboard.withUniqueName()
+        page.copy(to: board)
+        #expect(board.string == page.markdown)
+        #expect(board.data(forPasteboardType: "public.html") == Data(page.html.utf8))
     }
 
     @Test func aBrainDumpStaysPrivate() throws {

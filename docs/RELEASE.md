@@ -54,8 +54,8 @@ Description:
 > Say a note while you pipette, and find it later with the time next to it.
 >
 > Keep what you own in one place: your bottles, where they are down to the spot in the box, and what's
-> running low. Paste in a protocol you already use. Export your record as Markdown, CSV or PDF for
-> whatever notebook your lab keeps.
+> running low. Paste in a protocol you already use. Take your record out as a page for Notion or Docs, a PDF or
+> a spreadsheet.
 >
 > Erlen never goes online. Speech is turned into text on your phone, there's no sign-in, and what you
 > save stays with you. It works in the cold room, where there's no signal anyway.

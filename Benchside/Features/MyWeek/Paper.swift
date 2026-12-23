@@ -109,19 +109,39 @@ struct PaperPDF: Transferable {
     }
 }
 
-/// Opens the share sheet, with a PDF or with plain text. Nothing goes anywhere until the person
-/// picks where.
+/// Opens the share sheet, or copies the page. Nothing goes anywhere until the person picks where.
 struct SharePaperMenu: View {
     let paper: Paper
+    /// The numbers on it, if it has any.
+    var table: PaperTable?
+    @State private var copies = 0
 
     var body: some View {
         Menu {
+            Button {
+                paper.copy()
+                copies += 1
+            } label: { Label(Copy.text("week.share.copy"), systemImage: "doc.on.doc") }
             ShareLink(item: PaperPDF(paper: paper), preview: SharePreview(paper.title)) {
                 Label(Copy.text("week.share.pdf"), systemImage: "doc.richtext")
+            }
+            if let table {
+                ShareLink(item: table, preview: SharePreview(paper.title)) {
+                    Label(Copy.text("week.share.table"), systemImage: "tablecells")
+                }
             }
             ShareLink(item: paper.text, preview: SharePreview(paper.title)) {
                 Label(Copy.text("week.share.text"), systemImage: "text.alignleft")
             }
-        } label: { Label(Copy.text("week.share"), systemImage: "square.and.arrow.up") }
+        } label: {
+            Label(Copy.text("week.share"), systemImage: copies > 0 ? "checkmark" : "square.and.arrow.up")
+                .contentTransition(.symbolEffect(.replace))
+        }
+        .sensoryFeedback(.success, trigger: copies)
+        .task(id: copies) {
+            // The check mark is there long enough to be seen, then the button is itself again.
+            guard copies > 0, (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+            copies = 0
+        }
     }
 }

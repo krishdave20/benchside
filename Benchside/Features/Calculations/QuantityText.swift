@@ -55,6 +55,11 @@ struct QuantityText {
     private static let unusual: Set = ["g/L", "µg/µL", "mm²"]
 
     private func measured<Q: Quantity>(_ quantity: Q, field: Field, _ digits: Int, spoken: Bool) -> String {
+        guard let unit = bestUnit(quantity, field: field) else { return "" }
+        return with(unit: unit.rawValue, number(quantity.value(in: unit), digits), spoken: spoken)
+    }
+
+    private func bestUnit<Q: Quantity>(_ quantity: Q, field: Field) -> Q.Unit? {
         // The same number is ng/µL for DNA and µg/mL for an antibiotic.
         let avoided = Self.unusual.union(field == .dnaConcentration ? ["µg/mL"] : ["ng/µL"])
         let units = Q.Unit.allCases.filter { !avoided.contains($0.rawValue) }.sorted { $0.scale > $1.scale }
@@ -62,11 +67,31 @@ struct QuantityText {
         // as 0.99999999, which are 1 before rounding error.
         // Pipettes are marked in µL, so 0.5 µL stays 0.5 µL and does not become 500 nL. An enzyme
         // at 0.5 U/µL stays that too, and a weaker one is in U/mL.
-        let unit = units.first { unit in
+        return units.first { unit in
             abs(quantity.value(in: unit)) >= (["µL", "U/µL"].contains(unit.rawValue) ? 0.1 : 1) - 1e-9
         } ?? (quantity.baseValue == 0 ? units.first : units.last)
-        guard let unit else { return "" }
-        return with(unit: unit.rawValue, number(quantity.value(in: unit), digits), spoken: spoken)
+    }
+
+    /// For a spreadsheet: a plain number a formula can use, with its unit beside it. The unit is the
+    /// one on the screen, except that a time is in minutes. Nil for text.
+    func cells(_ value: RecordedValue, field: Field) -> (number: String, unit: String)? {
+        func plain(_ value: Double) -> String {
+            value.formatted(.number.precision(.significantDigits(1...10)).grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+        }
+        func split<Q: Quantity>(_ quantity: Q) -> (number: String, unit: String)? {
+            bestUnit(quantity, field: field).map { (plain(quantity.value(in: $0)), $0.rawValue) }
+        }
+        switch value {
+        case .text: return nil
+        case .count(let count): return (String(count), "")
+        case .ratio(let ratio): return (plain(ratio), "")
+        case .percent(let percent): return (plain(percent), "%")
+        case .time(let time): return (plain(time.value(in: .minutes)), "min")
+        case .temperature(let temperature): return (plain(temperature.baseValue), "°C")
+        case .opticalDensity(let reading): return (plain(reading.baseValue), "OD600")
+        case .absorbance(let reading): return (plain(reading.baseValue), "")
+        default: return value.quantity.flatMap { split($0) }
+        }
     }
 
     func with(unit: String, _ number: String, spoken: Bool) -> String {

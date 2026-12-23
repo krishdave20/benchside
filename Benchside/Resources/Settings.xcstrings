@@ -2102,6 +2102,28 @@
         }
       }
     },
+    "news.takeItOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take your notebook to Notion"
+          }
+        }
+      }
+    },
+    "news.takeItOut.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share a session, then pick Copy for Notion or Docs and paste. The headings come along. Sessions also come as a spreadsheet, with every number in its own cell."
+          }
+        }
+      }
+    },
     "news.tapErlen": {
       "extractionState": "manual",
       "localizations": {

@@ -11,7 +11,7 @@ What it does now:
 - **Calculations.** Dilutions, molarity, percent solutions, gels, master mixes, plates, cell counts and
   more. Every answer comes with its inputs, formula and warnings.
 - **Your lab.** Bottles, places and boxes with spots, pipettes, kits and what is running low.
-- **The record.** Bench sessions with a time on every entry, exported as Markdown, CSV or PDF.
+- **The record.** Bench sessions with a time on every entry, taken out as Markdown, CSV or PDF.
 - **Voice.** "Hey Erlen", hands-free. It asks when it is not sure. It still mishears often, most of all in
   noise.
 
