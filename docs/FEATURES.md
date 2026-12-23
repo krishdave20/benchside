@@ -233,7 +233,14 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      answers are kept for next time and do not change the protocol.
    - The times are worked out again every minute, so a late start moves the rest. Starting an item
      opens it in follow-along. Starting its timers is still a tap there.
-   - Not yet: machines that are free or taken, and passive time overnight.
+   - Getting ready: ice, preheating and the like get a time before the step that needs them, from the
+     look-ahead in Protocols and the person's own lead times. It goes before hands-on work and not
+     into the middle of it, things close together are done in one go, and a clash gives the choices.
+     After a step with no time it says to do it when that step starts. Each can be moved or dropped.
+     One piece of equipment wanted at two temperatures at once is pointed out.
+   - A time to leave by, if they set one. The plan says how far it runs past it.
+   - Not yet: machines that are free or taken, passive time overnight, and offering the person's
+     usual time for a step that has none.
 
 Then:
 

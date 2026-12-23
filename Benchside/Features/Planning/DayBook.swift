@@ -5,10 +5,10 @@ import Observation
 @MainActor @Observable final class DayBook {
     private(set) var plan: DayPlan
     private let library: ItemKeeper<SavedProtocol>
-    private let desk: ProtocolDesk
+    let desk: ProtocolDesk
     private let board: any TimerLooking
     private let defaults: UserDefaults
-    private let now: () -> Date
+    let now: () -> Date
     private static let key = "day.plan"
 
     init(
@@ -97,6 +97,8 @@ import Observation
             }, plan: made)
     }
 
+    func pastLeaving(_ day: Day) -> Int? { plan.pastLeaving(from: day.start, to: day.date(day.plan.end)) }
+
     /// Protocols that can be picked: the ones with steps.
     var choices: [SavedProtocol] { library.items.filter { !$0.content.steps.isEmpty }.byName }
 
@@ -119,7 +121,7 @@ import Observation
     }
 
     /// What is left on the timer of the step in hand, in seconds. Nil if it has none running.
-    private func timeLeft(_ id: UUID, at date: Date) -> Int? {
+    func timeLeft(_ id: UUID, at date: Date) -> Int? {
         guard let timer = desk[id].flatMap(timer) else { return nil }
         if timer.phase(at: date) == .finished { return 0 }
         return timer.estimatedFinish(at: date).map { Int($0.timeIntervalSince(date).rounded(.up)) }
