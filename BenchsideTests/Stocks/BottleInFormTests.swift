@@ -42,6 +42,18 @@ struct BottleInFormTests {
         #expect(record.inputs.first { $0.field == .finalVolume }?.source == nil)
     }
 
+    @Test func theSessionKeepsWhichBottleItWas() throws {
+        var form = antibiotic()
+        form.use(kan, locale: us)
+        guard case .done(let record) = form.outcome(lexicon: lexicon, locale: us) else { Issue.record("no answer"); return }
+        let logged = form.logged(record)
+        #expect(logged.record == record && logged.reagent == "kanamycin")
+        #expect(logged.bottle == .init(id: kan.id, name: "Kan"))
+        // Typing over the number lets go of the bottle, so the session must not name it.
+        form.setText("49", for: .stockConcentration)
+        #expect(form.logged(record).bottle == nil)
+    }
+
     @Test(arguments: [Calculator.dilution, .serialDilution]) func dilutionsTakeAnyBottle(calculator: Calculator) throws {
         for unit in LabelConcentration.Unit.allCases {
             var form = CalculatorForm(calculator)

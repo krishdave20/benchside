@@ -8,7 +8,10 @@ struct CalculatorView: View {
     @State private var form: CalculatorForm
     @State private var waitingLine = Int.random(in: 1...3)
     @FocusState private var focus: Field?
+    /// The last answer from this page that went into the session.
+    @State private var logged: LoggedCalculation?
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let last: CalculatorForm.Entries?
@@ -56,7 +59,16 @@ struct CalculatorView: View {
             if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle) }
         }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
-        .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
+        .onDisappear(perform: keep)
+    }
+
+    /// Remembers the numbers, and puts the answer in the session if one is running. Another tab also
+    /// counts as leaving, so the same answer goes in only once.
+    private func keep() {
+        guard case .done(let record) = form.outcome(lexicon: lexicon) else { return }
+        form.save()
+        let answer = form.logged(record)
+        if answer != logged, log.add(.calculation(answer)) { logged = answer }
     }
 
     // MARK: Answer
@@ -74,7 +86,7 @@ struct CalculatorView: View {
         case .refused(let error):
             problem(text.error(error))
         case .done(let record):
-            RecordView(record: record, reagent: reagent)
+            RecordView(record: record, reagent: form.reagent)
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
         }
@@ -92,8 +104,6 @@ struct CalculatorView: View {
             .symbolRenderingMode(.multicolor)
             .sketchCard()
     }
-
-    private var reagent: String? { form.calculator == .antibiotic ? form.entries.choice : form.bottle?.name }
 
     private func name(_ field: Field) -> String {
         form.lines.first { $0.field == field }?.label.map { Copy.text($0) } ?? text.name(field)

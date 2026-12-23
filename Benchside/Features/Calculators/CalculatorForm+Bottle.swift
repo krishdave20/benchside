@@ -52,6 +52,14 @@ extension CalculatorForm {
 
     private var stockEntry: [String?] { [stockLine.map { text($0.field) }, stockLine.flatMap(unit)?.symbol] }
 
+    /// The name shown with the answer.
+    var reagent: String? { calculator == .antibiotic ? entries.choice : bottle?.name }
+
+    /// The answer as it goes into a session, with the bottle its number came from.
+    func logged(_ record: CalculationRecord) -> LoggedCalculation {
+        LoggedCalculation(record, reagent: reagent, bottle: bottle.map { .init(id: $0.id, name: $0.name) })
+    }
+
     func namingBottle(in record: CalculationRecord) -> CalculationRecord {
         guard let bottle, let field = calculator.stockField else { return record }
         return record.naming(source: Copy.text("stock.source", StockText().label(bottle)), of: field)
