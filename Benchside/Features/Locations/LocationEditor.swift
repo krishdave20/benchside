@@ -55,7 +55,7 @@ struct LocationEditor: View {
         }
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func field(_ name: String, hint: String, @ViewBuilder content: () -> some View) -> some View {

@@ -210,6 +210,17 @@
         }
       }
     },
+    "backup.part.Kits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kits"
+          }
+        }
+      }
+    },
     "backup.part.Locations": {
       "extractionState": "manual",
       "localizations": {
@@ -287,6 +298,17 @@
         }
       }
     },
+    "backup.part.Plates": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate maps"
+          }
+        }
+      }
+    },
     "backup.part.ProtocolRuns": {
       "extractionState": "manual",
       "localizations": {
@@ -305,6 +327,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Protocols"
+          }
+        }
+      }
+    },
+    "backup.part.Recipes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipes"
+          }
+        }
+      }
+    },
+    "backup.part.RunningLow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running low"
           }
         }
       }
@@ -656,7 +700,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One file with everything you made here: sessions, notes, topics, bottles, locations, protocols, runs, timers, your name and your settings."
+            "value": "One file with everything you made here: sessions, notes, topics, bottles, kits, recipes, plate maps, locations, protocols, runs, timers, your name and your settings. Only your calendar choices stay with this phone."
           }
         }
       }

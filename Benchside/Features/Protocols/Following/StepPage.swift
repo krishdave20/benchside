@@ -23,6 +23,8 @@ struct StepPage: View {
                 if !step.step.notes.isBlank { Text(step.step.notes).font(.title3) }
                 let facts = ProtocolText().facts(step.step)
                 if !facts.isEmpty { FactRow(facts: facts, style: .title2) }
+                // Folded up again on the next step.
+                if let why = step.step.why { WhyNote(why: why).id(step.id) }
             }
             .sketchCard()
             timer

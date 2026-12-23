@@ -9,6 +9,19 @@ struct ThawCard: View {
     private let text = ThawText()
 
     var body: some View {
+        // A box around one button would be a box in a box.
+        if bottle.thawCount == 0, text.line(bottle) == nil, text.limit(bottle) == nil { add } else { card }
+    }
+
+    private var add: some View {
+        Button { shelf.put(bottle.thawed(on: .today)) } label: {
+            Label(Copy.text("thaw.count.add"), systemImage: "snowflake").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(InkButtonStyle())
+        .buzzes(.success, trigger: bottle.thawCount) { $1 > $0 }
+    }
+
+    private var card: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let line = text.line(bottle) {
                 Text(line).font(.headline).monospacedDigit().accessibilityLabel(text.line(bottle, spoken: true) ?? line)
@@ -17,11 +30,7 @@ struct ThawCard: View {
                 Label(limit, systemImage: bottle.isAtThawLimit ? "hand.raised.fill" : "hand.raised")
                     .font(.subheadline.weight(.semibold))
             }
-            Button { shelf.put(bottle.thawed(on: .today)) } label: {
-                Label(Copy.text("thaw.count.add"), systemImage: "snowflake").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(InkButtonStyle())
-            .sensoryFeedback(.success, trigger: bottle.thawCount) { $1 > $0 }
+            add
             if bottle.thawCount > 0 {
                 Button { isOpen.toggle() } label: {
                     HStack {

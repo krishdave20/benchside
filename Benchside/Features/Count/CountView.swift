@@ -3,8 +3,8 @@ import SwiftUI
 /// Tap anywhere on the big sheet to count one. A light tick for each, and a longer buzz every ten, so
 /// the eyes can stay on the plate.
 struct CountView: View {
-    @AppStorage(Tally.savedAs) private var saved: Data?
-    @State private var tally = Tally(saved: UserDefaults.standard.data(forKey: Tally.savedAs))
+    @AppStorage(Tally.savedKey) private var saved: Data?
+    @State private var tally = Tally(saved: UserDefaults.standard.data(forKey: Tally.savedKey))
     @State private var offer: UndoOffer?
     @State private var line = Int.random(in: 1...2)
     @FocusState private var isNaming: Bool
@@ -34,7 +34,7 @@ struct CountView: View {
             }
         }
         .onChange(of: tally) { saved = tally.saved }
-        .sensoryFeedback(trigger: tally.count) { old, new in
+        .buzzes(trigger: tally.count) { old, new in
             Tally.isTen(from: old, to: new) ? .success : .impact(weight: .light)
         }
         .recordsAnswer(answer, isTyping: isNaming, kept: $tally.kept)

@@ -14,7 +14,7 @@ struct AfterMeetingView: View {
                 WeekTitle(Copy.text("week.after.answers"))
                 if questions.isEmpty { Text(Copy.text("week.after.none")).foregroundStyle(Look.faintInk).onPage() }
                 ForEach(Array(questions.enumerated()), id: \.element.id) { index, question in
-                    row(question).onSheet(row: index, of: questions.count)
+                    row(question).onSheet(row: index, of: questions.count, hasIcon: false)
                 }
                 WeekTitle(Copy.text("week.after.else"))
                 heard(meeting)
@@ -30,7 +30,7 @@ struct AfterMeetingView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(question.words).font(.headline)
             if let answer = question.mark.answer { Text(answer) }
-            Wrap {
+            Wrap(isCentered: false) {
                 Button(Copy.text(question.mark.answer == nil ? "week.pi.answer.write" : "week.pi.answer.edit")) {
                     writing = week.answerRequest(question)
                 }
@@ -49,7 +49,7 @@ struct AfterMeetingView: View {
                 Text(line)
                 ToDoButton(origin: .init(id: id, words: line), writing: $writing)
             }
-            .onSheet(row: index, of: lines.count)
+            .onSheet(row: index, of: lines.count, hasIcon: false)
         }
         ToDosMade(from: id).onPage()
         Button {

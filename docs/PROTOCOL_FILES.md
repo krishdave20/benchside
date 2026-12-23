@@ -1,9 +1,10 @@
 # Protocol files
 
 Erlen imports and exports protocols as plain JSON text, in UTF-8. One file holds one
-protocol. You can write one in any text editor.
+protocol. You can write one in any text editor. The app names its files `.erlenprotocol`, and also
+opens the same text under another ending.
 
-This is format version 1.
+This is format version 2. Version 2 added the `why` of a step. Version 1 files still open.
 
 ## Example
 
@@ -45,7 +46,7 @@ The names and numbers are placeholders. This is not a real protocol.
 | Field | Needed | Value |
 |---|---|---|
 | `format` | yes | Always `erlen-protocol` |
-| `formatVersion` | yes | `1` |
+| `formatVersion` | yes | `1`, or `2` if any step has a `why` |
 | `name` | yes | Text |
 | `notes` | no | Text |
 | `materials` | no | List of materials |
@@ -53,7 +54,9 @@ The names and numbers are placeholders. This is not a real protocol.
 
 A material has a `name`, and can have an `amount`, a `concentration` and `notes`.
 
-A step has a `name`, and can have `notes`, a `timer`, a `temperature` and a centrifuge `speed`.
+A step has a `name`, and can have `notes`, a `why`, a `timer`, a `temperature` and a centrifuge
+`speed`. The `why` is text: the reason for the step. An older Erlen can't read it, so a file with one says
+version 2, and the older app then says that the file is too new.
 What to get ready for a step is not in the file. The app finds it again from the step itself, so
 marks that a person changed stay on their phone.
 

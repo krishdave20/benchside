@@ -142,7 +142,8 @@ extension StepReader {
             } else if let match = after.firstMatch(of: /^\s*[x×]\s*(\d{1,2})(?![\d.,]*\s*[A-Za-z%°])/) {
                 read(match.1)
                 countAfter = counts.first
-            } else if let match = after.firstMatch(of: /^\s*,?\s*\(?\s*(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\s*(?:[x×]|times\b)(?!\s*\d)/.ignoresCase()) {
+            } else if let match = after.firstMatch(of: /^\s*,?\s*\(?\s*(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\s*(?:[x×](?!\s*g\b)(?!\s+(?!(?:with|each|in|at|on|and|total|per|for|using|then|or|until|by|from|of|wash|washes|rinses|rounds|spins)\b)[a-z])|times\b)(?!\s*\d)/.ignoresCase()) {
+                // Not the speed in "3 min, 50 x g" or the strength in "5 min, 10x buffer".
                 read(match.1)
                 countAfter = counts.first
             } else if let match = after.firstMatch(of: /^\s*,?\s*\(?\s*(twice|thrice)\b/.ignoresCase()) {

@@ -63,7 +63,7 @@ struct RecipeEditor: View {
         }
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func part(_ part: Binding<RecipeDraft.Part>) -> some View {

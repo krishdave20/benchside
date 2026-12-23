@@ -63,8 +63,8 @@ struct PipetteEditor: View {
         }
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
-        .sensoryFeedback(.selection, trigger: draft.color)
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.selection, trigger: draft.color)
     }
 
     private func save() {

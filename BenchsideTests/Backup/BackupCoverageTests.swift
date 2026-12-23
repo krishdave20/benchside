@@ -64,7 +64,8 @@ struct BackupCoverageTests {
             // Only for playing a sample.
             "UserDefaults(suiteName": ["VoiceStep.swift"],
             "applicationSupportDirectory": [], "documentDirectory": [], "documentsDirectory": [], "libraryDirectory": [],
-            "cachesDirectory": [], "NSHomeDirectory": ["ProtocolInbox.swift"], ".write(to": [], "createFile(": [], "createDirectory(": [],
+            "cachesDirectory": [], "NSHomeDirectory": ["ProtocolInbox.swift"], // A short sound, and a protocol on its way to the share sheet. Both go in the temporary folder.
+            ".write(to": ["LittleSounds.swift", "SharedProtocol.swift"], "createFile(": [], "createDirectory(": ["SharedProtocol.swift"],
             "FileHandle(": ["ProtocolTextFile.swift"], "SecItemAdd": [], "NSUbiquitousKeyValueStore": [], "containerURL(": [], ".modelContainer(": [],
         ]
         for (file, text) in try Self.source() {
@@ -78,7 +79,8 @@ struct BackupCoverageTests {
     @Test(.enabled(if: isInApp)) func everyFileOnThePhoneIsKnown() throws {
         let stores = ItemFile.allCases.map(\.rawValue) + [TimerStore.name]
         let known = Set(stores.flatMap { ["\($0).store", "\($0).store-shm", "\($0).store-wal"] } + ["Before restore"])
-        let files = try FileManager.default.contentsOfDirectory(atPath: URL.applicationSupportDirectory.path)
+        // None while everything is kept in memory, as for pictures.
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: URL.applicationSupportDirectory.path)) ?? []
         for file in files where !file.hasPrefix(".") { #expect(known.contains(file), "\(file) is not in a backup.") }
         // iOS puts files from the share sheet in Inbox.
         let documents = (try? FileManager.default.contentsOfDirectory(atPath: URL.documentsDirectory.path)) ?? []

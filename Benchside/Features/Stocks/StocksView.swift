@@ -23,11 +23,14 @@ struct StocksView: View {
         List {
             if let notice = shelf.notice { Text(StockText().notice(notice)).font(.callout).onPage() }
             if shelf.items.isEmpty { empty } else { bottles }
-            Button { editing = StockDraft(initials: profile.profile.initials) } label: {
-                Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
+            // In the Notebook the plus at the top does this once there are bottles.
+            if !isDivider || shelf.items.isEmpty {
+                Button { editing = StockDraft(initials: profile.profile.initials) } label: {
+                    Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(isProminent: true))
+                .onPage()
             }
-            .buttonStyle(InkButtonStyle(isProminent: true))
-            .onPage()
             if !shelf.items.isEmpty {
                 Text(Copy.text("stock.shelf.line.\(line)")).font(.subheadline).foregroundStyle(Look.faintInk).onPage()
             }
@@ -45,27 +48,24 @@ struct StocksView: View {
 
     /// The order, and the way to the locations.
     private var tools: some View {
-        Wrap(spacing: 20, lineSpacing: 0) {
+        Wrap(spacing: 18, lineSpacing: 0, isCentered: shelf.items.isEmpty) {
             if !shelf.items.isEmpty {
                 QuietMenu("stock.order", value: $order, choices: ShelfOrder.allCases) { Copy.text("stock.order.\($0.rawValue)") }
             }
-            Button { showsLocations = true } label: {
-                Label(Copy.text("place.title"), systemImage: "mappin.and.ellipse")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.borderless)
-            .tint(Look.accent)
-            Menu { ShelfPageButtons(page: $page) } label: {
-                Label(Copy.text("stock.more"), systemImage: "tray.full")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .tint(Look.accent)
+            Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
+            Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
         }
+        .frame(maxWidth: .infinity, alignment: shelf.items.isEmpty ? .center : .leading)
         .onPage(.first)
+    }
+
+    /// Only words, like the order next to it, so all three fit on one line.
+    private func quiet(_ key: String) -> some View {
+        Text(Copy.text(key))
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Look.accent)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     @ViewBuilder private var empty: some View {
@@ -145,12 +145,13 @@ struct BottleRow: View {
                 Text(stock.name).font(Look.title(.headline))
                 Text(text.concentration(stock.concentration)).font(Look.number(.title2)).monospacedDigit()
                 if let place = book.list.label(stock.place) {
-                    Label(place, systemImage: "mappin.and.ellipse").font(.subheadline)
+                    Label(place, systemImage: "mappin.and.ellipse").labelStyle(.tight).font(.subheadline)
                 }
                 if let made = text.made(stock) { Text(made).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if let note = stock.note { Text(note).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if twins > 1 {
                     Label(Copy.text("stock.twins", String(twins)), systemImage: "square.on.square")
+                        .labelStyle(.tight)
                         .font(.footnote.weight(.semibold))
                 }
             }

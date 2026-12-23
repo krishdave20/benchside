@@ -35,6 +35,7 @@ extension CalculatorForm {
     /// concentration stays out.
     mutating func refill(from last: Entries, bottles: [Stock]) {
         entries = last
+        restoreUnits(from: last)
         guard let old = last.bottle else { return }
         if let now = bottles.first(where: { $0.id == old.id }), now.name == old.name, now.concentration == old.concentration {
             entries.bottle = now

@@ -90,8 +90,8 @@ import Testing
         #expect(
             error(#"{"format": "other", "formatVersion": 1}"#) == .init(place: "format", problem: .notAProtocolFile))
         #expect(
-            error(#"{"format": "erlen-protocol", "formatVersion": 2, "new": 1}"#)
-                == .init(place: "formatVersion", problem: .newerFormat(2)))
+            error(#"{"format": "erlen-protocol", "formatVersion": 3, "new": 1}"#)
+                == .init(place: "formatVersion", problem: .newerFormat(3)))
         #expect(
             error(#"{"format": "erlen-protocol", "formatVersion": 0}"#)
                 == .init(place: "formatVersion", problem: .badNumber("0")))

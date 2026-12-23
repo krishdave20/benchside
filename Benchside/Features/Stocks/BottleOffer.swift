@@ -35,7 +35,7 @@ struct BottleOffer: View {
         }
         .sheet(isPresented: $isPicking) { BottlePicker(lexicon: lexicon) { form.use($0) } }
         .sheet(item: $adding) { draft in StockEditor(draft: draft, saved: { form.use($0) }) }
-        .sensoryFeedback(.selection, trigger: form.bottle)
+        .buzzes(.selection, trigger: form.bottle)
     }
 
     private func inUse(_ bottle: Stock) -> some View {

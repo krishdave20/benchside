@@ -7,6 +7,8 @@ struct CalculatorView: View {
     let lexicon: LabLexicon
     @State private var form: CalculatorForm
     @State private var kept = NotebookMark()
+    /// What was counted last, since coming back from another tab must not count it again.
+    @State private var learned: CalculatorForm.Entries?
     @State private var waitingLine = Int.random(in: 1...3)
     @FocusState private var focus: FormSpot?
     @Environment(ItemKeeper<Stock>.self) private var shelf
@@ -26,7 +28,7 @@ struct CalculatorView: View {
         self.lexicon = lexicon
         self.defaults = defaults
         last = CalculatorForm.last(calculator, in: defaults)
-        _form = State(initialValue: form ?? CalculatorForm(calculator, remembering: last))
+        _form = State(initialValue: form ?? CalculatorForm(calculator, remembering: last, usual: .saved(in: defaults)))
     }
 
     var body: some View {
@@ -36,6 +38,7 @@ struct CalculatorView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(form.lines) { line in
                         FormLineView(line: line, form: $form, lexicon: lexicon, focus: $focus)
+                        HabitOffer(line: line, form: $form)
                         if line.field == form.calculator.stockField { BottleOffer(form: $form, lexicon: lexicon) }
                     }
                     if form.hasRows { FormRowsView(form: $form, lexicon: lexicon, focus: $focus) }
@@ -71,9 +74,13 @@ struct CalculatorView: View {
         .safeAreaInset(edge: .bottom) {
             if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle, kit: kit) }
         }
-        .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
+        .buzzes(.success, trigger: isDone(outcome)) { _, done in done }
         .recordsAnswer(form.logged(outcome), isTyping: focus != nil, kept: $kept)
-        .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save(to: defaults) } }
+        .onDisappear {
+            let outcome = form.outcome(lexicon: lexicon)
+            if isDone(outcome) { form.save(to: defaults) }
+            learn(from: outcome)
+        }
     }
 
     private var kit: BenchKit { BenchKit(pipettes: rack.items, tubes: tubes.items) }
@@ -102,8 +109,17 @@ struct CalculatorView: View {
 
     /// Whoever clears an answer to start the next one is finished with it.
     private func clear() {
-        kept.finish(form.logged(form.outcome(lexicon: lexicon)), in: log)
+        let outcome = form.outcome(lexicon: lexicon)
+        kept.finish(form.logged(outcome), in: log)
+        learn(from: outcome)
+        learned = nil
         form.clear()
+    }
+
+    private func learn(from outcome: CalculatorForm.Outcome) {
+        guard isDone(outcome), form.entries != learned else { return }
+        form.learn(from: outcome, in: defaults)
+        learned = form.entries
     }
 
     private func unreadableText(_ field: Field) -> String { Copy.text("calc.unreadable", name(field)) }

@@ -48,7 +48,7 @@ struct PlanMeetings: View {
         .accessibilityElement(children: .combine)
         .accessibilityValue(Copy.text(meeting.isLeftOut ? "calendar.plan.out" : "calendar.plan.in"))
         .accessibilityHint(Copy.text(meeting.isLeftOut ? "calendar.plan.putBack" : "calendar.plan.leaveOut"))
-        .sensoryFeedback(.selection, trigger: meeting.isLeftOut)
+        .buzzes(.selection, trigger: meeting.isLeftOut)
     }
 
     private func words(_ clash: DayPlanner.Clash) -> String {

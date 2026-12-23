@@ -28,7 +28,7 @@ struct BenchsideApp: View {
     @State private var speaking: SpeakingUp?
     @State private var cues: TimerCues
     @State private var dayBook: DayBook
-    @State private var leaving = LeavingBook()
+    @State private var leaving: LeavingBook
     @State private var thaw: ThawBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
@@ -100,7 +100,10 @@ struct BenchsideApp: View {
         let cues = TimerCues(timers: { board.timers })
         _cues = State(initialValue: cues)
         let runCues = RunCues(desk: desk, board: board)
-        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, week], flow: $0, sound: PhoneSound()) }
+        let leaving = LeavingBook()
+        _leaving = State(initialValue: leaving)
+        let dayCues = DayCues(book: dayBook, leaving: leaving, log: log, board: board)
+        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, dayCues, week, calendar], flow: $0, sound: PhoneSound()) }
         _speaking = State(initialValue: speaking)
         flow?.quiet = { speaking?.quiet() }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }

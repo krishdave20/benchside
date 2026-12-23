@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The drawn labware. Decoration only: VoiceOver skips it, and nothing depends on seeing it.
 struct Labware: View {
-    enum Kind { case flask, tube, timer, clipboard, plate, bottle }
+    enum Kind { case flask, tube, timer, clipboard, plate, bottle, pipette, centrifuge }
     enum Mood { case calm, listening, talking, thinking, unsure, happy, asleep }
 
     let kind: Kind
@@ -15,6 +15,8 @@ struct Labware: View {
     var isStill = false
     /// Nil wears what was chosen in Settings. Only the flask dresses up.
     var outfit: FlaskOutfit?
+    /// Nil holds what was chosen in Settings.
+    var filling: FlaskLiquid?
     /// Set while somebody swirls the flask or drops a color in.
     var stir = Stir()
     @AppStorage(FlaskOutfit.key) private var chosenOutfit = FlaskOutfit.none
@@ -26,7 +28,7 @@ struct Labware: View {
     var body: some View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
-        let (wearing, color) = (outfit ?? chosenOutfit, liquid.color)
+        let (wearing, color) = (outfit ?? chosenOutfit, (filling ?? liquid).color)
         TimelineView(.animation(minimumInterval: stir.isMoving ? 1 / 60 : isLively ? 1 / 20 : 1 / 8, paused: staysStill || isStill)) { clock in
             let time = staysStill || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
             let moment = StirMoment(slope: stir.slope(at: clock.date), spread: stir.spread(at: clock.date), oldColor: stir.oldColor)
@@ -45,7 +47,8 @@ struct Labware: View {
     }
 }
 
-/// Draws on a sheet 100 wide and 120 high. What the flask wears is in `Labware+Outfits.swift`.
+/// Draws on a sheet 100 wide and 120 high. What the flask wears is in
+/// `Labware+Outfits.swift`, and the pipette and the centrifuge are in `Labware+Friends.swift`.
 struct Sketch {
     let context: GraphicsContext
     let line: Color
@@ -74,6 +77,8 @@ struct Sketch {
         case .clipboard: clipboard()
         case .plate: plate()
         case .bottle: bottle()
+        case .pipette: pipette()
+        case .centrifuge: centrifuge()
         }
     }
 
@@ -97,6 +102,7 @@ struct Sketch {
         ticks([(67, 60), (72, 70)])
         // Under the face, so the eyes still show what the flask is doing.
         if outfit == .goggles { goggles() }
+        if outfit == .labCoat { labCoat() }
         face(x: 50, y: 88)
     }
 
@@ -137,7 +143,7 @@ struct Sketch {
             path.move(to: CGPoint(x: 50 + 20 * cos(angle), y: 64 + 22 * sin(angle)))
             path.addLine(to: CGPoint(x: 50 + 27 * cos(angle), y: 64 + 30 * sin(angle)))
         }
-        context.stroke(hand, with: .color(Look.accent), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+        context.stroke(hand, with: .color(Look.signal), style: StrokeStyle(lineWidth: 4, lineCap: .round))
         face(x: 50, y: 64)
     }
 
@@ -218,7 +224,7 @@ struct Sketch {
         }
     }
 
-    private func face(x: Double, y: Double) {
+    func face(x: Double, y: Double) {
         let isBlinking = time.truncatingRemainder(dividingBy: 4.3) < 0.14
         for side in [-1.0, 1] {
             let eye = CGPoint(x: x + side * 9, y: y - 4)

@@ -25,13 +25,13 @@ struct MicFace: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.4, weight: .bold))
                 .symbolEffect(.variableColor.iterative, isActive: isListening && !reduceMotion)
                 .foregroundStyle(Look.onAccent)
                 .frame(width: size, height: size)
-                .background(Look.accent, in: SketchCircle())
+                .background(Look.signal, in: SketchCircle())
                 .overlay { SketchCircle().stroke(Look.ink, lineWidth: Look.line) }
                 .background { if isListening { rings } }
             BarCaption(words: title)
@@ -43,8 +43,8 @@ struct MicFace: View {
     /// Pen strokes around the button while Erlen listens, like a ringing bell in a comic.
     private var rings: some View {
         ZStack {
-            SketchCircle().stroke(Look.accent, lineWidth: Look.line).padding(-6)
-            SketchCircle().stroke(Look.accent.opacity(0.5), lineWidth: Look.line).rotationEffect(.degrees(70)).padding(-12)
+            SketchCircle().stroke(Look.signal, lineWidth: Look.line).padding(-6)
+            SketchCircle().stroke(Look.signal.opacity(0.5), lineWidth: Look.line).rotationEffect(.degrees(70)).padding(-12)
         }
         .phaseAnimator([false, true]) { rings, isWide in
             rings.scaleEffect(isWide && !reduceMotion ? 1.05 : 1)
@@ -61,12 +61,12 @@ struct BarFace: View {
     let row: CGFloat
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(isOn ? Look.onAccent : Look.ink)
                 .frame(width: 66, height: 58)
-                .background(isOn ? Look.accent : Look.card, in: SketchBox(corner: 16))
+                .background(isOn ? Look.signal : Look.card, in: SketchBox(corner: 16))
                 .overlay { SketchBox(corner: 16).stroke(Look.ink, lineWidth: Look.line) }
                 .frame(height: row)
             BarCaption(words: title)

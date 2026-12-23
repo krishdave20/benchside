@@ -25,16 +25,18 @@ struct DividerTabs: View {
 
     var body: some View {
         ScrollViewReader { scroll in
-            ScrollView(.horizontal) { DividerRow(chosen: $chosen) }
-                .scrollIndicators(.hidden)
-                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-                .fixedSize(horizontal: false, vertical: true)
-                .onChange(of: chosen) { _, new in
-                    withAnimation(reduceMotion ? nil : .snappy) { scroll.scrollTo(new, anchor: .center) }
-                }
-                .onAppear { scroll.scrollTo(chosen, anchor: .center) }
+            ViewThatFits(in: .horizontal) {
+                DividerRow(chosen: $chosen)
+                ScrollView(.horizontal) { DividerRow(chosen: $chosen) }
+                    .scrollIndicators(.hidden)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onChange(of: chosen) { _, new in
+                        withAnimation(reduceMotion ? nil : .snappy) { scroll.scrollTo(new, anchor: .center) }
+                    }
+                    .onAppear { scroll.scrollTo(chosen, anchor: .center) }
+            }
         }
-        .sensoryFeedback(.selection, trigger: chosen)
+        .buzzes(.selection, trigger: chosen)
     }
 }
 
@@ -42,8 +44,9 @@ struct DividerRow: View {
     @Binding var chosen: NotebookDivider
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 2) { ForEach(NotebookDivider.allCases, content: tab) }
-            .padding(.horizontal, 10)
+        SpreadRow(spacing: 2) { ForEach(NotebookDivider.allCases, content: tab) }
+            // In line with the sheets below.
+            .padding(.horizontal, 20)
             .padding(.top, 6)
             .foregroundStyle(Look.ink)
             .overlayPreferenceValue(ChosenTab.self) { anchor in
@@ -70,10 +73,10 @@ struct DividerRow: View {
         let isChosen = divider == chosen
         return Button { chosen = divider } label: {
             Text(Copy.text("divider.\(divider.rawValue)"))
-                .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
+                .font(.system(.subheadline, design: .serif, weight: isChosen ? .bold : .semibold))
                 .fixedSize()
-                .padding(.horizontal, 9)
-                .frame(minHeight: isChosen ? 50 : 44)
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: isChosen ? 50 : 44)
                 .background { if !isChosen { DividerTab().fill(divider.color.opacity(0.55)) } }
                 .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
                 .overlay(alignment: .top) {
@@ -86,6 +89,36 @@ struct DividerRow: View {
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .anchorPreference(key: ChosenTab.self, value: .bounds) { isChosen ? $0 : nil }
         .id(divider)
+    }
+}
+
+/// Side by side on one foot. Room that is left over is shared out evenly, so the row fills the page.
+private struct SpreadRow: Layout {
+    let spacing: CGFloat
+
+    private func sizes(_ subviews: Subviews) -> [CGSize] { subviews.map { $0.sizeThatFits(.unspecified) } }
+
+    private func width(_ sizes: [CGSize]) -> CGFloat {
+        sizes.map(\.width).reduce(0, +) + spacing * CGFloat(max(0, sizes.count - 1))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = sizes(subviews)
+        let least = width(sizes)
+        let offered = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? least
+        return CGSize(width: max(least, offered), height: sizes.map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = sizes(subviews)
+        let extra = max(0, bounds.width - width(sizes)) / CGFloat(max(1, sizes.count))
+        var x = bounds.minX
+        for (subview, size) in zip(subviews, sizes) {
+            let wide = size.width + extra
+            subview.place(
+                at: CGPoint(x: x, y: bounds.maxY), anchor: .bottomLeading, proposal: ProposedViewSize(width: wide, height: size.height))
+            x += wide + spacing
+        }
     }
 }
 

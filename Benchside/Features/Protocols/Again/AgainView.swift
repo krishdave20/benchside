@@ -109,7 +109,7 @@ struct DifferenceRow: View {
     private func words(_ step: ProtocolStep, spoken: Bool = false) -> String {
         let text = ProtocolText()
         let timer = step.timer.map { $0.singleTime == nil && $0.waits == nil ? text.parts($0, spoken: spoken) : [] } ?? []
-        return ([step.name] + text.facts(step).map { spoken ? $0.spoken : $0.screen } + timer + [step.notes])
+        return ([step.name] + text.facts(step).map { spoken ? $0.spoken : $0.screen } + timer + [step.notes] + [step.why.map { Copy.text("again.part.why", $0) }].compactMap(\.self))
             .filter { !$0.isBlank }.joined(separator: ", ")
     }
 }

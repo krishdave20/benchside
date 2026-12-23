@@ -134,6 +134,18 @@ import Testing
         #expect(alerts.pending == nil)
     }
 
+    /// Turned on, on another phone, and then restored here.
+    @Test func aRestoredReminderSaysThatThisPhoneNeverAsked() async {
+        let old = thaw()
+        old.change { $0.toggle(butter, in: toast); $0.isOn = true }
+        let thaw = thaw()
+        await thaw.schedule()
+        #expect(thaw.notice == .notAsked && alerts.asked == 0 && alerts.pending == nil)
+        await thaw.setOn(false)
+        await thaw.setOn(true)
+        #expect(thaw.notice == nil && alerts.pending?.things == ["Butter"])
+    }
+
     @Test func leavingThePlanTakesItAway() async {
         let thaw = thaw()
         thaw.change { $0.toggle(butter, in: toast) }

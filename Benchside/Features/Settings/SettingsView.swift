@@ -2,15 +2,16 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, backup, locations, steps, calendars, look, voice, tell, about, features, news
+    case me, backup, locations, units, steps, calendars, look, voice, tell, about, fun, features, news
 
     var id: Self { self }
 
-    /// Two of them have their name from their own page.
+    /// Three of them have their name from their own page.
     func title(for profile: Profile) -> String {
         switch self {
         case .me: AccountText().row(profile)
         case .locations: Copy.text("place.title")
+        case .fun: Copy.text("extras.fun")
         default: Copy.text("settings.\(rawValue)")
         }
     }
@@ -20,12 +21,14 @@ enum SettingsPage: String, Identifiable {
         case .me: "person"
         case .backup: "externaldrive"
         case .locations: "mappin.and.ellipse"
+        case .units: "ruler"
         case .steps: "list.clipboard"
         case .calendars: "calendar"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
         case .tell: "bubble.left.and.text.bubble.right"
         case .about: "flask"
+        case .fun: "party.popper"
         case .features: "list.bullet"
         case .news: "newspaper"
         }
@@ -38,6 +41,7 @@ struct SettingsView: View {
     let lexicon: LabLexicon
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
+    @AppStorage(FlaskName.key) private var flaskName = ""
     @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
@@ -62,7 +66,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .tell, .features, .news]) }
+                SettingsSection(words: FlaskName.shown(flaskName)) { rows(erlenRows) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
@@ -71,12 +75,14 @@ struct SettingsView: View {
                 case .me: AccountPage()
                 case .backup: BackupPage()
                 case .locations: LocationsView()
+                case .units: UnitsPage()
                 case .steps: StepsPage()
                 case .calendars: CalendarsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .tell: TellPage()
                 case .about: AboutErlen()
+                case .fun: FunPage()
                 case .features: FeaturesPage(open: open)
                 case .news: NewsPage()
                 }
@@ -92,6 +98,11 @@ struct SettingsView: View {
         #endif
     }
 
+    /// No row for the fun unless some of it is on.
+    private var erlenRows: [SettingsPage] {
+        [.about, .look, .voice, .tell] + (Extras.shared.shown(in: .fun).isEmpty ? [] : [.fun]) + [.features, .news]
+    }
+
     private func rows(_ pages: [SettingsPage]) -> some View { RuledRows(items: pages) { link($0) } }
 
     private func link(_ page: SettingsPage) -> some View {
@@ -103,7 +114,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.steps), .page(.calendars), .tool(.reference)]
+    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
 
     var id: String {
         switch self {

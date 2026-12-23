@@ -3,7 +3,8 @@ import Foundation
 /// Protocols as files, for import and export. docs/PROTOCOL_FILES.md describes the format.
 enum ProtocolFile {
     static let format = "erlen-protocol"
-    static let formatVersion = 1
+    /// The newest one this app reads. Version 2 added the "why" of a step.
+    static let formatVersion = 2
 
     /// Why a file was refused, and where. `place` counts from 1, as in "step 2, timer". It is
     /// empty if the problem is the whole file.
@@ -78,12 +79,12 @@ enum ProtocolFile {
     }
 
     private static func step(_ fields: Fields) throws -> ProtocolStep {
-        try fields.allowOnly(["name", "notes", "timer", "temperature", "speed"])
+        try fields.allowOnly(["name", "notes", "timer", "temperature", "speed", "why"])
         let step = try ProtocolStep(
             name: fields.name("name"), notes: fields.optionalText("notes") ?? "",
             timer: fields.has("timer") ? timer(in: fields) : nil,
             temperature: fields.quantity("temperature", as: [Temperature.self]) as? Temperature,
-            speed: speed(in: fields))
+            speed: speed(in: fields), why: fields.optionalText("why"))
         switch step.problem {
         case .badTimer(let reason): throw fields.error("timer", .badTimer(reason))
         case .badTemperature: throw fields.error("temperature", .tooCold)

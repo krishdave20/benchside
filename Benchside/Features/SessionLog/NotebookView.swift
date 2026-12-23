@@ -7,15 +7,21 @@ import SwiftUI
 /// list. All pages that have been opened stay in place, so each keeps its scroll position.
 struct NotebookView: View {
     let lexicon: LabLexicon
-    @State private var divider = NotebookDivider.sessions
+    @State private var divider: NotebookDivider
     /// A page is made the first time someone goes there.
-    @State private var opened: Set<NotebookDivider> = [.sessions]
+    @State private var opened: Set<NotebookDivider>
     @State private var typed = ""
     @State private var isWriting = false
     @State private var meeting: LabMeeting?
     @State private var bottle: StockDraft?
     @Environment(MyWeek.self) private var week
     @Environment(ProfileKeeper.self) private var profile
+
+    init(lexicon: LabLexicon, divider: NotebookDivider = .sessions) {
+        self.lexicon = lexicon
+        _divider = State(initialValue: divider)
+        _opened = State(initialValue: [divider])
+    }
 
     private var isSearching: Bool { !typed.isBlank }
 
@@ -45,7 +51,13 @@ struct NotebookView: View {
             // At the top on every version. Left alone, newer ones put it at the bottom, over the Undo bar.
             .searchable(
                 text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(Copy.text("notebook.search")))
-            .toolbar { ToolbarItem(placement: .primaryAction) { addButton } }
+            .toolbar {
+                // Without a background, the bar forgets the serif titles of the other pages.
+                ToolbarItem(placement: .principal) {
+                    Text(Copy.text("tab.notebook")).font(Look.title(.headline)).foregroundStyle(Look.ink).accessibilityAddTraits(.isHeader)
+                }
+                ToolbarItem(placement: .primaryAction) { addButton }
+            }
             .notebookPages()
         }
         .onChange(of: divider) { _, new in opened.insert(new) }
@@ -100,12 +112,13 @@ struct QuietMenu<Value: Hashable>: View {
         Menu {
             Picker(title, selection: $value) { ForEach(choices, id: \.self) { Text(name($0)).tag($0) } }
         } label: {
-            HStack(spacing: 5) {
-                Text(title).foregroundStyle(Look.faintInk)
-                Text(name(value)).fontWeight(.semibold).foregroundStyle(Look.accent)
-                Image(systemName: "chevron.up.chevron.down").imageScale(.small).foregroundStyle(Look.accent)
+            // On one line if it fits, and stacked if the text is large.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 5) { words }
+                VStack(alignment: .leading, spacing: 2) { words }
             }
             .font(.subheadline)
+            .multilineTextAlignment(.leading)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
@@ -113,5 +126,14 @@ struct QuietMenu<Value: Hashable>: View {
         .buttonStyle(.borderless)
         .accessibilityLabel(title)
         .accessibilityValue(name(value))
+    }
+
+    @ViewBuilder private var words: some View {
+        Text(title).foregroundStyle(Look.faintInk)
+        HStack(spacing: 5) {
+            Text(name(value)).fontWeight(.semibold)
+            Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+        }
+        .foregroundStyle(Look.accent)
     }
 }

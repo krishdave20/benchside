@@ -12,7 +12,7 @@ struct SessionHome: View {
     private let text = SessionText()
 
     var body: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 20) {
             LogNotice()
             // Once a minute is enough for the time since the start.
             TimelineView(.everyMinute) { _ in
@@ -22,7 +22,7 @@ struct SessionHome: View {
                 }
             }
             if !board.timers.runs.isEmpty { timers }
-            VStack(spacing: 14) {
+            VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }
                 Button(action: write) { large(Copy.text("home.note"), "square.and.pencil") }
                 ToolsDoor(open: open, openTools: openTools) { large($0, "flask", detail: $1) }
@@ -45,7 +45,8 @@ struct SessionHome: View {
         }
         .multilineTextAlignment(.leading)
         .font(.system(.title2, design: .rounded, weight: .bold))
-        .frame(maxWidth: .infinity, minHeight: 80)
+        // All three fit over the bar with three timers going, and are still easy to hit in gloves.
+        .frame(maxWidth: .infinity, minHeight: 56)
     }
 
     // MARK: Status
@@ -120,7 +121,7 @@ struct SessionHome: View {
     private var timers: some View {
         // Redraws once a second. The board keeps dates, so nothing has to count.
         TimelineView(.periodic(from: .now, by: 1)) { moment in
-            VStack(spacing: 14) {
+            VStack(spacing: 10) {
                 ForEach(board.timers.inOrder(at: moment.date)) { TimerLine(run: $0, date: moment.date) }
             }
         }

@@ -29,7 +29,7 @@ struct NotesView: View {
             if log.notes.isEmpty {
                 EmptyPage(title: "notes.empty.title", detail: "notes.empty.body", labware: .clipboard) {}
             } else {
-                Wrap(spacing: 20, lineSpacing: 0) {
+                Wrap(spacing: 20, lineSpacing: 0, isCentered: false) {
                     QuietMenu("notebook.order", value: $order, choices: Order.allCases) {
                         Copy.text("notebook.order.\($0.rawValue)")
                     }

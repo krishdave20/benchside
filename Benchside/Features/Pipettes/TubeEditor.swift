@@ -97,7 +97,7 @@ struct TubeEditor: View {
         .tint(Look.accent)
         .presentationDetents([.medium, .large])
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private func save() {

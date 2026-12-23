@@ -35,7 +35,7 @@ struct BenchScreen: View {
         .sheet(item: $wrapUp) { stage in
             WrapUpView(stage: stage, timers: board.timers) { path.append(NotebookPage.session($0)) }
         }
-        .sheet(isPresented: $isWriting) { NoteSheet() }
+        .sheet(isPresented: $isWriting) { GlovePad() }
         #if DEBUG
         .task { await openForScreenshot() }
         #endif
@@ -56,6 +56,8 @@ struct BenchScreen: View {
     }
     #endif
 
+    private static let fade: CGFloat = 28
+
     private var screen: some View {
         VStack(spacing: 0) {
             ScrollView {
@@ -68,8 +70,12 @@ struct BenchScreen: View {
                     }
                     if showsHome { home }
                 }
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
+                // Room to scroll the last thing clear of the fade.
+                .padding(.bottom, Self.fade)
             }
+            .mask { FadingFoot(height: Self.fade) }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
             // A half-hidden line is easy to miss, so the scroll bar shows itself each time.
@@ -79,7 +85,7 @@ struct BenchScreen: View {
                 BenchBar(flow: flow)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.top, 2)
             // Clear of the tab bar, so a glove does not press both.
             .padding(.bottom, 28)
         }
@@ -100,7 +106,7 @@ struct BenchScreen: View {
                 flow.setHandsFree(false)
             }
         }
-        .sensoryFeedback(.start, trigger: log.isInSession) { _, started in started }
+        .buzzes(.start, trigger: log.isInSession) { _, started in started }
     }
 
     @ViewBuilder private var home: some View {

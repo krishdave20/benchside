@@ -10,7 +10,7 @@ struct KitsView: View {
     var body: some View {
         List {
             if let notice = lab.kits.notice { KitNotice(notice: notice) }
-            Text(Copy.text("kit.body")).foregroundStyle(Look.faintInk).onPage()
+            ListNote(words: Copy.text("kit.body"), labware: .tube, isEmpty: lab.kits.items.isEmpty).onPage()
             let kits = lab.kits.items.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             ForEach(Array(kits.enumerated()), id: \.element.id) { index, kit in
                 Button { editing = KitDraft(kit) } label: { KitRow(kit: kit) }
@@ -21,7 +21,7 @@ struct KitsView: View {
                             Label(Copy.text("kit.delete"), systemImage: "trash")
                         }
                     }
-                    .onSheet(row: index, of: kits.count)
+                    .onSheet(row: index, of: kits.count, hasIcon: false)
             }
             Button { editing = KitDraft() } label: {
                 Label(Copy.text("kit.add"), systemImage: "plus").frame(maxWidth: .infinity)
@@ -119,7 +119,7 @@ struct KitEditor: View {
         }
         .tint(Look.accent)
         .onChange(of: draft) { problem = nil }
-        .sensoryFeedback(.warning, trigger: problem) { _, new in new != nil }
+        .buzzes(.warning, trigger: problem) { _, new in new != nil }
     }
 
     private var setup: some View {

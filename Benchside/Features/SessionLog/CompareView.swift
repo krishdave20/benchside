@@ -45,20 +45,20 @@ struct CompareView: View {
         if !comparison.steps.isEmpty {
             SheetTitle("compare.protocol")
             ForEach(Array(comparison.steps.enumerated()), id: \.offset) { index, difference in
-                DifferenceRow(difference: difference).onSheet(row: index, of: comparison.steps.count)
+                DifferenceRow(difference: difference).onSheet(row: index, of: comparison.steps.count, hasIcon: false)
             }
         }
         if !comparison.outcomes.isEmpty {
             SheetTitle("compare.outcomes")
             ForEach(Array(comparison.outcomes.enumerated()), id: \.offset) { index, step in
                 ThenNow(row: .init(title: step.name, then: text.fate(step.earlier), now: text.fate(step.later)))
-                    .onSheet(row: index, of: comparison.outcomes.count)
+                    .onSheet(row: index, of: comparison.outcomes.count, hasIcon: false)
             }
         }
         if !values.isEmpty {
             SheetTitle("compare.values")
             ForEach(Array(values.enumerated()), id: \.offset) { index, row in
-                ThenNow(row: row).onSheet(row: index, of: values.count)
+                ThenNow(row: row).onSheet(row: index, of: values.count, hasIcon: false)
             }
         }
         if notes {
@@ -114,7 +114,7 @@ struct CompareText {
     private let calculations = CalculationText()
 
     static func moment(_ run: FollowedRun) -> String {
-        run.run.startedAt.formatted(.dateTime.weekday().day().month().year().hour().minute())
+        run.run.startedAt.formatted(.dateTime.day().month().year().hour().minute())
     }
 
     func list(_ lines: [String]) -> String { lines.isEmpty ? Copy.text("compare.nothing") : lines.joined(separator: "\n") }

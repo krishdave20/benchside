@@ -22,23 +22,24 @@ struct PlateCell: View {
         ZStack {
             WobblyCircle().fill(fill)
             WobblyCircle().stroke(state == .next ? Look.accent : Look.ink.opacity(state == .off ? 0.25 : 1), lineWidth: line)
-            VStack(spacing: 0) {
-                if state == .isIn { Image(systemName: "checkmark").font(.system(size: size * (isLarge ? 0.3 : 0.5), weight: .heavy)) }
-                if isLarge || state != .isIn, let words = words(isLarge) {
-                    Text(words)
-                        .font(.system(size: max(size * (isLarge ? 0.24 : 0.42), 7), weight: .bold, design: .rounded))
+            VStack(spacing: -1) {
+                if state == .isIn { Image(systemName: "checkmark").font(.system(size: size * (isLarge ? 0.24 : 0.5), weight: .heavy)) }
+                if isLarge || state != .isIn {
+                    ForEach(Array(words(isLarge).enumerated()), id: \.offset) { Text($1) }
+                        .font(.system(size: max(size * (isLarge ? 0.22 : 0.42), 7), weight: .bold, design: .rounded))
                         .foregroundStyle(state == .off ? Look.faintInk : Look.ink)
                 }
             }
+            .padding(.horizontal, isLarge ? size * 0.1 : 0)
         }
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .contentShape(Rectangle())
     }
 
-    private func words(_ isLarge: Bool) -> String? {
-        guard let sample else { return isLarge ? well.name : nil }
-        return isLarge ? CapName.short(sample.name) : String(sample.number)
+    private func words(_ isLarge: Bool) -> [String] {
+        guard let sample else { return isLarge ? [well.name] : [] }
+        return isLarge ? CapName.lines(sample.name) : [String(sample.number)]
     }
 
     private var fill: Color {

@@ -42,7 +42,7 @@ struct LeavingCard: View {
             edit("leave.change")
         }
         .sketchCard()
-        .sensoryFeedback(.selection, trigger: ticked)
+        .buzzes(.selection, trigger: ticked)
     }
 
     private var offer: some View {

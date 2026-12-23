@@ -94,6 +94,9 @@ and puts such a file back.
   checksum. The rest is JSON.
 - It holds everything in `ItemFile`, the timers, the profile, settings and drafts. Saved things are
   copied as the exact text in their files, also the ones this version can't read.
+- Calendars stay with the phone: the switch, the ticks and the events left out of the plan. The iPhone
+  names those for itself. A lab meeting keeps the link to its event, because the calendar's server
+  gives that a name that is the same everywhere.
 - A restore checks the whole file first and shows what is in it next to what is on the phone. It
   offers to save a backup, then asks. A damaged file, a file from a newer Erlen or any other file
   changes nothing.
@@ -313,8 +316,9 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      After a step with no time it says to do it when that step starts. Each can be moved or dropped.
      One piece of equipment wanted at two temperatures at once is pointed out.
    - A time to leave by, if they set one. The plan says how far it runs past it.
-   - Not yet: machines that are free or taken, passive time overnight, and offering the person's
-     usual time for a step that has none.
+   - After three finished runs, a step with no time shows how long it took before, from one tap to
+     the next, and offers the longest. It is never filled in unasked.
+   - Not yet: machines that are free or taken, and passive time overnight.
 
 Then:
 
@@ -333,6 +337,9 @@ Then:
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
   shows what you wrote and never gives its own advice on saving the experiment.
 - **The flask reacts to your day.** Sleepy on a long incubation, thrilled when a gel works.
+  - Built 23 December 2026, on the Bench screen outside a session. He sleeps while every running timer
+    has more than 45 minutes left, and is thrilled for 10 minutes after a timer or a session ends. He
+    holds still with Reduce Motion, with Little movements off, and while there is an answer to read.
 - **Failed experiment funeral.** A tiny send-off, then one line on what you learned, saved as a
   note. Always optional.
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
@@ -581,6 +588,17 @@ It ends on the home screen, already set up, with the flask using the person's na
 - This replaces the separate field question in stage 7. The new to research question joins it when
   that mode is built.
 
+Built (23 December 2026): name, field, what they do most, how long they have been at it, how chatty,
+dressing him up, his voice, and the extras. One question to a screen, and he says something back to an answer.
+
+- Every question has "Skip this one", and "Skip the rest" is always at the top. What was filled in is
+  kept either way. It only opens by itself at a quiet launch, until an account is made or turned down.
+- What they do most puts those calculators first in Tools. It does not sort protocols yet.
+- How chatty he is has three steps: quiet is jokes off, friendly is jokes in an indoor voice, and full
+  has everything. They replace the two switches in Look and fun, which were the same settings.
+- The list of what he can do is gone from here, because there is no tour.
+- Now and then the Bench screen uses the person's first name.
+
 ## Features and What's new, in Settings (asked for by the user, 22 December 2026)
 
 - **Features:** everything Erlen can do, core first, each with a plain sentence and a way to open
@@ -589,6 +607,25 @@ It ends on the home screen, already set up, with the flask using the person's na
 - **What's new:** what changed in each update, newest first, in a few friendly lines. It ships with
   the app and needs no network.
 - Neither has a badge, a dot or a pop-up after an update. They are there for people who look.
+
+Extras built so far (23 December 2026): one bundle, Fun with Erlen. Its switch is under the list on the
+Features page, with one for each thing in it. It is off at first. Once it is on, Settings has one row
+for it, and nothing shows anywhere else. "Get to know Erlen" asks about it once, as the last question,
+and never again.
+
+- **Diary.** One line counted from today's record, and the last seven days that have something in
+  them. It is worked out each time and never written into the record.
+- **Lab weather.** One line a day, and it says that it is made up.
+- **Erlen's shelf.** Seven friends. Each comes out after something happened once, such as a first
+  note, and stays even if the note is deleted. The page does not say what brings them out.
+- **Bench bingo.** Nine squares out of eighteen. A card stays until the person wants a new one.
+- **Balance the rotor.** Five rounds with no clock or score. It stops when a timer goes off, and it
+  says to go by the real rotor's manual.
+- **Tip jar.** Pipette tips. There is no money in it.
+- **Excuse generator.** Never saved.
+- **Victory stamp.** On its own page for now, for the last twelve sessions. `VictoryStamp` is ready to go
+  on a session's page. It has a row of its own, so it covers no numbers.
+- **Send-off.** A kind goodbye, then one line on what was learned, saved as a note if wanted.
 
 ## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
 
@@ -614,6 +651,13 @@ Built so far (23 December 2026):
   does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
   is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
   page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
+- **More to change.** Look and fun has his name, five button colors, six app icons, haptics and little
+  sounds. The lab coat hangs on a hook beside him. The icons are drawn by the app's own code with
+  `Tools/AppIcons/make.sh`. Every button color passes 4.5 to 1 on paper, on a card and under a
+  button's words, in light and dark, and a test checks it. The microphone and the listening sign keep
+  their color. Sounds are off at first and stay quiet when the phone is on silent.
+- **Usual units.** A page in My lab sets the volume, concentration and mass unit that calculators
+  start with. A unit picked on a calculator stays there.
 - **Your account.** The first row of My lab opens the account page: name, initials, fields and
   experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
@@ -645,6 +689,9 @@ In a bench session:
 - **Lab soundtrack.** Your own music dips when a timer ends, then comes back.
 - **Handoff card.** "My gel comes out at 3:15" as a picture to send through the share sheet. The
   person picks who gets it, and Erlen sends nothing itself.
+  - Built, together with the shared equipment card: the share button on a running timer. It has the
+    timer's name, the time and the day, and a line if they type one. A name is on it only if they put
+    it there. A timer that is paused, or waits for someone, has no time to give and no button.
 
 Out of the lab:
 
@@ -700,8 +747,11 @@ protocols exist.
 At the bench:
 
 - **Glove notes.** One giant scratchpad that opens at once and saves to the session.
+  - Built: the Note button during a session opens it. Closing it saves it. Tags and topics are one
+    tap away, on the usual note page.
 - **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
+  Built as one thing with the handoff card.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
   - Built for touch, on the Timers tab while there is something to count. It counts to the end of
     the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
@@ -732,11 +782,17 @@ The model handles language, and our own code handles numbers and science.
   the person's own sessions first, and the model may only phrase what was found. Every answer shows
   the entry and date it came from. No match means it says so. It never answers from general
   knowledge. Without the model, it shows the matching entries.
+  - Built without the model: a question in the Notebook's search shows the matching entries with their
+    values and dates, and says when only some of the words were found.
 - **Follow-ups.** "Now do that for 50 mL" and "what about the other one?" refer to the last thing
   done in this session. Erlen reads back the full request, and asks if more than one thing fits.
 - **Learns your habits.** Suggests a value the person often uses, such as 250 mL for LB. It is plain
   counting on the phone, with no model. A suggestion is marked as one, is never filled in silently,
   and can be cleared or turned off in Settings.
+  - Built for touch, in the calculators, and on at first. The last 12 values of a field are kept, for
+    each calculator and reagent. One used at least three times, and at least half the time, is offered
+    under the empty field. Only choices count, such as a volume or a target. Readings, counts and stock
+    strengths never do. The switch is in Settings, My lab, Usual units.
 - **Tidy voice notes.** Pulls out the sample, the problem and what to do next. The exact words stay
   underneath and are what the record keeps.
 
@@ -776,6 +832,8 @@ Saving thinking:
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.
+  - Built: "Send a copy" in a protocol's menu. The steps, the materials and the notes that are part of
+    the protocol go. Notes written during a run, past runs and the star stay.
 
 Extras, just for fun:
 
@@ -790,6 +848,9 @@ separate features.
 
 - **Stagger my samples** (timers). A start and a stop signal for each of several samples that need
   the same time, with a gap the person sets. If two moments would collide, it says so first.
+  - Built for touch, in Timers: up to 24 samples. It is one timer, so pausing holds them all. A stop
+    and a start less than one gap apart is a collision, and it offers how many fit in one round.
+    Timers that end within a minute of each other are pointed out under the timers.
 - **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
   made twice. Steps with no time set are left out and named.
   - Built for touch, in Plan my day. It looks at the next wait. A protocol fits if its first stretch
@@ -803,6 +864,8 @@ separate features.
   Everyone present agrees first, a sign shows it is recording, it is started by hand, and the
   sound is deleted once the steps are checked unless kept. Anything unclear is marked.
 - **Explain this step** (protocols). The "why" the person or their mentor wrote.
+  - Built: a Why field on each step. While following, "Why this step?" unfolds it, and a step without
+    one shows nothing. Erlen never writes one. It is not read aloud and not in a session's record.
 - **Ask-my-PI list, brain dump** (notes). Both are notes with a tag. The exact words are kept.
 - **Count with me, read it back** (tubes and plates). Tap to count with a buzz every ten and undo,
   or hear the plate plan one well at a time.
@@ -911,7 +974,7 @@ Built so far:
   protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
   the content comes from the user, with sources.
 
-Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+Not built yet: voice for protocols and
 changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 

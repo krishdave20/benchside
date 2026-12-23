@@ -13,7 +13,7 @@ enum PictureData {
             Material(name: "Buffer B", amount: Volume(1.5, .milliliters).recorded, notes: "From the cold room"),
         ],
         steps: [
-            ProtocolStep(name: "Label the tubes", notes: "Lids and sides."),
+            ProtocolStep(name: "Label the tubes", notes: "Lids and sides.", why: "So nobody has to guess which is which later."),
             ProtocolStep(
                 name: "Add Buffer A and mix", notes: "Keep the tubes on ice.", timer: minutes(5),
                 temperature: Temperature(4, .celsius)),
@@ -97,5 +97,49 @@ enum PictureData {
         try session.add(LogEntry(.note(Note("Nothing to see")), at: start.addingTimeInterval(600)))
         try session.end(at: start.addingTimeInterval(3600))
         return session
+    }
+
+    /// Not a real recipe.
+    static func recipe() throws -> Recipe {
+        Recipe(
+            name: "Example mix", volume: Volume(100, .milliliters),
+            parts: [
+                Recipe.Part(name: "Tris", amount: .concentration(try LabelConcentration(0.1, .molar))),
+                Recipe.Part(name: "Powder B", amount: .mass(Mass(2, .grams))),
+                Recipe.Part(name: "Buffer C", amount: .concentration(try LabelConcentration(1, .fold))),
+                Recipe.Part(name: "Liquid D", amount: .volume(Volume(5, .milliliters))),
+            ])
+    }
+
+    static func plate(_ stage: PlateSheet.Stage) throws -> PlateSheet {
+        var sheet = PlateSheet(shape: GridShape(rows: 8, columns: 12))
+        sheet.stage = stage
+        sheet.map.name = "Example plate"
+        sheet.map.addSamples("Control, Sample 14, Sample 15, Blank")
+        guard stage != .setup else { return sheet }
+        try sheet.map.layOut(copies: 3)
+        if stage == .filling { for well in sheet.map.plan.prefix(5) { sheet.map.toggle(well) } }
+        return sheet
+    }
+
+    @MainActor static func backup(_ name: String) throws -> Backup {
+        var backup = Backup(app: BackupFixtures.version, made: .now.addingTimeInterval(-3 * 24 * 3600))
+        for file in ItemFile.allCases {
+            backup.items[file.rawValue] = try BackupFixtures.items(file, name).map { Backup.Row(id: $0.id, created: .now, data: $0.data) }
+        }
+        return backup
+    }
+
+    static var calendars: FakeCalendars {
+        FakeCalendars(
+            calendars: [
+                CalendarInfo(id: "work", name: "Work", account: "Example account", accountID: "a"),
+                CalendarInfo(id: "home", name: "Home", account: "Example account", accountID: "a"),
+                CalendarInfo(id: "other", name: "Shared", account: "Another account", accountID: "b"),
+            ],
+            events: [
+                .example("one", "Lab meeting", start: .now.addingTimeInterval(26 * 3600)),
+                .example("two", "Seminar", start: .now.addingTimeInterval(50 * 3600)),
+            ])
     }
 }

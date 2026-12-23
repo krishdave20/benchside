@@ -5,11 +5,32 @@ import UIKit
 enum PictureLook: String, CaseIterable {
     case light, dark, large, small
 
+    /// Text styles have one size on a Mac, so large text can only be looked at on an iPhone or in a simulator.
+    static var here: [PictureLook] {
+        #if targetEnvironment(macCatalyst)
+        allCases.filter { $0 != .large }
+        #else
+        allCases
+        #endif
+    }
+
     var style: UIUserInterfaceStyle { self == .dark ? .dark : .light }
     /// Two steps into the accessibility sizes, or the usual one whatever the phone is set to.
     var textSize: UIContentSizeCategory { self == .large ? .accessibilityExtraLarge : .large }
-    /// The smallest iPhone width there is. Nil for the whole screen.
-    var size: CGSize? { self == .small ? CGSize(width: 320, height: 568) : nil }
+    /// The smallest iPhone width there is, or the size of a usual one. Nil for the whole screen.
+    var size: CGSize? {
+        if self == .small { return CGSize(width: 320, height: 568) }
+        #if targetEnvironment(macCatalyst)
+        // A window on a Mac is about three times as wide as a phone.
+        return CGSize(width: 393, height: 852)
+        #else
+        return nil
+        #endif
+    }
+    /// What the status bar and the home line take on a phone of that size.
+    var edges: UIEdgeInsets {
+        self == .small ? UIEdgeInsets(top: 20, left: 0, bottom: 0, right: 0) : UIEdgeInsets(top: 59, left: 0, bottom: 34, right: 0)
+    }
     /// Long pages are scrolled for this many pictures at most.
     var pages: Int {
         switch self {
@@ -57,8 +78,20 @@ enum PictureLook: String, CaseIterable {
         window.windowLevel = .normal + 1
         window.overrideUserInterfaceStyle = look.style
         window.traitOverrides.preferredContentSizeCategory = look.textSize
-        window.rootViewController = UIHostingController(rootView: view)
+        #if targetEnvironment(macCatalyst)
+        window.tintAdjustmentMode = .normal
+        // The idiom stays the Mac's. A stepper crashes there if it is told that it is on a phone.
+        window.traitOverrides.horizontalSizeClass = .compact
+        window.traitOverrides.verticalSizeClass = .regular
+        #endif
+        let page = UIHostingController(rootView: view)
+        window.rootViewController = page
         window.isHidden = false
+        #if targetEnvironment(macCatalyst)
+        let (wanted, there) = (look.edges, window.safeAreaInsets)
+        page.additionalSafeAreaInsets = UIEdgeInsets(
+            top: max(0, wanted.top - there.top), left: 0, bottom: max(0, wanted.bottom - there.bottom), right: 0)
+        #endif
         defer {
             // Takes the view down before the window, so its onDisappear runs now and not in a later picture.
             window.rootViewController = nil

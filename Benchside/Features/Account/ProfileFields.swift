@@ -26,21 +26,34 @@ struct PickRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isPicked ? .isSelected : [])
-        .sensoryFeedback(.selection, trigger: isPicked)
+        .buzzes(.selection, trigger: isPicked)
     }
 }
 
 /// `Identifiable` lets a sheet of rows be made straight from the cases.
 extension LabField: Identifiable { var id: Self { self } }
+extension BenchWork: Identifiable { var id: Self { self } }
 extension ResearchExperience: Identifiable { var id: Self { self } }
 
 struct FieldPicker: View {
     @Binding var fields: Set<LabField>
 
     var body: some View {
-        InkSheet(items: LabField.allCases) { field in
+        InkSheet(items: LabField.allCases, hasIcon: false) { field in
             PickRow(title: AccountText().field(field), isPicked: fields.contains(field)) {
                 if fields.remove(field) == nil { fields.insert(field) }
+            }
+        }
+    }
+}
+
+struct WorkPicker: View {
+    @Binding var work: Set<BenchWork>
+
+    var body: some View {
+        InkSheet(items: BenchWork.allCases) { item in
+            PickRow(title: AccountText().work(item), isPicked: work.contains(item)) {
+                if work.remove(item) == nil { work.insert(item) }
             }
         }
     }
@@ -50,7 +63,7 @@ struct ExperiencePicker: View {
     @Binding var experience: ResearchExperience?
 
     var body: some View {
-        InkSheet(items: ResearchExperience.allCases) { choice in
+        InkSheet(items: ResearchExperience.allCases, hasIcon: false) { choice in
             // A second tap takes the answer back, because no answer is fine too.
             PickRow(title: AccountText().experience(choice), isPicked: experience == choice) {
                 experience = experience == choice ? nil : choice

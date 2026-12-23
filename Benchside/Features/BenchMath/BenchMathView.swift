@@ -2,11 +2,13 @@ import SwiftUI
 
 /// One line to type a sum with units in, and how it was read.
 struct BenchMathView: View {
-    @State private var line = ""
+    @State private var line: String
     @State private var kept = NotebookMark()
     @State private var waiting = Int.random(in: 1...2)
     @FocusState private var isFocused: Bool
     @Environment(SessionLog.self) private var log
+
+    init(line: String = "") { _line = State(initialValue: line) }
 
     /// Things that take two or three taps to find on the keyboard.
     private static let pieces = ["×", "÷", "+", "−", "%", "(", ")", "µL", "mL", "µg", "mg"]
@@ -26,13 +28,13 @@ struct BenchMathView: View {
                         .focused($isFocused)
                         .inkField(isFocused: isFocused)
                         .accessibilityLabel(Copy.text("math.line"))
-                    Wrap(spacing: 8, lineSpacing: 8) {
+                    KeyGrid(narrowest: 64) {
                         ForEach(Self.pieces, id: \.self) { piece in
-                            Button(piece) { add(piece) }.accessibilityLabel(Copy.text("math.add", Copy.lookup("math.piece.\(piece)") ?? piece))
+                            Button { add(piece) } label: { Text(piece).frame(maxWidth: .infinity) }
+                                .accessibilityLabel(Copy.text("math.add", Copy.lookup("math.piece.\(piece)") ?? piece))
                         }
                     }
                     .buttonStyle(InkButtonStyle())
-                    .frame(maxWidth: .infinity)
                 }
                 .sketchCard()
                 answer(outcome)
