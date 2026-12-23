@@ -9,6 +9,9 @@ struct LabelConcentration: Hashable, Codable, Sendable {
         case microgramsPerMicroliter = "µg/µL"
         case nanogramsPerMicroliter = "ng/µL"
         case gramsPerLiter = "g/L"
+        // How strong an enzyme is.
+        case unitsPerMicroliter = "U/µL"
+        case unitsPerMilliliter = "U/mL"
         case molar = "M"
         case millimolar = "mM"
         case micromolar = "µM"
@@ -45,6 +48,8 @@ struct LabelConcentration: Hashable, Codable, Sendable {
         case .microgramsPerMicroliter: MassConcentration(number, .microgramsPerMicroliter).recorded
         case .nanogramsPerMicroliter: MassConcentration(number, .nanogramsPerMicroliter).recorded
         case .gramsPerLiter: MassConcentration(number, .gramsPerLiter).recorded
+        case .unitsPerMicroliter: ActivityConcentration(number, .unitsPerMicroliter).recorded
+        case .unitsPerMilliliter: ActivityConcentration(number, .unitsPerMilliliter).recorded
         case .molar: MolarConcentration(number, .molar).recorded
         case .millimolar: MolarConcentration(number, .millimolar).recorded
         case .micromolar: MolarConcentration(number, .micromolar).recorded

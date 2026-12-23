@@ -293,8 +293,9 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      With no bottles saved, the calculators show nothing about them.
    - The antibiotic calculator matches names through the lexicon, so "Kan" is kanamycin. Only the
      whole name counts. A bottle in X or molar units is refused there, with the reason.
-   - Not yet: voice. `StockLookup` in Core is ready for it. Enzyme units and ng/µL are not
-     offered, because no calculator takes them as a stock.
+   - Not yet: voice. `StockLookup` in Core is ready for it. A label can be in ng/µL, U/µL or
+     U/mL too. A dilution takes all of them, and a digest takes its DNA in ng/µL and its enzymes in
+     units from the bottles.
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
