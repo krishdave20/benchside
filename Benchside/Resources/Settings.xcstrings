@@ -958,6 +958,28 @@
         }
       }
     },
+    "news.bottles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles by voice"
+          }
+        }
+      }
+    },
+    "news.bottles.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell Erlen about your bottles: add one, move it, or ask where it is."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1064,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "A new bottle in My stocks is filled in on the tape, like a real label."
+          }
+        }
+      }
+    },
+    "news.leaving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you go"
+          }
+        }
+      }
+    },
+    "news.leaving.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make your own list to check before you leave the lab. Off for coffee? Timers shows what needs you first, and when."
+          }
+        }
+      }
+    },
+    "news.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols load themselves"
+          }
+        }
+      }
+    },
+    "news.loading.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a PDF or paste a protocol, and Erlen splits it into steps and finds the timers. Each step can say what to get ready first, such as ice or a heat block."
           }
         }
       }
@@ -1552,6 +1618,17 @@
         }
       }
     },
+    "settings.steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Following protocols"
+          }
+        }
+      }
+    },
     "settings.voice": {
       "extractionState": "manual",
       "localizations": {
@@ -1581,6 +1658,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens in your browser"
+          }
+        }
+      }
+    },
+    "steps.ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting ready"
+          }
+        }
+      }
+    },
+    "steps.timers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers"
           }
         }
       }
