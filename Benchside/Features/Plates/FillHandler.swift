@@ -128,13 +128,15 @@ import SwiftUI
         guard let target else { throw ThingDesk.NoOwner() }
         if request == FillWords.isIn {
             guard case .said(let reply, let undo) = next(target) else { throw ThingDesk.NoOwner() }
-            return ThingOutcome(message: reply.text, spoken: reply.spoken, undo: undo.map { undo in
-                { [self] in
+            var outcome = ThingOutcome(message: reply.text, spoken: reply.spoken)
+            if let undo {
+                outcome.undo = { [self] in
                     _ = undo()
                     // Only "Taken back" is said here, so the well has to be read out again.
                     read = nil
                 }
-            })
+            }
+            return outcome
         }
         guard request.picked[.name] == target.id else { throw ThingDesk.NoOwner() }
         let reply = readOut(target)
