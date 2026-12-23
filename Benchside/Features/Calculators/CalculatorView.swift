@@ -51,8 +51,11 @@ struct CalculatorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             keyboardBar
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 if !form.isEmpty { Button(Copy.text("calc.clear"), action: clear) }
+                Menu { PinButton(.calculator(form.calculator)) } label: {
+                    Label(Copy.text("pin.more.calculator"), systemImage: "ellipsis.circle")
+                }
             }
         }
         // The number pad covers the answer, so while it is up the answer also sits above it.

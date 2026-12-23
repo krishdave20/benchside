@@ -76,6 +76,8 @@ struct StocksView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint(Copy.text("stock.edit.hint"))
+                // The same line is in the menu on the bottle's own page.
+                .contextMenu { PinButton(.bottle(stock.id)) }
                 .swipeActions {
                     Button(role: .destructive) { offer = shelf.delete(stock) } label: {
                         Label(Copy.text("stock.delete"), systemImage: "trash")

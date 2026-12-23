@@ -14,7 +14,7 @@ enum SavedSettings {
         "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
         "voice.chosen", "voice.handsFree",
         // What was picked last, hidden or turned down
-        "recentCalculators", "place.lastSize", "stock.order", "starters.hidden", "leaving.declined",
+        "recentCalculators", "benchPins", "place.lastSize", "stock.order", "starters.hidden", "leaving.declined",
         "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession",
     ]
 

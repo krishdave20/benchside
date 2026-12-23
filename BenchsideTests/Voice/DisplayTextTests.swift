@@ -129,7 +129,7 @@ import Testing
     }
 
     /// The rules in docs/COPY.md that a machine can check.
-    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15), ("Protocols", 60), ("Locations", 40), ("Account", 40), ("MyWeek", 30), ("Reference", 40), ("Planning", 10), ("Backup", 40)])
+    @Test(arguments: [("Localizable", 300), ("Timers", 15), ("Calculators", 50), ("Stocks", 30), ("Sessions", 40), ("Settings", 50), ("Plain", 25), ("Notebook", 15), ("Protocols", 60), ("Locations", 40), ("Account", 40), ("MyWeek", 30), ("Reference", 40), ("Planning", 10), ("Backup", 40), ("Bench", 5)])
     func copyFollowsTheRules(table: String, atLeast: Int) throws {
         let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: "en.lproj")
             ?? Bundle.main.url(forResource: table, withExtension: "strings"))

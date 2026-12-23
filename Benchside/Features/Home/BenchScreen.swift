@@ -11,6 +11,8 @@ struct BenchScreen: View {
     @State private var path = NavigationPath()
     @State private var wrapUp: WrapUpView.Stage?
     @State private var isWriting = false
+    /// The pinned bottle or note that is open.
+    @State private var pinned: Pin?
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
     @AppStorage("voice.handsFree") private var wantsHandsFree = false
@@ -27,6 +29,8 @@ struct BenchScreen: View {
                 .navigationTitle(Copy.text("tab.bench"))
                 .homePages(lexicon: lexicon)
                 .notebookPages()
+                .navigationDestination(for: PinnedProtocol.self) { PinnedProtocolPage($0) }
+                .pinSheets($pinned)
         }
         // Larger buttons during a session, here and on every page opened from here.
         .environment(\.atBench, log.isInSession)
@@ -108,10 +112,20 @@ struct BenchScreen: View {
         if log.isInSession {
             SessionHome(
                 board: board, openTimers: { open(.timers) }, write: { isWriting = true },
-                wrapUp: { wrapUp = $0 })
+                wrapUp: { wrapUp = $0 }, open: open, openTools: openTools)
                 .transition(.opacity)
         } else {
-            OutOfLabHome(flow: flow).transition(.opacity)
+            OutOfLabHome(flow: flow, open: open, openTools: openTools).transition(.opacity)
+        }
+    }
+
+    private func openTools() { path.append(HomePage.tools) }
+
+    private func open(_ pin: Pin) {
+        switch pin {
+        case .savedProtocol(let id): path.append(PinnedProtocol(id: id))
+        case .calculator(let calculator): path.append(CalculatorPage.one(calculator))
+        case .bottle, .note: pinned = pin
         }
     }
 

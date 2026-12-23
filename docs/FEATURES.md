@@ -162,6 +162,20 @@ glows, soft shadows or glass.
 The user found the home screen cluttered. Each side has one main thing and at most six things to
 press, not counting the tab bar. Calculators, My stocks, and tubes and plates share one Tools page.
 
+## Pin to Bench (asked for by the user, 23 December 2026)
+
+A protocol, a calculator, a bottle or a note can be pinned from its own menu. The menus are the ones
+with three dots, and a long press on a protocol or a bottle in its list.
+
+- At most three pins. With three, the menu line says that Bench is full.
+- Both sides of the Bench screen already have six or more things to press, so pins get no buttons of
+  their own. The Tools button turns into "Tools and pins". It shows the names, and opens a menu with
+  the pins and all tools.
+- Nothing pinned: the screen is the same as before.
+- A pin only keeps an ID. A new name shows at once, and a deleted thing takes its pin along. If the
+  deletion is undone, the pin is back too.
+- Not yet: pinning by voice.
+
 ## Everything works by voice too (asked for by the user, 23 December 2026)
 
 Whatever can be made, found, changed or finished by touch can also be done by saying it. Touch

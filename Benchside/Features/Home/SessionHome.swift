@@ -6,6 +6,8 @@ struct SessionHome: View {
     let openTimers: () -> Void
     let write: () -> Void
     let wrapUp: (WrapUpView.Stage) -> Void
+    let open: (Pin) -> Void
+    let openTools: () -> Void
     @Environment(SessionLog.self) private var log
     private let text = SessionText()
 
@@ -21,18 +23,24 @@ struct SessionHome: View {
             }
             if !board.timers.runs.isEmpty { timers }
             VStack(spacing: 14) {
-                Button(action: openTimers) { large("home.timer", "timer") }
-                Button(action: write) { large("home.note", "square.and.pencil") }
-                NavigationLink(value: HomePage.tools) { large("home.tools", "flask") }
+                Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }
+                Button(action: write) { large(Copy.text("home.note"), "square.and.pencil") }
+                ToolsDoor(open: open, openTools: openTools) { large($0, "flask", detail: $1) }
             }
             .buttonStyle(InkButtonStyle())
         }
     }
 
-    private func large(_ key: String, _ symbol: String) -> some View {
+    private func large(_ title: String, _ symbol: String, detail: String? = nil) -> some View {
         HStack(spacing: 14) {
             Image(systemName: symbol).foregroundStyle(Look.accent).frame(minWidth: 32).accessibilityHidden(true)
-            Text(Copy.text(key))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                if let detail {
+                    Text(detail).font(.system(.subheadline, design: .rounded)).foregroundStyle(Look.faintInk).lineLimit(2)
+                }
+            }
+            .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
         }
         .font(.system(.title2, design: .rounded, weight: .bold))
