@@ -63,7 +63,7 @@ struct FeaturesPage: View {
             Image(systemName: feature.symbol)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Look.accent)
-                .frame(width: 38)
+                .iconColumn(38)
                 .padding(.trailing, 12)
                 .accessibilityHidden(true)
             SettingsText(

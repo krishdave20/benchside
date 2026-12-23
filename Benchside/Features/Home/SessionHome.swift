@@ -35,6 +35,7 @@ struct SessionHome: View {
             Text(Copy.text(key))
             Spacer(minLength: 0)
         }
+        .multilineTextAlignment(.leading)
         .font(.system(.title2, design: .rounded, weight: .bold))
         .frame(maxWidth: .infinity, minHeight: 80)
     }

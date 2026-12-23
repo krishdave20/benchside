@@ -6,7 +6,7 @@ import Lexicon
 @MainActor final class LabHandler: ThingHandler {
     typealias Decision = ShelfHandler.Decision
 
-    let kinds: Set<ThingRequest.Kind> = [.kit, .lowItem]
+    let kinds: Set<ThingRequest.Kind> = [.kit, .lowItem, .recipe]
     let lab: LabThings
     let shelf: ItemKeeper<Stock>
     let lexicon: LabLexicon
@@ -20,7 +20,7 @@ import Lexicon
         self.today = today
     }
 
-    var names: [String] { Set(lab.kits.items.map(\.name)).sorted() }
+    var names: [String] { Set(lab.kits.items.map(\.name) + lab.recipes.items.map(\.name)).sorted() }
 
     func plan(_ request: ThingRequest) -> ThingPlan? {
         let plan = decide(request)?.plan
@@ -38,6 +38,7 @@ import Lexicon
         switch request.kind {
         case .kit: kit(request)
         case .lowItem: lowItem(request)
+        case .recipe: recipe(request)
         default: nil
         }
     }

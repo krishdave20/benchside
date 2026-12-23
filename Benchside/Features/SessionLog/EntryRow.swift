@@ -51,7 +51,7 @@ struct EntryRow: View {
 
     private var label: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Image(systemName: text.symbol(entry.content)).foregroundStyle(Look.accent).frame(width: 24)
+            Image(systemName: text.symbol(entry.content)).foregroundStyle(Look.accent).iconColumn(24)
             VStack(alignment: .leading, spacing: 3) {
                 Text(text.title(entry.content)).font(.body.weight(entry.isNote ? .regular : .semibold))
                 if let detail = text.detail(entry.content) { Text(detail) }

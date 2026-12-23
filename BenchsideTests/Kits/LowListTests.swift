@@ -31,7 +31,7 @@ import Testing
         ("add filter tips to the running low list", .make, "filter tips"),
         ("take the kan off the low list", .remove, "kan"), ("we got more filter tips", .remove, "filter tips"),
         ("what are we low on?", .find, nil), ("what's running low", .find, nil),
-    ])
+    ] as [(String, ThingRequest.Action, String?)])
     func hearsTheList(said: String, action: ThingRequest.Action, name: String?) {
         #expect(request(said) == ThingRequest(action: action, kind: .lowItem, name: name), "\(said)")
     }

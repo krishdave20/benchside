@@ -107,7 +107,7 @@ private struct MixRow: View {
             Image(systemName: symbol)
                 .font(.title.weight(.semibold))
                 .foregroundStyle(Look.accent)
-                .frame(width: 38)
+                .iconColumn(38)
             VStack(alignment: .leading, spacing: 4) {
                 Text(row.name).font(.system(.headline, design: .rounded, weight: .semibold))
                 Text(screen(row.volume)).font(Look.number(.title)).monospacedDigit()

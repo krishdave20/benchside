@@ -3,7 +3,7 @@
 struct LabRules {
     let days: DayReader
 
-    func parse(_ utterance: Utterance) -> ThingRequest? { thaw(utterance) ?? kit(utterance) ?? low(utterance) }
+    func parse(_ utterance: Utterance) -> ThingRequest? { thaw(utterance) ?? kit(utterance) ?? low(utterance) ?? recipe(utterance) }
 
     // MARK: Thaws
 
