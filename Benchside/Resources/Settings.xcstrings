@@ -1354,6 +1354,28 @@
         }
       }
     },
+    "news.choosing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did you say this or that?"
+          }
+        }
+      }
+    },
+    "news.choosing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Erlen is not sure what he heard, he offers the two likeliest. Tap one, or say \"the first\" or \"the second\"."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
