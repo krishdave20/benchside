@@ -65,6 +65,10 @@ struct IntentText {
         case .calculate(let request):
             return calculations.title(request.kind, reagent: request.reagent?.canonical)
         case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
+        case .jot(.dump, let text):
+            let words = text.split(whereSeparator: \.isWhitespace)
+            guard words.count > 12 else { return Copy.text("understood.dump", text) }
+            return Copy.text("understood.dump.long", words.prefix(8).joined(separator: " "), String(words.count))
         case .jot(let kind, let text): return Copy.text("understood.\(kind.rawValue)", text)
         case .lookUp(let question): return Copy.text("understood.lookUp", question.subject)
         case .readQuestions: return Copy.text("understood.readQuestions")

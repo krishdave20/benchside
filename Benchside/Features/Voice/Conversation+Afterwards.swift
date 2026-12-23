@@ -6,7 +6,8 @@ extension Conversation {
         let canReplace: Bool
     }
 
-    /// Call after a timer or a note was made. Anything else is not something to correct.
+    /// Call after anything was done. Only a timer or a note can be corrected, but the rest counts as
+    /// well: after it, "no, three" is no longer about an older timer or calculation.
     mutating func remember(_ intent: Intent, canReplace: Bool) {
         switch intent {
         // A reminder is a timer with a name.
@@ -14,7 +15,7 @@ extension Conversation {
             guard case .after(let time) = reminder.when else { return lastDone = LastDone(intent: intent, canReplace: false) }
             lastDone = LastDone(intent: .startNamedTimer(name: reminder.text, duration: time), canReplace: canReplace)
         case .startNamedTimer, .startTimer, .note, .jot: lastDone = LastDone(intent: intent, canReplace: canReplace)
-        default: break
+        default: lastDone = LastDone(intent: intent, canReplace: false)
         }
     }
 
@@ -28,8 +29,8 @@ extension Conversation {
             return true
         }
         switch lastDone.intent {
-        case .startNamedTimer(let name, let old?):
-            if let time = time(in: text) ?? time(in: text, like: old) {
+        case .startNamedTimer(let name, .some):
+            if let time = time(in: text) ?? bareTime(in: text) {
                 let timer = Intent.startNamedTimer(name: name, duration: time)
                 phase = .suggested(Suggestion(intent: timer, issues: [.assumedCorrection]))
             } else {
@@ -52,16 +53,20 @@ extension Conversation {
         return time
     }
 
-    /// A bare "fifteen" takes the unit of the time it corrects. Only for something that is read
-    /// back, since the unit was not said.
-    func time(in text: String, like old: TimeSpan) -> TimeSpan? {
+    /// A bare "fifteen" is in minutes, unless only hours or only seconds were said before. Only
+    /// for something that is read back, since the unit was not said.
+    func bareTime(in text: String) -> TimeSpan? {
         let parsed = parser.parse("set a timer for \(text)")
         guard case .startNamedTimer(nil, nil) = parsed.intent, parsed.issues.count == 1,
             case .missingUnit(let number)? = parsed.issues.first, number > 0
         else { return nil }
-        let seconds = old.value(in: .seconds)
-        func isWhole(_ unit: Double) -> Bool { seconds >= unit && seconds.truncatingRemainder(dividingBy: unit) == 0 }
-        return TimeSpan(number, isWhole(3600) ? .hours : isWhole(60) ? .minutes : .seconds)
+        return TimeSpan(number, timeUnit)
+    }
+
+    /// Nil if no time was said. "An hour and ten minutes" counts as minutes.
+    static func timeUnit(in text: String) -> TimeSpan.Unit? {
+        let units = Set(Utterance(text).tokens.compactMap(UnitReader.time))
+        return units.count > 1 ? .minutes : units.first
     }
 
     /// Says the next part of a long answer. Without one, "go on" is about a paused timer.

@@ -12,6 +12,7 @@ extension VoiceFlow {
         }
         _ = conversation.hear(text, reworded: command)
         if isContested { conversation.doubt() }
+        if wasCalled { conversation.doubtJot() }
     }
 
     /// "Say that again" is about the last thing he said, also if nobody had asked him.

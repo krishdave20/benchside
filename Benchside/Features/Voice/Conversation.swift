@@ -109,6 +109,8 @@ struct Conversation {
     var lastDone: LastDone?
     /// What the words that are waited for in `askingNote` are for. Nil for an ordinary note.
     private(set) var jot: Jot?
+    /// The unit of the last time that was said, for a bare "no, fifteen".
+    private(set) var timeUnit = TimeSpan.Unit.minutes
     /// What waits for an answer takes the place of `lastDone`.
     var isReplacing = false
     /// The last calculation that was done. "Make that eighty" and "same again" refer to it.
@@ -187,9 +189,12 @@ struct Conversation {
     /// may start without a yes.
     mutating func doubt() {
         requireYes()
-        // The words were kept as they are, and "scratch that" takes them back.
-        if case .ready(.jot) = phase { return }
         if case .ready(let intent) = phase { phase = .suggested(Suggestion(intent: intent, issues: [])) }
+    }
+
+    /// Heard by name, so somebody else may have said it.
+    mutating func doubtJot() {
+        if !isAgreed, case .ready(.jot) = phase { doubt() }
     }
 
     // MARK: Hearing
@@ -216,6 +221,7 @@ struct Conversation {
     /// if it says nothing the person did not say.
     mutating func hear(_ transcript: String, reworded command: String? = nil) -> Outcome {
         isAgreed = false
+        if !isTakingNote, let unit = Self.timeUnit(in: transcript) { timeUnit = unit }
         let reworded = command.flatMap { parser.accept($0, insteadOf: transcript) }
         let parsed = reworded ?? parser.parse(transcript)
         if hearReply(transcript, parsed) { return .changed }
@@ -410,8 +416,8 @@ struct Conversation {
             return true
         }
         // "No, fifteen", about a time that was read back.
-        guard case .suggested(let suggestion) = phase, case .startNamedTimer(_, let old?) = suggestion.intent,
-            let time = time(in: transcript, like: old)
+        guard case .suggested(let suggestion) = phase, case .startNamedTimer(_, .some) = suggestion.intent,
+            let time = bareTime(in: transcript)
         else { return false }
         phase = .suggested(Suggestion(intent: .startNamedTimer(name: timer, duration: time), issues: [.assumedCorrection]))
         return true

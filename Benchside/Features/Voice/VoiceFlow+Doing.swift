@@ -56,7 +56,7 @@ extension VoiceFlow {
         case .ask(let command): conversation.askFirst(command)
         case .open(let request): conversation.phase = .thing(.plan(request))
         case nil:
-            let reply = carryOut?(intent)
+            let reply = carryOut?(intent).map { withGap($0, for: intent) }
             undo = reply == nil ? nil : takeBackLast?()
             conversation.finish(reply)
             guard reply != nil else { return }

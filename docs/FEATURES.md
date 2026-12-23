@@ -280,7 +280,9 @@ full. It is never the only way to do something.
      me in 40 minutes to check the plates" sets a timer with that name. Outside a session, a
      microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. "Ask my
      PI if 30 minutes is enough" and "brain dump" save the words exactly as heard, and nothing in
-     them is acted on or answered. "What do I need to ask my PI?" reads the open questions, three
+     them is acted on or answered. Called by name, or when it isn't sure, Erlen reads it back and waits
+     for a yes. A brain dump goes on over several recordings of under a minute, and the reply says if
+     words may be missing. "What do I need to ask my PI?" reads the open questions, three
      at a time. "What's the molecular weight of EDTA?" answers from the science book, with the source
      on screen. If several things have that name, he lists them and gives no number. "Now do that
      for 50 mL" repeats the last calculation, unless another reagent is named. Not yet:

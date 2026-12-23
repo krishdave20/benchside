@@ -1074,7 +1074,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saved, word for word. It can be sorted later."
+            "value": "Saved. It can be sorted later."
           }
         }
       }
@@ -1130,6 +1130,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "No open questions for %@."
+          }
+        }
+      }
+    },
+    "said.dump.seams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was a long one, so a word or two may be missing in between."
+          }
+        }
+      }
+    },
+    "said.dump.ending": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone stopped early, so the end is missing."
           }
         }
       }

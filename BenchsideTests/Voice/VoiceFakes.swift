@@ -90,6 +90,15 @@ import Testing
         await withCheckedContinuation { waiting.append((kind, $0)) }
     }
 
+    func count(_ kind: Wait) -> Int { waiting.count { $0.kind == kind } }
+
+    /// Only the one that has waited longest.
+    func fireFirst(_ kind: Wait) async {
+        await until { isWaiting(kind) }
+        guard let index = waiting.firstIndex(where: { $0.kind == kind }) else { return }
+        waiting.remove(at: index).done.resume()
+    }
+
     func isWaiting(_ kind: Wait) -> Bool { waiting.contains { $0.kind == kind } }
 
     /// Fails the test if nothing is waiting, so a test cannot pass by firing too early.

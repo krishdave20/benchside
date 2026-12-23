@@ -49,8 +49,9 @@ extension Conversation {
 
     /// What came of it, or why it could not be done after all.
     mutating func finishThing(_ reply: Reply) {
-        guard case .thing(.act) = phase else { return }
+        guard case .thing(.act(let request)) = phase else { return }
         phase = .done(reply)
+        remember(.thing(request), canReplace: false)
     }
 
     /// One of the buttons under "which one?".

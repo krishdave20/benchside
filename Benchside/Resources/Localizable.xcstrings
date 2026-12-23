@@ -5204,6 +5204,17 @@
           }
         }
       }
+    },
+    "understood.dump.long" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brain dump of %2$@ words, starting \"%1$@\""
+          }
+        }
+      }
     }
   }
 }

@@ -40,6 +40,12 @@ struct IntentParser: Sendable {
     private func route(_ utterance: Utterance) -> Utterance.Result? {
         guard !utterance.tokens.isEmpty else { return nil }
         if let command = CommandRules.parse(utterance) { return command }
+        // "Remind me to ask my PI about the gel at 3 pm" has to ring. Without a time it is a question.
+        if utterance.starts(with: "remind me"), let reminder = ReminderRules(scanner: scanner).parse(utterance),
+            case .remind(let found) = reminder.intent, found.when != nil
+        {
+            return reminder
+        }
         if let jot = JotRules.parse(utterance) { return jot }
         if let note = NoteRules.note(utterance) { return note }
         if let correction = NoteRules.correction(utterance, lexicon) { return correction }

@@ -79,6 +79,10 @@ import Observation
     /// The sound could just as well have meant something else, such as another number.
     @ObservationIgnored var isContested = false
 
+    @ObservationIgnored var ending: Ending?
+    /// A dump with something missing, and what.
+    @ObservationIgnored var gap: (words: String, kind: Gap)?
+
     /// Background talk could keep the microphone reopening. After this many it waits for a tap.
     static let mostTurnsPerTap = 4
 
@@ -309,6 +313,7 @@ import Observation
     private func listen(canGoAhead: Bool) async -> Heard {
         var text = ""
         isContested = false
+        ending = nil
         windowPassed = false
         activity = .listening("")
         warmUpInterpreter()
@@ -318,10 +323,7 @@ import Observation
             flow.windowPassed = canGoAhead
             flow.listener.cancel()
         }
-        let limit = Task { [weak self, wait] in
-            await wait(.longest)
-            if !Task.isCancelled { self?.finishListening() }
-        }
+        let limit = startLimit { $0.finishListening(.limit) }
         defer {
             limit.cancel()
             timer?.cancel()
@@ -341,16 +343,22 @@ import Observation
                     // The first sound of a "no" stops the clock. It does not wait for the word.
                     window = nil
                     conversation.requireYes()
-                    startTimer(conversation.jot == .dump ? .thinking : .silence) { $0.finishListening() }
+                    if ending == nil { startTimer(isDump(text) ? .thinking : .silence) { $0.finishListening() } }
                 }
                 if transcript.isFinal { break }
             }
         } catch ListenProblem.noSpeech {
             return text.isEmpty ? .nothing : .words(text)
         } catch {
-            return .problem(error as? ListenProblem ?? .stopped)
+            // What was already said of a dump is worth more than the reason it stopped.
+            guard !text.isEmpty, isDump(text) else { return .problem(error as? ListenProblem ?? .stopped) }
+            gap = (text, .ending)
+            return .words(text)
         }
-        if !text.isEmpty { return .words(text) }
+        if !text.isEmpty {
+            limit.cancel()
+            return .words(await restOfDump(after: text))
+        }
         return windowPassed ? .windowPassed : .nothing
     }
 
@@ -364,8 +372,9 @@ import Observation
         return pick
     }
 
-    func finishListening() {
+    func finishListening(_ reason: Ending = .person) {
         guard case .listening = activity else { return }
+        ending = ending ?? reason
         // Tapping to finish without a word is not a yes either.
         conversation.requireYes()
         window = nil
@@ -374,6 +383,14 @@ import Observation
     }
 
     func stopTimer() { timer?.cancel() }
+
+    /// The recognizer has a time limit of its own, so this comes a little earlier.
+    func startLimit(_ action: @escaping @MainActor (VoiceFlow) -> Void) -> Task<Void, Never> {
+        Task { [weak self, wait] in
+            await wait(.longest)
+            if !Task.isCancelled, let self { action(self) }
+        }
+    }
 
     func startTimer(_ kind: Wait, then action: @escaping @MainActor (VoiceFlow) -> Void) {
         timer?.cancel()

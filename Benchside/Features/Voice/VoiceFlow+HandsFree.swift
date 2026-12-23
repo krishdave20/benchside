@@ -96,14 +96,14 @@ extension VoiceFlow {
     private func listenForName() async -> Call {
         var command: String?
         isContested = false
+        ending = nil
         activity = .waiting
         let stream = listener.listen(for: WakeName.phrases + phrases + (things?.names ?? []), isHandsFree: true)
         // The recognizer has a time limit, so it is stopped and started again before that.
-        let limit = Task { [weak self, wait] in
-            await wait(.longest)
-            guard !Task.isCancelled, let self else { return }
-            if self.activity == .waiting { self.listener.cancel() } else { self.finishListening() }
+        func startOver() -> Task<Void, Never> {
+            startLimit { if $0.activity == .waiting { $0.listener.cancel() } else { $0.finishListening(.limit) } }
         }
+        var limit = startOver()
         defer {
             limit.cancel()
             stopTimer()
@@ -120,18 +120,26 @@ extension VoiceFlow {
                     // Also when the words are the same, because other guesses may have joined them.
                     isContested = pick.isContested
                     if pick.text != command {
+                        if command == nil {
+                            // The time spent waiting for the name is not theirs.
+                            limit.cancel()
+                            limit = startOver()
+                        }
                         command = pick.text
                         activity = .listening(pick.text)
-                        startTimer(.silence) { $0.finishListening() }
+                        if ending == nil { startTimer(isDump(pick.text) ? .thinking : .silence) { $0.finishListening() } }
                     }
                 }
                 if transcript.isFinal { break }
             }
         } catch {
             guard let command else { return .problem(error as? ListenProblem ?? .stopped) }
+            if isDump(command) { gap = (command, .ending) }
             return .called(command)
         }
-        return command.map { .called($0) } ?? .nobody
+        guard let command else { return .nobody }
+        limit.cancel()
+        return .called(await restOfDump(after: command))
     }
 
     private func answer(_ command: String) async {
