@@ -30,6 +30,8 @@ import Testing
         ("I'm out of agarose", .make, "agarose"), ("we are running low on gloves", .make, "gloves"),
         ("add filter tips to the running low list", .make, "filter tips"),
         ("take the kan off the low list", .remove, "kan"), ("we got more filter tips", .remove, "filter tips"),
+        ("we're down to the last filter tips", .make, "filter tips"), ("the filter tips are running low", .make, "filter tips"),
+        ("this is the last of the agarose", .make, "agarose"), ("are we low on gloves?", .find, "gloves"),
         ("what are we low on?", .find, nil), ("what's running low", .find, nil),
     ] as [(String, ThingRequest.Action, String?)])
     func hearsTheList(said: String, action: ThingRequest.Action, name: String?) {
@@ -38,6 +40,36 @@ import Testing
 
     @Test(arguments: ["put the kan in box A", "add a bottle of kan", "remove the kan from box A"])
     func otherRequestsStayWhatTheyWere(said: String) { #expect(request(said)?.kind != .lowItem) }
+
+    @Test(arguments: [
+        "I'm out of time", "we're out of here", "I'm out of the office", "that's the last of it", "we're running out of time",
+        "we're not low on filter tips", "if the filter tips are running low", "the timer is running low", "I'm low on energy",
+        "note we're low on filter tips", "how low is the pH", "that's the last step", "we're almost done",
+    ])
+    func otherSentencesPutNothingOnTheList(said: String) {
+        #expect(request(said)?.kind != .lowItem, "\(said)")
+    }
+
+    @Test func askingAboutOneThingChangesNothing() throws {
+        let ask = try #require(request("are we low on filter tips"))
+        #expect(handler.plan(ask) == .ready(readBack: Copy.text("low.unknown", "filter tips"), spoken: Copy.text("low.unknown", "filter tips"), needsYes: false))
+        lab.runningLow("Filter tips", on: day)
+        _ = handler.plan(ask)
+        #expect(try handler.carryOut(ask).message == Copy.text("low.already", "Filter tips"))
+        #expect(lab.low.items.count == 1)
+    }
+
+    /// The whole way, from the words to the list, with a yes in between.
+    @Test func nothingIsOnTheListBeforeTheYes() async throws {
+        let waits = FakeClock()
+        let flow = VoiceFlow(parser: parser, listener: FakeListener(), speaker: FakeSpeaker(), phrases: [], wait: { await waits.wait($0) })
+        flow.things = ThingDesk([handler])
+        for (said, count) in [("we're low on filter tips", 0), ("no", 0), ("we're low on filter tips", 0), ("yes", 1)] {
+            flow.submit(typed: said)
+            await settle()
+            #expect(lab.low.items.count == count, "\(said)")
+        }
+    }
 
     @Test func aBottleGoesOnTheListAsItsLabelSaysIt() throws {
         shelf.put(Stock(name: "Kanamycin", concentration: try LabelConcentration(50, .milligramsPerMilliliter)))

@@ -1108,7 +1108,8 @@ big.
   and Coming up, and by voice. By voice it is read back with the day and the clock time and waits for a
   yes. A time that is over today is offered for tomorrow, and "every" without a number asks how many
   times. "What are my reminders" reads the next ones, and without headphones only how many there are.
-- Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
+- Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share.
+  "What are we low on" reads it out, and "are we low on tips" says if they are on it
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set
 - Quiet mode [4, phase 1]: a chime and haptic in place of speech, for shared rooms. Read-back
