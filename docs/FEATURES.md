@@ -854,7 +854,7 @@ big.
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
 - Tomorrow reminders [5]: "remind me to take the plates out at nine"
-- Running low list [6, phase 1]: "we're low on filter tips" adds a line to a list you can share
+- Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set
 - Quiet mode [4, phase 1]: a chime and haptic in place of speech, for shared rooms. Read-back

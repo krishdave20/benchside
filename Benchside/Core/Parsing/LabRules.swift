@@ -3,7 +3,7 @@
 struct LabRules {
     let days: DayReader
 
-    func parse(_ utterance: Utterance) -> ThingRequest? { thaw(utterance) ?? kit(utterance) }
+    func parse(_ utterance: Utterance) -> ThingRequest? { thaw(utterance) ?? kit(utterance) ?? low(utterance) }
 
     // MARK: Thaws
 
@@ -66,7 +66,7 @@ struct LabRules {
     // MARK: Pieces
 
     /// What comes after the first opening that fits. Longer openings have to come first.
-    private static func rest(_ utterance: Utterance, after openings: [String]) -> [Token]? {
+    static func rest(_ utterance: Utterance, after openings: [String]) -> [Token]? {
         openings.first(where: utterance.starts).map { Array(utterance.trimmed.dropFirst($0.split(separator: " ").count)) }
     }
 

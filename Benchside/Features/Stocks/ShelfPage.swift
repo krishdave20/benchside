@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages behind the menu in My stocks. They stay out of the way until somebody opens one.
 enum ShelfPage: String, CaseIterable, Identifiable {
-    case kits
+    case kits, low
 
     var id: Self { self }
 
@@ -11,6 +11,7 @@ enum ShelfPage: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .kits: "shippingbox"
+        case .low: "list.bullet"
         }
     }
 }
@@ -30,6 +31,7 @@ extension View {
         navigationDestination(item: page) { page in
             switch page {
             case .kits: KitsView()
+            case .low: LowListView()
             }
         }
     }

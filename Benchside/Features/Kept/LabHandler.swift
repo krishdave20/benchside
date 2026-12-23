@@ -6,7 +6,7 @@ import Lexicon
 @MainActor final class LabHandler: ThingHandler {
     typealias Decision = ShelfHandler.Decision
 
-    let kinds: Set<ThingRequest.Kind> = [.kit]
+    let kinds: Set<ThingRequest.Kind> = [.kit, .lowItem]
     let lab: LabThings
     let shelf: ItemKeeper<Stock>
     let lexicon: LabLexicon
@@ -37,6 +37,7 @@ import Lexicon
     private func decide(_ request: ThingRequest) -> Decision? {
         switch request.kind {
         case .kit: kit(request)
+        case .lowItem: lowItem(request)
         default: nil
         }
     }
