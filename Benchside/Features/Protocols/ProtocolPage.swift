@@ -9,6 +9,7 @@ struct ProtocolPage: View {
     @Environment(ProtocolDesk.self) private var desk
     @State private var action: ProtocolActions.Request?
     @State private var isEditing = false
+    @State private var again: RunLink?
     private let text = ProtocolText()
 
     var body: some View {
@@ -24,7 +25,7 @@ struct ProtocolPage: View {
                 if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
                 if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
                 if !item.content.notes.isBlank { Text(item.content.notes) }
-                if !item.content.materials.isEmpty { materials(item.content.materials) }
+                if !item.content.materials.isEmpty { MaterialsCard(materials: item.content.materials) }
                 if item.content.steps.isEmpty {
                     Button { isEditing = true } label: {
                         Label(Copy.text("protocol.addSteps"), systemImage: "plus").frame(maxWidth: .infinity)
@@ -49,6 +50,7 @@ struct ProtocolPage: View {
             }
         }
         .sheet(isPresented: $isEditing) { ProtocolEditor(id: item.id, content: item.content) }
+        .startsAgain($again)
         .modifier(ProtocolActions(item: item, request: $action) { path = [] })
     }
 
@@ -61,11 +63,24 @@ struct ProtocolPage: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
-            if let open { Text(RunText().place(open.run)).font(.subheadline).foregroundStyle(Look.faintInk) }
+            if let open {
+                Text(RunText().place(open.run)).font(.subheadline).foregroundStyle(Look.faintInk)
+            } else if let last = desk.lastRun(of: item.id) {
+                Button { again = RunLink(id: last.id) } label: {
+                    Label(Copy.text("again.title"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle())
+            }
         }
     }
+}
 
-    private func materials(_ materials: [Material]) -> some View {
+/// What a protocol needs, with the amounts.
+struct MaterialsCard: View {
+    let materials: [Material]
+    private let text = ProtocolText()
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Copy.text("protocol.materials")).font(Look.title(.title3)).accessibilityAddTraits(.isHeader)
             ForEach(materials) { material in

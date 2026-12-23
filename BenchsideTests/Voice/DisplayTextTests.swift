@@ -89,6 +89,7 @@ import Testing
         .noMolecularWeight(reagent: "Tris"), .noPreset(reagent: "Tris"), .invalidBase("Z", position: 3), .sequenceTooShort,
     ]
     static let issues: [ParseIssue] = [
+        .reworded,
         .ambiguousUnit(spoken: "mikes", candidates: [.volume(volume), .mass(Mass(50, .micrograms))]),
         .possibleMishearing(heard: "can", meant: "kanamycin"), .unusedNumber("12"), .missingUnit(12),
         .severalReagents(["amp", "kan"]), .mismatchedUnits, .missingDuration, .missingTime, .missingCycles,
@@ -143,7 +144,7 @@ import Testing
             "idle.title.", "empty.", "listen.", "permission.title", "voice.more", "alert.finished.line.", "timers.new",
             "timers.done", "timers.holding", "calc.bench.title", "calc.waiting.", "handsFree.waiting",
             "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
-            "stock.empty.", "stock.shelf.line.", "calc.group.line.", "meet.",
+            "stock.empty.", "stock.shelf.line.", "welcome.", "calc.group.line.", "meet.",
             "voice.basicOnly.body", "look.loud.detail", "place.empty.title", "about.name.body", "about.parents.body", "about.goodAt.body",
             "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body",
         ]

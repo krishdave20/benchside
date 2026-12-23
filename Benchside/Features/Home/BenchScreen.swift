@@ -129,7 +129,7 @@ struct BenchScreen: View {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .answered, .notice, .notAvailable, .refused, .done: true
-        case .idle, .proposed, .asking, .suggested, .askingTime, .ready: false
+        case .idle, .proposed, .asking, .suggested, .askingTime, .askingNote, .ready: false
         }
     }
 
@@ -140,7 +140,7 @@ struct BenchScreen: View {
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .idle, .answered, .notice, .notAvailable, .ready, .done: true
-        case .proposed, .asking, .suggested, .askingTime, .refused: false
+        case .proposed, .asking, .suggested, .askingTime, .askingNote, .refused: false
         }
     }
 
@@ -182,7 +182,7 @@ private struct ListeningHere: ViewModifier {
             .sensoryFeedback(trigger: flow.conversation.phase) { _, new in
                 switch new {
                 case .answered, .done: .success
-                case .asking, .suggested, .askingTime, .refused: .warning
+                case .asking, .suggested, .askingTime, .askingNote, .refused: .warning
                 default: nil
                 }
             }

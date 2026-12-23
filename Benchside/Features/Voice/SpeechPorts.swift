@@ -6,6 +6,12 @@ import Foundation
 struct Transcript: Equatable, Sendable {
     let text: String
     let isFinal: Bool
+    /// The name spotter heard "Hey Erlen" in this sound, whatever the recognizer wrote for it.
+    var hasName = false
+    /// Everything the recognizers thought it could be, best first. Empty means only `text`.
+    var guesses: [String] = []
+
+    var readings: [String] { guesses.isEmpty ? [text] : guesses }
 }
 
 enum ListenProblem: String, Error, CaseIterable, Sendable {
@@ -52,6 +58,8 @@ enum Wait: CaseIterable, Sendable {
     case finalTranscript
     /// Apple's documentation says to plan for a limit of one minute.
     case longest
+    /// The language model working out what was meant. After this the rules answer alone.
+    case understanding
     /// Before the microphone is tried again, so a fault cannot turn into a busy loop.
     case reopen
 
@@ -62,6 +70,7 @@ enum Wait: CaseIterable, Sendable {
         case .sayNo: .seconds(4)
         case .finalTranscript: .seconds(3)
         case .longest: .seconds(55)
+        case .understanding: .seconds(5)
         case .reopen: .seconds(0.5)
         }
     }

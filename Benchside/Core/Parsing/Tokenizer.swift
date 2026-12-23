@@ -60,15 +60,22 @@ enum Tokenizer {
 
     private static func isDigit(_ c: Character) -> Bool { c.isASCII && c.isNumber }
 
-    /// Adds one word, or two for "threefold", which means the same as "three fold".
+    /// Adds one word, or two for "threefold" and "xTAE", which mean "three fold" and "x TAE".
     private static func addWords(_ rest: Substring, add: (String.Index, Token.Kind) -> Void) {
         let end = rest.firstIndex { !isWordCharacter($0) } ?? rest.endIndex
         let word = rest[..<end].lowercased()
         if word.hasSuffix("fold"), NumberReader.isNumberWord(String(word.dropLast(4))) {
             add(rest.index(end, offsetBy: -4), .word)
         }
+        // Recognizers run a short name into the X before it: "one x TAE" comes back
+        // as "1 XTAE", and "5000 x g" as "5000 XG".
+        if word == "xg" || word.count > 3 && word.hasPrefix("x") && joinedToX.contains(String(word.dropFirst())) {
+            add(rest.index(after: rest.startIndex), .word)
+        }
         add(end, .word)
     }
+
+    private static let joinedToX: Set = ["tae", "tbe", "tbs", "pbs", "amp", "kan", "carb", "spec", "chlor", "tet"]
 
     /// Reads "13,000", "95.5", ".5", "-80", "1e5" or "1:4" from the start of `text`.
     private static func number(
@@ -101,6 +108,14 @@ enum Tokenizer {
         let startsWithPoint = character(0) == "." && character(1).map(isDigit) ?? false
         guard startsWithPoint || character(0).map(isDigit) ?? false else { return nil }
         takeDigits()
+        // Recognizers write "three hundred" as "3 00" and "one thousand" as "1 000". Nobody says
+        // "00" as a number of its own, so the two always belong together.
+        while !digits.contains("."), character(0) == " ", let zeros = [3, 2].first(where: { count in
+            (1...count).allSatisfy { character($0) == "0" } && !(character(count + 1).map(isWordCharacter) ?? false)
+        }) {
+            digits += String(repeating: "0", count: zeros)
+            index = text.index(index, offsetBy: zeros + 1)
+        }
         if character(0) == ".", character(1).map(isDigit) ?? false {
             digits += digits.last.map(isDigit) ?? false ? "." : "0."
             index = text.index(after: index)

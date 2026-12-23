@@ -14,6 +14,7 @@ import Testing
     @Test @MainActor func everythingListedHasText() {
         var keys = Feature.allCases.flatMap { ["feature.\($0.rawValue)", "feature.\($0.rawValue).body"] }
         keys += News.allCases.flatMap { ["news.\($0.rawValue)", "news.\($0.rawValue).body"] }
+        keys += ReleaseStage.allCases.flatMap { ["release.\($0.rawValue)", "release.\($0.rawValue).body"] }
         keys += PageStyle.allCases.map { "look.page.\($0.rawValue)" }
         keys += PaperStyle.allCases.map { "look.paper.\($0.rawValue)" }
         keys += FlaskLiquid.allCases.flatMap { ["look.liquid.\($0.rawValue)", "look.liquid.\($0.rawValue).color"] }
