@@ -6,6 +6,7 @@ struct ProtocolPage: View {
     @Binding var path: [UUID]
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @State private var action: ProtocolActions.Request?
+    @State private var isEditing = false
     private let text = ProtocolText()
 
     var body: some View {
@@ -21,6 +22,12 @@ struct ProtocolPage: View {
                 if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
                 if !item.content.notes.isBlank { Text(item.content.notes) }
                 if !item.content.materials.isEmpty { materials(item.content.materials) }
+                if item.content.steps.isEmpty {
+                    Button { isEditing = true } label: {
+                        Label(Copy.text("protocol.addSteps"), systemImage: "plus").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(InkButtonStyle(isProminent: true))
+                }
                 ForEach(Array(item.content.steps.enumerated()), id: \.element.id) { index, step in
                     StepCard(step: step, number: index + 1).sketchCard()
                 }
@@ -33,9 +40,11 @@ struct ProtocolPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Button(Copy.text("protocol.edit")) { isEditing = true }
                 Menu { ProtocolMenu(item: item, request: $action) { path = [$0] } } label: { Label(Copy.text("protocol.more"), systemImage: "ellipsis.circle") }
             }
         }
+        .sheet(isPresented: $isEditing) { ProtocolEditor(id: item.id, content: item.content) }
         .modifier(ProtocolActions(item: item, request: $action) { path = [] })
     }
 
