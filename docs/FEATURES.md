@@ -686,7 +686,7 @@ Saving thinking:
 
 - **Bench math line.** Type "3 x 1.5 mL + 10%" and get an answer with its unit. It shows how it read
   the line, and refuses to add units that do not go together.
-- **What can I make?** Checks a buffer from your own recipes against your stocks, and lists what is
+- **What can I make?** *(built, in My stocks)* Checks a buffer from your own recipes against your stocks, and lists what is
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.

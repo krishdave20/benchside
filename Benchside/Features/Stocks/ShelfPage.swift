@@ -1,8 +1,9 @@
+import Lexicon
 import SwiftUI
 
 /// The pages behind the menu in My stocks. They stay out of the way until somebody opens one.
 enum ShelfPage: String, CaseIterable, Identifiable {
-    case kits, low
+    case recipes, kits, low
 
     var id: Self { self }
 
@@ -10,6 +11,7 @@ enum ShelfPage: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
+        case .recipes: "flask"
         case .kits: "shippingbox"
         case .low: "list.bullet"
         }
@@ -27,9 +29,10 @@ struct ShelfPageButtons: View {
 }
 
 extension View {
-    func shelfPages(_ page: Binding<ShelfPage?>) -> some View {
+    func shelfPages(_ page: Binding<ShelfPage?>, lexicon: LabLexicon) -> some View {
         navigationDestination(item: page) { page in
             switch page {
+            case .recipes: RecipesView(lexicon: lexicon)
             case .kits: KitsView()
             case .low: LowListView()
             }
