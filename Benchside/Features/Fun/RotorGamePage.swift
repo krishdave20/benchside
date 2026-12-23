@@ -76,7 +76,7 @@ struct RotorGamePage: View {
     }
 }
 
-/// Twelve holes in a ring. The tubes that were there already are darker and cannot be moved.
+/// Twelve holes in a ring. The tubes that were there already are blue and cannot be moved.
 private struct RotorBoard: View {
     let puzzle: RotorPuzzle
     let tap: (Int) -> Void
@@ -90,7 +90,9 @@ private struct RotorBoard: View {
                 let angle = Double(hole) / Double(RotorPuzzle.holes) * 2 * .pi - .pi / 2
                 Button { tap(hole) } label: { face(hole) }
                     .buttonStyle(.plain)
-                    .disabled(puzzle.fixed.contains(hole))
+                    // Not disabled, which would fade the tubes that matter most.
+                    .allowsHitTesting(!puzzle.fixed.contains(hole))
+                    .accessibilityRemoveTraits(puzzle.fixed.contains(hole) ? .isButton : [])
                     .accessibilityLabel(Copy.text("fun.game.hole", String(hole + 1)))
                     .accessibilityValue(value(hole))
                     .offset(x: cos(angle) * 113, y: sin(angle) * 113)

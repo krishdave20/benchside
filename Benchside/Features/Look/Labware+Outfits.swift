@@ -16,8 +16,20 @@ extension Sketch {
         }
     }
 
-    /// Worn open, so that the face and the liquid still show.
-    func labCoat() {
+    /// Worn open, so that the face and the liquid still show. On its hook nobody is in it, so the
+    /// lining does.
+    func labCoat(isHung: Bool = false) {
+        if isHung {
+            let lining = Path { path in
+                path.addLines([
+                    CGPoint(x: 39, y: 43), CGPoint(x: 61, y: 43), CGPoint(x: 72, y: 84), CGPoint(x: 70, y: 110),
+                    CGPoint(x: 30, y: 110), CGPoint(x: 28, y: 84),
+                ])
+                path.closeSubpath()
+            }
+            context.fill(lining, with: .color(Look.grid))
+            stroke(lining)
+        }
         let left = Path { path in
             path.move(to: CGPoint(x: 39, y: 43))
             path.addLine(to: CGPoint(x: 9, y: 98))

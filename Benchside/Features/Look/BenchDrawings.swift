@@ -16,6 +16,8 @@ extension FlaskOutfit {
 struct GearDrawing: View {
     let gear: FlaskOutfit
     let scale: CGFloat
+    /// Not on Erlen. Only the coat looks different then.
+    var isHung = false
 
     var body: some View {
         Canvas { context, _ in
@@ -27,7 +29,7 @@ struct GearDrawing: View {
             case .none: break
             case .goggles: sketch.goggles()
             case .partyHat: sketch.partyHat()
-            case .labCoat: sketch.labCoat()
+            case .labCoat: sketch.labCoat(isHung: isHung)
             }
         }
         .frame(width: gear.box.width * scale, height: gear.box.height * scale)

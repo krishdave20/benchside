@@ -88,7 +88,7 @@ struct ErlenScene: View {
         let isWorn = item == outfit && !play.isHolding(.gear(item))
         let place = play.place(of: item, isWorn: isWorn, in: layout)
         let isAside = isWorn && item == .partyHat && play.isDropperOut
-        return GearDrawing(gear: item, scale: BenchLayout.scale)
+        return GearDrawing(gear: item, scale: BenchLayout.scale, isHung: !isWorn)
             .rotationEffect(.degrees(isAside ? 38 : 0))
             .scaleEffect(place.scale)
             .position(
