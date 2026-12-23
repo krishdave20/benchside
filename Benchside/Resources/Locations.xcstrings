@@ -1419,6 +1419,83 @@
           }
         }
       }
+    },
+    "kept.ask.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no location called %1$@. Is it %2$@? Say its name, or say \"no location\"."
+          }
+        }
+      }
+    },
+    "kept.noPlace.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location called %1$@ is saved. There is %2$@."
+          }
+        }
+      }
+    },
+    "kept.days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "kept.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "kept.made.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No bottle says it was made %@."
+          }
+        }
+      }
+    },
+    "kept.undated.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 bottle has no date."
+          }
+        }
+      }
+    },
+    "kept.undated.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bottles have no date."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

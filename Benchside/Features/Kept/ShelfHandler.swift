@@ -129,7 +129,19 @@ import Lexicon
         if matches.count > 1 { return .ask(.which(.location, matches.map(choice))) }
         if Self.nowhere.contains(said.lowercased()) { return .nowhere }
         // Asked again rather than refused, so the rest of what was said is not lost.
-        return .ask(.missing(.location, question: Copy.text("kept.ask.location", said)))
+        return .ask(.missing(.location, question: close(said).map { Copy.text("kept.ask.close", said, $0) }
+            ?? Copy.text("kept.ask.location", said)))
+    }
+
+    /// "Box A or Box B", if a saved name is close to what was heard. The person says which, and
+    /// nothing is made or picked from it.
+    func close(_ said: String) -> String? {
+        let names = Set(book.list.close(to: said).map(\.name)).sorted()
+        return names.isEmpty ? nil : names.formatted(.list(type: .or))
+    }
+
+    func noPlace(_ name: String) -> Decision {
+        Decision(plan: .refused(close(name).map { Copy.text("kept.noPlace.close", name, $0) } ?? Copy.text("kept.noPlace", name)))
     }
 
     private static let nowhere: Set<String> = ["none", "nowhere", "no location", "skip", "skip it", "leave it out"]

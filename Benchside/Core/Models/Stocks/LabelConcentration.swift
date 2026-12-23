@@ -5,6 +5,10 @@ struct LabelConcentration: Hashable, Codable, Sendable {
         case milligramsPerMilliliter = "mg/mL"
         case microgramsPerMilliliter = "µg/mL"
         case nanogramsPerMilliliter = "ng/mL"
+        // The same strengths under other names. A label that says 5 µg/µL keeps saying that.
+        case microgramsPerMicroliter = "µg/µL"
+        case nanogramsPerMicroliter = "ng/µL"
+        case gramsPerLiter = "g/L"
         case molar = "M"
         case millimolar = "mM"
         case micromolar = "µM"
@@ -38,6 +42,9 @@ struct LabelConcentration: Hashable, Codable, Sendable {
         case .milligramsPerMilliliter: MassConcentration(number, .milligramsPerMilliliter).recorded
         case .microgramsPerMilliliter: MassConcentration(number, .microgramsPerMilliliter).recorded
         case .nanogramsPerMilliliter: MassConcentration(number, .nanogramsPerMilliliter).recorded
+        case .microgramsPerMicroliter: MassConcentration(number, .microgramsPerMicroliter).recorded
+        case .nanogramsPerMicroliter: MassConcentration(number, .nanogramsPerMicroliter).recorded
+        case .gramsPerLiter: MassConcentration(number, .gramsPerLiter).recorded
         case .molar: MolarConcentration(number, .molar).recorded
         case .millimolar: MolarConcentration(number, .millimolar).recorded
         case .micromolar: MolarConcentration(number, .micromolar).recorded

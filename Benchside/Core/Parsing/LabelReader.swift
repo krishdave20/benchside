@@ -16,11 +16,14 @@ enum LabelReader {
             return (try? LabelConcentration(number, isVolume ? .percentVolumeVolume : .percentWeightVolume))
                 .map(Reading.label) ?? .none
         }
-        // 5 µg/µL is as strong as 5 mg/mL, but that is not what the label says.
+        // 5 µg/µL is as strong as 5 mg/mL, so the volume that was said decides which one it is.
         let words = measurement.unit.lowercased().split { $0 == " " || $0 == "/" }
         let isPerVolume = measurement.unit.contains("/") || words.contains("per")
-        guard !isPerVolume || words.last.map({ milliliters.contains(String($0)) }) ?? false else { return .none }
+        let volume = isPerVolume ? words.last.flatMap { volumes[String($0)] } : "/mL"
+        guard let volume else { return .none }
         let units = LabelConcentration.Unit.allCases.filter { unit in
+            // Only the units per volume end in L.
+            guard !unit.rawValue.hasSuffix("L") || unit.rawValue.hasSuffix(volume) else { return false }
             guard ![.percentWeightVolume, .percentVolumeVolume].contains(unit),
                 let label = try? LabelConcentration(measurement.number, unit)
             else { return false }
@@ -30,9 +33,15 @@ enum LabelReader {
         return .label(label)
     }
 
-    private static let milliliters: Set = [
-        "ml", "mil", "mils", "mill", "mills", "milliliter", "milliliters", "millilitre", "millilitres",
-    ]
+    private static let volumes: [String: String] = {
+        let words = [
+            "/mL": ["ml", "mil", "mils", "mill", "mills", "milliliter", "milliliters", "millilitre", "millilitres"],
+            // The two signs for micro look the same and are different characters.
+            "/µL": ["\u{00B5}l", "\u{03BC}l", "ul", "microliter", "microliters", "microlitre", "microlitres", "mike", "mikes"],
+            "/L": ["l", "liter", "liters", "litre", "litres"],
+        ]
+        return Dictionary(uniqueKeysWithValues: words.flatMap { unit, names in names.map { ($0, unit) } })
+    }()
 
     private static func isSame(_ a: RecordedValue, _ b: RecordedValue) -> Bool {
         func close(_ x: Double, _ y: Double) -> Bool { abs(x - y) <= 1e-9 * max(abs(x), abs(y)) }
