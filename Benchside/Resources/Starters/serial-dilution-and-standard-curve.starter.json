@@ -1,0 +1,59 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Serial dilution and standard curve",
+  "source": "Cappuccino JG, Welsh C. Microbiology: A Laboratory Manual, 12th ed. (2020)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Practice dilution math and linear calibration.\n\nBased on Cappuccino and Welsh. This version uses a harmless blue food dye (Brilliant Blue FCF, molar mass 792.85 g/mol, maximum absorbance near 630 nm) so students can see the linear relationship between concentration and absorbance.\n\nExpected result: a straight line with R-squared above 0.99. With a molar absorptivity near 1.3 × 10⁵ per M per cm, 4 µM gives about 0.5 absorbance in a 1 cm cuvette. Use your own measured values. Readings above about 1.0 need dilution.\n\nDiscussion: ask students why the curve flattens at high concentration and how pipetting error affects the slope.\n\nCheck your school's safety rules before you run this lab.",
+  "materials": [
+    {
+      "name": "Brilliant Blue FCF dye stock",
+      "notes": "About 10 µM (about 7.9 mg/L)"
+    },
+    {
+      "name": "Distilled water"
+    },
+    {
+      "name": "Micropipettes or graduated pipettes"
+    },
+    {
+      "name": "Test tubes or cuvettes"
+    },
+    {
+      "name": "Spectrophotometer or colorimeter",
+      "notes": "Set to 630 nm"
+    },
+    {
+      "name": "Graph paper or spreadsheet"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Review dilution math",
+      "notes": "C1 × V1 = C2 × V2. The dilution factor is final volume / transferred volume."
+    },
+    {
+      "name": "Make the standards",
+      "notes": "Make a set of standards in labeled tubes (total 5.0 mL each): 1, 2, 4, 6 and 8 µM, by mixing the stock with water. For example, 4 µM needs 2.0 mL of the 10 µM stock plus 3.0 mL water. Include a water blank."
+    },
+    {
+      "name": "Or run a serial dilution",
+      "notes": "Alternatively, run a 2-fold serial dilution: add equal volumes of water to each of 5 tubes, transfer half the volume from the first tube into the second, mix, and so on."
+    },
+    {
+      "name": "Blank and measure",
+      "notes": "Blank the spectrophotometer with water at 630 nm. Measure each standard from lowest to highest concentration."
+    },
+    {
+      "name": "Plot the standard curve",
+      "notes": "Plot absorbance against concentration. Fit a straight line through the points (the line should pass close to zero)."
+    },
+    {
+      "name": "Measure the unknown",
+      "notes": "Measure an unknown dye solution and use the line to find its concentration. Multiply by any dilution factor."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Chlorophyll content by spectrophotometry",
+  "source": "Lichtenthaler HK. Methods Enzymol 148:350-382 (1987)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Measure pigment levels in leaf extracts.\n\nFollows Lichtenthaler (1987). The equations come in several published versions that depend on the solvent. Check the coefficients in Lichtenthaler (1987) before you report numbers.\n\nAnalysis: in 80% acetone, chlorophyll a (µg/mL) = 12.21 × A663 - 2.81 × A646, and chlorophyll b (µg/mL) = 20.13 × A646 - 5.03 × A663. In 100% acetone, chlorophyll a = 11.24 × A661.6 - 2.04 × A644.8, and chlorophyll b = 20.13 × A644.8 - 4.19 × A661.6. Content per gram of fresh weight = concentration × extract volume (mL) / tissue mass (g).\n\nNotes: keep readings between 0.1 and 1.0 absorbance by diluting. Chlorophyll degrades in light and acid, so work in dim light and read soon. Use the coefficients that match your solvent.",
+  "materials": [
+    {
+      "name": "Fresh leaf tissue",
+      "notes": "About 100 mg or several leaf discs"
+    },
+    {
+      "name": "80% acetone",
+      "notes": "Or 100% acetone, or 95% ethanol"
+    },
+    {
+      "name": "Mortar and pestle or bead mill"
+    },
+    {
+      "name": "Fine sand or calcium carbonate",
+      "notes": "Optional"
+    },
+    {
+      "name": "Centrifuge"
+    },
+    {
+      "name": "Spectrophotometer"
+    },
+    {
+      "name": "Cuvettes",
+      "notes": "1 cm path length"
+    },
+    {
+      "name": "Dim light"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Weigh and grind the tissue",
+      "notes": "Weigh the tissue. Grind it in 80% acetone with a pinch of sand in dim light. Bring to a known volume (for example 10 mL)."
+    },
+    {
+      "name": "Spin the extract",
+      "notes": "Spin at 3000 × g for 5 minutes. Keep the clear green supernatant.",
+      "timer": "5 min",
+      "speed": "3000 × g"
+    },
+    {
+      "name": "Read absorbance",
+      "notes": "Read absorbance in a 1 cm cuvette at 663 nm and 646 nm (in 80% acetone), and at 750 nm to correct for turbidity. Blank with the same solvent."
+    },
+    {
+      "name": "Calculate pigment concentrations",
+      "notes": "Calculate pigment concentrations in µg/mL. In 80% acetone (Lichtenthaler 1987): chlorophyll a = 12.21 × A663 - 2.81 × A646; chlorophyll b = 20.13 × A646 - 5.03 × A663. In 100% acetone: chlorophyll a = 11.24 × A661.6 - 2.04 × A644.8; chlorophyll b = 20.13 × A644.8 - 4.19 × A661.6."
+    },
+    {
+      "name": "Convert to content per gram",
+      "notes": "Convert to content per gram of fresh weight: concentration × extract volume (mL) / tissue mass (g)."
+    }
+  ]
+}

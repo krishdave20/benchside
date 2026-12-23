@@ -1,0 +1,71 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Hematoxylin and eosin (H&E) staining",
+  "source": "Feldman AT, Wolfe D. Tissue processing and hematoxylin and eosin staining. Methods Mol Biol 1180:31-43 (2014)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Show nuclei and cytoplasm for general morphology.\n\nThis follows Feldman and Wolfe (2014) in the standard progressive format. Times for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nExpected result: nuclei blue to purple; cytoplasm, muscle and collagen in shades of pink to red; red blood cells bright red.\n\nTroubleshooting: pale nuclei need a longer hematoxylin time or fresh stain. Muddy or purple eosin means too much carry-over of water or bluing agent. Wavy sections mean poor flotation.\n\nSafety: xylene needs a fume hood and gloves.",
+  "materials": [
+    {
+      "name": "Paraffin sections on slides"
+    },
+    {
+      "name": "Xylene"
+    },
+    {
+      "name": "Ethanol",
+      "notes": "100%, 95% and 70%"
+    },
+    {
+      "name": "Hematoxylin",
+      "notes": "Harris or Mayer's"
+    },
+    {
+      "name": "Eosin Y",
+      "notes": "0.5 to 1% in 80% ethanol"
+    },
+    {
+      "name": "Acid alcohol",
+      "notes": "0.3% HCl in 70% ethanol. Use it if using Harris hematoxylin"
+    },
+    {
+      "name": "Bluing agent",
+      "notes": "Scott's tap water substitute, or running tap water"
+    },
+    {
+      "name": "Mounting medium"
+    },
+    {
+      "name": "Coverslips"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deparaffinize the sections",
+      "notes": "Xylene 2 changes of 5 minutes; 100% ethanol 2 changes of 2 minutes; 95% ethanol 2 minutes; 70% ethanol 2 minutes; running water 2 minutes."
+    },
+    {
+      "name": "Stain in hematoxylin",
+      "notes": "3 to 8 minutes (Harris) or 5 to 10 minutes (Mayer's)."
+    },
+    {
+      "name": "Rinse, differentiate and blue",
+      "notes": "Rinse in running tap water for 5 minutes. For Harris, differentiate with 1 to 3 quick dips in acid alcohol, rinse, and blue in Scott's solution for 1 minute."
+    },
+    {
+      "name": "Stain in eosin",
+      "notes": "30 seconds to 2 minutes."
+    },
+    {
+      "name": "Dehydrate and clear",
+      "notes": "95% ethanol 2 changes of 1 minute; 100% ethanol 2 changes of 2 minutes; xylene 2 changes of 3 minutes."
+    },
+    {
+      "name": "Mount the coverslip",
+      "notes": "Mount with a coverslip using a resin-based medium. Let dry in the hood."
+    }
+  ]
+}

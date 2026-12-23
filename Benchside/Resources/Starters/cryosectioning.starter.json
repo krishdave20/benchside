@@ -1,0 +1,68 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Cryosectioning",
+  "source": "Suvarna SK, Layton C, Bancroft JD. Bancroft's Theory and Practice of Histological Techniques, 8th ed. (2019)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Cut frozen sections that keep antigens and lipids.\n\nTimes for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nNotes: fresh-frozen, unfixed sections need post-fixation with cold acetone or methanol for 10 minutes. Ice crystal damage (holes in tissue) means slow freezing; use faster freezing in cold isopentane.",
+  "materials": [
+    {
+      "name": "Cryostat"
+    },
+    {
+      "name": "OCT compound"
+    },
+    {
+      "name": "Cryomolds"
+    },
+    {
+      "name": "Isopentane",
+      "notes": "With dry ice or liquid nitrogen"
+    },
+    {
+      "name": "Fixed and cryoprotected tissue",
+      "notes": "Or fresh tissue"
+    },
+    {
+      "name": "Charged slides"
+    },
+    {
+      "name": "Fine brush"
+    },
+    {
+      "name": "Blades"
+    },
+    {
+      "name": "-80 °C freezer"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Cryoprotect fixed tissue",
+      "notes": "Infiltrate with 15% sucrose and then 30% sucrose in PBS until the tissue sinks. Blot dry."
+    },
+    {
+      "name": "Embed and freeze the tissue",
+      "notes": "Fill a cryomold with OCT, orient the tissue, and top up with OCT. Freeze by floating the mold in isopentane chilled to about -40 to -60 °C, or on dry ice. Store the block at -80 °C wrapped in foil."
+    },
+    {
+      "name": "Equilibrate the block",
+      "notes": "Equilibrate the block in the cryostat for 20 to 30 minutes. Set the chamber to about -20 to -25 °C (brain about -18 to -20 °C, fatty tissue colder)."
+    },
+    {
+      "name": "Trim and cut sections",
+      "notes": "Mount the block on the chuck with OCT, trim, and cut sections at 8 to 20 µm."
+    },
+    {
+      "name": "Pick up and dry sections",
+      "notes": "Pick up each section on a room-temperature charged slide so it melts and sticks. Air dry for 30 to 60 minutes."
+    },
+    {
+      "name": "Store the slides",
+      "notes": "Store slides at -80 °C. Bring to room temperature before staining, and do not refreeze."
+    }
+  ]
+}

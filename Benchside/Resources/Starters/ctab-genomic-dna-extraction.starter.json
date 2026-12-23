@@ -1,0 +1,89 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "CTAB genomic DNA extraction",
+  "source": "Doyle JJ, Doyle JL. Phytochem Bull 19:11-15 (1987)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Get DNA from tissue rich in polysaccharides.\n\nFollows Doyle and Doyle (1987). CTAB with salt keeps polysaccharides in solution and removes polyphenols with PVP.\n\nQC: A260/280 of about 1.8 and A260/230 above 1.8. Low A260/230 means polysaccharide or phenolic carry-over: add NaCl to 2.5 M at the precipitation step, or repeat the cleanup. Run on 0.8% agarose to check for high molecular weight DNA.\n\nSafety: add 2-mercaptoethanol to the buffer in a hood.",
+  "materials": [
+    {
+      "name": "Fresh leaf tissue",
+      "notes": "100 mg"
+    },
+    {
+      "name": "Liquid nitrogen"
+    },
+    {
+      "name": "Mortar and pestle or bead mill"
+    },
+    {
+      "name": "CTAB buffer",
+      "notes": "2% CTAB, 100 mM Tris-HCl pH 8.0, 20 mM EDTA, 1.4 M NaCl, 1% PVP-40, and 0.2% 2-mercaptoethanol added just before use in a hood"
+    },
+    {
+      "name": "Chloroform:isoamyl alcohol",
+      "notes": "24:1"
+    },
+    {
+      "name": "Isopropanol"
+    },
+    {
+      "name": "70% ethanol"
+    },
+    {
+      "name": "TE"
+    },
+    {
+      "name": "RNase A"
+    },
+    {
+      "name": "Water bath",
+      "notes": "65 °C"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Grind tissue in CTAB buffer",
+      "notes": "Grind tissue to a fine powder in liquid nitrogen. Transfer to a tube with 700 µL pre-warmed CTAB buffer."
+    },
+    {
+      "name": "Incubate at 65 °C",
+      "notes": "30 to 60 minutes, inverting every 10 minutes.",
+      "temperature": "65 °C"
+    },
+    {
+      "name": "Add chloroform:isoamyl alcohol",
+      "notes": "Cool, then add 700 µL chloroform:isoamyl alcohol. Mix by inversion for 5 minutes.",
+      "timer": "5 min"
+    },
+    {
+      "name": "Spin the extraction",
+      "notes": "Spin at 12,000 × g for 10 minutes.",
+      "timer": "10 min",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Move the aqueous layer",
+      "notes": "Move the upper aqueous layer to a new tube. Repeat the chloroform step if the layer is colored."
+    },
+    {
+      "name": "Precipitate the DNA",
+      "notes": "Add 0.7 volume cold isopropanol, mix, and keep at -20 °C for 30 minutes.",
+      "timer": "30 min",
+      "temperature": "-20 °C"
+    },
+    {
+      "name": "Pellet the DNA",
+      "notes": "Spin at 12,000 × g for 10 minutes.",
+      "timer": "10 min",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Wash and resuspend the pellet",
+      "notes": "Wash the pellet with 70% ethanol, spin, dry for 5 to 10 minutes, and resuspend in 50 µL TE with RNase A (10 µg/mL)."
+    }
+  ]
+}

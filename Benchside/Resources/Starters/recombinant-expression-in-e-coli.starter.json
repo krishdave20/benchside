@@ -1,0 +1,27 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Recombinant expression in E. coli",
+  "source": "Studier FW. Protein production by auto-induction in high-density shaking cultures. Protein Expr Purif 41:207-234 (2005)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Produce protein by IPTG induction or auto-induction.\n\nThis follows the common T7 system (BL21(DE3) with a pET plasmid). Studier (2005) describes the auto-induction alternative.\n\nTroubleshooting: inclusion bodies mean lower the temperature and IPTG, try a solubility tag (MBP, SUMO), or co-express chaperones. Toxic proteins may need BL21(DE3) pLysS or C41/C43 strains. No band means check codon usage and plasmid sequence.",
+  "materials": [
+    { "name": "Plasmid", "notes": "Your gene under T7 control" },
+    { "name": "BL21(DE3) competent cells" },
+    { "name": "LB with the right antibiotic", "notes": "For example kanamycin 50 µg/mL" },
+    { "name": "IPTG", "concentration": "1 M", "notes": "Stock solution" },
+    { "name": "Baffled flasks", "notes": "2 L for the 500 mL culture" },
+    { "name": "Shaker incubators", "notes": "Set at 37 °C and 16 to 18 °C" }
+  ],
+  "steps": [
+    { "name": "Transform and pick a colony", "notes": "Transform BL21(DE3) with the plasmid and pick a fresh colony. Do not use old plates or glycerol stocks stored for long." },
+    { "name": "Grow a starter culture", "notes": "Grow a 5 to 10 mL starter culture overnight at 37 °C.", "temperature": "37 °C" },
+    { "name": "Inoculate and grow the culture", "notes": "Inoculate 1:100 into 500 mL LB with antibiotic in a 2 L baffled flask. Shake at 200 to 250 rpm at 37 °C.", "temperature": "37 °C" },
+    { "name": "Take the uninduced sample", "notes": "At OD600 of 0.5 to 0.8, take a 1 mL uninduced sample. Cool the flask to the induction temperature." },
+    { "name": "Induce with IPTG", "notes": "Induce with 0.1 to 1 mM IPTG. For soluble protein, induce at 16 to 18 °C overnight. For hardy proteins, 37 °C for 3 to 4 hours works." },
+    { "name": "Take the induced sample", "notes": "Take a 1 mL induced sample." },
+    { "name": "Harvest the cells", "notes": "Harvest the rest at 5000 × g for 15 minutes at 4 °C. Store the pellet at -80 °C.", "timer": "15 min", "temperature": "4 °C", "speed": "5000 × g" },
+    { "name": "Check expression", "notes": "Pellet the 1 mL samples, resuspend in 1× sample buffer in proportion to OD600, and run on SDS-PAGE. Compare uninduced, induced total, soluble (after lysis and spin) and insoluble fractions." }
+  ]
+}

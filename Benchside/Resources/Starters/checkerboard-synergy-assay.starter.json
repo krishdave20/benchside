@@ -1,0 +1,22 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Checkerboard synergy assay",
+  "source": "Odds FC. Synergy, antagonism, and what the chequerboard puts between them. J Antimicrob Chemother 52:1 (2003)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Tests whether two drugs act together, independently or against each other.\n\nAnalysis: for each well with no growth, FIC of drug A = MIC of A in combination / MIC of A alone, and likewise for B. FICI = FIC A + FIC B. Report the lowest FICI (or the conservative mean along the growth interface). Common interpretation: 0.5 or less is synergy, above 0.5 up to 4 is no interaction, above 4 is antagonism (some groups use above 0.5 to 1 as additive). Run at least three biological replicates, since a single well shift moves FICI by a factor of two.\n\nTroubleshooting: plate edge effects and drug adsorption change MICs, so keep layout and plate type fixed across runs.",
+  "materials": [
+    { "name": "Materials for broth microdilution MIC" },
+    { "name": "Two drugs (A and B)", "notes": "With stocks" },
+    { "name": "96-well plate" },
+    { "name": "Sterile reservoirs" }
+  ],
+  "steps": [
+    { "name": "Find each single-drug MIC", "notes": "Determine each drug's MIC alone first. Choose a 2-fold dilution range for each that runs from at least 4× MIC down to 1/16 MIC or lower (7 to 8 concentrations)." },
+    { "name": "Prepare drugs at 4× strength", "notes": "Prepare each drug at 4× the final concentration in CAMHB." },
+    { "name": "Lay out the plate", "notes": "Lay out drug A across columns 1 to 8 (highest in column 1) and drug B down rows A to G (highest in row A). Add 25 µL of each drug dilution to its row or column so every well holds 25 µL of A plus 25 µL of B. Row H holds drug A alone (25 µL A plus 25 µL medium) and column 9 holds drug B alone. Include a growth control and a sterility control." },
+    { "name": "Add the inoculum", "notes": "Prepare inoculum at 1 × 10⁶ CFU/mL (0.5 McFarland diluted 1:100) and add 50 µL to each well. Final cell density is about 5 × 10⁵ CFU/mL in 100 µL." },
+    { "name": "Incubate and read", "notes": "Incubate for 16 to 20 h at 35 to 37 °C. Read by eye or OD600." }
+  ]
+}

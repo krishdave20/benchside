@@ -1,0 +1,67 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Tissue fixation (4% paraformaldehyde)",
+  "source": "Kiernan JA. Histological and Histochemical Methods, 4th ed. Scion (2008)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Preserve tissue structure.\n\nTimes for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nSafety: formaldehyde is a carcinogen and sensitizer. Handle it in a fume hood with gloves and collect waste in labeled containers.",
+  "materials": [
+    {
+      "name": "Paraformaldehyde (PFA) powder",
+      "notes": "Or 16% EM-grade ampoules"
+    },
+    {
+      "name": "1× PBS"
+    },
+    {
+      "name": "1 N NaOH"
+    },
+    {
+      "name": "Heated stir plate"
+    },
+    {
+      "name": "Fume hood"
+    },
+    {
+      "name": "pH meter"
+    },
+    {
+      "name": "0.22 µm filter"
+    },
+    {
+      "name": "Vials or jars"
+    },
+    {
+      "name": "Fresh tissue"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Make 4% PFA in the hood",
+      "notes": "Heat 800 mL PBS to about 60 °C (do not boil), add 40 g PFA, and add a few drops of 1 N NaOH until the solution clears. Cool, adjust to pH 7.4, bring to 1 L with PBS and filter. Or dilute 16% ampoules 1:4 in PBS. Use within a week at 4 °C, or freeze aliquots at -20 °C."
+    },
+    {
+      "name": "Collect and trim tissue",
+      "notes": "Collect tissue quickly. Cut pieces no thicker than 3 to 5 mm so the fixative reaches the center."
+    },
+    {
+      "name": "Fix the tissue",
+      "notes": "Immerse in 10 to 20 times the tissue volume of fixative. Fix for 12 to 24 hours at 4 °C (small samples need less; over-fixation masks antigens). For perfusion fixation, perfuse the animal through the heart with PBS and then PFA following an approved animal protocol."
+    },
+    {
+      "name": "Wash in PBS",
+      "notes": "Wash 3 times for 15 minutes."
+    },
+    {
+      "name": "Transfer for storage",
+      "notes": "Transfer to 70% ethanol for paraffin processing, or to 30% sucrose in PBS at 4 °C until the tissue sinks (1 to 2 days) for cryosectioning."
+    },
+    {
+      "name": "Fix cultured cells",
+      "notes": "Fix with 4% PFA for 10 to 15 minutes at room temperature, then wash with PBS."
+    }
+  ]
+}

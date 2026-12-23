@@ -1,0 +1,69 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Acid-base titration (teaching version)",
+  "source": "Harris DC. Quantitative Chemical Analysis, 10th ed. W.H. Freeman (2020)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Teach endpoint detection and stoichiometry.\n\nBased on Harris, Quantitative Chemical Analysis. This is the vinegar acidity version, a standard first titration. For standardizing the NaOH with KHP see the chemistry protocol.\n\nExample: 41.5 mL of 0.100 M NaOH is 0.00415 mol. In 5.00 mL of vinegar that is 0.830 M, or 4.98 g per 100 mL (about 5%).\n\nDiscussion: why the endpoint is pink and not colorless, what an overshoot does to the result, and how a pH meter would give the same equivalence point.\n\nCheck your school's safety rules before you run this lab.",
+  "materials": [
+    {
+      "name": "Sodium hydroxide (NaOH)",
+      "concentration": "0.100 M",
+      "notes": "Standardized"
+    },
+    {
+      "name": "Commercial vinegar",
+      "notes": "About 5% acetic acid"
+    },
+    {
+      "name": "Phenolphthalein"
+    },
+    {
+      "name": "Burette",
+      "notes": "50 mL"
+    },
+    {
+      "name": "Pipette",
+      "notes": "10 mL"
+    },
+    {
+      "name": "Flasks",
+      "notes": "125 mL"
+    },
+    {
+      "name": "Distilled water"
+    },
+    {
+      "name": "Goggles and gloves"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Rinse and fill the burette",
+      "notes": "Rinse the burette with a few mL of NaOH, fill it, and record the starting volume."
+    },
+    {
+      "name": "Prepare the vinegar sample",
+      "notes": "Pipette 5.00 mL vinegar into a flask. Add about 25 mL of distilled water and 2 drops of phenolphthalein."
+    },
+    {
+      "name": "Titrate to the endpoint",
+      "notes": "Titrate while swirling until a faint pink persists for 30 seconds. Record the final volume."
+    },
+    {
+      "name": "Repeat three times",
+      "notes": "Repeat 3 times. Concordant titres should be within 0.2 mL."
+    },
+    {
+      "name": "Calculate acid concentration",
+      "notes": "Calculate moles of NaOH = M × V (in L). The reaction is 1:1 with acetic acid, so moles of acid equal moles of NaOH. Concentration of acid = moles / 0.00500 L."
+    },
+    {
+      "name": "Convert to percent mass per volume",
+      "notes": "M × 60.05 g/mol / 10."
+    }
+  ]
+}

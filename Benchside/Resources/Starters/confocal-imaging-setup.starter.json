@@ -1,0 +1,57 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Confocal imaging setup",
+  "source": "Pawley JB, ed. Handbook of Biological Confocal Microscopy, 3rd ed. Springer (2006)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Set pinhole, laser power and gain for optical sections.\n\nThis follows the principles in Pawley (2006).\n\nQC: use identical settings across all conditions you plan to compare. Image single-stain controls with the same settings to confirm no crosstalk.",
+  "materials": [
+    {
+      "name": "Stained sample",
+      "notes": "On a #1.5H coverslip (170 µm)"
+    },
+    {
+      "name": "Confocal microscope"
+    },
+    {
+      "name": "Immersion oil",
+      "notes": "Appropriate for the objective"
+    },
+    {
+      "name": "Single-stain controls"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Choose an objective",
+      "notes": "Choose an objective (for example 63× oil, NA 1.4) and clean the lens and coverslip."
+    },
+    {
+      "name": "Pick laser lines and detection",
+      "notes": "Pick laser lines and detection windows for each dye (for example 405 nm for DAPI, 488 nm for Alexa 488 or GFP, 561 nm for mCherry, 640 nm for Cy5). Use sequential scanning so one dye does not bleed into another channel."
+    },
+    {
+      "name": "Set the pinhole",
+      "notes": "Set the pinhole to 1 Airy unit."
+    },
+    {
+      "name": "Set laser power, gain and offset",
+      "notes": "Start with low laser power (0.5 to 5%) to limit bleaching. Use the range-indicator look-up table to set gain and offset so that no pixels saturate and background is near zero."
+    },
+    {
+      "name": "Set scan speed and pixel size",
+      "notes": "Choose scan speed, line or frame averaging (2 to 4 times), and zoom. Set pixel size to meet Nyquist sampling (about 2.3 pixels per resolvable distance; typically 80 to 100 nm per pixel for a 63× objective)."
+    },
+    {
+      "name": "Define the z-stack",
+      "notes": "For a z-stack, define the top and bottom of the signal and a step of about 0.3 to 0.5 µm (half the optical section)."
+    },
+    {
+      "name": "Save the raw files",
+      "notes": "Save raw files in the instrument's native format with the metadata."
+    }
+  ]
+}

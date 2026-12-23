@@ -1,0 +1,28 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "16S rRNA PCR identification",
+  "source": "Weisburg WG et al. 16S ribosomal DNA amplification for phylogenetic study. J Bacteriol 173:697-703 (1991)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Identifies an isolate by sequence.\n\nInterpretation: 98.7% identity or higher to a type strain is commonly used as the species-level threshold, and 94.5% or higher for genus. 16S cannot separate some close relatives (Escherichia and Shigella, for example), so use whole-genome methods when species-level calls matter.\n\nTroubleshooting: no band suggests inhibitors in a crude template (dilute 1:10) or primer mismatch. Mixed chromatogram peaks mean a mixed culture or multiple 16S copies with variants.",
+  "materials": [
+    { "name": "Pure isolate" },
+    { "name": "DNA template", "notes": "Colony boiled in 50 µL water for 10 min and spun, or a kit extract" },
+    { "name": "Primer 27F", "notes": "AGAGTTTGATCMTGGCTCAG" },
+    { "name": "Primer 1492R", "notes": "TACGGYTACCTTGTTACGACTT. With 27F, amplifies about 1.5 kb of the gene (Weisburg et al. used the related fD1 and rD1 primers)" },
+    { "name": "High-fidelity or Taq polymerase mix" },
+    { "name": "dNTPs" },
+    { "name": "Thermal cycler" },
+    { "name": "Agarose gel" },
+    { "name": "PCR cleanup kit" },
+    { "name": "Sanger sequencing service" }
+  ],
+  "steps": [
+    { "name": "Set up the PCR", "notes": "Set up a 25 µL reaction: 1× polymerase buffer, 200 µM each dNTP, 0.2 to 0.5 µM each primer, 1 µL template, polymerase per the manufacturer. Include a no-template control and a positive control." },
+    { "name": "Run the PCR program", "notes": "Cycle: 95 °C for 3 to 5 min; 30 cycles of 95 °C for 30 s, 55 °C for 30 s, 72 °C for 90 s; 72 °C for 5 to 10 min; hold at 4 °C." },
+    { "name": "Check the product on a gel", "notes": "Run 5 µL on a 1% agarose gel. Expect a single band near 1500 bp and a clean negative control." },
+    { "name": "Send for sequencing", "notes": "Clean up the product and send for Sanger sequencing with 27F and 1492R separately." },
+    { "name": "Assemble and compare reads", "notes": "Trim low-quality ends, assemble the forward and reverse reads, and compare against NCBI 16S RefSeq or EzBioCloud with BLAST." }
+  ]
+}

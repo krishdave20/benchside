@@ -1,0 +1,64 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "GUS histochemical staining",
+  "source": "Jefferson RA, Kavanagh TA, Bevan MW. EMBO J 6:3901-3907 (1987)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Show where a reporter gene is expressed.\n\nFollows Jefferson, Kavanagh and Bevan (1987).\n\nControls: wild-type tissue (should stay unstained) and a constitutive GUS line (should be blue). The ferri- and ferrocyanide limit diffusion of the blue product away from the site of expression. Overstaining blurs patterns.\n\nWork with transgenic plants under your institution's biosafety approval.",
+  "materials": [
+    {
+      "name": "Plant tissue",
+      "notes": "From reporter lines, wild-type plants and a positive control line"
+    },
+    {
+      "name": "Staining solution",
+      "notes": "50 mM sodium phosphate pH 7.0, 0.5 mM potassium ferricyanide, 0.5 mM potassium ferrocyanide, 10 mM EDTA, 0.1% Triton X-100, and 0.5 mg/mL X-Gluc, from a 100 mg/mL stock in DMF"
+    },
+    {
+      "name": "90% acetone",
+      "notes": "Optional pre-fixation"
+    },
+    {
+      "name": "70% ethanol"
+    },
+    {
+      "name": "95% ethanol"
+    },
+    {
+      "name": "Incubator",
+      "notes": "37 °C"
+    },
+    {
+      "name": "Vacuum desiccator"
+    },
+    {
+      "name": "Stereo microscope"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Collect tissue in staining solution",
+      "notes": "Collect tissue into the staining solution. For better penetration, pre-fix in ice-cold 90% acetone for 20 minutes and wash."
+    },
+    {
+      "name": "Vacuum infiltrate the tissue",
+      "notes": "Vacuum infiltrate for 10 to 15 minutes until tissue sinks."
+    },
+    {
+      "name": "Incubate in the dark",
+      "notes": "Incubate at 37 °C in the dark for 2 to 24 hours, checking periodically.",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Clear chlorophyll",
+      "notes": "Remove the solution and clear chlorophyll with several changes of 70% ethanol over 1 to 2 days."
+    },
+    {
+      "name": "Photograph the tissue",
+      "notes": "Photograph under a dissecting microscope."
+    }
+  ]
+}

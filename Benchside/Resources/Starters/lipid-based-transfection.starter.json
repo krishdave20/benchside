@@ -1,0 +1,60 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Lipid-based transfection",
+  "source": "Thermo Fisher Lipofectamine 3000 user guide (vendor protocol)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Deliver plasmid DNA or RNA into cells.\n\nThis example uses Lipofectamine 3000 in a 24-well plate. Follow the current vendor manual for other formats and for each cell type. The amounts come from the vendor manual as the author knew it; confirm them against the current version.\n\nQC and troubleshooting: include a GFP positive control and an untransfected well. Low efficiency usually comes from low-quality DNA, cells that are too sparse or over-confluent, or too much complex, which causes toxicity.",
+  "materials": [
+    {
+      "name": "Adherent cells",
+      "notes": "70 to 90% confluence at transfection"
+    },
+    {
+      "name": "Plasmid DNA",
+      "notes": "High quality, A260/280 about 1.8, endotoxin-free"
+    },
+    {
+      "name": "Lipofectamine 3000 and P3000 reagent"
+    },
+    {
+      "name": "Opti-MEM"
+    },
+    {
+      "name": "Sterile tubes"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Seed cells the day before",
+      "notes": "Seed cells the day before so they reach 70 to 90% confluence at transfection. Use antibiotic-free medium if the vendor protocol calls for it."
+    },
+    {
+      "name": "Dilute Lipofectamine 3000",
+      "notes": "For one 24-well well: dilute 0.75 µL Lipofectamine 3000 in 25 µL Opti-MEM and mix."
+    },
+    {
+      "name": "Prepare the DNA mix",
+      "notes": "In a second tube, mix 500 ng DNA with 1 µL P3000 reagent in 25 µL Opti-MEM."
+    },
+    {
+      "name": "Combine and incubate",
+      "notes": "Combine the two tubes, mix, and incubate for 10 to 15 minutes at room temperature."
+    },
+    {
+      "name": "Add complexes to cells",
+      "notes": "Add the DNA-lipid complex dropwise to the cells and rock the plate gently."
+    },
+    {
+      "name": "Return cells to the incubator",
+      "notes": "Change the medium after 4 to 6 hours if cells look stressed."
+    },
+    {
+      "name": "Assay expression",
+      "notes": "Assay expression after 24 to 48 hours (fluorescence, luciferase, Western blot)."
+    }
+  ]
+}

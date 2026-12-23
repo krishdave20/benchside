@@ -1,0 +1,46 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Chlorophyll fluorescence (Fv/Fm)",
+  "source": "Maxwell K, Johnson GN. Chlorophyll fluorescence: a practical guide. J Exp Bot 51:659-668 (2000)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Measure photosystem II health and stress.\n\nFollows Maxwell and Johnson (2000).\n\nInterpretation: healthy, unstressed leaves of many species give about 0.80 to 0.84. Values below this suggest photoinhibition or damage to PSII from stress (drought, cold, high light, nutrient deficiency, disease). For light-adapted leaves, the effective quantum yield is (Fm' - Fs) / Fm'.\n\nQC: record the temperature and leaf age. Measure control and treated plants on the same day with the same device.",
+  "materials": [
+    {
+      "name": "PAM fluorometer",
+      "notes": "Pulse-amplitude-modulated, or a handheld fluorometer"
+    },
+    {
+      "name": "Dark-adaptation leaf clips"
+    },
+    {
+      "name": "Leaves",
+      "notes": "Healthy, fully expanded"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Dark-adapt the leaves",
+      "notes": "Attach leaf clips and dark-adapt leaves for 20 to 30 minutes so all PSII reaction centers are open."
+    },
+    {
+      "name": "Measure minimum fluorescence",
+      "notes": "Measure minimum fluorescence (F0) with a weak measuring beam."
+    },
+    {
+      "name": "Measure maximum fluorescence",
+      "notes": "Apply a saturating light pulse (at least 3000 µmol photons per m² per s, about 0.8 seconds) to measure maximum fluorescence (Fm)."
+    },
+    {
+      "name": "Calculate Fv/Fm",
+      "notes": "Calculate Fv = Fm - F0, and Fv/Fm = (Fm - F0) / Fm."
+    },
+    {
+      "name": "Replicate the measurement",
+      "notes": "Measure at least 5 leaves per plant group, in the same spot on the leaf and the same leaf position each time. Avoid the midrib."
+    }
+  ]
+}

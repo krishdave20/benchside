@@ -1,0 +1,23 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Growth curve by OD600",
+  "source": "Hall BG, Acar H, Nandipati A, Barlow M. Growth rates made easy. Mol Biol Evol 31:232-238 (2014)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Measures growth rate and doubling time.\n\nAnalysis: plot ln(OD600) against time. The growth rate (mu, per hour) is the slope of the straight segment during exponential growth. Doubling time = ln(2) / mu. Report lag time, max growth rate and final OD. Hall et al. (2014) give a log-linear fitting approach that works in Excel and R.\n\nQC and troubleshooting: plate reader OD is not the same as cuvette OD because path length differs, so calibrate with a dilution series of the same culture if you need to compare. Evaporation in outer wells distorts curves, so fill edge wells with water or exclude them. Bubbles and condensation cause noise.",
+  "materials": [
+    { "name": "Overnight culture" },
+    { "name": "Fresh medium" },
+    { "name": "Baffled flasks or a 96-well plate" },
+    { "name": "Spectrophotometer with cuvettes, or a plate reader", "notes": "A plate reader needs temperature control and shaking" },
+    { "name": "Shaking incubator" }
+  ],
+  "steps": [
+    { "name": "Grow an overnight culture", "notes": "Grow it in the test medium." },
+    { "name": "Dilute into fresh medium", "notes": "Dilute 1:100 into pre-warmed fresh medium (for a plate reader, 200 µL per well, 4 or more replicate wells, plus blank wells of medium only)." },
+    { "name": "Incubate with shaking", "notes": "Incubate with shaking at the test temperature." },
+    { "name": "Read OD600 over time", "notes": "Read OD600 every 20 to 30 min for 8 to 24 h. For a cuvette reader, dilute samples with fresh medium when OD600 exceeds about 0.4 to 0.6, then multiply back." },
+    { "name": "Subtract the medium blank", "notes": "Subtract the medium blank from every reading." }
+  ]
+}

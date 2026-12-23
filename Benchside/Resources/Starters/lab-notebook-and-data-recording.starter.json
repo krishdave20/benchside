@@ -1,0 +1,62 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Lab notebook and data recording",
+  "source": "Kanare HM. Writing the Laboratory Notebook. American Chemical Society (1985)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Build habits for traceable records.\n\nBased on Kanare (1985) and common good laboratory practice.\n\nRules: write in ink. Never tear out pages or use correction fluid. Strike through errors with a single line and add initials and date. Cross out blank space so nothing can be added later. In an ELN, entries are time-stamped and the audit trail keeps old versions, so edit by adding a dated correction, not by overwriting. Back up files.",
+  "materials": [
+    {
+      "name": "Bound notebook with numbered pages",
+      "notes": "Or an electronic lab notebook (ELN)"
+    },
+    {
+      "name": "Pen",
+      "notes": "Ink"
+    },
+    {
+      "name": "Ruler"
+    },
+    {
+      "name": "Tape",
+      "notes": "For attaching printouts"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write date, title and objective",
+      "notes": "Write the date, title and objective at the top. State the question or hypothesis in a sentence."
+    },
+    {
+      "name": "List materials and setup",
+      "notes": "List materials with amounts, concentrations, supplier, and lot numbers. Draw or describe the setup if it is not obvious."
+    },
+    {
+      "name": "Write the procedure as done",
+      "notes": "Write the procedure as you did it, in past tense, noting every deviation from the plan (a changed time, a new batch of reagent, an equipment fault)."
+    },
+    {
+      "name": "Record raw data at once",
+      "notes": "Record raw data directly in the notebook at the time you collect it, with units. Tape in printouts and label them. Never copy data from scrap paper."
+    },
+    {
+      "name": "Show calculations",
+      "notes": "Show calculations with an example worked in full."
+    },
+    {
+      "name": "Record observations",
+      "notes": "Record observations that are not numbers (color changes, smells, odd behavior)."
+    },
+    {
+      "name": "Write results and conclusion",
+      "notes": "Write results and a short conclusion that says whether the data support the hypothesis, plus the next step."
+    },
+    {
+      "name": "Sign and date the page",
+      "notes": "If a witness is required, have them sign at the end."
+    }
+  ]
+}

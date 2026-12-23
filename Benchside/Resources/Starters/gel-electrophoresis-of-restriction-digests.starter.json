@@ -1,0 +1,83 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Gel electrophoresis of restriction digests",
+  "source": "Bio-Rad Biotechnology Explorer curriculum (vendor)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Teach DNA fragment sizing.\n\nFollows the classic teaching format used in Bio-Rad and similar kits, with lambda phage DNA. Kit protocols change by lot and edition, so use the numbers in the manual that ships with your kit.\n\nDiscussion: why small fragments are farther down, why the two smallest HindIII fragments may be faint or missing, and what an undigested control looks like.\n\nCheck your school's safety rules before you run this lab.",
+  "materials": [
+    {
+      "name": "Lambda DNA"
+    },
+    {
+      "name": "Restriction enzymes",
+      "notes": "EcoRI, HindIII, BamHI, with their buffers"
+    },
+    {
+      "name": "Microtubes"
+    },
+    {
+      "name": "Water bath",
+      "notes": "37 °C"
+    },
+    {
+      "name": "Agarose gel",
+      "notes": "1% agarose in 1× TBE or TAE"
+    },
+    {
+      "name": "DNA stain",
+      "notes": "For example a nonhazardous stain such as SYBR Safe or Fast Blast"
+    },
+    {
+      "name": "Loading dye"
+    },
+    {
+      "name": "HindIII-cut lambda DNA marker"
+    },
+    {
+      "name": "Electrophoresis tank and power supply"
+    },
+    {
+      "name": "Ruler"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up the digests",
+      "notes": "In labeled tubes, combine 10 µL lambda DNA with 10 µL of the enzyme mix for each enzyme (follow the kit amounts). Include an undigested control."
+    },
+    {
+      "name": "Incubate and stop",
+      "notes": "Incubate at 37 °C for 45 minutes. Stop by adding loading dye (5 µL).",
+      "timer": "45 min",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Load the gel",
+      "notes": "Place the gel in the tank, cover with buffer, and load 10 to 20 µL of each sample and the marker."
+    },
+    {
+      "name": "Run the gel",
+      "notes": "Run at about 100 V for 30 to 40 minutes, until the dye is about two thirds down."
+    },
+    {
+      "name": "Stain and photograph",
+      "notes": "Stain as directed, destain if the stain requires it, and photograph."
+    },
+    {
+      "name": "Measure marker bands",
+      "notes": "Measure the distance from the well to the center of each band for the marker fragments. HindIII-cut lambda gives 23,130, 9,416, 6,557, 4,361, 2,322, 2,027, 564 and 125 bp."
+    },
+    {
+      "name": "Plot the standard curve",
+      "notes": "Plot log10(fragment size) against distance on semi-log paper (or in a spreadsheet) and draw the best-fit line."
+    },
+    {
+      "name": "Read unknown fragment sizes",
+      "notes": "Read the sizes of the unknown fragments from the line. Compare patterns for different enzymes."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Arabidopsis seed sterilization and plating",
+  "source": "Lindsey BE III, Rivero L, Calhoun CS, Grotewold E, Brkljacic J. J Vis Exp 128:56587 (2017)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Start clean seedlings on agar.\n\nFollows Lindsey et al. (J Vis Exp 2017) and common lab practice. The examples use Arabidopsis thaliana.\n\nTroubleshooting: contamination after plating means shorten dry-down time and check the wash steps. Poor germination suggests too long a bleach step or old seeds.\n\nSafety: the vapor-phase method produces chlorine gas. Keep the desiccator in a fume hood and do not open it outside the hood.",
+  "materials": [
+    {
+      "name": "Seeds"
+    },
+    {
+      "name": "70% ethanol"
+    },
+    {
+      "name": "Bleach solution",
+      "notes": "10 to 20% household bleach with 0.05% Triton X-100"
+    },
+    {
+      "name": "Sterile water"
+    },
+    {
+      "name": "0.1% sterile agar"
+    },
+    {
+      "name": "1.5 mL tubes"
+    },
+    {
+      "name": "Half-strength MS plates",
+      "notes": "See the Murashige and Skoog medium preparation protocol"
+    },
+    {
+      "name": "Micropore tape"
+    },
+    {
+      "name": "Laminar flow hood"
+    },
+    {
+      "name": "Growth chamber",
+      "notes": "22 °C with 16 hours light"
+    },
+    {
+      "name": "Vapor-phase option",
+      "notes": "Desiccator with a beaker holding 100 mL bleach and 3 mL concentrated HCl; fume hood"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Soak seeds in ethanol",
+      "notes": "Put up to 100 µL of seeds in a 1.5 mL tube. Add 1 mL 70% ethanol, mix, and let sit for 1 to 2 minutes."
+    },
+    {
+      "name": "Treat with bleach solution",
+      "notes": "Remove the ethanol. Add 1 mL bleach solution and rock or vortex for 5 to 10 minutes."
+    },
+    {
+      "name": "Wash seeds with sterile water",
+      "notes": "In the hood, remove the bleach and wash the seeds 4 to 5 times with sterile water."
+    },
+    {
+      "name": "Plate the seeds",
+      "notes": "Resuspend in 0.1% sterile agar. Pipette seeds onto plates in rows or a grid with a cut-off pipette tip."
+    },
+    {
+      "name": "Seal the plates",
+      "notes": "Seal with micropore tape."
+    },
+    {
+      "name": "Stratify the plates",
+      "notes": "Stratify at 4 °C in the dark for 2 to 4 days to synchronize germination.",
+      "temperature": "4 °C"
+    },
+    {
+      "name": "Move plates to the growth chamber",
+      "notes": "For root assays, stand plates vertically."
+    },
+    {
+      "name": "Vapor-phase sterilization (alternative)",
+      "notes": "Put open tubes of seeds in a desiccator with a beaker holding 100 mL bleach and 3 mL concentrated HCl. Seal for 3 to 4 hours in a fume hood, then air the tubes in the hood. This produces chlorine gas, so keep the desiccator in a hood and do not open it outside."
+    }
+  ]
+}

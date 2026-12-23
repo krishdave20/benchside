@@ -1,0 +1,75 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Passaging adherent cells (trypsinization)",
+  "source": "Phelan MC. Curr Protoc Cell Biol, Unit 1.1 (2007)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Detach and split cells to keep them in log phase.\n\nTroubleshooting: cells that will not detach need warm trypsin and a longer time. Clumps after pipetting need more gentle trituration or a short second incubation. Passage numbers above the recommended range can change growth and gene expression, so go back to an earlier vial.\n\nSplit ratio and seeding density differ by line. Confirm them with the data sheet.",
+  "materials": [
+    {
+      "name": "Cells",
+      "notes": "70 to 90% confluence"
+    },
+    {
+      "name": "PBS",
+      "notes": "Without calcium and magnesium"
+    },
+    {
+      "name": "Trypsin-EDTA",
+      "notes": "0.05% or 0.25%"
+    },
+    {
+      "name": "Complete medium with serum"
+    },
+    {
+      "name": "New flasks or plates"
+    },
+    {
+      "name": "15 mL tube"
+    },
+    {
+      "name": "Inverted microscope"
+    },
+    {
+      "name": "Hemocytometer or automated counter"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Check the culture",
+      "notes": "Check the culture under the microscope for confluence and for contamination."
+    },
+    {
+      "name": "Rinse with PBS",
+      "notes": "Aspirate the medium. Rinse once with PBS (5 mL for a T-75, 2 mL for a T-25) to remove serum, which blocks trypsin. Aspirate the PBS."
+    },
+    {
+      "name": "Add trypsin-EDTA",
+      "notes": "Add enough trypsin-EDTA to cover the cell layer (about 2 mL for a T-75, 1 mL for a T-25)."
+    },
+    {
+      "name": "Incubate until cells lift",
+      "notes": "Incubate for 2 to 5 minutes. Watch under the microscope; cells round up and float when ready. Tap the flask side gently. Do not leave cells in trypsin longer than needed.",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Neutralize the trypsin",
+      "notes": "Add at least 4 volumes of complete medium to neutralize the trypsin, then pipette up and down against the flask wall to make a single-cell suspension."
+    },
+    {
+      "name": "Count the cells",
+      "notes": "Count the cells if you need a set density (see the counting protocol)."
+    },
+    {
+      "name": "Seed new flasks",
+      "notes": "Seed new flasks at the split ratio or density for that line (commonly 1:3 to 1:10; confirm with the data sheet). Add medium to the right volume (for example 12 to 15 mL in a T-75) and rock to spread cells evenly."
+    },
+    {
+      "name": "Record the passage",
+      "notes": "Record passage number, date, split ratio and your initials."
+    }
+  ]
+}

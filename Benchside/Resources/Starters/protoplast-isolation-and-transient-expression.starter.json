@@ -1,0 +1,105 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Protoplast isolation and transient expression",
+  "source": "Yoo SD, Cho YH, Sheen J. Arabidopsis mesophyll protoplasts. Nat Protoc 2:1565-1572 (2007)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Test constructs quickly in single cells.\n\nFollows Yoo, Cho and Sheen (Nat Protoc 2007) for Arabidopsis mesophyll protoplasts.\n\nQC and troubleshooting: protoplasts should be round and intact, with at least 80 to 90% viability. Low transfection means check DNA quality, PEG freshness, and the health of the plants (stressed plants give poor yield). Use wide-bore tips and keep cells off the plastic walls.\n\nWork with transgenic plants and plasmid constructs under your institution's biosafety approval.",
+  "materials": [
+    {
+      "name": "Leaves",
+      "notes": "From 3- to 4-week-old plants grown in short days"
+    },
+    {
+      "name": "Enzyme solution",
+      "notes": "1.5% cellulase R10, 0.4% macerozyme R10, 0.4 M mannitol, 20 mM KCl, 20 mM MES pH 5.7, heated at 55 °C for 10 minutes, then cooled and adjusted with 10 mM CaCl2 and 0.1% BSA"
+    },
+    {
+      "name": "W5",
+      "notes": "154 mM NaCl, 125 mM CaCl2, 5 mM KCl, 2 mM MES pH 5.7"
+    },
+    {
+      "name": "MMg",
+      "notes": "0.4 M mannitol, 15 mM MgCl2, 4 mM MES pH 5.7"
+    },
+    {
+      "name": "PEG solution",
+      "notes": "40% w/v PEG-4000, 0.2 M mannitol, 100 mM CaCl2"
+    },
+    {
+      "name": "WI",
+      "notes": "0.5 M mannitol, 20 mM KCl, 4 mM MES pH 5.7"
+    },
+    {
+      "name": "Nylon mesh",
+      "notes": "75 µm"
+    },
+    {
+      "name": "Fresh razor blades"
+    },
+    {
+      "name": "Plasmid DNA",
+      "notes": "High quality, 10 to 20 µg per transfection"
+    },
+    {
+      "name": "Swing-out centrifuge"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Cut leaf strips",
+      "notes": "Cut 10 to 20 healthy leaves into 0.5 to 1 mm strips with a fresh razor blade, without crushing them."
+    },
+    {
+      "name": "Vacuum infiltrate the strips",
+      "notes": "Place strips in enzyme solution. Vacuum infiltrate in the dark for 30 minutes.",
+      "timer": "30 min"
+    },
+    {
+      "name": "Digest the leaf strips",
+      "notes": "Incubate without shaking in the dark for 3 hours.",
+      "timer": "3 h"
+    },
+    {
+      "name": "Release the protoplasts",
+      "notes": "Shake gently at 60 rpm for 1 minute to release protoplasts. Add an equal volume of W5 and filter through the mesh.",
+      "timer": "1 min",
+      "speed": "60 rpm"
+    },
+    {
+      "name": "Spin and wash protoplasts",
+      "notes": "Spin at 100 × g for 1 to 2 minutes (low brake). Remove the supernatant and wash with W5.",
+      "speed": "100 × g"
+    },
+    {
+      "name": "Rest protoplasts on ice",
+      "notes": "Keep on ice for 30 minutes.",
+      "timer": "30 min"
+    },
+    {
+      "name": "Resuspend in MMg",
+      "notes": "Resuspend in MMg to 2 × 10⁵ cells/mL."
+    },
+    {
+      "name": "Mix DNA, protoplasts and PEG",
+      "notes": "For transfection, mix 10 µL DNA (10 to 20 µg), 100 µL protoplasts and 110 µL PEG solution. Mix gently by tapping."
+    },
+    {
+      "name": "Incubate with PEG",
+      "notes": "Incubate for 5 to 15 minutes at room temperature."
+    },
+    {
+      "name": "Stop and spin",
+      "notes": "Stop by adding 440 µL W5. Spin at 100 × g for 2 minutes, then resuspend in 1 mL WI.",
+      "timer": "2 min",
+      "speed": "100 × g"
+    },
+    {
+      "name": "Incubate and assay",
+      "notes": "Incubate in the light or dark at room temperature for 12 to 16 hours. Image fluorescence or assay luciferase."
+    }
+  ]
+}

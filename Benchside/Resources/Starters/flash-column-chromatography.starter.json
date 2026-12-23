@@ -1,0 +1,65 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Flash column chromatography",
+  "source": "Still WC, Kahn M, Mitra A. J Org Chem 43:2923-2925 (1978)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Purify a reaction product on silica.\n\nFollows Still, Kahn and Mitra (1978).\n\nSafety: use a hood and a blast shield or pressure regulator, because pressurized glass columns can fail. Do not exceed about 5 psi. Avoid breathing silica dust.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Silica gel",
+      "notes": "40 to 63 µm (230 to 400 mesh)"
+    },
+    {
+      "name": "Glass column with stopcock"
+    },
+    {
+      "name": "Sand"
+    },
+    {
+      "name": "Solvent system",
+      "notes": "Tuned on TLC"
+    },
+    {
+      "name": "Air or nitrogen pressure source with regulator"
+    },
+    {
+      "name": "Test tubes or vials for fractions"
+    },
+    {
+      "name": "TLC supplies"
+    },
+    {
+      "name": "Rotary evaporator"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Pick the column size",
+      "notes": "Use about 30 to 100 g of silica per gram of crude material (more for hard separations)."
+    },
+    {
+      "name": "Pack the column",
+      "notes": "Plug the bottom with cotton, add a layer of sand, then pour a slurry of silica in the starting solvent. Tap to settle and drain solvent to just above the silica. Add a layer of sand on top. Never let the column run dry."
+    },
+    {
+      "name": "Load the sample",
+      "notes": "Dry loading is best for poorly soluble samples: dissolve the crude in a volatile solvent, add silica (2 to 3 times the sample mass), evaporate to a free-flowing powder, and add on top. Or dissolve in the minimum volume of solvent and pipette on the sand."
+    },
+    {
+      "name": "Elute the column",
+      "notes": "Elute with the solvent system, applying gentle pressure so the solvent level falls about 5 cm per minute. Use a gradient (step up polarity) for mixtures with wide polarity range."
+    },
+    {
+      "name": "Collect and check fractions",
+      "notes": "Collect fractions of equal size. Spot every other fraction on a TLC plate."
+    },
+    {
+      "name": "Combine and evaporate",
+      "notes": "Combine fractions that show only the product, evaporate on the rotary evaporator, dry under vacuum, and weigh."
+    }
+  ]
+}

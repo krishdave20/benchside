@@ -1,0 +1,32 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Sandwich ELISA",
+  "source": "Engvall E, Perlmann P. Immunochemistry 8:871-874 (1971)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Quantify an antigen in a sample.\n\nThis follows the modern 96-well form. Kits give their own volumes and times, so follow those for a commercial kit.\n\nAnalysis: fit a four-parameter logistic curve to the standards and read sample concentrations in the linear region. Multiply by dilution.\n\nQC: duplicates should differ by less than 10 to 15% (CV). The blank must be low. Samples above the top standard need dilution and a repeat. Matrix effects (serum, lysate) can be checked with spike-and-recovery.",
+  "materials": [
+    { "name": "Capture and detection antibody pair", "notes": "Matched pair" },
+    { "name": "Recombinant standard" },
+    { "name": "High-binding 96-well ELISA plate" },
+    { "name": "Coating buffer", "notes": "0.1 M carbonate-bicarbonate pH 9.6, or PBS" },
+    { "name": "Wash buffer", "notes": "PBS with 0.05% Tween-20" },
+    { "name": "Blocking buffer", "notes": "1% BSA in PBS" },
+    { "name": "Biotinylated detection antibody" },
+    { "name": "Streptavidin-HRP" },
+    { "name": "TMB substrate" },
+    { "name": "Stop solution", "notes": "2 N sulfuric acid" },
+    { "name": "Plate reader", "notes": "450 nm" }
+  ],
+  "steps": [
+    { "name": "Coat the wells", "notes": "Coat wells with 100 µL capture antibody at 1 to 10 µg/mL. Seal and incubate at 4 °C overnight.", "temperature": "4 °C" },
+    { "name": "Wash and block", "notes": "Wash 3 times with wash buffer. Block with 200 µL per well for 1 to 2 hours at room temperature." },
+    { "name": "Add standards and samples", "notes": "Wash. Add 100 µL of standards (a 7-point 2-fold series plus a blank) and samples in duplicate. Incubate 2 hours at room temperature or overnight at 4 °C." },
+    { "name": "Add detection antibody", "notes": "Wash 4 times. Add 100 µL detection antibody at 0.1 to 1 µg/mL. Incubate 1 to 2 hours." },
+    { "name": "Add streptavidin-HRP", "notes": "Wash. Add streptavidin-HRP at the dilution on its sheet. Incubate 20 to 30 minutes." },
+    { "name": "Develop with TMB", "notes": "Wash 5 times, tapping the plate dry. Add 100 µL TMB and develop in the dark for 15 to 30 minutes." },
+    { "name": "Stop and read the plate", "notes": "Add 50 µL stop solution (blue turns yellow). Read at 450 nm, with correction at 570 nm." },
+    { "name": "Fit the standard curve", "notes": "Fit a four-parameter logistic curve to the standards and read sample concentrations in the linear region. Multiply by dilution." }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "CRISPR-Cas9 genome editing",
+  "source": "Ran FA et al. Genome engineering using the CRISPR-Cas9 system. Nat Protoc 8:2281-2308 (2013)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Make targeted knockouts or edits.\n\nThis follows Ran et al. (Nat Protoc 2013) for SpCas9 with a pX459 plasmid (Cas9 plus guide plus puromycin resistance). Check your institution's biosafety rules before starting.\n\nQC and troubleshooting: low editing often means a weak guide, so test more than one. Use a wild-type control and a non-targeting guide control. Clones that look heterozygous may be mixed, so re-clone.",
+  "materials": [
+    {
+      "name": "pX459 plasmid"
+    },
+    {
+      "name": "BbsI"
+    },
+    {
+      "name": "T4 ligase"
+    },
+    {
+      "name": "T4 PNK"
+    },
+    {
+      "name": "Guide oligos"
+    },
+    {
+      "name": "Target cells"
+    },
+    {
+      "name": "Transfection reagent"
+    },
+    {
+      "name": "Puromycin"
+    },
+    {
+      "name": "96-well plates"
+    },
+    {
+      "name": "Primers around the target site"
+    },
+    {
+      "name": "Sanger sequencing"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Pick the guides",
+      "notes": "Pick a 20 nt guide immediately 5' of an NGG PAM in the target exon, using a design tool (CRISPOR or CHOPCHOP) that ranks off-target risk. Choose two or three guides."
+    },
+    {
+      "name": "Order and anneal oligos",
+      "notes": "Order oligos: forward = CACCG + guide, reverse = AAAC + reverse complement of the guide + C. Phosphorylate and anneal: 1 µL of each 100 µM oligo, T4 PNK buffer and PNK. Run 37 °C for 30 minutes, 95 °C for 5 minutes, then ramp down to 25 °C at 5 °C per minute."
+    },
+    {
+      "name": "Run Golden Gate assembly",
+      "notes": "Dilute annealed oligos 1:200. Mix 100 ng pX459, 2 µL diluted oligos, BbsI, T4 ligase and buffer. Run 6 cycles of 37 °C for 5 minutes and 21 °C for 5 minutes.",
+      "timer": {
+        "stages": [
+          {
+            "repeats": 6,
+            "steps": [
+              {
+                "name": "Cut",
+                "temperature": "37 °C",
+                "time": "5 min"
+              },
+              {
+                "name": "Ligate",
+                "temperature": "21 °C",
+                "time": "5 min"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Transform and confirm the clone",
+      "notes": "Transform and confirm by Sanger sequencing with a U6 forward primer."
+    },
+    {
+      "name": "Transfect the cells",
+      "notes": "Transfect cells with the plasmid (see the lipid transfection protocol)."
+    },
+    {
+      "name": "Select with puromycin",
+      "notes": "After 24 hours add puromycin (1 to 2 µg/mL; titrate on untransfected cells) for 24 to 48 hours to enrich transfected cells."
+    },
+    {
+      "name": "Isolate single clones",
+      "notes": "Grow out, then isolate single clones by limiting dilution (0.5 cell per well in 96-well plates). Expand clones for 2 to 3 weeks."
+    },
+    {
+      "name": "Screen the clones",
+      "notes": "PCR across the cut site, Sanger sequence, and decode indels with a tool like ICE or TIDE, or use a T7 endonuclease I assay for a first look."
+    },
+    {
+      "name": "Confirm the edit",
+      "notes": "Confirm loss of protein by Western blot. Check the top predicted off-target sites by PCR and sequencing."
+    }
+  ]
+}

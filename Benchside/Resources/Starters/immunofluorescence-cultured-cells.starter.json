@@ -1,0 +1,93 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Immunofluorescence on cultured cells",
+  "source": "Harlow E, Lane D. Using Antibodies: A Laboratory Manual. CSHL Press (1999)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Image a protein's location in fixed cells.\n\nThis follows Harlow and Lane (1999) conventions. Times for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nControls: secondary-only, unstained, and single-label controls for multi-color experiments to check bleed-through.\n\nSafety: PFA needs a fume hood and gloves.",
+  "materials": [
+    {
+      "name": "Sterile #1.5 glass coverslips",
+      "notes": "Cells grown on them"
+    },
+    {
+      "name": "4% PFA"
+    },
+    {
+      "name": "PBS"
+    },
+    {
+      "name": "Triton X-100",
+      "notes": "0.1 to 0.5% in PBS"
+    },
+    {
+      "name": "Blocking buffer",
+      "notes": "1 to 5% BSA or 5 to 10% normal serum in PBS"
+    },
+    {
+      "name": "Primary antibody"
+    },
+    {
+      "name": "Fluorescent secondary antibody"
+    },
+    {
+      "name": "DAPI",
+      "concentration": "1 µg/mL"
+    },
+    {
+      "name": "Antifade mounting medium"
+    },
+    {
+      "name": "Slides"
+    },
+    {
+      "name": "Humid chamber"
+    },
+    {
+      "name": "Fluorescence microscope"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Seed cells on coverslips",
+      "notes": "Seed cells on coverslips in a plate so they are 60 to 80% confluent at fixation."
+    },
+    {
+      "name": "Fix the cells",
+      "notes": "Wash with PBS. Fix in 4% PFA for 10 to 15 minutes at room temperature. Wash 3 times."
+    },
+    {
+      "name": "Permeabilize the cells",
+      "notes": "Permeabilize with 0.1 to 0.5% Triton X-100 for 5 to 10 minutes. Wash. (For some antigens use ice-cold methanol for 10 minutes instead of PFA and Triton.)"
+    },
+    {
+      "name": "Block",
+      "notes": "Block for 30 to 60 minutes."
+    },
+    {
+      "name": "Add primary antibody",
+      "notes": "Add primary antibody in blocking buffer for 1 hour at room temperature or overnight at 4 °C, on parafilm in a humid chamber."
+    },
+    {
+      "name": "Wash",
+      "notes": "Wash 3 times for 5 minutes."
+    },
+    {
+      "name": "Add secondary antibody",
+      "notes": "Add secondary antibody (commonly 1:500 to 1:1000) for 1 hour in the dark. Wash 3 times.",
+      "timer": "1 h"
+    },
+    {
+      "name": "Stain nuclei with DAPI",
+      "notes": "Stain nuclei with DAPI for 5 minutes. Wash.",
+      "timer": "5 min"
+    },
+    {
+      "name": "Mount and seal",
+      "notes": "Mount cell-side down on a drop of antifade medium. Seal edges with nail polish after it cures. Image within days; store at 4 °C in the dark."
+    }
+  ]
+}
