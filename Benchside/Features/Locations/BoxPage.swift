@@ -55,6 +55,7 @@ struct BoxPage: View {
             }
         }
         .padding(16)
+        .frame(maxHeight: .infinity, alignment: .top)
         .buzzes(.success, trigger: moves)
         .sheet(item: $page) { page in
             switch page {

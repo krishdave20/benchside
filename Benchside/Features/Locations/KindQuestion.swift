@@ -14,7 +14,7 @@ struct KindQuestion: View {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(spacing: 0) {
                         ForEach(LocationKind.allCases) { kind in
-                            KindRow(choice: kind, isPicked: draft.kind == kind) { draft.kind = kind }
+                            KindRow(choice: kind, isPicked: draft.kind == kind) { draft.kind = kind }.padding(.vertical, 7)
                             // Right under the kind that was tapped, so nobody has to scroll to find it.
                             if draft.kind == kind, kind.hasSpots { size }
                         }

@@ -38,7 +38,7 @@ struct PlacePicker: View {
                     BoxGrid(location: here, mark: selection.location == here.id ? selection.spot : nil, tapped: { tap($0, in: here) })
                         .padding(.horizontal, 16)
                 } else {
-                    List { choices(here) }.scrollContentBackground(.hidden)
+                    List { choices(here) }.inkList(drawsPaper: false)
                 }
                 if let here {
                     Button { pick(Place(here.id)) } label: {
@@ -48,6 +48,7 @@ struct PlacePicker: View {
                     .padding(16)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text(here?.grid == nil ? "place.pick.title" : "place.step.spot"))
@@ -75,7 +76,7 @@ struct PlacePicker: View {
     /// Every step so far. A tap on one goes back to it.
     @ViewBuilder private func trail(_ here: Location?) -> some View {
         if let here {
-            Wrap(spacing: 6, lineSpacing: 0) {
+            Wrap(spacing: 6, lineSpacing: 0, isCentered: false) {
                 step(Copy.text("place.step.start")) { go(to: nil) }
                 ForEach(book.list.path(to: here.id).reversed()) { location in
                     Image(systemName: "chevron.forward")
@@ -104,45 +105,36 @@ struct PlacePicker: View {
             .focused($isTyping)
             .inkField(isFocused: isTyping)
             .accessibilityLabel(Copy.text("place.pick.find"))
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
+            .onPage()
         if let name = typed.nilIfBlank {
             found(name)
         } else {
             if let here { inner(book.list.locations(in: here.id)) } else { start }
-            Section { new(Copy.text(here == nil ? "place.add" : "place.step.new"), name: "") }.listRowBackground(Look.card)
+            new(Copy.text(here == nil ? "place.add" : "place.step.new"), name: "")
         }
     }
 
     @ViewBuilder private var start: some View {
-        Section {
-            row(Copy.text("place.none"), kind: nil, isPicked: book.list[selection.location] == nil, opens: false) { pick(Place()) }
-        }
-        .listRowBackground(Look.card)
+        row(Copy.text("place.none"), kind: nil, isPicked: book.list[selection.location] == nil, opens: false) { pick(Place()) }
+            .onSheet()
         let recent = book.list.recent(3)
         // With a handful of locations, a second list of the same ones is only clutter.
         if book.list.all.count > 5, !recent.isEmpty {
-            Section(Copy.text("place.pick.recent")) {
-                ForEach(recent) { location in
-                    row(book.list.trail(Place(location.id)), kind: location.kind, spoken: book.list.label(location.id),
-                        isPicked: location.id == selection.location, opens: location.grid != nil) { shortcut(location) }
-                }
+            SheetTitle("place.pick.recent")
+            ForEach(Array(recent.enumerated()), id: \.element.id) { index, location in
+                row(book.list.trail(Place(location.id)), kind: location.kind, spoken: book.list.label(location.id),
+                    isPicked: location.id == selection.location, opens: location.grid != nil) { shortcut(location) }
+                    .onSheet(row: index, of: recent.count, hasIcon: location.kind != nil)
             }
-            .listRowBackground(Look.card)
+            SheetTitle("place.pick.all")
         }
         inner(book.list.outline.filter { $0.depth == 0 }.map(\.location))
     }
 
-    @ViewBuilder private func inner(_ locations: [Location]) -> some View {
-        if !locations.isEmpty {
-            Section {
-                ForEach(locations) { location in
-                    row(location.name, kind: location.kind, isPicked: location.id == selection.location, opens: true) {
-                        go(to: location.id)
-                    }
-                }
-            }
-            .listRowBackground(Look.card)
+    private func inner(_ locations: [Location]) -> some View {
+        ForEach(Array(locations.enumerated()), id: \.element.id) { index, location in
+            row(location.name, kind: location.kind, isPicked: location.id == selection.location, opens: true) { go(to: location.id) }
+                .onSheet(row: index, of: locations.count, hasIcon: location.kind != nil)
         }
     }
 
@@ -151,25 +143,20 @@ struct PlacePicker: View {
         let matches = book.list.outline.map(\.location).filter {
             Location.isSameName($0.name, name) || $0.name.localizedStandardContains(name)
         }
-        if !matches.isEmpty {
-            Section {
-                ForEach(matches) { location in
-                    row(book.list.trail(Place(location.id)), kind: location.kind, spoken: book.list.label(location.id),
-                        isPicked: location.id == selection.location, opens: true) { go(to: location.id) }
-                }
-            }
-            .listRowBackground(Look.card)
+        ForEach(Array(matches.enumerated()), id: \.element.id) { index, location in
+            row(book.list.trail(Place(location.id)), kind: location.kind, spoken: book.list.label(location.id),
+                isPicked: location.id == selection.location, opens: true) { go(to: location.id) }
+                .onSheet(row: index, of: matches.count, hasIcon: location.kind != nil)
         }
-        Section { new(Copy.text("place.pick.add", name), name: name) }.listRowBackground(Look.card)
+        new(Copy.text("place.pick.add", name), name: name)
     }
 
     private func new(_ words: String, name: String) -> some View {
         Button { adding = LocationDraft(name: name, inside: at) } label: {
-            Label(words, systemImage: "plus")
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-                .contentShape(Rectangle())
+            Label(words, systemImage: "plus").frame(maxWidth: .infinity)
         }
+        .buttonStyle(InkButtonStyle())
+        .onPage()
     }
 
     private func row(
@@ -183,7 +170,7 @@ struct PlacePicker: View {
                 if isPicked { Image(systemName: "checkmark").font(.headline).foregroundStyle(Look.accent) }
                 if opens { Image(systemName: "chevron.forward").font(.subheadline.bold()).foregroundStyle(Look.faintInk) }
             }
-            .frame(minHeight: 56)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

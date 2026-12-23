@@ -14,6 +14,8 @@ struct PlateFilling: View {
         VStack(spacing: 12) {
             header(next)
             PlateGrid(map: sheet.map, focus: next, isWhole: $isWhole) { mark($0) }
+            // The buttons stay at the foot, where a thumb is.
+            Spacer(minLength: 0)
             HStack(spacing: 10) {
                 Button { undo() } label: {
                     Label(Copy.text("plate.undo"), systemImage: "arrow.uturn.backward").frame(minHeight: 88)

@@ -61,7 +61,7 @@ struct EventPicker: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .onSheet(row: index, of: events.count)
+            .onSheet(row: index, of: events.count, hasIcon: false)
         }
     }
 

@@ -90,7 +90,7 @@ struct DeleteAccountPage: View {
                 }
                 .sketchCard()
                 AccountSection(title: Copy.text("account.delete.more"), detail: Copy.text("account.delete.more.detail")) {
-                    InkSheet(items: AccountEraser.Extra.allCases) { extra in
+                    InkSheet(items: AccountEraser.Extra.allCases, hasIcon: false) { extra in
                         PickRow(title: text.extra(extra, count: eraser.count(extra)), isPicked: extras.contains(extra)) {
                             if extras.remove(extra) == nil { extras.insert(extra) }
                         }

@@ -108,28 +108,34 @@ struct TimerCard: View {
     let date: Date
     let board: TimerBoard
     @State private var isAskingToStop = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let text = TimerText()
 
     var body: some View {
         let phase = run.phase(at: date)
-        VStack(alignment: .leading, spacing: 8) {
-            TimerTitle(run: run, date: date)
-            VStack(alignment: .leading, spacing: 4) {
-                if phase != .finished, let left = run.timeLeftInStep(at: date) {
-                    Text(TimerClock.text(left))
-                        .font(Look.number(.largeTitle))
-                        .monospacedDigit()
-                        .accessibilityLabel(Copy.text("timers.left", TimerClock.spoken(left)))
+        // The clock goes next to the name, or under it once the words are large.
+        let top = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        VStack(alignment: .leading, spacing: 10) {
+            top {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(text.name(run.name)).font(Look.title(.title3))
+                    status(phase)
+                    steps(phase)
                 }
-                status(phase)
-                steps(phase)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                clock(phase)
             }
-            // One under the other once the words need the width.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) { buttons(phase) }
-                VStack(alignment: .leading, spacing: 12) { buttons(phase) }
+            HStack(alignment: .bottom, spacing: 12) {
+                // One under the other once the words need the width.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { buttons(phase) }
+                    VStack(alignment: .leading, spacing: 12) { buttons(phase) }
+                }
+                .buttonStyle(InkButtonStyle())
+                Spacer(minLength: 0)
+                ShareTimerButton(run: run, date: date)
             }
-            .buttonStyle(InkButtonStyle())
         }
         .sketchCard()
         .confirmationDialog(
@@ -137,6 +143,18 @@ struct TimerCard: View {
         ) {
             Button(Copy.text("timers.stop"), role: .destructive) { board.remove(run.id) }
             Button(Copy.text("timers.stop.keep"), role: .cancel) {}
+        }
+    }
+
+    @ViewBuilder private func clock(_ phase: TimerRun.Phase) -> some View {
+        if phase == .finished {
+            Text(Copy.text("timers.done")).font(Look.number(.title)).highlighted().fixedSize()
+        } else if let left = run.timeLeftInStep(at: date) {
+            Text(TimerClock.text(left))
+                .font(Look.number(.largeTitle))
+                .monospacedDigit()
+                .fixedSize()
+                .accessibilityLabel(Copy.text("timers.left", TimerClock.spoken(left)))
         }
     }
 
@@ -166,7 +184,8 @@ struct TimerCard: View {
 
     @ViewBuilder private func status(_ phase: TimerRun.Phase) -> some View {
         switch phase {
-        case .finished: Text(Copy.text("timers.done")).font(Look.number(.title)).highlighted()
+        // Said where the clock was.
+        case .finished: EmptyView()
         case .paused: Text(Copy.text("timers.paused")).foregroundStyle(Look.faintInk)
         case .holding: Text(Copy.text("timers.holding")).foregroundStyle(Look.faintInk)
         case .running:

@@ -1,16 +1,14 @@
 import SwiftUI
 
-/// The name of a timer, with a way to send a card while there is a time to put on one.
-struct TimerTitle: View {
+/// A way to send a card, while there is a time to put on one.
+struct ShareTimerButton: View {
     let run: TimerRun
     let date: Date
     @State private var isMakingCard = false
     private let text = TimerText()
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(text.name(run.name)).font(Look.title(.title3))
-            Spacer(minLength: 0)
+        Group {
             if ShareCard(run, at: date) != nil {
                 Button { isMakingCard = true } label: {
                     Image(systemName: "square.and.arrow.up").font(.title3.weight(.semibold))

@@ -25,7 +25,7 @@ struct MicFace: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.4, weight: .bold))
                 .symbolEffect(.variableColor.iterative, isActive: isListening && !reduceMotion)
@@ -61,7 +61,7 @@ struct BarFace: View {
     let row: CGFloat
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(isOn ? Look.onAccent : Look.ink)
