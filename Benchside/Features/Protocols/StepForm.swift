@@ -9,6 +9,7 @@ struct StepForm: Identifiable, Hashable {
     let id: UUID
     var name = ""
     var notes = ""
+    var why = ""
     var time = ""
     var timeUnit = TimeSpan.Unit.minutes
     var temperature = ""
@@ -26,6 +27,7 @@ struct StepForm: Identifiable, Hashable {
         name = step.name
         notes = step.notes
         ready = step.ready
+        why = step.why ?? ""
         if let single = step.timer?.singleTime {
             // The unit that gives the shortest number: 90 min and not 5400 s.
             let parts = FileQuantity.write(single).split(separator: " ")
@@ -67,7 +69,7 @@ struct StepForm: Identifiable, Hashable {
 
     func step(locale: Locale = .autoupdatingCurrent) throws(Problem) -> ProtocolStep {
         guard !name.isBlank else { throw .noName }
-        var step = ProtocolStep(id: id, name: name.trimmed, notes: notes.trimmed, timer: program, ready: ready)
+        var step = ProtocolStep(id: id, name: name.trimmed, notes: notes.trimmed, timer: program, ready: ready, why: why)
         if program == nil, !time.isBlank {
             guard let number = NumberEntry.read(time, locale: locale), number > 0 else { throw .time }
             step.timer = .single(TimeSpan(number, timeUnit))

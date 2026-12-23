@@ -5,7 +5,7 @@ extension ProtocolFile {
     static func write(_ saved: BenchProtocol) throws -> Data {
         let content = saved.content
         var file: [String: JSONValue] = [
-            "format": .text(format), "formatVersion": .number(Double(formatVersion)),
+            "format": .text(format), "formatVersion": .number(Double(version(for: content))),
             "name": .text(content.name), "steps": .array(content.steps.map(json)),
         ]
         file["notes"] = json(content.notes)
@@ -14,6 +14,9 @@ extension ProtocolFile {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(JSONValue.object(file))
     }
+
+    /// The oldest version that has everything in the protocol, so an older app can still open most files.
+    private static func version(for content: ProtocolContent) -> Int { content.steps.contains { $0.why != nil } ? 2 : 1 }
 
     /// Nil leaves the field out.
     private static func json(_ text: String?) -> JSONValue? {
@@ -36,6 +39,7 @@ extension ProtocolFile {
     private static func json(_ step: ProtocolStep) -> JSONValue {
         var fields: [String: JSONValue] = ["name": .text(step.name)]
         fields["notes"] = json(step.notes)
+        fields["why"] = json(step.why)
         fields["timer"] = step.timer.map(json)
         fields["temperature"] = step.temperature.map { .text(FileQuantity.write($0)) }
         fields["speed"] = step.speed.map { .text(write($0.quantity)) }
