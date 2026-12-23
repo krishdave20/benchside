@@ -27,15 +27,11 @@ struct VoicePicker: View {
                 .listRowBackground(Look.card)
             }
             if !voices.hasOnlyBasicVoices {
-                Section(Copy.text("voice.more")) { Text(Copy.text("voice.steps")) }
+                Section { Text(Copy.text("voice.steps")) } header: { SettingsHeader("voice.more") }
                     .listRowBackground(Look.card)
             }
         }
-        .foregroundStyle(Look.ink)
-        .scrollContentBackground(.hidden)
-        .background { PageBackground() }
-        .navigationTitle(Copy.text("settings.voice"))
-        .navigationBarTitleDisplayMode(.inline)
+        .settingsPage("settings.voice")
         .task { await voices.refresh() }
         .onDisappear { stop() }
     }
