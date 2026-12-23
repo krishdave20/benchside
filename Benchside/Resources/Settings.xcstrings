@@ -980,6 +980,28 @@
         }
       }
     },
+    "news.boxes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A spot for every tube"
+          }
+        }
+      }
+    },
+    "news.boxes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put a box in a freezer, set its rows and columns, and tap the spot where each bottle sits. For a location you already have, edit it and pick what it is."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
