@@ -270,6 +270,9 @@ Then:
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
   shows what you wrote and never gives its own advice on saving the experiment.
 - **The flask reacts to your day.** Sleepy on a long incubation, thrilled when a gel works.
+  - Built 23 December 2026, on the Bench screen outside a session. He sleeps while every running timer
+    has more than 45 minutes left, and is thrilled for 10 minutes after a timer or a session ends. He
+    holds still with Reduce Motion, with Little movements off, and while there is an answer to read.
 - **Failed experiment funeral.** A tiny send-off, then one line on what you learned, saved as a
   note. Always optional.
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the

@@ -14,7 +14,7 @@ struct OutOfLabHome: View {
         VStack(spacing: 28) {
             LogNotice()
             VStack(spacing: 14) {
-                Labware(kind: .flask, mood: flow.mood).frame(height: 150)
+                FlaskOfTheDay(flow: flow)
                 Text(title).font(Look.title(.title2)).multilineTextAlignment(.center)
             }
             Button { log.start() } label: {
