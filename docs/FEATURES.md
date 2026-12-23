@@ -1024,7 +1024,9 @@ The plan:
 - Protocol checklists, so a skipped step is visible
 - Preloaded protocols, ready to run on first launch. See "Preloaded protocols" below.
 - PCR view with the temperature steps and the current cycle
-- Time course reminders: "remind me to take an OD every thirty minutes, six times"
+- Time course reminders: "remind me to take an OD every thirty minutes, six times". Built by touch, on
+  the same page as other reminders. iOS holds 64 notifications per app, so the next 15 are set at a
+  time and the page says how many wait until the app is opened again.
 
 ## Preloaded protocols (stage 5)
 
@@ -1080,7 +1082,8 @@ big.
 - Finish time [5]: "if I start now, when am I done?" Uses the step times, and says when
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
-- Tomorrow reminders [5]: "remind me to take the plates out at nine"
+- Tomorrow reminders [5]: "remind me to take the plates out at nine". Built by touch, in Plan my day
+  and Coming up. Not by voice yet.
 - Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set

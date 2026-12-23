@@ -25,6 +25,7 @@ import Foundation
     var day: DayBook?
     var leaving: LeavingBook?
     var thaw: ThawBook?
+    var reminders: ReminderBook?
     var sheets: Sheets?
     /// Which sessions got a stamp.
     var fun: Extras?
@@ -52,7 +53,9 @@ import Foundation
         case .bottles: shelf.items.count + places.list.all.count + (lab?.count ?? 0)
         case .sessions: log.past.count + looseNotes.count
         case .protocols: protocols.items.count
-        case .plans: (day?.plan.items.count ?? 0) + (leaving?.list.items.count ?? 0) + (thaw?.list.items.count ?? 0)
+        case .plans:
+            (day?.plan.items.count ?? 0) + (leaving?.list.items.count ?? 0) + (thaw?.list.items.count ?? 0)
+                + (reminders?.list.items.count ?? 0)
         case .sheets: sheets?.count ?? 0
         }
     }
@@ -87,6 +90,7 @@ import Foundation
             day?.clear()
             leaving?.clear()
             thaw?.clear()
+            reminders?.clear()
         }
         if extras.contains(.sheets) { isDone = (sheets?.eraseEverything() ?? true) && isDone }
         // Last, because emptying a list saves it once more.
