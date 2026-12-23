@@ -1,34 +1,70 @@
 import SwiftUI
 
-/// Where one session goes. Loose pages is a choice like the others.
-struct TopicPicker: View {
-    let session: Session.ID
-    @State private var adding: TopicDraft?
+struct SessionTopicPicker: View {
+    let id: Session.ID
     @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
+
+    var body: some View {
+        TopicPicker(home: .chosen(log[id]?.topic)) { home in
+            if case .chosen(let topic) = home { topics.file(id, in: topic) }
+        }
+    }
+}
+
+struct NoteTopicPicker: View {
+    let id: LogEntry.ID
+    @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
+
+    var body: some View {
+        TopicPicker(home: log.entry(id)?.home ?? .asSession, session: log.session(with: id)) { topics.file(note: id, $0) }
+    }
+}
+
+/// Where one session or note goes. Loose pages is a choice like the others.
+struct TopicPicker: View {
+    let home: NoteHome
+    /// The session a note is in. The note can go back to being filed with it.
+    var session: Session?
+    let choose: (NoteHome) -> Void
+    @State private var adding: TopicDraft?
     @Environment(TopicBook.self) private var topics
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let outline = topics.list.outline
-        let now = topics.list[log[session]?.topic]?.id
         TopicSheet(title: "topic.file") {
-            ForEach(Array(outline.enumerated()), id: \.element.id) { index, topic in
-                TopicChoice(topic: topic, isChosen: topic.id == now) { file(topic.id) }.onSheet(row: index, of: outline.count)
+            if let session {
+                let label = topics.list.label(session.topic) ?? Copy.text("topic.loose")
+                choice(Copy.text("topic.asSession", label), isChosen: home == .asSession, home: .asSession)
             }
-            Button { file(nil) } label: { ChoiceLabel(words: Copy.text("topic.loose"), isChosen: now == nil) }
-                .accessibilityAddTraits(now == nil ? .isSelected : [])
-                .onSheet()
+            ForEach(Array(outline.enumerated()), id: \.element.id) { index, topic in
+                TopicChoice(topic: topic, isChosen: topic.id == chosen) { file(.chosen(topic.id)) }
+                    .onSheet(row: index, of: outline.count)
+            }
+            choice(Copy.text("topic.loose"), isChosen: isLoose, home: .chosen(nil))
             Button { adding = TopicDraft() } label: {
                 Label(Copy.text("topic.new"), systemImage: "plus").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
             .onPage()
         }
-        .sheet(item: $adding) { draft in TopicEditor(draft: draft) { file($0.id) } }
+        .sheet(item: $adding) { draft in TopicEditor(draft: draft) { file(.chosen($0.id)) } }
     }
 
-    private func file(_ topic: Topic.ID?) {
-        topics.file(session, in: topic)
+    private var chosen: Topic.ID? { if case .chosen(let id) = home { topics.list[id]?.id } else { nil } }
+    /// A note that follows its session has the first row ticked instead.
+    private var isLoose: Bool { chosen == nil && !(session != nil && home == .asSession) }
+
+    private func choice(_ words: String, isChosen: Bool, home: NoteHome) -> some View {
+        Button { file(home) } label: { ChoiceLabel(words: words, isChosen: isChosen) }
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
+            .onSheet()
+    }
+
+    private func file(_ home: NoteHome) {
+        choose(home)
         dismiss()
     }
 }

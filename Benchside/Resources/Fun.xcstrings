@@ -1063,7 +1063,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"IT WORKED\", for a session that did."
+            "value": "\"It worked\", for a session that did."
           }
         }
       }
@@ -1096,7 +1096,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "IT WORKED"
+            "value": "It worked"
           }
         }
       }

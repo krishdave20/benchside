@@ -481,7 +481,62 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "redo"
+            "value" : "do this step again"
+          }
+        }
+      }
+    },
+    "command.reopen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mark the last step as not done"
+          }
+        }
+      }
+    },
+    "command.readStep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "read the step"
+          }
+        }
+      }
+    },
+    "command.stepTime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "how long this step takes"
+          }
+        }
+      }
+    },
+    "command.stepTimer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "start this step's timer"
+          }
+        }
+      }
+    },
+    "command.finishRun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "finish the protocol here"
           }
         }
       }
@@ -2670,7 +2725,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Protocols don't work by voice yet. Try the Protocols tab."
+            "value" : "That doesn't work by voice yet."
           }
         }
       }
@@ -3177,17 +3232,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timers"
-          }
-        }
-      }
-    },
-    "understood.command" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Command: %@"
           }
         }
       }

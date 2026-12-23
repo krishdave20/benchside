@@ -117,6 +117,30 @@ import Testing
         #expect(book().plan == first.plan)
     }
 
+    @Test func thePlanGoesAroundTheCalendar() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        let start = book.day(at: clock.now).start
+        var meeting = PlanMeeting(id: "a", title: "Seminar", start: start, end: start.addingTimeInterval(1800))
+        book.calendar = { [meeting] in [meeting] }
+        #expect(try row(book, toast).placed.map(\.start) == [1800])
+        #expect(book.day(at: clock.now).shownMeetings == [meeting])
+        meeting.isLeftOut = true
+        book.calendar = { [meeting] in [meeting] }
+        #expect(try row(book, toast).placed.map(\.start) == [0])
+        #expect(book.day(at: clock.now).shownMeetings == [meeting], "It stays in the list, to put it back.")
+    }
+
+    /// Put on the calendar from the plan, a protocol comes back as an event with its own name.
+    @Test func aProtocolDoesNotBlockItself() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        let start = book.day(at: clock.now).start
+        book.calendar = { [PlanMeeting(id: "a", title: "Toast", start: start, end: start.addingTimeInterval(300))] }
+        #expect(try row(book, toast).placed.map(\.start) == [0])
+        #expect(book.day(at: clock.now).meetings.isEmpty)
+    }
+
     // MARK: Leaving the bench
 
     private func look(_ book: DayBook) -> BenchBreak {
@@ -150,5 +174,91 @@ import Testing
         #expect(next?.reason == .planned("Toast"))
         #expect(next?.isEstimate == true)
         #expect(abs((next?.date ?? .distantPast).timeIntervalSince(F.at(3600))) <= 60)
+    }
+
+    // MARK: Fits in the gap
+
+    @Test func aSecondProtocolFitsInTheFirstWait() throws {
+        let book = book()
+        try answerPour(book)
+        book.change { $0.toggle(tea); $0.toggle(toast) }
+        let look = try #require(book.gapLook(book.day(at: clock.now)))
+        #expect(look.gap.step == "Steep")
+        #expect(look.filling.fits.map(\.id) == [toast])
+        // Moved to later on purpose, so it is not offered.
+        book.change { $0.items[1].notBefore = F.at(7200) }
+        #expect(book.gapLook(book.day(at: clock.now)) == nil)
+    }
+
+    // MARK: Getting ready
+
+    private let ten = ReadyLeads()
+
+    private func bake(_ steps: [ProtocolStep]) throws -> UUID { try library.add(ProtocolContent(name: "Bread", steps: steps)) }
+
+    private func oven(_ name: String = "Bake") -> ProtocolStep {
+        ProtocolStep(name: name, timer: F.minutes(30), ready: [Preparation(kind: .heat, thing: "oven")])
+    }
+
+    private func prep(_ book: DayBook) -> PrepPlanner.Plan { book.prep(book.day(at: clock.now), at: clock.now, leads: ten) }
+
+    @Test func prepMovesWithALateStart() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        let early = try #require(prep(book).groups.first?.first)
+        #expect(early.at == 3000 && early.need.number == 2)
+        clock.now = F.at(1800)
+        let day = book.day(at: clock.now)
+        #expect(day.date(try #require(prep(book).groups.first?.first).at) >= F.at(1800 + 3000 - 60))
+    }
+
+    @Test func aStepWithoutATimeIsNamedInsteadOfGuessed() throws {
+        let bread = try bake([ProtocolStep(name: "Shape"), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        #expect(prep(book).groups.isEmpty)
+        #expect(prep(book).untimed.first?.after == .init(name: "Shape", isInHand: false))
+        _ = try book.start(bread)
+        #expect(prep(book).untimed.first?.after == .init(name: "Shape", isInHand: true))
+    }
+
+    @Test func aRunUnderWayKeepsItsTimesIfALaterStepHasNone() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven(), ProtocolStep(name: "Slice")])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        let run = try #require(try book.start(bread))
+        try desk.startTimer(run)
+        clock.now = F.at(1200)
+        #expect(prep(book).groups.first?.first?.at == 1800)
+    }
+
+    @Test func whatIsReadyLeavesTheListAndComesBackWithUndo() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        let need = try #require(prep(book).groups.first?.first?.need)
+        let undo = book.settle(need)
+        #expect(prep(book).isEmpty)
+        undo()
+        #expect(prep(book).groups.first?.first?.need == need)
+        // Under way, the page that follows the run hears of it as well.
+        let run = try #require(try book.start(bread))
+        let again = book.settle(need)
+        #expect(desk[run]?.isReady(need.ahead.id) == true)
+        #expect(prep(book).isEmpty)
+        again()
+        #expect(!prep(book).isEmpty)
+    }
+
+    @Test func aTimeTheyPickIsKeptUntilTheyLetGo() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        let id = try #require(prep(book).groups.first?.first?.id)
+        book.move(id, to: F.at(600))
+        #expect(abs((prep(book).groups.first?.first?.at ?? 0) - 600) <= 60)
+        book.move(id, to: nil)
+        #expect(prep(book).groups.first?.first?.at == 3000)
     }
 }

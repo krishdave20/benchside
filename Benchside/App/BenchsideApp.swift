@@ -11,8 +11,10 @@ struct BenchsideApp: App {
     @State private var log: SessionLog
     @State private var topics: TopicBook
     @State private var week: MyWeek
+    @State private var calendar: CalendarBook
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
+    @State private var lab: LabThings
     @State private var pipettes: ItemKeeper<Pipette>
     @State private var tubes: ItemKeeper<Tube>
     @State private var mixes: ItemKeeper<MixSheet>
@@ -20,8 +22,10 @@ struct BenchsideApp: App {
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
     @State private var inbox = ProtocolInbox()
+    @State private var guide: StepGuide
     @State private var dayBook: DayBook
     @State private var leaving = LeavingBook()
+    @State private var thaw: ThawBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -36,7 +40,9 @@ struct BenchsideApp: App {
         let flow = lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) }
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
-        let board = TimerBoard(alerts: NotificationAlerts(), store: store)
+        let alerts = NotificationAlerts()
+        // One place is kept for the thaw reminder.
+        let board = TimerBoard(alerts: alerts, store: store, reserved: 1)
         _board = State(initialValue: board)
         let log = SessionLog(
             sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
@@ -44,14 +50,19 @@ struct BenchsideApp: App {
         _log = State(initialValue: log)
         let topicStore = (try? ItemFile.topics.container(inMemory: Self.isForScreenshots)).map { ItemStore<Topic>(container: $0) }
         _topics = State(initialValue: TopicBook(keeper: ItemKeeper(store: topicStore), log: log))
-        _week = State(initialValue: MyWeek(
+        let week = MyWeek(
             log: log,
             marks: (try? ItemFile.noteMarks.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
             meetings: (try? ItemFile.meetings.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
-            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
+            drafts: (try? ItemFile.methods.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
+        _week = State(initialValue: week)
+        let calendar = CalendarBook(reader: EventKitReader(), week: week)
+        _calendar = State(initialValue: calendar)
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
+        let lab = LabThings(inMemory: Self.isForScreenshots)
+        _lab = State(initialValue: lab)
         let pipetteStore = (try? ItemFile.pipettes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Pipette>(container: $0) }
         _pipettes = State(initialValue: ItemKeeper(store: pipetteStore))
         let tubeStore = (try? ItemFile.tubes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Tube>(container: $0) }
@@ -66,16 +77,24 @@ struct BenchsideApp: App {
         _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
-        if let lexicon {
-            flow?.things = ThingDesk([ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)])
-        }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
         let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
         let desk = ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log)
         _desk = State(initialValue: desk)
-        _dayBook = State(initialValue: DayBook(library: protocols, desk: desk, board: board))
+        let dayBook = DayBook(library: protocols, desk: desk, board: board)
+        dayBook.calendar = { calendar.planMeetings }
+        _dayBook = State(initialValue: dayBook)
+        _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
+        let guide = StepGuide(desk: desk, library: protocols, board: board)
+        _guide = State(initialValue: guide)
+        flow?.guide = guide
+        flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
+        if let lexicon {
+            let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
+            flow?.things = ThingDesk([shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
+        }
         Self.useSerifTitles()
     }
 
@@ -87,6 +106,7 @@ struct BenchsideApp: App {
                     // between having to pass them on.
                     .environment(stocks)
                     .environment(locations)
+                    .environment(lab)
                     .environment(pipettes)
                     .environment(tubes)
                     .environment(mixes)
@@ -95,11 +115,16 @@ struct BenchsideApp: App {
                     .environment(log)
                     .environment(topics)
                     .environment(week)
+                    .environment(calendar)
                     .environment(protocols)
+                    .environment(guide)
+                    .environment(flow)
                     .environment(desk)
                     .environment(inbox)
                     .environment(dayBook)
                     .environment(leaving)
+                    .environment(thaw)
+                    .keepsThawReminder(thaw)
                     .environment(shelf)
                     .environment(board)
             } else {

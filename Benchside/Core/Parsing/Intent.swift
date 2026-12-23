@@ -28,6 +28,11 @@ enum Intent: Hashable, Sendable {
 /// Short commands. They match whole phrases only, so "next time" never moves a protocol on.
 enum RunCommand: String, Codable, Sendable, CaseIterable {
     case next, back, repeatStep, skip, pause, resume, redo
+    /// "I didn't do that", about a step marked done by mistake.
+    case reopen
+    /// The step on screen: read all of it, say how long it takes, start its timer.
+    case readStep, stepTime, stepTimer
+    case finishRun
     /// The tally counter: add one, or take the last action back.
     case count, undo
     case whereWasI, whatsNext, holdPlace, lastEntry, finishTime, wentWrong

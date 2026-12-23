@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, locations, units, steps, look, voice, about, fun, features, news
+    case me, locations, units, steps, calendars, look, voice, about, fun, features, news
 
     var id: Self { self }
 
@@ -22,6 +22,7 @@ enum SettingsPage: String, Identifiable {
         case .locations: "mappin.and.ellipse"
         case .units: "ruler"
         case .steps: "list.clipboard"
+        case .calendars: "calendar"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
         case .about: "flask"
@@ -72,6 +73,7 @@ struct SettingsView: View {
                 case .locations: LocationsView()
                 case .units: UnitsPage()
                 case .steps: StepsPage()
+                case .calendars: CalendarsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()
@@ -107,7 +109,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .tool(.reference)]
+    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
 
     var id: String {
         switch self {

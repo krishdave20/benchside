@@ -13,9 +13,12 @@ struct PlanText {
     }
 
     /// Rounded up, so a short step does not read as 0 min.
-    func minutes(_ seconds: Int) -> String { Copy.text("plan.minutes", String((seconds + 59) / 60)) }
+    /// Time that is left over is rounded down, so nobody counts on a minute they do not have.
+    func minutes(_ seconds: Int, up: Bool = true) -> String { Copy.text("plan.minutes", String((seconds + (up ? 59 : 0)) / 60)) }
 
-    func spokenMinutes(_ seconds: Int) -> String { ProtocolText().counted("plan.minutes.spoken", (seconds + 59) / 60) }
+    func spokenMinutes(_ seconds: Int, up: Bool = true) -> String {
+        ProtocolText().counted("plan.minutes.spoken", (seconds + (up ? 59 : 0)) / 60)
+    }
 
     /// Why somebody is needed, in their own names for things.
     func reason(_ reason: BenchBreak.Reason) -> String {

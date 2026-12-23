@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Meetings to get ready for, and the ones before.
+/// The Lab meeting divider: the next meeting, the questions to bring, and all the other meetings.
+/// It is a page of the Notebook, so it has no title or `NavigationStack` of its own.
 struct MeetingsView: View {
     @State private var draft: LabMeeting?
     @State private var offer: UndoOffer?
+    @State private var asking = QuestionSheets.Shown()
     @Environment(MyWeek.self) private var week
 
     var body: some View {
@@ -11,21 +13,45 @@ struct MeetingsView: View {
         let past = week.pastMeetings
         List {
             WeekNotice()
-            if coming.isEmpty { WeekEmpty(name: "meetings", labware: .flask) }
-            rows(coming)
+            if coming.isEmpty {
+                WeekEmpty(name: "meetings", labware: .flask)
+            } else {
+                WeekTitle(Copy.text("week.meetings.next"))
+                rows(Array(coming.prefix(1)))
+            }
             Button { draft = LabMeeting(day: CalendarDay(week.now())) } label: {
                 Label(Copy.text("week.meeting.new"), systemImage: "plus").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle(isProminent: coming.isEmpty))
             .onPage()
+            HStack {
+                Text(Copy.text("week.pi.title", MyWeekText(mentor: week.mentor).mentorName))
+                    .font(Look.title(.title2))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                MentorMenu(isPicking: $asking.isPicking)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .onPage()
+            if week.openQuestions.isEmpty {
+                Text(Copy.text("week.pi.none")).foregroundStyle(Look.faintInk).onPage()
+            }
+            QuestionRows(offer: $offer, asking: $asking)
+            if coming.count > 1 {
+                WeekTitle(Copy.text("week.meetings.later"))
+                rows(Array(coming.dropFirst()))
+            }
             if !past.isEmpty {
                 WeekTitle(Copy.text("week.meetings.past"))
                 rows(past)
             }
         }
         .inkList()
+        .undoBar()
         .offersUndo($offer)
-        .navigationTitle(Copy.text("week.meetings"))
+        .modifier(QuestionSheets(shown: $asking))
         .sheet(item: $draft) { MeetingEditor(meeting: $0) }
     }
 
@@ -35,6 +61,7 @@ struct MeetingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Copy.text("week.meeting.kind.\(meeting.kind.rawValue)")).font(.system(.headline, design: .serif))
                     Text(MyWeekText().when(meeting)).font(.subheadline).foregroundStyle(Look.faintInk)
+                    MeetingMovedLine(meeting: meeting)
                 }
                 .frame(minHeight: 44)
             }
@@ -58,6 +85,7 @@ struct MeetingEditor: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
+                    MeetingFromCalendar(meeting: $meeting)
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(LabMeeting.Kind.allCases, id: \.self, content: kindButton)
                     }

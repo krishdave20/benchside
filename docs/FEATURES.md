@@ -39,7 +39,7 @@ the few tools below. None gets its own tab, home screen button or settings page 
 | **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
 | **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
 | **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
-| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+| **Settings** | My lab, Erlen, Features, What's new | My lab: stocks, pipettes, calendars, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
 
 How to keep it that way:
 
@@ -248,7 +248,14 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      answers are kept for next time and do not change the protocol.
    - The times are worked out again every minute, so a late start moves the rest. Starting an item
      opens it in follow-along. Starting its timers is still a tap there.
-   - Not yet: machines that are free or taken, passive time overnight, and "fits in the gap".
+   - Getting ready: ice, preheating and the like get a time before the step that needs them, from the
+     look-ahead in Protocols and the person's own lead times. It goes before hands-on work and not
+     into the middle of it, things close together are done in one go, and a clash gives the choices.
+     After a step with no time it says to do it when that step starts. Each can be moved or dropped.
+     One piece of equipment wanted at two temperatures at once is pointed out.
+   - A time to leave by, if they set one. The plan says how far it runs past it.
+   - Not yet: machines that are free or taken, passive time overnight, and offering the person's
+     usual time for a step that has none.
 
 Then:
 
@@ -278,7 +285,16 @@ Then:
   what the person was working on. Go through them in the meeting, and write down the answers.
 - **Around it.** Brain dump, Monday catch-up and the methods draft.
 
-They share one "My week" page and one "My day" button, so the app stays uncluttered.
+Each part is where people look for it (decided by the user, 23 December 2026). There is no page that
+holds them all.
+
+- **Notebook, Lab meeting:** the next meeting, the questions for the PI, then the other meetings.
+- **Notebook, Notes:** to-dos and the brain dump, above the notes.
+- **A session that has ended:** a button to write it up.
+- **Notebook, Sessions:** the catch-up card, only after a few days away.
+- **Bench tab, out of the lab:** "Coming up", with the next meeting, open questions and open to-dos.
+  Each row shows only if there is something in it, and without rows there is no sheet.
+- **In a session:** the note button, then one tap for a question or a to-do.
 
 ## Erlen speaks up (asked for by the user, 23 December 2026)
 
@@ -344,9 +360,37 @@ Built so far (23 December 2026):
 - **One call for voice:** `answer(about:)` gives one entry, a list to choose from, or nothing. Salts and
   hydrates, close spellings, and letters such as PBS that also read as a formula are always asked about.
 - **A page to look things up by touch,** with Copy and Keep for later. A question with no answer can be
-  kept as a note to ask someone. The page still has to be linked from Tools.
+  kept as a note to ask someone. It is on the Tools page and in Settings.
 - Not yet: a larger list of chemicals, a glossary and explanations. The sources are in
   `docs/REFERENCE_SOURCES.md`, and nothing is downloaded before the user says yes.
+
+## Calendars (asked for by the user, 23 December 2026)
+
+Lab meetings and Plan my day can use the calendars on the iPhone: Apple, Google, Outlook and any other
+account added in the iPhone's Settings. Apple's EventKit reads them all, so there is no Google or
+Microsoft code, no sign-in and no network call in the app.
+
+- One row in Settings, My lab. It is off until the person turns it on, and only then does the iPhone ask.
+  Every calendar is listed under its account, and none is ticked for them. The page says how to add an
+  account, and that a work account may be blocked by its IT department.
+- **Lab meetings:** "Pick from my calendar" in the form for a meeting fills the day and time. If the event
+  moves, the page of the meeting offers the new time, and nothing changes without a tap. For a repeating
+  event the link is to one of its times. If the event is gone, the meeting and its points stay. Titles
+  that say "lab meeting" and the like come first in the list, as a hint.
+- **Plan my day:** timed events block hands-on steps, the start of a protocol, and the end of a wait that
+  another step follows. Other waits run through them. All-day, declined, canceled and free events do not
+  block. If a clash would push a protocol past midnight, it stays and the plan names the clash. One tap
+  leaves an event out.
+- **Adding:** a lab meeting or a protocol in the plan can be added to a calendar, only in Apple's own
+  sheet, where the person confirms it. The app never writes, moves or deletes an event itself.
+- **Erlen speaks up:** `CalendarBook` gives a line ten minutes before, with the kind and time and never the
+  title. Nothing says it until that setting is built.
+- **Privacy:** events stay in memory. Saved are the ticks, which events were left out of the plan, and for
+  a linked meeting its identifiers and last known start. Guests, notes, places and links are not read.
+  The one exception is the person's own reply, which EventKit keeps in the list of guests. Turning
+  calendars off, or deleting the account, removes all of it.
+- `CalendarReading` is the only way in, so tests use a made-up calendar. `DayPlanner+Meetings` has the rules.
+- Not yet: moving lunch around a meeting, and events more than 60 days ahead.
 
 ## Camera features: later (decided by the user, 23 December 2026)
 
@@ -391,13 +435,17 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- **Dividers.** Tabs along the top of the Notebook: Sessions, My week and My stocks. My stocks is the same page
-  and the same bottles as in Tools. More dividers can join once they have something to show.
+- **Dividers.** Tabs along the top of the Notebook: Sessions, Notes, Lab meeting and My stocks. My stocks is
+  the same page and the same bottles as in Tools. With large text the tabs scroll sideways.
 - **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
   deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
   a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
   person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
-- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session or note is ever deleted by it.
+- **Notes in topics.** A note is in its session's topic, and moves with it. The person can pick another
+  topic for one note, or Loose pages, and filing never changes that. A topic's page lists each of its
+  notes once, under its sessions. Notes sort by Recent, Topics or Kind, and the tag filter works in all
+  three. A note with several tags has one kind: the first of question, to-do, idea, end of day, dump.
 - Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
   from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
 - **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
@@ -568,6 +616,8 @@ Out of the lab:
 - **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.
   It uses the same grid as the place keeper.
 - **Thaw reminders.** A nudge the night before, from what you planned and marked as frozen.
+  - Built, in Plan my day, and off until it is turned on. One notification at the time they set, for
+    protocols in the plan that have not begun. It says nothing about how long to thaw.
 
 Just for fun:
 
@@ -621,8 +671,8 @@ At the bench:
 
 Remembering for you:
 
-- **Kit setup.** Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
-- **Expiry and thaw counts.** Tap a stock each time it is thawed. The person sets the limits, and
+- **Kit setup.** *(built: My stocks, Kits)* Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
+- **Expiry and thaw counts.** *(thaw counts built, on each bottle; expiry is not)* Tap a stock each time it is thawed. The person sets the limits, and
   Erlen never says a reagent is still good.
 - **Monday catch-up.** Where you stopped, and what is still in the incubator.
 
@@ -693,6 +743,9 @@ separate features.
   the same time, with a gap the person sets. If two moments would collide, it says so first.
 - **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
   made twice. Steps with no time set are left out and named.
+  - Built for touch, in Plan my day. It looks at the next wait. A protocol fits if its first stretch
+    of hands-on steps does, up to where it waits by itself. Materials and steps that two protocols
+    share are matched by name, and their amounts are shown as written and never added up.
 - **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
   shared stocks, and shows the person's own photos side by side. It never names a cause.
 - **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
@@ -891,7 +944,7 @@ big.
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
 - Tomorrow reminders [5]: "remind me to take the plates out at nine"
-- Running low list [6, phase 1]: "we're low on filter tips" adds a line to a list you can share
+- Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set
 - Quiet mode [4, phase 1]: a chime and haptic in place of speech, for shared rooms. Read-back

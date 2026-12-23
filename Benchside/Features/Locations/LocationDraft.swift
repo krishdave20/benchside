@@ -49,3 +49,9 @@ struct LocationDraft: Equatable, Identifiable {
         return Location(id: id, name: name, inside: parent, used: list[id]?.used, kind: kind, grid: grid)
     }
 }
+
+extension Location {
+    /// True until the person has said what it is. Locations from before kinds existed start like
+    /// this, and nothing else tells their owner that a box can have a diagram.
+    var asksKind: Bool { kind == nil }
+}

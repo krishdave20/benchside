@@ -67,7 +67,7 @@ struct IntentText {
         case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
         case .correct(let text): return text
         case .command(let command):
-            return Copy.text("understood.command", Copy.text("command.\(command.rawValue)"))
+            return capitalized(Copy.text("command.\(command.rawValue)"))
         case .startProtocol(let name): return Copy.text("understood.protocol", name)
         case .timeLeft(let name):
             return name.map { Copy.text("understood.timeLeft", $0) } ?? Copy.text("understood.timeLeft.any")

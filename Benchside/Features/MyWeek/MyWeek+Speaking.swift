@@ -1,6 +1,6 @@
 import Foundation
 
-/// What My week has to say. One place elsewhere decides whether it is said.
+/// What there is to say about meetings and questions. One place elsewhere decides whether it is said.
 extension MyWeek: SpokenUpdateSource {
     /// One line for each meeting with a time, on its day and until it starts. None if there is
     /// nothing to ask.

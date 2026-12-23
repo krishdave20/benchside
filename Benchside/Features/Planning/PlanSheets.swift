@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The frame the plan's sheets share.
-private struct PlanSheet<Content: View>: View {
+struct PlanSheet<Content: View>: View {
     let title: String
     var done: () -> Bool = { true }
     @ViewBuilder let content: Content

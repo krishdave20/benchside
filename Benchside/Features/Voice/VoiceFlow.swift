@@ -12,6 +12,9 @@ import Observation
         case listening(String)
     }
 
+    /// A screen that shows what was heard and read back.
+    enum Place { case bench, steps }
+
     var conversation: Conversation
     // Set only here and in `VoiceFlow+HandsFree.swift`, which is why these are not private.
     var activity: Activity = .still
@@ -24,6 +27,8 @@ import Observation
     var isHeld = false
     /// The app is in the background, or on a tab without the read-back.
     @ObservationIgnored var isAway = false
+    /// Every screen with the read-back that is open, the one in front last.
+    private(set) var places: [Place] = []
     /// When the calculation goes ahead by itself. The screen draws this as a shrinking line.
     private(set) var window: ClosedRange<Date>?
     var showsPermissionIntro = false
@@ -38,7 +43,12 @@ import Observation
     /// The features that keep things, such as bottles and locations.
     @ObservationIgnored var things: (any ThingHandler)?
     /// Takes back the last change, for "scratch that". Gone as soon as something else is done.
-    @ObservationIgnored var undo: (@MainActor () -> Void)?
+    @ObservationIgnored var undo: (@MainActor () -> Conversation.Reply)?
+    /// Steps through protocols.
+    @ObservationIgnored var guide: StepGuide?
+    /// Told once about each calculation that went ahead, whichever screen is in front.
+    @ObservationIgnored var didAnswer: (@MainActor (Conversation.Answer) -> Void)?
+    @ObservationIgnored var toldAnswer: Conversation.Answer?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -131,6 +141,21 @@ import Observation
         closeMicrophone()
     }
 
+    var front: Place? { places.last }
+
+    /// A screen with the read-back opened, maybe on top of another one.
+    func enter(_ place: Place, handsFree isOn: Bool) {
+        places.removeAll { $0 == place }
+        places.append(place)
+        returnToScreen(handsFree: isOn)
+    }
+
+    /// The microphone stays open if another such screen is still there.
+    func leave(_ place: Place) {
+        places.removeAll { $0 == place }
+        if places.isEmpty { leaveScreen() }
+    }
+
     func closeMicrophone() {
         stopEverything()
         conversation.requireYes()
@@ -213,6 +238,8 @@ import Observation
             }
         case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
+        case .done(let reply) where reply.offer != nil:
+            if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         default: break
         }
     }
@@ -243,6 +270,8 @@ import Observation
             // A yes or an answer can still come from a tap, so silence there is not a problem.
             switch conversation.phase {
             case .proposed, .asking: conversation.requireYes()
+            // It was only an offer.
+            case .done: break
             // Called by name and then nothing: most likely nobody meant to.
             default: if !wasCalled { problem = .noSpeech }
             }

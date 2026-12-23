@@ -30,10 +30,11 @@ import Testing
         log.addNote("in a past session")
         log.end()
         let shelf = ItemKeeper(store: stocks)
+        let week = MyWeek(log: log, marks: marks, meetings: meetings, drafts: FakeItemStore<MethodsDraft>(), defaults: defaults)
         eraser = AccountEraser(
             keeper: keeper, shelf: shelf, places: LocationBook(keeper: ItemKeeper(store: locations), holders: [shelf]),
             log: log, protocols: ItemKeeper(store: protocols),
-            week: MyWeek(log: log, marks: marks, meetings: meetings, drafts: FakeItemStore<MethodsDraft>(), defaults: defaults))
+            week: week, calendar: CalendarBook(reader: FakeCalendars(), week: week, defaults: defaults))
     }
 
     /// Everything in the files, as saved.

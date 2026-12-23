@@ -89,7 +89,7 @@ struct WeekEmpty: View {
     }
 }
 
-/// Said on every page of My week, because it changes what someone writes down on paper.
+/// Said on every page that shows what `MyWeek` keeps, because it changes what someone writes down on paper.
 struct WeekNotice: View {
     @Environment(MyWeek.self) private var week
 

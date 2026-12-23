@@ -18,6 +18,7 @@ struct VictoryStamp: View {
                 Group {
                     if isOn {
                         Text(Copy.text("fun.stamp.words"))
+                            .textCase(.uppercase)
                             .font(.system(.title2, design: .rounded, weight: .black))
                             .foregroundStyle(Look.accent)
                             .padding(.horizontal, 16)

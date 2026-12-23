@@ -13,11 +13,9 @@ struct BenchScreen: View {
     @State private var isWriting = false
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
-    @AppStorage("voice.handsFree") private var wantsHandsFree = false
     /// So that ending a session turns off only what starting it turned on.
     @AppStorage("handsFreeFromSession") private var isFromSession = false
     @Environment(SessionLog.self) private var log
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -84,12 +82,9 @@ struct BenchScreen: View {
         .foregroundStyle(Look.ink)
         .background { PageBackground() }
         .animation(reduceMotion ? nil : .snappy, value: log.isInSession)
-        .sheet(isPresented: introIsShown) { PermissionIntro(flow: flow) }
-        .modifier(ListeningHere(flow: flow, wantsHandsFree: $wantsHandsFree, scenePhase: scenePhase))
+        .modifier(ListeningHere(flow: flow, place: .bench))
         .onChange(of: flow.conversation.phase) { _, phase in
-            guard case .answered(let answer) = phase else { return }
-            figure += 1
-            log.add(.calculation(LoggedCalculation(answer.record, reagent: answer.request.reagent?.canonical)))
+            if case .answered = phase { figure += 1 }
         }
         // At the bench Erlen listens for its name from the start. The ear button turns that off.
         .onChange(of: log.isInSession) { _, started in
@@ -142,49 +137,5 @@ struct BenchScreen: View {
         case .idle, .answered, .notice, .notAvailable, .ready, .done: true
         case .proposed, .asking, .suggested, .askingTime, .askingNote, .thing, .refused: false
         }
-    }
-
-    private var introIsShown: Binding<Bool> {
-        Binding(get: { flow.showsPermissionIntro }, set: { if !$0 { flow.declinePermissionIntro() } })
-    }
-}
-
-/// When the microphone may be on: only while this screen is in front.
-///
-/// Listening on every tab during a session replaces this. It needs the same three things, one
-/// level up in `RootView`, with `SessionLog.isInSession` to turn it on.
-private struct ListeningHere: ViewModifier {
-    let flow: VoiceFlow
-    @Binding var wantsHandsFree: Bool
-    let scenePhase: ScenePhase
-
-    func body(content: Content) -> some View {
-        content
-            .onChange(of: scenePhase) { _, phase in
-                // `.inactive` also happens under a permission prompt, so only the background counts.
-                if phase == .background { flow.leaveScreen() }
-                if phase == .active { flow.returnToScreen(handsFree: wantsHandsFree) }
-            }
-            // Another tab hides the read-back, so nothing may go ahead there either.
-            .onDisappear {
-                flow.leaveScreen()
-                UIApplication.shared.isIdleTimerDisabled = false
-            }
-            .onAppear { flow.returnToScreen(handsFree: wantsHandsFree) }
-            .onChange(of: flow.isHandsFree) { _, isOn in wantsHandsFree = isOn }
-            // A locked phone hears nothing. Once the microphone is off, the screen may sleep again.
-            .onChange(of: flow.isHandsFree && flow.activity != .still, initial: true) { _, staysOn in
-                UIApplication.shared.isIdleTimerDisabled = staysOn
-            }
-            .buzzes(trigger: flow.activity) { old, new in
-                if case .listening = new { if case .listening = old { nil } else { .start } } else { nil }
-            }
-            .buzzes(trigger: flow.conversation.phase) { _, new in
-                switch new {
-                case .answered, .done: .success
-                case .asking, .suggested, .askingTime, .askingNote, .thing, .refused: .warning
-                default: nil
-                }
-            }
     }
 }

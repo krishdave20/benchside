@@ -67,15 +67,26 @@ struct LocationEditor: View {
     }
 
     private func save() {
-        do {
-            let location = try draft.location(in: book.list, filled: Set(book.filled(in: draft.id).keys))
-            book.put(location)
-            if let grid = location.grid { lastSize = grid.text }
+        problem = draft.save(in: book, lastSize: &lastSize) { location in
             dismiss()
             saved(location)
+        }
+    }
+}
+
+extension LocationDraft {
+    /// Saves it and calls `done`, or gives back what is wrong and says it to VoiceOver.
+    @MainActor func save(in book: LocationBook, lastSize: inout String, done: (Location) -> Void) -> Problem? {
+        do {
+            let location = try location(in: book.list, filled: Set(book.filled(in: id).keys))
+            book.put(location)
+            if let grid = location.grid { lastSize = grid.text }
+            done(location)
+            return nil
         } catch {
-            problem = error as? LocationDraft.Problem
-            if let problem { AccessibilityNotification.Announcement(text.problem(problem)).post() }
+            let problem = error as? Problem
+            if let problem { AccessibilityNotification.Announcement(LocationText().problem(problem)).post() }
+            return problem
         }
     }
 }
