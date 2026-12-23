@@ -403,7 +403,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blue"
+            "value": "Blue. The pretty one."
           }
         }
       }
@@ -425,7 +425,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Green"
+            "value": "Green. Loves a blue light."
           }
         }
       }
@@ -447,7 +447,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yellow"
+            "value": "Yellow. Not pee."
           }
         }
       }
@@ -469,7 +469,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pink"
+            "value": "Pink. Out of the incubator too long."
           }
         }
       }
@@ -722,7 +722,18 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, %2$@"
+            "value": "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "meet.pick.copperSulfate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue! Pretty! Do NOT drink me!!!"
           }
         }
       }
@@ -733,7 +744,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Is this... GFP?!?!"
+            "value": "Wait... am I GLOWING?!?!"
           }
         }
       }
@@ -755,7 +766,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uh... somebody check the pH?!"
+            "value": "It's LB broth... I SWEAR it's not pee!!!"
           }
         }
       }
@@ -788,7 +799,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phenol red... classic!"
+            "value": "PINK?! Who left the incubator open?!"
           }
         }
       }
@@ -914,6 +925,28 @@
         }
       }
     },
+    "meet.poke.broth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop looking at me like that... it's BROTH!"
+          }
+        }
+      }
+    },
+    "meet.swirl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swirl"
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
@@ -1019,7 +1052,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "He's at the top of the page. Poke him, refill him... find him some goggles!"
+            "value": "He's at the top of the page. Poke him, dress him, drop a new color in... he has opinions!"
           }
         }
       }
