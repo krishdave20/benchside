@@ -991,6 +991,72 @@
         }
       }
     },
+    "week.catchUp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you stopped"
+          }
+        }
+      }
+    },
+    "week.empty.meetings.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No meetings coming up"
+          }
+        }
+      }
+    },
+    "week.empty.methods.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sessions yet"
+          }
+        }
+      }
+    },
+    "week.empty.pi.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open questions"
+          }
+        }
+      }
+    },
+    "week.empty.toDos.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add one below."
+          }
+        }
+      }
+    },
+    "week.empty.toDos.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No to-dos"
+          }
+        }
+      }
+    },
     "wrap.done.line.1": {
       "extractionState": "manual",
       "localizations": {
