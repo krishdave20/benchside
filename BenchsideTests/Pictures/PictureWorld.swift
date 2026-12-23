@@ -29,6 +29,10 @@ import SwiftUI
     let dayBook: DayBook
     let leaving: LeavingBook
     let shelf: StarterShelf
+    let lab = LabThings(inMemory: true)
+    let calendar: CalendarBook
+    let guide: StepGuide
+    let thaw: ThawBook
     let voices: VoiceCatalog
     let flow: VoiceFlow
 
@@ -97,6 +101,9 @@ import SwiftUI
         desk = ProtocolDesk(runs: FakeItemStore(), library: protocols, timers: board, log: log, startsTimers: { false })
         dayBook = DayBook(library: protocols, desk: desk, board: board, defaults: defaults)
         leaving = LeavingBook(defaults: defaults)
+        calendar = CalendarBook(reader: FakeCalendars(), week: week, defaults: defaults)
+        guide = StepGuide(desk: desk, library: protocols, board: board)
+        thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
         shelf = StarterShelf([], defaults: defaults)
         voices = VoiceCatalog(defaults: defaults)
         // A listener that never opens the microphone, and a speaker that says nothing.
@@ -128,7 +135,8 @@ import SwiftUI
                 .environment(stocks).environment(locations).environment(pipettes).environment(tubes).environment(mixes)
                 .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
-                .environment(shelf).environment(board)
+                .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
+                .environment(thaw).environment(flow)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.
                 .environment(\.littleMovements, false)
