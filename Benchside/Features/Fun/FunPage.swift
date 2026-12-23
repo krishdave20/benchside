@@ -21,7 +21,8 @@ extension FunExtra {
 
 /// Everything that is only here for fun, and only what is turned on.
 struct FunPage: View {
-    private var shown: [FunExtra] { Extras.shared.shown(in: .fun) }
+    var extras = Extras.shared
+    private var shown: [FunExtra] { extras.shown(in: .fun) }
 
     var body: some View {
         SettingsScroll(title: "extras.fun") {

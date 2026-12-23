@@ -4,7 +4,7 @@ import SwiftUI
 /// the step itself stays the only thing on the page.
 struct WhyNote: View {
     let why: String
-    @State private var isOpen = false
+    @State var isOpen = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {

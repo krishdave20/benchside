@@ -13,7 +13,7 @@ enum PictureData {
             Material(name: "Buffer B", amount: Volume(1.5, .milliliters).recorded, notes: "From the cold room"),
         ],
         steps: [
-            ProtocolStep(name: "Label the tubes", notes: "Lids and sides."),
+            ProtocolStep(name: "Label the tubes", notes: "Lids and sides.", why: "So nobody has to guess which is which later."),
             ProtocolStep(
                 name: "Add Buffer A and mix", notes: "Keep the tubes on ice.", timer: minutes(5),
                 temperature: Temperature(4, .celsius)),
