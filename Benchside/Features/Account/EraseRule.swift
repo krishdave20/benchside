@@ -58,8 +58,8 @@ enum EraseRule: Hashable {
 
     /// Deletes what these rules cover from the settings store.
     static func clear(_ rules: Set<EraseRule>, in defaults: UserDefaults) {
-        for name in defaults.dictionaryRepresentation().keys {
-            if let rule = rule(for: name), rules.contains(rule) { defaults.removeObject(forKey: name) }
+        for key in defaults.dictionaryRepresentation().keys {
+            if let rule = rule(for: key), rules.contains(rule) { defaults.removeObject(forKey: key) }
         }
     }
 }

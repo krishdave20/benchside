@@ -37,6 +37,8 @@ import Testing
         }
         #expect(ProfileKeeper(defaults: phone.defaults).profile == Profile())
         for file in ItemFile.allCases {
+            // Opening the app drops an answer or a draft whose note or session is gone, as these are.
+            if [.noteMarks, .methods].contains(file), !gone.contains(EraseRule.rule(for: file)) { continue }
             let left = try phone.count(in: file)
             // The run under way is the one that stays.
             let expected = file == .runs ? 1 : 0
