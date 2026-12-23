@@ -936,6 +936,50 @@
         }
       }
     },
+    "protocol.before.known": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timed steps add up to %@."
+          }
+        }
+      }
+    },
+    "protocol.before.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you start"
+          }
+        }
+      }
+    },
+    "protocol.before.untimed.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ step has no set time."
+          }
+        }
+      }
+    },
+    "protocol.before.untimed.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steps have no set time."
+          }
+        }
+      }
+    },
     "protocol.cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -975,7 +1019,73 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compare the numbers with the original. A number in the text only sets a timer, temperature or speed if it shows up under the step."
+            "value": "Compare the numbers with the original. A number in the text only sets a timer, temperature or speed if it shows up under the step. Tap a timer to change it."
+          }
+        }
+      }
+    },
+    "protocol.check.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %@ in the original"
+          }
+        }
+      }
+    },
+    "protocol.check.materials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This looks like a materials list. It is saved as notes, not as steps."
+          }
+        }
+      }
+    },
+    "protocol.check.materials.steps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The materials list is in the steps now."
+          }
+        }
+      }
+    },
+    "protocol.check.materials.toNotes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it as notes instead"
+          }
+        }
+      }
+    },
+    "protocol.check.materials.toSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make these steps"
+          }
+        }
+      }
+    },
+    "protocol.check.moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A step mentions another step by its number. Some numbers are different here, so check which one it means."
           }
         }
       }
@@ -1046,6 +1156,28 @@
         }
       }
     },
+    "protocol.check.timed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ with a timer"
+          }
+        }
+      }
+    },
+    "protocol.check.timed.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No step has a timer"
+          }
+        }
+      }
+    },
     "protocol.check.title": {
       "extractionState": "manual",
       "localizations": {
@@ -1108,6 +1240,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create"
+          }
+        }
+      }
+    },
+    "protocol.cue.before.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you start, there is %@ thing on the list."
+          }
+        }
+      }
+    },
+    "protocol.cue.before.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you start, there are %@ things on the list."
+          }
+        }
+      }
+    },
+    "protocol.cue.lastTime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %1$@ you wrote: %2$@"
+          }
+        }
+      }
+    },
+    "protocol.cue.soon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming up: %@"
+          }
+        }
+      }
+    },
+    "protocol.cue.went": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How did it go?"
           }
         }
       }
@@ -1266,13 +1453,79 @@
         }
       }
     },
+    "protocol.file.emptyPages.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %@ had no text to read. If it is a picture with steps in it, add those by hand."
+          }
+        }
+      }
+    },
+    "protocol.file.emptyPages.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages %@ had no text to read. If they are pictures with steps in them, add those by hand."
+          }
+        }
+      }
+    },
+    "protocol.file.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF needs a password. Open it in its own app and copy the steps."
+          }
+        }
+      }
+    },
     "protocol.file.notText": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That file isn't plain text or Markdown. Open it in its own app and copy the steps."
+            "value": "That file isn't a PDF or plain text. Open it in its own app and copy the steps."
+          }
+        }
+      }
+    },
+    "protocol.file.pdfTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF is over 25 MB. Copy the steps and paste them."
+          }
+        }
+      }
+    },
+    "protocol.file.pictures": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF is a picture of the text, such as a scan, so there is nothing to read. Type the steps, or paste them from another copy."
+          }
+        }
+      }
+    },
+    "protocol.file.reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the file"
           }
         }
       }
@@ -1283,7 +1536,18 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That file is over 1 MB. Paste the part with the steps."
+            "value": "That file has more than 1 MB of text. Paste the part with the steps."
+          }
+        }
+      }
+    },
+    "protocol.file.tooManyPages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF has more than 100 pages. Copy the pages with the steps and paste them."
           }
         }
       }
@@ -1295,6 +1559,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "That file could not be opened. Try copying the text."
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It opens when this screen is closed. Nothing here is lost."
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is waiting"
+          }
+        }
+      }
+    },
+    "protocol.file.word": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word files can't be read here. Save it as a PDF, or copy the steps and paste them."
           }
         }
       }
@@ -1525,7 +1833,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paste, type or open a file, one step per line. Numbers, bullets and Markdown headings are fine."
+            "value": "Paste, type or open a file. PDF, text, Markdown and RTF all work. Numbers, bullets and headings are fine."
           }
         }
       }
@@ -1647,6 +1955,281 @@
           "stringUnit": {
             "state": "translated",
             "value": "Program, %@ parts"
+          }
+        }
+      }
+    },
+    "protocol.ready.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something to get ready"
+          }
+        }
+      }
+    },
+    "protocol.ready.change.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens it to change"
+          }
+        }
+      }
+    },
+    "protocol.ready.gotIt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.chill": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chilling"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.heat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heating"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.ice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.thaw": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thawing"
+          }
+        }
+      }
+    },
+    "protocol.ready.kind.warmUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warming up"
+          }
+        }
+      }
+    },
+    "protocol.ready.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready, %@"
+          }
+        }
+      }
+    },
+    "protocol.ready.lead": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min before"
+          }
+        }
+      }
+    },
+    "protocol.ready.lead.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How early to remind you. Every kind starts at 10 min. The app doesn't know your equipment, so set your own."
+          }
+        }
+      }
+    },
+    "protocol.ready.line.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ is at %2$@."
+          }
+        }
+      }
+    },
+    "protocol.ready.line.ice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ needs %2$@."
+          }
+        }
+      }
+    },
+    "protocol.ready.line.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For step %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "protocol.ready.line.quote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ says: %2$@"
+          }
+        }
+      }
+    },
+    "protocol.ready.line.thing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ needs the %2$@."
+          }
+        }
+      }
+    },
+    "protocol.ready.line.thing.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ needs the %2$@ at %3$@."
+          }
+        }
+      }
+    },
+    "protocol.ready.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write what it is, or pick a kind."
+          }
+        }
+      }
+    },
+    "protocol.ready.quote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The step says: %@"
+          }
+        }
+      }
+    },
+    "protocol.ready.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from the list, %@"
+          }
+        }
+      }
+    },
+    "protocol.ready.startAt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start at %@"
+          }
+        }
+      }
+    },
+    "protocol.ready.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready"
+          }
+        }
+      }
+    },
+    "protocol.ready.words": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In your own words"
           }
         }
       }
@@ -1933,6 +2516,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "protocol.run.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A note about this run"
           }
         }
       }
@@ -2449,7 +3043,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This timer has several parts. It can be removed here, but not changed yet."
+            "value": "This is a program with several parts. It can be removed here, but not changed yet."
           }
         }
       }
@@ -2564,6 +3158,50 @@
         }
       }
     },
+    "protocol.timer.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start timers with the step"
+          }
+        }
+      }
+    },
+    "protocol.timer.auto.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A step's timer starts when you open the step."
+          }
+        }
+      }
+    },
+    "protocol.timer.last": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That was the last step."
+          }
+        }
+      }
+    },
+    "protocol.timer.place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer %1$@ of %2$@"
+          }
+        }
+      }
+    },
     "protocol.undo": {
       "extractionState": "manual",
       "localizations": {
@@ -2582,6 +3220,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from favorites"
+          }
+        }
+      }
+    },
+    "protocol.wait.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.another": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add another timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.change.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the time to change it"
+          }
+        }
+      }
+    },
+    "protocol.wait.count.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each one waits for a tap before it starts."
+          }
+        }
+      }
+    },
+    "protocol.wait.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ time"
+          }
+        }
+      }
+    },
+    "protocol.wait.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ times"
+          }
+        }
+      }
+    },
+    "protocol.wait.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer, %@"
+          }
+        }
+      }
+    },
+    "protocol.wait.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer. Add one"
+          }
+        }
+      }
+    },
+    "protocol.wait.noted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, from the note"
+          }
+        }
+      }
+    },
+    "protocol.wait.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the time"
+          }
+        }
+      }
+    },
+    "protocol.wait.problem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That time can't be read. Use a number above zero."
+          }
+        }
+      }
+    },
+    "protocol.wait.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the timer, %@"
+          }
+        }
+      }
+    },
+    "protocol.wait.then": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", then "
+          }
+        }
+      }
+    },
+    "protocol.wait.times": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@"
+          }
+        }
+      }
+    },
+    "protocol.wait.times.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ times %2$@"
           }
         }
       }

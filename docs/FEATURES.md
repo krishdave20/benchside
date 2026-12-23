@@ -692,20 +692,47 @@ Built so far:
   duplicate, delete and favorite are in one menu, the same on the list and on the page.
 - **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
   Markdown heading becomes the name, later headings and lines under a list item become notes. The
-  line itself is kept word for word.
+  line itself is kept word for word. A numbered step that wraps is joined. "a.", "ii." and "1.2"
+  become steps of their own, and "E. coli" keeps its E. A table becomes steps if its first column
+  counts 1, 2, 3, and otherwise goes into the notes of the step above it. A materials list before
+  the steps becomes the protocol's notes, and one tap on the check screen turns it into steps. If a
+  step's number changes, the check screen shows the old one.
+- **Files.** PDFs that contain real text, plain text, Markdown and RTF, from the file picker or the
+  share sheet. Lines that a page broke in the middle of a sentence are joined, and nothing is left
+  out. A PDF can have 25 MB and 100 pages, and pages without text are named on the check screen. A
+  scan and a Word file get a message that says what to do. A file that arrives while another sheet
+  is open waits until that one is closed.
 - **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
-  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 times for 5 min",
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
-  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+  saved until each is settled. A line can have several timers: "spin 1 min, then wait 5 min" has two,
+  and "3 x 5 min" is one time done three times. Each is asked about on its own. The top of the
+  screen says how many steps have a timer. One tap opens a timer to change it, removes it, or adds
+  one. A time in a note is offered and never set by itself. Several timers in a step are saved as a
+  timer program with a hold between them, so the next one waits for a tap. Volumes and concentrations are not read, only shown in the text.
 - **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
 - **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
-  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done. It is
+  the largest thing on the page. When it ends the page says what comes next and waits for a tap. A
+  setting, off at first, starts the timer when its step opens.
   "Something went wrong" saves a note, with or without starting the step again. A step marked done
   by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
   closes, and a protocol has one run under way at a time.
+- **Get ready.** The app looks ahead for ice, preheating, prewarming, chilling and thawing, and for a
+  saved temperature above 25 °C or below 20 °C. These are fixed rules on the step's own words and
+  numbers. "Remove from ice" and "do not preheat" don't count. The check screen and the step editor
+  show what was found as small marks, which can be changed, removed or added in the person's own
+  words. Each kind has a reminder time, 10 minutes until it is changed. If every step up to then has
+  a time and the timer is running, the step page gives the clock time to start. If one has none, it
+  is said as the last such step starts, with no time. "Got it" counts for that run only.
+- **Around a run.** The first step offers a list of what the protocol names, to tick off, with how
+  long the timed steps add up to and how many steps have no time. A step shows the note written on it
+  in an earlier run, word for word, with its date. The last page asks how it went and keeps the note
+  with the run. `RunCues` gives the same lines for Erlen to say, including a heads up two minutes
+  before a timer of four minutes or longer ends.
 - **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
   only. The last page offers to save them to the protocol or as a new one.
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
@@ -717,7 +744,7 @@ Built so far:
   the content comes from the user, with sources.
 
 Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
-changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 
 The plan:

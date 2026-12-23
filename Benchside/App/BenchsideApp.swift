@@ -19,6 +19,7 @@ struct BenchsideApp: App {
     @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
+    @State private var inbox = ProtocolInbox()
     @State private var dayBook: DayBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
@@ -89,6 +90,7 @@ struct BenchsideApp: App {
                     .environment(week)
                     .environment(protocols)
                     .environment(desk)
+                    .environment(inbox)
                     .environment(dayBook)
                     .environment(shelf)
                     .environment(board)

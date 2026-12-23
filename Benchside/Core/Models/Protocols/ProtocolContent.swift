@@ -63,10 +63,13 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
     /// For the whole step. A program can also have a temperature for each of its parts.
     var temperature: Temperature?
     var speed: SpinSpeed?
+    /// What to get ready for it, once the person has changed the list. Nil means nobody has, and then
+    /// `toGetReady` finds it in the step. Steps saved before this existed have none.
+    var ready: [Preparation]?
 
     init(
         id: UUID = UUID(), name: String, notes: String = "", timer: TimerProgram? = nil,
-        temperature: Temperature? = nil, speed: SpinSpeed? = nil
+        temperature: Temperature? = nil, speed: SpinSpeed? = nil, ready: [Preparation]? = nil
     ) {
         self.id = id
         self.name = name
@@ -74,6 +77,7 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
         self.timer = timer
         self.temperature = temperature
         self.speed = speed
+        self.ready = ready
     }
 
     var problem: Problem? {
