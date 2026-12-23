@@ -241,6 +241,25 @@ Then:
 - **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
   phone from your own record.
 
+## My day and my PI: the priority now (decided by the user, 23 December 2026)
+
+- **My day.** Plan my day, before you leave, leaving the bench, fits in the gap, thaw reminders.
+- **Presenting at lab meeting.** Set the date, gather what is in the record since the last one, and
+  put it in order as talking points. Practice them one at a time with a clock. It lists gaps in the
+  notes that someone might ask about, and never judges the experiment.
+- **Questions for my PI, by voice too.** "Ask my PI about the smeared gel" saves the exact words and
+  what the person was working on. Go through them in the meeting, and write down the answers.
+- **Around it.** Brain dump, Monday catch-up and the methods draft.
+
+They share one "My week" page and one "My day" button, so the app stays uncluttered.
+
+## Camera features: later (decided by the user, 23 December 2026)
+
+Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
+On hold: snap the label, printed protocols, and photos in the record. Two ideas to ask the user
+about then: a photo of a box that marks which spots look full, and a code on a box that opens it.
+Whatever is read from a photo is checked by the person before it is saved, and stays on the phone.
+
 ## Bench sessions: in the lab and out of it (asked for by the user, 22 December 2026)
 
 The home screen has two sides, and starting a bench session moves between them.
@@ -355,13 +374,15 @@ stays easy to read.
 
 Built so far (23 December 2026):
 
-- **First page.** Erlen stands on his bench under a speech bubble, as on the website. A poke gets
-  the website's next reply, with its face and move. Under him are what he wears (plain, goggles,
-  party hat) and four liquids. Then My lab (My name, My stocks), and Erlen (About Erlen, Look and
-  fun, Voice, Features, What's new). The foot of the page has the app's name, a link to the website,
-  a privacy line, one joke, and the version and build.
-- **My name.** A name and initials, both optional. The initials come from the name until others are
-  typed.
+- **First page.** Erlen stands on his bench under a speech bubble. A poke gets the website's next
+  reply, with its face and move. Under the bench is a shelf with goggles, a party hat and four
+  droppers. Drag the goggles or the hat onto him, or off him again. Hold a dropper over his neck and
+  the color swirls in, with a joke for each liquid. Drag him sideways and the liquid sloshes. A tap
+  does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
+  is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
+  page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
+- **Your account.** The first row of My lab opens the account page: name, initials, fields and
+  experience, all optional and only on this phone. Without an account the row makes one.
 - **The website link** opens in the browser. The app itself still never goes online. The address is
   in `AppFacts.swift` only.
 - **Look and fun.** Page color, paper (grid, lined, dots), and three switches: jokes, extra

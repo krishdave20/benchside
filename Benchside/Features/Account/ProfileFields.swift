@@ -78,11 +78,13 @@ struct ProfileLine: View {
         }
     }
 
+    private var typed: Binding<String> {
+        Binding(get: { text ?? "" }, set: { text = Self.saved($0) })
+    }
+
     /// Nil when blank. Anything else is kept as typed, or the space between two names would be
     /// taken away before the second one is there.
-    private var typed: Binding<String> {
-        Binding(get: { text ?? "" }, set: { text = $0.nilIfBlank == nil ? nil : $0 })
-    }
+    static func saved(_ text: String) -> String? { text.nilIfBlank == nil ? nil : text }
 }
 
 /// A title with something under it.

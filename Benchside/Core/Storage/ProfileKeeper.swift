@@ -22,21 +22,23 @@ import Observation
     var offersAccount: Bool { !profile.isAccount && !defaults.bool(forKey: Self.offeredKey) }
 
     /// Only this one saved profile changes. Everything else in the app is in files of its own.
-    func makeAccount(_ draft: Profile) {
-        var account = draft
-        account.name = draft.name?.nilIfBlank
-        account.typedInitials = draft.typedInitials?.nilIfBlank
-        account.isAccount = true
-        profile = account
+    func makeAccount(_ draft: Profile) { save(draft, asAccount: true) }
+
+    /// Keeps what was already filled in, so skipping the rest loses nothing.
+    func turnDownAccount(keeping draft: Profile) { save(draft, asAccount: false) }
+
+    private func save(_ draft: Profile, asAccount isAccount: Bool) {
+        var saved = draft
+        saved.name = draft.name?.nilIfBlank
+        saved.typedInitials = draft.typedInitials?.nilIfBlank
+        saved.isAccount = isAccount
+        profile = saved
         defaults.set(true, forKey: Self.offeredKey)
     }
 
-    func turnDownAccount() { defaults.set(true, forKey: Self.offeredKey) }
-
     /// Clears the name, initials, fields and experience. Nothing asks for a new account afterwards.
     func deleteAccount() {
-        profile = Profile()
-        turnDownAccount()
+        turnDownAccount(keeping: Profile())
     }
 
     /// Keeps the first initials somebody types, for next time. Later ones on a bottle may be a

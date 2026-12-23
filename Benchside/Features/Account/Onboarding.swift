@@ -1,10 +1,10 @@
 import SwiftUI
 
 /// "Get to know Erlen": a few short screens. The account is made by the last button only, and Skip
-/// on any screen closes this. A voice that was picked is a setting, so it stays.
+/// on any screen closes this. A look or voice that was picked is a setting, so it stays.
 struct Onboarding: View {
-    /// In order. Dressing him up goes after `hello`, with the same view as the top of Settings.
-    private enum Step: Int, CaseIterable { case hello, voice, field, tour }
+    /// In order.
+    private enum Step: Int, CaseIterable { case hello, dress, voice, field, tour }
 
     @State private var step = Step.hello
     /// Starts with what is already saved, so a name typed in Settings is not asked for again.
@@ -12,7 +12,7 @@ struct Onboarding: View {
     @AccessibilityFocusState private var isOnTitle: Bool
     @Environment(ProfileKeeper.self) private var keeper
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
 
     init(profile: Profile) { _draft = State(initialValue: profile) }
 
@@ -21,12 +21,15 @@ struct Onboarding: View {
             VStack(alignment: .leading, spacing: 28) {
                 switch step {
                 case .hello: hello
+                case .dress: dress
                 case .voice: voice
                 case .field: field
                 case .tour: tour
                 }
             }
-            .padding(24)
+            // His bench in `MeetErlen` runs past exactly this margin, to the edge of the screen.
+            .padding(.horizontal, SettingsStyle.margin)
+            .padding(.vertical, 24)
             .frame(maxWidth: 640)
             .frame(maxWidth: .infinity)
         }
@@ -50,6 +53,14 @@ struct Onboarding: View {
                 .textContentType(.name)
                 .textInputAutocapitalization(.words)
             Text(Copy.text("account.privacy")).foregroundStyle(Look.faintInk)
+        }
+    }
+
+    /// The same view as at the top of Settings, saving to the same place.
+    private var dress: some View {
+        Group {
+            heading("welcome.dress.title", "welcome.dress.body")
+            MeetErlen()
         }
     }
 
@@ -116,7 +127,7 @@ struct Onboarding: View {
                 .foregroundStyle(Look.faintInk)
             Spacer()
             Button(Copy.text(keeper.profile.isAccount ? "account.close" : "welcome.skip")) {
-                if !keeper.profile.isAccount { keeper.turnDownAccount() }
+                if !keeper.profile.isAccount { keeper.turnDownAccount(keeping: draft) }
                 dismiss()
             }
             .frame(minWidth: 44, minHeight: 44)
@@ -148,7 +159,7 @@ struct Onboarding: View {
         .background(Look.page)
     }
 
-    private func go(to next: Step) { withAnimation(reduceMotion ? nil : .snappy) { step = next } }
+    private func go(to next: Step) { withAnimation(staysStill ? nil : .snappy) { step = next } }
 }
 
 extension View {

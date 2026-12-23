@@ -4,8 +4,9 @@ import Foundation
 enum Calm {
     /// The words that get shouted. DNA and OD are always in capitals, so this has to be a list.
     static let shouted: Set<String> = [
-        "BIG", "DID", "DING", "EVER", "FAST", "FIFTY", "FIRST", "FULL", "GREAT", "HUNGRY", "MANY", "MY", "NOT", "READ",
-        "SNACK", "SO", "SOMETHING", "STILL", "THIS", "TIME", "VERY", "WAIT", "WHAT", "WHEEEEEEE", "WORK",
+        "BIG", "BROTH", "DID", "DING", "EVER", "FAST", "FIFTY", "FIRST", "FULL", "GLOWING", "GREAT", "HUNGRY", "MANY",
+        "MY", "NOT", "PINK", "READ", "SNACK", "SO", "SOMETHING", "STILL", "SWEAR", "THIS", "TIME", "VERY", "WAIT",
+        "WHAT", "WHEEEEEEE", "WORK",
     ]
 
     static func down(_ text: String) -> String {
