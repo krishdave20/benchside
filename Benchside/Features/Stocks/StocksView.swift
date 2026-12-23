@@ -11,7 +11,7 @@ struct StocksView: View {
     @State private var editing: StockDraft?
     @State private var offer: UndoOffer?
     @State private var showsLocations = false
-    @State private var line = Int.random(in: 1...3)
+    @State private var line = Int.random(in: 1...5)
 
     var body: some View {
         List {

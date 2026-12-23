@@ -21,6 +21,13 @@ struct SpokenText {
             return (reasons.map(intents.issue) + [ask]).joined(separator: " ")
         case .answered(let answer):
             return calculations.spokenResult(answer.record, reagent: answer.request.reagent?.canonical)
+        case .suggested(let suggestion):
+            if suggestion.wasUnclear { return Copy.text("confirm.unclear") }
+            let parts = ["\(intents.understood(suggestion.intent))."] + suggestion.issues.map(intents.issue)
+            return (parts + [Copy.text("confirm.yesOrNo")]).joined(separator: " ")
+        case .askingTime(_, let wasUnclear): return Copy.text(wasUnclear ? "said.howLong.unclear" : "said.howLong")
+        case .ready: return nil
+        case .done(let reply): return reply.spoken
         case .refused(_, let error): return calculations.error(error)
         case .notAvailable(let intent): return "\(intents.understood(intent)). \(intents.notBuilt(intent))"
         case .notice(let notice): return text(notice)
@@ -33,6 +40,7 @@ struct SpokenText {
         case .dropped: Copy.text("notice.dropped")
         case .nothingToCorrect: Copy.text("notice.nothingToCorrect")
         case .nothingToRepeat: Copy.text("notice.nothingToRepeat")
+        case .sayAgain(let issues): (issues.map(intents.issue) + [Copy.text("said.again")]).joined(separator: " ")
         }
     }
 }

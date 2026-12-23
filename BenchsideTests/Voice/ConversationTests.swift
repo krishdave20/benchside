@@ -136,7 +136,7 @@ import Testing
 
     @Test func aNoteIsNeverTakenAsAnAnswer() {
         let conversation = after("how much agarose for a one point five percent gel", "note, 50 mL looked cloudy")
-        #expect(conversation.phase == .notAvailable(.note("50 mL looked cloudy")))
+        #expect(conversation.phase == .ready(.note("50 mL looked cloudy")))
     }
 
     @Test func aMishearingCannotBeWavedThrough() throws {
@@ -179,7 +179,7 @@ import Testing
     // MARK: Not built
 
     @Test(arguments: [
-        "start a ten minute timer for the digest", "note, colonies looked small", "start my miniprep", "next step", "count",
+        "start my miniprep", "next step", "count",
         "master mix for ten reactions",
     ])
     func unbuiltFeaturesSaySo(phrase: String) throws {

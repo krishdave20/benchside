@@ -1,0 +1,35 @@
+import Foundation
+
+/// A protocol in the library. The star is kept out of `BenchProtocol`, so that adding one is
+/// not a new version.
+struct SavedProtocol: Identifiable, Hashable, Codable, Sendable {
+    var bench: BenchProtocol
+    var isFavorite = false
+
+    var id: UUID { bench.id }
+    var content: ProtocolContent { bench.content }
+
+    /// True if every word is somewhere in the name, the notes or the steps.
+    func matches(_ search: String) -> Bool {
+        let places = [content.name, content.notes] + content.steps.flatMap { [$0.name, $0.notes] }
+        return search.split(whereSeparator: \.isWhitespace).allSatisfy { word in
+            // Ignores capitals and accents, by the rules of the phone's language.
+            places.contains { $0.localizedStandardContains(word) }
+        }
+    }
+}
+
+extension [SavedProtocol] {
+    /// By name, as Finder sorts: "Step 2" before "Step 10".
+    var byName: [SavedProtocol] {
+        sorted { $0.content.name.localizedStandardCompare($1.content.name) == .orderedAscending }
+    }
+
+    /// A name for a copy that nothing here has yet. `format` turns a count into a name.
+    func freeName(_ format: (Int) -> String) -> String {
+        let taken = Set(map { $0.content.name.lowercased() })
+        var count = 1
+        while taken.contains(format(count).lowercased()) { count += 1 }
+        return format(count)
+    }
+}

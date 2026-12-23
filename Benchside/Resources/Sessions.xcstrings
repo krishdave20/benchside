@@ -56,6 +56,17 @@
         }
       }
     },
+    "bar.type.prompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type it here"
+          }
+        }
+      }
+    },
     "bar.wakeName": {
       "extractionState": "manual",
       "localizations": {
@@ -73,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Happy cells, happy week."
+            "value": "Happy cells, happy week!"
           }
         }
       }
@@ -84,7 +95,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They grow up so fast."
+            "value": "They grow up so FAST!"
           }
         }
       }
@@ -95,7 +106,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Small volumes, big feelings."
+            "value": "Small volumes... BIG feelings!"
           }
         }
       }
@@ -106,7 +117,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Measure twice, pour once."
+            "value": "Measure twice, pour once!"
           }
         }
       }
@@ -117,18 +128,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Balance your tubes first."
-          }
-        }
-      }
-    },
-    "bar.type.prompt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type it here"
+            "value": "Balance your tubes first!!!"
           }
         }
       }
@@ -447,7 +447,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plate is squeaky clean!"
+            "value": "This plate is squeaky clean!!!"
           }
         }
       }
@@ -480,7 +480,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap the pencil to write something down."
+            "value": "Tap the pencil to write something down. (Doodles count!)"
           }
         }
       }
@@ -491,7 +491,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not one scribble!"
+            "value": "Not one scribble?!"
           }
         }
       }
@@ -667,7 +667,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gloves off. Snack time!"
+            "value": "Gloves off... SNACK TIME!!!"
           }
         }
       }
@@ -700,7 +700,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The centrifuge can stop humming now!"
+            "value": "The centrifuge can stop humming now..."
+          }
+        }
+      }
+    },
+    "wrap.done.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Science happened today!!!"
+          }
+        }
+      }
+    },
+    "wrap.done.line.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go outside?! There might be sun!"
           }
         }
       }

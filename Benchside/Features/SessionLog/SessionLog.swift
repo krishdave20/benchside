@@ -9,6 +9,9 @@ import Observation
     private let sessions: ItemKeeper<Session>
     private let looseNotes: ItemKeeper<LogEntry>
     private let now: () -> Date
+    /// The last thing deleted, for as long as Undo is offered. It is already gone from the file, so
+    /// closing the app makes it final.
+    private(set) var removed: Removed?
 
     /// Pass nil for a file that could not be opened. The log still works, and says it can't save.
     init(
@@ -62,11 +65,89 @@ import Observation
         return true
     }
 
+    // MARK: Changing and deleting
+
+    struct Removed: Identifiable, Equatable {
+        enum What: Equatable {
+            case note(LogEntry)
+            case entry(Session.Removed, from: Session.ID)
+            case session(Session)
+        }
+
+        let id = UUID()
+        let what: What
+    }
+
+    /// Changes a note, in a session or not, and keeps what it said before. False if it is blank.
+    @discardableResult func editNote(_ id: LogEntry.ID, text: String, tags: Set<Note.Tag>) -> Bool {
+        guard let text = text.nilIfBlank else { return false }
+        let content = LogEntry.Content.note(Note(text, tags: tags))
+        if var note = looseNotes[id] {
+            note.correct(to: content, at: now())
+            looseNotes.put(note)
+            return true
+        }
+        guard var session = session(with: id), session[id]?.isNote == true,
+            (try? session.correct(id, to: content, at: now())) != nil else { return false }
+        sessions.put(session)
+        return true
+    }
+
+    /// Deletes one entry or note, wherever it is.
+    @discardableResult func remove(_ id: LogEntry.ID) -> Bool {
+        if let note = looseNotes[id] {
+            looseNotes.remove(id)
+            removed = Removed(what: .note(note))
+            return true
+        }
+        guard var session = session(with: id), let entry = try? session.remove(id) else { return false }
+        sessions.put(session)
+        removed = Removed(what: .entry(entry, from: session.id))
+        return true
+    }
+
+    /// Deletes a session with all its entries. Ask first. Timers keep running.
+    @discardableResult func removeSession(_ id: Session.ID) -> Bool {
+        guard let session = sessions[id] else { return false }
+        sessions.remove(id)
+        removed = Removed(what: .session(session))
+        return true
+    }
+
+    /// Puts back the last thing deleted.
+    func undoRemove() {
+        switch removed?.what {
+        case .note(let note): looseNotes.put(note)
+        case .session(let session): sessions.put(session)
+        case .entry(let entry, let id):
+            // Read again, because more may have been written down since.
+            if var session = sessions[id] {
+                session.putBack(entry)
+                sessions.put(session)
+            }
+        case nil: break
+        }
+        removed = nil
+    }
+
+    /// The time for Undo is over. Does nothing if something else was deleted since.
+    func forgetRemoved(_ id: Removed.ID) { if removed?.id == id { removed = nil } }
+
+    func renameSession(_ id: Session.ID, to title: String) {
+        guard var session = sessions[id] else { return }
+        session.rename(title)
+        sessions.put(session)
+    }
+
+    private func session(with entry: LogEntry.ID) -> Session? { sessions.items.first { $0[entry] != nil } }
+
     // MARK: Starting and ending
 
     /// Does nothing if a session is already running.
     func start() {
         guard !isInSession else { return }
+        // Putting back a session that was still running would make two at once.
+        if case .session = removed?.what { removed = nil }
         sessions.put(Session(startedAt: now()))
     }
 

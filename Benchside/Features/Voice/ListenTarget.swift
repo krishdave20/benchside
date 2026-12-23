@@ -67,7 +67,7 @@ struct ListenTarget: View {
 
     private var isAsked: Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking: true
+        case .proposed, .asking, .suggested, .askingTime: true
         default: false
         }
     }
@@ -100,7 +100,7 @@ struct ListenTarget: View {
         case .waiting: return Copy.text(isAsked ? "handsFree.reply" : "handsFree.waiting")
         case .still:
             switch flow.conversation.phase {
-            case .proposed, .asking: return Copy.text("listen.tapAnswer")
+            case .proposed, .asking, .suggested, .askingTime: return Copy.text("listen.tapAnswer")
             default: return Copy.text("listen.tap")
             }
         }
@@ -108,9 +108,21 @@ struct ListenTarget: View {
 }
 
 /// Yes and No, with a line that shrinks while there is still time to object.
+extension ConfirmBar {
+    /// Nil unless something is waiting for a yes.
+    init?(flow: VoiceFlow) {
+        switch flow.conversation.phase {
+        case .proposed(let proposal): self.init(flow: flow, needsYes: proposal.needsYes, wasUnclear: proposal.wasUnclear)
+        case .suggested(let suggestion): self.init(flow: flow, needsYes: true, wasUnclear: suggestion.wasUnclear)
+        default: return nil
+        }
+    }
+}
+
 struct ConfirmBar: View {
     let flow: VoiceFlow
-    let proposal: Conversation.Proposal
+    let needsYes: Bool
+    let wasUnclear: Bool
 
     var body: some View {
         VStack(spacing: 8) {
@@ -133,8 +145,8 @@ struct ConfirmBar: View {
     }
 
     private var prompt: String {
-        if proposal.wasUnclear { return Copy.text("confirm.unclear") }
-        if proposal.needsYes { return Copy.text("confirm.yesOrNo") }
+        if wasUnclear { return Copy.text("confirm.unclear") }
+        if needsYes { return Copy.text("confirm.yesOrNo") }
         if case .still = flow.activity { return Copy.text("confirm.tapNo") }
         return Copy.text("confirm.sayNo")
     }

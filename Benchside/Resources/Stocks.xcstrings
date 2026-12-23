@@ -95,7 +95,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "So much shelf, so few bottles!"
+            "value": "So much shelf... so few bottles!"
           }
         }
       }
@@ -491,7 +491,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All facing forward, like nobody's shelf ever!"
+            "value": "All facing forward?! Like nobody's shelf EVER!"
           }
         }
       }
@@ -502,7 +502,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Labels you can read. What a lab!"
+            "value": "Labels you can READ. What a lab!"
           }
         }
       }
@@ -513,7 +513,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No mystery tubes here!"
+            "value": "No mystery tubes here..."
+          }
+        }
+      }
+    },
+    "stock.shelf.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one is \"Tris NEW new\"?!"
+          }
+        }
+      }
+    },
+    "stock.shelf.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody is squinting at handwriting today!"
           }
         }
       }

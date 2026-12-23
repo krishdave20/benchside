@@ -24,6 +24,8 @@ import Observation
     @ObservationIgnored let listener: any SpeechListening
     @ObservationIgnored let speaker: any Speaking
     @ObservationIgnored let phrases: [String]
+    /// Does what is asked for that is not a calculation. Nil if it can't, and the app says so.
+    @ObservationIgnored var carryOut: (@MainActor (Intent) -> Conversation.Reply?)?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -167,6 +169,7 @@ import Observation
 
     /// Reads the phase aloud, then waits for whatever it needs.
     func present(turnsLeft: Int) async {
+        if case .ready(let intent) = conversation.phase { conversation.finish(carryOut?(intent)) }
         if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
         if !isSilent, let line = spokenText.line(for: conversation.phase) {
             activity = .speaking
@@ -184,7 +187,7 @@ import Observation
             } else {
                 await takeTurn(canGoAhead: true, turnsLeft: turnsLeft)
             }
-        case .proposed, .asking:
+        case .proposed, .asking, .suggested, .askingTime:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         default: break
         }

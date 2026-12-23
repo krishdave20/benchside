@@ -67,7 +67,7 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   first, and can move the things somewhere else.
 - `LocationBook` in Core holds the list. A new kind of thing joins by having a `location` (`Stored`)
   and by being named in `BenchsideApp`.
-- Not yet: voice, and the link in Settings. Until then the list opens from the menu in My stocks.
+- The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
 ## Date made and initials (asked for by the user, 23 December 2026)
 
@@ -81,6 +81,21 @@ This is for stocks only.
 - The date helps tell two bottles apart. The app does not say when something has expired.
 - Built: `CalendarDay`, `Profile` and `ProfileKeeper` in Core. Until Settings can show the name, the
   first initials typed on a bottle are remembered for the next one.
+
+## More AI, never for calculations (asked for by the user, 23 December 2026)
+
+Apple's on-device model does more than reword commands. It leads whenever words are the hard part:
+
+- Talking: free questions, follow-ups, and replies in Erlen's own voice that don't repeat.
+- Context: it is told about the session, timers, last result and last topic, and picks which of the
+  app's actions fits.
+- Writing: tidy a brain dump, sum up a session, suggest a title, search the Notebook by meaning.
+
+The calculators do every sum. Amounts, times and units come from them, from saved data or from what
+the person said, and code checks that before anything is shown, spoken or saved. General answers
+about lab work are marked as such and give no amounts. Common commands still skip the model, so they
+stay quick, and everything still works on a phone without it. It stays on the phone: no servers, no
+Private Cloud Compute.
 
 ## Change or remove anything (asked for by the user, 23 December 2026)
 
@@ -148,7 +163,7 @@ full. It is never the only way to do something.
 
 1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
    digest and a master mix still need forms, because they take a sequence or a list.
-   Protocols need a library, an editor and a screen to follow.
+   Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
    with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
    the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
@@ -254,13 +269,18 @@ Built so far (23 December 2026):
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
 - A calculation can name the saved bottle it used, for the compare screen later.
+- **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
+  entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
+  entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
+  entry about a timer leaves the timer running, and the entry is not written down again. Notes can
+  be edited, which keeps what they said before, and a session can have a name.
 
 Not yet:
 
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
-- Notes and timers by voice, protocol steps, photos and tubes in the record
-- Search, sharing, corrections and adding a note to a past session, on screen
+- Notes and timers by voice, photos and tubes in the record
+- Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
@@ -323,6 +343,24 @@ choice has a good default, so nobody has to open it.
 
 Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
 stays easy to read.
+
+Built so far (23 December 2026):
+
+- **First page.** Erlen on the bench with the app's name, then My lab (My stocks), Erlen (Look and
+  fun, Voice, About Erlen), Features and What's new. The foot of the page has a link to the website,
+  a privacy line, one joke, and the version and build.
+- **The website link** opens in the browser. The app itself still never goes online. The address is
+  in `AppFacts.swift` only.
+- **Look and fun.** Page color, paper (grid, lined, dots), four colors for the flask, goggles or a
+  party hat, the same as on the website. The flask on the page shows each change.
+- **Jokes.** One switch on that page, on at first. Off swaps every friendly line for a plain one,
+  kept in `Plain.xcstrings` under the same name. A test fails if a line that cheers has no plain one.
+- **About Erlen.** A flask to tap, the name, the parents, privacy, and what the app is for.
+- **Features and What's new.** Only what works. No extra is built yet, so there are no switches.
+
+Not yet: the person's name and initials, lab coat, the flask's own name, accent color, app icon,
+choosing the tools on each home screen, sounds and haptics, how chatty Erlen is, fields, usual units
+and values.
 
 ## Second batch from the user, 22 December 2026
 
@@ -502,6 +540,38 @@ methods draft and the recap.
 - "Repeat the last calculation for twenty mils"
 
 ## Timers and protocols (stage 5)
+
+Built so far:
+
+- **The library.** Search looks in names, notes and steps. Favorites come first. One "Add a
+  protocol" button leads to paste, type or open a file, or writing it step by step. Rename,
+  duplicate, delete and favorite are in one menu, the same on the list and on the page.
+- **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
+  Markdown heading becomes the name, later headings and lines under a list item become notes. The
+  line itself is kept word for word.
+- **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
+  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+- **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
+  an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
+  seconds. One save is one new version. rpm and × g are never turned
+  into each other.
+- **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  "Something went wrong" saves a note, with or without starting the step again. A step marked done
+  by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
+  closes, and a protocol has one run under way at a time.
+- **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
+  only. The last page offers to save them to the protocol or as a new one.
+- **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
+  During a bench session, each settled step and note goes into the session too.
+
+Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+was done.
+
+The plan:
 
 - Follow-along mode for any saved protocol. It reads each step aloud, starts that step's
   timer if it has one, and waits for "next".
