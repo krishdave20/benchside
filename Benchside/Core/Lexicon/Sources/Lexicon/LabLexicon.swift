@@ -8,6 +8,11 @@ public struct LabLexicon: Sendable {
     /// Version of the vocabulary data.
     public let version: String
     public let terms: [Term]
+    /// Everyday words and short phrases from the bench, such as "heat shock". They have no meaning
+    /// for a calculation. A recognizer that is told about them mishears them less.
+    public let benchPhrases: [String]
+    /// Every single word in the vocabulary, normalized.
+    private let words: Set<String>
 
     /// Normalized spoken form to positions in `terms`.
     private let index: [String: [Int]]
@@ -15,7 +20,7 @@ public struct LabLexicon: Sendable {
     /// The file layout this code reads. Raise it when the layout changes, not when terms do.
     static let supportedSchema = 1
 
-    public init(version: String, terms: [Term]) throws {
+    public init(version: String, terms: [Term], benchPhrases: [String] = []) throws {
         try Self.validate(terms)
 
         var index: [String: [Int]] = [:]
@@ -27,7 +32,10 @@ public struct LabLexicon: Sendable {
         }
         self.version = version
         self.terms = terms
+        self.benchPhrases = benchPhrases
         self.index = index
+        words = Set((terms.flatMap { [$0.canonical] + $0.spokenVariants } + benchPhrases)
+            .flatMap { $0.split(separator: " ") }.map { normalizedKey(String($0)) })
     }
 
     public init(data: Data) throws {
@@ -37,7 +45,7 @@ public struct LabLexicon: Sendable {
             throw LexiconError.unsupportedSchema(schema)
         }
         let file = try JSONDecoder().decode(LexiconFile.self, from: data)
-        try self.init(version: file.version, terms: file.terms)
+        try self.init(version: file.version, terms: file.terms, benchPhrases: file.benchPhrases ?? [])
     }
 
     /// Loads the vocabulary that ships with the package. Load it once and keep it.
@@ -53,6 +61,9 @@ public struct LabLexicon: Sendable {
     public func terms(matching spoken: String) -> [Term] {
         (index[normalizedKey(spoken)] ?? []).map { terms[$0] }
     }
+
+    /// True if the word is part of any name or phrase in the vocabulary.
+    public func knows(word: String) -> Bool { words.contains(normalizedKey(word)) }
 
     /// True when both are the same word, or two ways to say one term: "Kan" and "kanamycin".
     /// Works for words that are not in the vocabulary too.
@@ -70,4 +81,5 @@ private struct SchemaHeader: Decodable {
 private struct LexiconFile: Decodable {
     let version: String
     let terms: [Term]
+    let benchPhrases: [String]?
 }

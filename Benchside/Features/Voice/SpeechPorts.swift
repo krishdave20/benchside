@@ -10,8 +10,11 @@ struct Transcript: Equatable, Sendable {
     var hasName = false
     /// Everything the recognizers thought it could be, best first. Empty means only `text`.
     var guesses: [String] = []
+    /// The same guesses for each recognizer, if there was more than one.
+    var hearings: [[String]] = []
 
-    var readings: [String] { guesses.isEmpty ? [text] : guesses }
+    /// One list for each recognizer, best first.
+    var readings: [[String]] { !hearings.isEmpty ? hearings : [guesses.isEmpty ? [text] : guesses] }
 }
 
 enum ListenProblem: String, Error, CaseIterable, Sendable {

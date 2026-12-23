@@ -26,4 +26,12 @@ extension LabLexicon {
         let unique = ranked.map(\.phrase).filter { seen.insert($0.lowercased()).inserted }
         return Array(unique.prefix(max(0, min(limit, Self.recognizerPhraseLimit))))
     }
+
+    /// Everything to tell a recognizer about: the bench phrases, then as many terms as still fit.
+    public func recognizerPhrases(for activeToolkits: Set<Toolkit>) -> [String] {
+        let bench = benchPhrases.prefix(Self.recognizerPhraseLimit / 2)
+        let known = Set(bench.map { $0.lowercased() })
+        let terms = contextualStrings(for: activeToolkits).filter { !known.contains($0.lowercased()) }
+        return Array(bench) + terms.prefix(Self.recognizerPhraseLimit - bench.count)
+    }
 }

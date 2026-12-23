@@ -165,7 +165,7 @@ struct BenchsideApp: View {
         VoiceFlow(
             parser: IntentParser(lexicon: lexicon), listener: BestListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
-            phrases: lexicon.contextualStrings(for: [.core, .molecular, .microbialCulture, .cellCulture]),
+            phrases: lexicon.recognizerPhrases(for: [.core, .molecular, .microbialCulture, .cellCulture]),
             interpreter: makeInterpreter(),
             alwaysNeedsYes: {
                 // At the largest text sizes a read-back may need scrolling, so a number could

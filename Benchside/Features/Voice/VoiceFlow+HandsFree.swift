@@ -108,10 +108,10 @@ extension VoiceFlow {
                 guard !Task.isCancelled else { return .nobody }
                 if !transcript.text.isEmpty { lastTalk = .now }
                 // Later guesses can lose the name again. The last one that had it stands.
-                let commands = transcript.readings.compactMap {
-                    WakeName.command(in: $0, wasHeard: transcript.hasName)
+                let commands = transcript.readings.map { guesses in
+                    guesses.compactMap { WakeName.command(in: $0, wasHeard: transcript.hasName) }
                 }
-                if let pick = conversation.parser.pick(from: commands) {
+                if let pick = conversation.parser.pick(fromEach: commands, names: things?.names ?? [], canRepair: canRepair) {
                     // Also when the words are the same, because other guesses may have joined them.
                     isContested = pick.isContested
                     if pick.text != command {

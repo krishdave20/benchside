@@ -343,10 +343,14 @@ import Observation
         return windowPassed ? .windowPassed : .nothing
     }
 
+    /// While something waits for an answer, "no" is most likely a no.
+    var canRepair: Bool { !conversation.isWaiting && conversation.offer == nil }
+
     /// A note keeps the likeliest words. The parser would look for a request in them.
     private func pick(from transcript: Transcript) -> IntentParser.Pick? {
-        if conversation.isTakingNote { return .init(text: transcript.text, isContested: false) }
-        return conversation.parser.pick(from: transcript.readings)
+        let pick = conversation.parser.pick(fromEach: transcript.readings, names: things?.names ?? [], canRepair: canRepair)
+        if conversation.isTakingNote { return .init(text: transcript.text, isContested: pick?.isContested ?? false) }
+        return pick
     }
 
     func finishListening() {
