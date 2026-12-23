@@ -41,18 +41,24 @@ extension ShelfHandler {
         guard !shelf.items.contains(where: { $0.looksLike(stock) }) else { return refused("stock.problem.twin") }
         let made = stock
         return ready({ Copy.text("kept.add", text.label(made, spoken: $0)) }) { [self] in
-            shelf.put(made)
-            book.use(made.location)
+            var bottle = made
+            bottle.place = Place()
+            shelf.put(bottle)
+            do {
+                if made.location != nil { try book.move(made.id, to: made.place) }
+            } catch {
+                shelf.remove(made.id)
+                throw Changed()
+            }
             return done("kept.added", made) { [self] in shelf.remove(made.id) }
         }
     }
 
     /// Puts in the optional details that were said. Gives back a question if one does not fit.
     private func fill(_ stock: inout Stock, from request: ThingRequest) -> ThingPlan? {
-        switch place(request) {
+        switch goal(request, for: stock.id, now: stock.place) {
         case .notSaid: break
-        case .nowhere: stock.location = nil
-        case .at(let place): stock.location = place.id
+        case .to(let place): stock.place = place
         case .ask(let plan): return plan
         }
         // "Last week" is good enough to search by, but a label has one day.
@@ -93,9 +99,16 @@ extension ShelfHandler {
             return refused("stock.problem.twin")
         }
         return ready({ Copy.text("kept.change", text.label(old, spoken: $0), text.label(changed, spoken: $0)) }) { [self] in
-            shelf.put(changed)
-            if changed.location != old.location { book.use(changed.location) }
-            return done("kept.changedTo", changed) { [self] in shelf.put(old) }
+            // The move first, because it is the part that can fail.
+            let back = changed.place == old.place ? nil : try book.move(old.id, to: changed.place)
+            if shelf[old.id] != changed { shelf.put(changed) }
+            return done("kept.changedTo", changed) { [self] in
+                guard let now = shelf[old.id] else { return }
+                var words = old
+                words.place = now.place
+                if words != now { shelf.put(words) }
+                back?()
+            }
         }
     }
 

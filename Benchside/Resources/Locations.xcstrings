@@ -1276,6 +1276,149 @@
           }
         }
       }
+    },
+    "kept.ask.box": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which box, rack or plate?"
+          }
+        }
+      }
+    },
+    "kept.noSpots": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no rows and columns yet, so it has no spots. Say the location without one, or another location."
+          }
+        }
+      }
+    },
+    "kept.noSpots.look": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no rows and columns yet. Set them on its page."
+          }
+        }
+      }
+    },
+    "kept.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is full. Say another location."
+          }
+        }
+      }
+    },
+    "kept.full.look": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is full."
+          }
+        }
+      }
+    },
+    "kept.noSuchSpot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ goes from A1 to %2$@. Say another spot."
+          }
+        }
+      }
+    },
+    "kept.noSuchSpot.look": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ goes from A1 to %2$@."
+          }
+        }
+      }
+    },
+    "kept.taken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$@ is taken by %3$@. Say another spot."
+          }
+        }
+      }
+    },
+    "kept.taken.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is free."
+          }
+        }
+      }
+    },
+    "kept.nextFree": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is the next free spot in %2$@."
+          }
+        }
+      }
+    },
+    "kept.inSpot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$@: %3$@."
+          }
+        }
+      }
+    },
+    "kept.spotEmpty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$@ is empty."
+          }
+        }
+      }
+    },
+    "kept.something": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "something else"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

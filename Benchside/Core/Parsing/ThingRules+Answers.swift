@@ -26,7 +26,10 @@ extension ThingRules {
         case .name:
             guard let name = Self.reply(tokens) else { return nil }
             request.name = request.action == .make && request.kind == .location ? Self.title(name) : name
-        case .location, .newName, .initials, .text:
+        case .location:
+            guard let words = Self.reply(tokens) else { return nil }
+            Self.put(words, into: &request)
+        case .newName, .initials, .text:
             guard let words = Self.reply(tokens) else { return nil }
             request.details[field] = .words(words)
         }
@@ -36,19 +39,29 @@ extension ThingRules {
     /// "No, 25 mg/mL", "make that box B" and "no, yesterday", while something is read back. A
     /// location counts only if one was said before, so stray words cannot add one.
     func correct(_ request: ThingRequest, with transcript: String) -> ThingRequest? {
-        let tokens = Utterance(transcript).trimmed
+        let refusals: Set = ["no", "nope", "sorry", "wait", "actually", "oops"]
+        let tokens = Array(Utterance(transcript).trimmed.drop { refusals.contains($0.word) })
         var request = request
         if let detail = concentration(tokens, in: request), request.details[.concentration] != nil {
             request.details[.concentration] = detail
         } else if let (day, _) = days.read(tokens), request.action == .make {
             request.details[.madeOn] = day
-        } else if request.details[.location] != nil, let words = Self.reply(tokens), Self.isContainer(words) {
-            request.details[.location] = .words(words)
-            request.picked[.location] = nil
+        } else if request.details[.location] != nil, let words = Self.reply(tokens),
+            Self.isContainer(words) || SpotWords(words) != nil
+        {
+            Self.put(words, into: &request)
         } else {
             return nil
         }
         return request
+    }
+
+    /// "D2" changes only the spot, so the box stays, picked or not. Another box needs a new pick.
+    private static func put(_ words: String, into request: inout ThingRequest) {
+        var old: String?
+        if case .words(let said)? = request.details[.location] { old = said }
+        if SpotWords(words)?.place != nil || SpotWords(words) == nil { request.picked[.location] = nil }
+        request.details[.location] = .words(SpotWords.joining(old, words))
     }
 
     private func concentration(_ tokens: [Token], in request: ThingRequest) -> ThingRequest.Detail? {

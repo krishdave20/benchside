@@ -6,6 +6,7 @@ extension ShelfHandler {
 
     /// "Where's my kan?", "what's in box A?" and "what did I make on Monday?". Only looks.
     func find(_ request: ThingRequest) -> Decision? {
+        if let answer = lookAtSpot(request) { return answer }
         // "What's in box A?" can name the location as the thing or as a detail. Both mean the same.
         if request.kind != .stock, request.details[.location] == nil, request.picked[.location] == nil {
             let bottles = request.kind == nil ? request.name.map { finder.bottles(named: $0) } ?? [] : []
