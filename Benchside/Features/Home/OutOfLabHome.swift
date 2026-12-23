@@ -7,6 +7,8 @@ struct OutOfLabHome: View {
     let room: CGFloat
     let open: (Pin) -> Void
     let openTools: () -> Void
+    /// Some of the fun is on, so there is a way in, up in the corner and by tapping him.
+    let hasFun: Bool
     /// Chosen once, so the line does not change while someone reads it.
     @State private var line = Int.random(in: 1...8)
     /// Now and then he uses the person's name.
@@ -23,7 +25,15 @@ struct OutOfLabHome: View {
         VStack(spacing: isShort ? 18 : half == nil ? 28 : 20) {
             LogNotice()
             VStack(spacing: 14) {
-                FlaskOfTheDay(flow: flow, height: isShort ? 64 : half == nil ? 150 : 96)
+                let flask = FlaskOfTheDay(flow: flow, height: isShort ? 64 : half == nil ? 150 : 96)
+                if hasFun {
+                    // VoiceOver has the button in the corner, so this one is not read out as well.
+                    NavigationLink(value: HomePage.fun) { flask.contentShape(Rectangle()) }
+                        .buttonStyle(PressStyle())
+                        .accessibilityHidden(true)
+                } else {
+                    flask
+                }
                 Text(title).font(Look.title(.title2)).multilineTextAlignment(.center)
             }
             Button { log.start() } label: {
@@ -58,8 +68,21 @@ struct OutOfLabHome: View {
             .buttonStyle(.plain)
         }
         .padding(.top, 12)
+        .overlay(alignment: .topTrailing) { if hasFun { funDoor } }
         // The first thing they see after telling him.
         .onChange(of: keeper.profile.isAccount) { _, isAccount in if isAccount { usesName = true } }
+    }
+
+    private var funDoor: some View {
+        NavigationLink(value: HomePage.fun) {
+            Image(systemName: "party.popper")
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(Look.accent)
+                .frame(width: 48, height: 48)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(Copy.text("extras.fun"))
     }
 
     private var title: String {

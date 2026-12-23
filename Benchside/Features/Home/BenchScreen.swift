@@ -9,6 +9,7 @@ struct BenchScreen: View {
     let board: TimerBoard
     /// Whether this page itself shows, and not another tab or a page opened from here.
     var isInFront: Binding<Bool> = .constant(true)
+    var extras = Extras.shared
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
     @State private var wrapUp: WrapUpView.Stage?
@@ -110,7 +111,7 @@ struct BenchScreen: View {
                 wrapUp: { wrapUp = $0 }, open: open, openTools: openTools)
                 .transition(.opacity)
         } else {
-            OutOfLabHome(flow: flow, room: room, open: open, openTools: openTools).transition(.opacity)
+            OutOfLabHome(flow: flow, room: room, open: open, openTools: openTools, hasFun: !extras.shown(in: .fun).isEmpty).transition(.opacity)
         }
     }
 

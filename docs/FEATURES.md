@@ -652,8 +652,9 @@ dressing him up, his voice, and the extras. One question to a screen, and he say
 - Neither has a badge, a dot or a pop-up after an update. They are there for people who look.
 
 Extras built so far (23 December 2026): one bundle, Fun with Erlen. Its switch is under the list on the
-Features page, with one for each thing in it. It is off at first. Once it is on, Settings has one row
-for it, and nothing shows anywhere else. "Get to know Erlen" asks about it once, as the last question,
+Features page, with one for each thing in it. It is off at first. Once it is on, tapping
+Erlen on the Bench page opens it, and so does a small party popper in the corner there. Neither shows
+during a session or while it is off. "Get to know Erlen" asks about it once, as the last question,
 and never again.
 
 - **Diary.** One line counted from today's record, and the last seven days that have something in

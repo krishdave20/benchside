@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools, plan, pipettes, masterMix, plates, rotor, benchMath, count
+    case tools, plan, pipettes, masterMix, plates, rotor, benchMath, count, fun
     /// One plate, to go back to.
     case plate(UUID)
 }
@@ -168,6 +168,7 @@ extension View {
             case .rotor: RotorView()
             case .benchMath: BenchMathView()
             case .count: CountView()
+            case .fun: FunPage()
             }
         }
         .navigationDestination(for: CalculatorPage.self) { page in
