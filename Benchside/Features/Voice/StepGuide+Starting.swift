@@ -77,7 +77,7 @@ extension StepGuide: ThingHandler {
         return .init(id: target.id, label: "\(target.name), \(detail)")
     }
 
-    private static func words(_ name: String) -> [String] {
+    static func words(_ name: String) -> [String] {
         let ignored: Set = ["the", "a", "an", "my", "protocol"]
         return Tokenizer.tokens(in: name).map(\.word).filter { !ignored.contains($0) }
     }

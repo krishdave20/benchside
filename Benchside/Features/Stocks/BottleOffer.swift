@@ -71,7 +71,14 @@ struct BottleOffer: View {
         case .one(let bottle) where form.canUse(bottle):
             useButton(bottle, title: Copy.text("stock.offer.one", bottle.name))
         case .one(let bottle):
-            Text(Copy.text("stock.offer.wrongUnit", text.label(bottle))).font(.callout)
+            Text(bottle.concentration == nil ? Copy.text("stock.offer.noStrength", bottle.name) : Copy.text("stock.offer.wrongUnit", text.label(bottle)))
+                .font(.callout)
+            if bottle.concentration == nil {
+                Button { adding = StockDraft(bottle) } label: {
+                    Label(Copy.text("recipe.noStrength.add"), systemImage: "pencil").font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                }
+                .foregroundStyle(Look.accent)
+            }
         case .which(let bottles):
             let usable = bottles.filter(form.canUse)
             if usable.isEmpty {

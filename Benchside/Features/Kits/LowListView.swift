@@ -3,6 +3,9 @@ import SwiftUI
 /// What is running low, as the person wrote it. Reached from My stocks.
 struct LowListView: View {
     @Environment(LabThings.self) private var lab
+    @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var book
+    @Environment(ProfileKeeper.self) private var profile
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var isTyping: Bool
     @State private var typed = ""
@@ -10,6 +13,7 @@ struct LowListView: View {
     @State private var newName = ""
     @State private var newNote = ""
     @State private var offer: UndoOffer?
+    @State private var bottle: StockDraft?
 
     var body: some View {
         List {
@@ -42,6 +46,7 @@ struct LowListView: View {
         }
         .animation(reduceMotion ? nil : .snappy, value: lab.low.items)
         .offersUndo($offer)
+        .sheet(item: $bottle) { StockEditor(draft: $0) }
         .alert(Copy.text("low.edit"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } }), presenting: renaming) { item in
             TextField(Copy.text("low.name"), text: $newName)
             TextField(Copy.text("low.note"), text: $newNote)
@@ -58,6 +63,10 @@ struct LowListView: View {
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.name).font(Look.title(.headline)).multilineTextAlignment(.leading)
+                    if let old = item.bottle, let words = label(old) {
+                        Text(words).font(.subheadline).monospacedDigit().multilineTextAlignment(.leading)
+                            .accessibilityLabel(label(old, spoken: true) ?? words)
+                    }
                     if let note = item.note { Text(note).font(.subheadline).multilineTextAlignment(.leading) }
                     Text(StockText().day(item.day)).font(.subheadline).monospacedDigit().foregroundStyle(Look.faintInk)
                 }
@@ -66,7 +75,7 @@ struct LowListView: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint(Copy.text("low.edit"))
-            Button { offer = lab.delete(item) } label: {
+            Button { got(item) } label: {
                 Image(systemName: "checkmark").font(.headline).frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -77,6 +86,20 @@ struct LowListView: View {
                 Label(Copy.text("low.remove"), systemImage: "trash")
             }
         }
+    }
+
+    /// "50 mg/mL, C4, Box A", as it is now, or as it was if the bottle is gone.
+    private func label(_ old: Stock, spoken: Bool = false) -> String? {
+        let now = shelf[old.id] ?? old
+        return [StockText().strength(now, spoken: spoken), book.list.label(now.place)].compactMap(\.self).joined(separator: ", ").nilIfBlank
+    }
+
+    private func got(_ item: LowItem) {
+        var done = lab.delete(item)
+        if let next = lab.nextBottle(for: item, shelf: shelf, book: book, initials: profile.profile.initials) {
+            done.next = .init(words: Copy.text("low.got.bottle")) { bottle = next }
+        }
+        offer = done
     }
 
     private func add() {
@@ -103,15 +126,15 @@ extension LabThings {
 
 /// On a bottle's label: puts it on the list, or takes it off again.
 struct LowButton: View {
-    let name: String
+    let bottle: Stock
     @Environment(LabThings.self) private var lab
 
     var body: some View {
-        let item = lab.lowList.item(name)
+        let item = lab.lowList.item(bottle.name)
         Button {
-            if let item { lab.low.remove(item.id) } else { lab.runningLow(name) }
+            if let item { lab.low.remove(item.id) } else { lab.runningLow(bottle.name, from: bottle) }
         } label: {
-            Label(Copy.text(item == nil ? "low.bottle.add" : "low.bottle.remove"), systemImage: item == nil ? "list.bullet" : "checkmark")
+            Label(Copy.text(item == nil ? "low.bottle.add" : "low.bottle.remove"), systemImage: item == nil ? "list.bullet" : "minus")
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle())

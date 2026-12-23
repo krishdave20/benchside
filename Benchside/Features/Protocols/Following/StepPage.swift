@@ -84,6 +84,7 @@ struct RunDonePage: View {
             }
             if let line = text.doneLine(item.run) { Text(line).font(.title3).foregroundStyle(Look.faintInk) }
             RunNote(item: item)
+            if item.run.isEnded { LowAfterRun(item: item) }
             if desk.hasUnsavedEdits(item.id) { edits }
         }
     }

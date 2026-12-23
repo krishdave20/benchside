@@ -14,6 +14,7 @@ struct BoxGrid<Trail: View>: View {
 
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @State private var isWhole = true
     @State private var focus: Well?
     @State private var target: Well?
@@ -57,7 +58,7 @@ struct BoxGrid<Trail: View>: View {
     }
 
     @ViewBuilder private func spot(_ well: Well, holding thing: UUID?, _ size: CGFloat) -> some View {
-        let name = thing.map { shelf[$0]?.name ?? "?" }
+        let name = thing.map { PlacedThings(shelf: shelf, lab: lab).name($0) }
         let cap = SpotCap(spot: well.name, name: name, size: size, isMarked: well == mark, isTarget: well == target)
             .onTapGesture {
                 focus = well

@@ -14,6 +14,8 @@ struct FollowedRun: Identifiable, Hashable, Codable, Sendable {
     var earlierTimers: Set<TimerRun.ID>?
     /// What was worked out in a step, by `RunStep.id`. Optional, like the above.
     var workedOut: [RunStep.ID: [LoggedCalculation]]?
+    /// The saved bottles that were taken for it. Optional, so runs saved before this still read.
+    var bottles: [UsedBottle]?
 
     var id: UUID { run.id }
     var name: String { run.original.name }

@@ -40,18 +40,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything here is turned off. The switches are on the Features page in Settings."
-          }
-        }
-      }
-    },
-    "extras.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extras"
+            "value": "Everything here is turned off. The switches are under Extras in Settings."
           }
         }
       }

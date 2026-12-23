@@ -21,6 +21,8 @@ struct MethodsWriter {
             if case .step(let event) = entry.content, event.run != run {
                 run = event.run
                 result.append([sentence("followed", event.protocolName)])
+                let bottles = session.runBottles(of: event.run).map { UsedBottleText().line($0) }
+                if !bottles.isEmpty { result[result.count - 1].append(sentence("used", bottles.joined(separator: "; "))) }
             }
             let sentences = sentences(entry, in: session)
             guard !sentences.isEmpty else { continue }

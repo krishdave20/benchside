@@ -12,13 +12,18 @@ struct StockText {
             unit: concentration.unit.rawValue, quantities.number(concentration.number, 15), spoken: spoken)
     }
 
+    /// The same for a bottle. Nil if its label gives none.
+    func strength(_ stock: Stock, spoken: Bool = false) -> String? { stock.concentration.map { concentration($0, spoken: spoken) } }
+
     /// "kanamycin, 50 mg/mL, Box A, Freezer 2, made Dec 21, 2026, AT, second prep"
-    func label(_ stock: Stock, spoken: Bool = false) -> String { "\(stock.name), \(detail(stock, spoken: spoken))" }
+    func label(_ stock: Stock, spoken: Bool = false) -> String {
+        [stock.name, detail(stock, spoken: spoken).nilIfBlank].compactMap(\.self).joined(separator: ", ")
+    }
 
     /// What tells it apart once the name is known.
     func detail(_ stock: Stock, spoken: Bool = false) -> String {
         [
-            concentration(stock.concentration, spoken: spoken), places.label(stock.place),
+            strength(stock, spoken: spoken), places.label(stock.place),
             made(stock, spoken: spoken), stock.expires.map { expiry($0, spoken: spoken) }, stock.note,
         ].compactMap(\.self).joined(separator: ", ")
     }
@@ -54,7 +59,6 @@ struct StockText {
     func problem(_ problem: StockDraft.Problem) -> String {
         switch problem {
         case .noName: Copy.text("stock.problem.noName")
-        case .noNumber: Copy.text("stock.problem.noNumber")
         case .unreadable: Copy.text("stock.problem.unreadable")
         case .notPositive: Copy.text("stock.problem.notPositive")
         case .overOneHundredPercent: Copy.text("stock.problem.overOneHundredPercent")

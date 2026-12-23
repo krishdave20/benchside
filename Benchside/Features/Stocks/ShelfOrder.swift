@@ -36,7 +36,7 @@ private extension Stock {
         let steps = [
             first,
             name.lowercased().localizedStandardCompare(other.name.lowercased()),
-            text.concentration(concentration).localizedStandardCompare(text.concentration(other.concentration)),
+            (text.strength(self) ?? "").localizedStandardCompare(text.strength(other) ?? ""),
             isNewer(than: other),
             (note ?? "").localizedStandardCompare(other.note ?? ""),
         ]

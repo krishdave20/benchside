@@ -78,6 +78,41 @@ extension PictureScreen {
                 if let recipe { RecipePage(id: recipe.id, volume: recipe.volume, lexicon: world.lexicon) { _ in } }
             }
         },
+        PictureScreen(name: "stocks-marks") { world in
+            var kan = Stock(name: "Example antibiotic", concentration: try LabelConcentration(50, .milligramsPerMilliliter), location: world.locations.list.all.first?.id)
+            for day in [-9, -4, -1] { kan = kan.thawed(on: CalendarDay.today.adding(day)) }
+            kan.thawLimit = 3
+            world.stocks.put(kan)
+            world.lab.runningLow(kan.name, from: kan)
+            world.stocks.put(Stock(name: "Example medium", made: .today))
+            return Pushed { StocksView(lexicon: world.lexicon) }
+        },
+        PictureScreen(name: "low-bottle") { world in
+            let kan = Stock(name: "Example antibiotic", concentration: try LabelConcentration(50, .milligramsPerMilliliter), location: world.locations.list.all.first?.id)
+            world.lab.runningLow(kan.name, from: kan)
+            return Pushed { LowListView() }
+        },
+        PictureScreen(name: "recipe-made") { world in
+            guard let recipe = world.lab.recipes.items.first else { return EmptyView() }
+            let check = world.lab.check(recipe, shelf: world.stocks, lexicon: world.lexicon)
+            return ScrollView { MadeIt(recipe: recipe, check: check, volume: recipe.volume, made: .constant(UUID())).padding(20) }
+                .background { PageBackground() }
+        },
+        PictureScreen(name: "low-got") { _ in
+            var offer = UndoOffer(words: Copy.text("low.removed", "Example antibiotic")) {}
+            offer.next = .init(words: Copy.text("low.got.bottle")) {}
+            return Pushed { LowListView().offersUndo(.constant(offer)) }
+        },
+        PictureScreen(name: "bottle-plain") { _ in StockEditor(draft: StockDraft(name: "Example medium", initials: "AT")) },
+        PictureScreen(name: "kit-new") { _ in KitEditor(draft: KitDraft()) },
+        PictureScreen(name: "box-kit") { world in
+            let box = Location(name: "Example box", kind: .box, grid: GridShape(rows: 4, columns: 4))
+            world.locations.put(box)
+            world.stocks.put(Stock(name: "Example medium", location: box.id, spot: Well(row: 0, column: 0)))
+            world.lab.kits.put(ReagentKit(name: "Example kit", location: box.id, spot: Well(row: 1, column: 2)))
+            world.lab.kits.put(ReagentKit(name: "Another kit", location: box.id))
+            return Pushed { LocationPage(id: box.id) { _ in } }
+        },
         PictureScreen(name: "recipe-edit") { world in
             RecipeEditor(draft: world.lab.recipes.items.first.map { RecipeDraft($0) } ?? RecipeDraft())
         },

@@ -6,6 +6,13 @@ struct UndoOffer: Identifiable {
     /// Such as "Kan deleted".
     let words: String
     let undo: @MainActor () -> Void
+    /// What often comes next, such as the new bottle after an empty one.
+    var next: Next?
+
+    struct Next {
+        let words: String
+        let act: @MainActor () -> Void
+    }
 }
 
 extension View {
@@ -35,7 +42,7 @@ private struct UndoBarFor: ViewModifier {
                     self.offer = nil
                 }
                 AccessibilityNotification.Announcement(offer.words).post()
-                try? await Task.sleep(for: .seconds(hasVoiceOver ? 20 : 6))
+                try? await Task.sleep(for: .seconds(hasVoiceOver ? 20 : offer.next == nil ? 6 : 12))
                 await desk?.waitWhileHeld()
                 if !Task.isCancelled { self.offer = nil }
             }
@@ -43,14 +50,23 @@ private struct UndoBarFor: ViewModifier {
     }
 
     private func bar(_ offer: UndoOffer) -> some View {
-        HStack {
-            Text(offer.words).font(.body.weight(.semibold))
-            Spacer()
-            Button(Copy.text("undo")) {
-                offer.undo()
-                self.offer = nil
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(offer.words).font(.body.weight(.semibold))
+                Spacer()
+                Button(Copy.text("undo")) {
+                    offer.undo()
+                    self.offer = nil
+                }
+                .buttonStyle(InkButtonStyle(isProminent: true))
             }
-            .buttonStyle(InkButtonStyle(isProminent: true))
+            if let next = offer.next {
+                Button {
+                    next.act()
+                    self.offer = nil
+                } label: { Text(next.words).frame(maxWidth: .infinity) }
+                    .buttonStyle(InkButtonStyle())
+            }
         }
         .sketchCard()
         .padding(.horizontal, 16)

@@ -69,6 +69,48 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   and by being named in `BenchsideApp`.
 - The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
+### Materials and My stocks (23 December 2026)
+
+A protocol's materials are joined to the person's own bottles, so nobody has to look twice.
+
+- A material that clearly matches a saved bottle shows its strength and where it is, in one quiet
+  line. An expiry date that has passed or is near and the running low list are added, and nothing
+  else. A tap opens the bottle. If several fit, it says how many. If none do, the row stays as it was.
+- A doubtful match is no match. "Tris" fits neither Tris base nor Tris-HCl, 10X is not 1X, and mg/mL is
+  never compared with mM. A stronger bottle that could be diluted is not offered either.
+- "Get it all out" is a list to tick, by freezer, fridge or shelf, then box by box. The first step of a
+  run has the same list. The app does not know the room, so places come in the order of the list of
+  places. What is not in My stocks comes last, and can go on the running low list.
+- The bottle that was ticked or picked goes into the record of the run, with its label as it was that
+  day: name, strength, note, date made and expiry date. A bottle has no field for a lot, so a lot
+  number belongs in its note. "Repeat this run" shows last time's bottles and picks none.
+- An expiry date that has passed is stated. It never blocks anything, and the app does not say whether
+  a reagent is still good.
+- After a run, one question asks if any of its bottles is running low. It can be put away, and it is
+  off when suggestions are off.
+- By voice: "do I have everything for the miniprep", "what do I need to get out" and "where's the
+  ethanol for this". The answers come from saved data only.
+- Nothing is ever subtracted from a bottle.
+
+### The shelf, joined up (23 December 2026)
+
+Bottles, kits, recipes, dilutions and the running low list hand things to each other. Each step is one
+quiet button, and nothing opens by itself.
+
+- A bottle can go without a concentration, for media, buffers and ethanol. By voice the app still asks
+  once, and "none" is an answer. A pasted row without one is saved, and says so. No calculator takes
+  such a bottle, and it never matches a material or a recipe line that asks for a strength.
+- "Made it" on a recipe writes the batch in the Notebook, with Undo. A volume is written down only if
+  one bottle could have been used. After that the batch can be saved as a bottle.
+- A recipe line without a bottle opens a new label with the name filled in. The concentration in the
+  recipe is the final one, so it is never put on the label.
+- A dilution can be saved as a bottle, with the final concentration.
+- A running low item that came from a bottle keeps its label and place. Ticking it off offers the new
+  bottle in the same place, or in the same box if the spot is in use.
+- Rows in My stocks show running low, and the thaw count if the person set a limit.
+- Kits can have a location and a spot. A box shows them, and "what's in box A" names them.
+- Recipes, kits, running low and tube labels are in Tools too. My stocks is no longer in Settings.
+
 ### Boxes with spots (asked for by the user, 23 December 2026)
 
 - A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or
@@ -918,7 +960,7 @@ Saving thinking:
   - Built (23 December 2026), at the top of the calculators on the Tools page. Multiplying and
     dividing go first, and a percent after a plus or minus is of everything before it. The parentheses
     under the answer show that. "5 m" is refused, because it could be meters, minutes or molar.
-- **What can I make?** *(built, in My stocks)* Checks a buffer from your own recipes against your stocks, and lists what is
+- **What can I make?** *(built, in Tools and My stocks, as Recipes)* Checks a buffer from your own recipes against your stocks, and lists what is
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.

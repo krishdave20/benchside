@@ -116,7 +116,7 @@ import Testing
     }
 
     @Test func undoAfterDeletingABottleDoesNotDoubleUp() throws {
-        let offer = shelf.delete(kan)
+        let offer = shelf.delete(kan, book: book)
         try book.move(amp.id, to: kan.place)
         offer.undo()
         #expect(spot(amp) == kan.place && spot(kan) == Place(box.id))

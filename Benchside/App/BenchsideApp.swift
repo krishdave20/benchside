@@ -34,6 +34,7 @@ struct BenchsideApp: View {
     @State private var reminders: ReminderBook
     @State private var shelf = StarterShelf.bundled()
     @State private var door: AlertDoor
+    @State private var materials: MaterialDesk?
     private let lexicon: LabLexicon?
 
     init() {
@@ -85,7 +86,7 @@ struct BenchsideApp: View {
         _plates = State(initialValue: plates)
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
-        let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
+        let locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks, lab.kits])
         _locations = State(initialValue: locations)
         let profile = ProfileKeeper()
         _profile = State(initialValue: profile)
@@ -137,9 +138,13 @@ struct BenchsideApp: View {
             guide.keep(made)
         }
         if let lexicon {
-            let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
+            let materials = MaterialDesk(desk: desk, library: protocols, shelf: stocks, book: locations, lab: lab, lexicon: lexicon)
+            _materials = State(initialValue: materials)
+            let gettingOut = MaterialHandler(materials)
+            gettingOut.onScreen = { [weak guide] in guide?.onScreen }
+            let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon, kits: lab.kits)
             flow?.things = ThingDesk([
-                helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling, guide,
+                helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon, book: locations), filling, gettingOut, guide,
             ])
         }
         Self.useSerifTitles()
@@ -180,6 +185,7 @@ struct BenchsideApp: View {
                     .environment(reminders)
                     .keepsReminders(reminders)
                     .environment(shelf)
+                    .environment(materials)
                     .environment(board)
                     .environment(door)
                     // After a restore the app is in front already, and the alerts are still the old ones.

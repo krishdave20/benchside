@@ -20,6 +20,8 @@ import Lexicon
     let book: LocationBook
     let profile: ProfileKeeper
     let lexicon: LabLexicon
+    /// Kits share the locations, so they are part of what is in one.
+    let kits: ItemKeeper<ReagentKit>?
     let today: () -> CalendarDay
     /// Shows saved things on screen. Set by the app.
     var show: ([KeptThing]) -> Void = { _ in }
@@ -27,12 +29,13 @@ import Lexicon
 
     init(
         shelf: ItemKeeper<Stock>, book: LocationBook, profile: ProfileKeeper, lexicon: LabLexicon,
-        today: @escaping () -> CalendarDay = { .today }
+        kits: ItemKeeper<ReagentKit>? = nil, today: @escaping () -> CalendarDay = { .today }
     ) {
         self.shelf = shelf
         self.book = book
         self.profile = profile
         self.lexicon = lexicon
+        self.kits = kits
         self.today = today
     }
 
@@ -78,7 +81,7 @@ import Lexicon
 
     // MARK: Shared by bottles and locations
 
-    var finder: KeptFinder { KeptFinder(stocks: shelf.items, places: book.list, lexicon: lexicon) }
+    var finder: KeptFinder { KeptFinder(stocks: shelf.items, places: book.list, lexicon: lexicon, kits: kits?.items ?? []) }
     var text: StockText { StockText(places: book.list) }
 
     func choice(_ stock: Stock) -> ThingRequest.Choice { .init(id: stock.id, label: text.label(stock), spoken: text.label(stock, spoken: true)) }

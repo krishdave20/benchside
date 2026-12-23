@@ -3,13 +3,14 @@ import Foundation
 /// A bottle that is being typed in. No views, so tests reach it.
 struct StockDraft: Equatable {
     enum Problem: Error, Hashable {
-        case noName, noNumber, unreadable, notPositive, overOneHundredPercent
+        case noName, unreadable, notPositive, overOneHundredPercent
         /// Nothing would tell this bottle from one that is already saved.
         case twin
         case madeInTheFuture
     }
 
     var name = ""
+    /// Blank if the label gives no concentration.
     var number = ""
     var unit = LabelConcentration.Unit.milligramsPerMilliliter
     var note = ""
@@ -36,8 +37,10 @@ struct StockDraft: Equatable {
 
     init(_ stock: Stock, locale: Locale = .autoupdatingCurrent) {
         name = stock.name
-        number = NumberEntry.text(stock.concentration.number, locale: locale)
-        unit = stock.concentration.unit
+        if let concentration = stock.concentration {
+            number = NumberEntry.text(concentration.number, locale: locale)
+            unit = concentration.unit
+        }
         note = stock.note ?? ""
         place = stock.place
         made = stock.made
@@ -53,16 +56,7 @@ struct StockDraft: Equatable {
 
     func stock(among others: [Stock], locale: Locale = .autoupdatingCurrent, today: CalendarDay = .today) throws -> Stock {
         guard let name = name.nilIfBlank else { throw Problem.noName }
-        guard let typed = number.nilIfBlank else { throw Problem.noNumber }
-        guard let number = NumberEntry.read(typed, locale: locale) else { throw Problem.unreadable }
-        let concentration: LabelConcentration
-        do {
-            concentration = try LabelConcentration(number, unit)
-        } catch LabelConcentration.Problem.overOneHundredPercent {
-            throw Problem.overOneHundredPercent
-        } catch {
-            throw Problem.notPositive
-        }
+        let concentration = try number.nilIfBlank.map { try strength($0, locale) }
         if let made, made > lastDay(today: today) { throw Problem.madeInTheFuture }
         var stock = Stock(
             id: id ?? UUID(), name: name, concentration: concentration, note: note.nilIfBlank, location: place.location,
@@ -74,5 +68,16 @@ struct StockDraft: Equatable {
         stock.thawLimit = old?.thawLimit
         guard !others.contains(where: { $0.id != stock.id && $0.looksLike(stock) }) else { throw Problem.twin }
         return stock
+    }
+
+    private func strength(_ typed: String, _ locale: Locale) throws -> LabelConcentration {
+        guard let number = NumberEntry.read(typed, locale: locale) else { throw Problem.unreadable }
+        do {
+            return try LabelConcentration(number, unit)
+        } catch LabelConcentration.Problem.overOneHundredPercent {
+            throw Problem.overOneHundredPercent
+        } catch {
+            throw Problem.notPositive
+        }
     }
 }

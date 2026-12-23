@@ -1354,6 +1354,17 @@
         }
       }
     },
+    "week.methods.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles used: %1$@."
+          }
+        }
+      }
+    },
     "week.next": {
       "extractionState": "manual",
       "localizations": {

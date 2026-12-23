@@ -14,7 +14,7 @@ struct PasteJob {
     /// `box` takes the bottles that say nothing about where they are.
     static func stocks(_ shelf: ItemKeeper<Stock>, book: LocationBook, box: UUID? = nil) -> PasteJob {
         PasteJob(kind: .stocks) {
-            PasteShelf(stocks: shelf.items, places: book.list, box: box)
+            PasteShelf(stocks: shelf.items, places: book.list, box: box, filled: book.filledPlaces)
         } save: { plan in
             let undoPlaces = book.add(plan.newPlaces)
             let new = plan.ready.compactMap { if case .stock(let stock)? = $0.thing { stock } else { nil } }
@@ -27,13 +27,18 @@ struct PasteJob {
         }
     }
 
-    static func kits(_ lab: LabThings) -> PasteJob {
+    static func kits(_ lab: LabThings, book: LocationBook) -> PasteJob {
         PasteJob(kind: .kits) {
-            PasteShelf(kits: lab.kits.items, opened: Copy.text("kit.opened"))
+            PasteShelf(kits: lab.kits.items, places: book.list, filled: book.filledPlaces, opened: Copy.text("kit.opened"))
         } save: { plan in
             let new = plan.ready.compactMap { if case .kit(let kit)? = $0.thing { kit } else { nil } }
+            let undoPlaces = book.add(plan.newPlaces)
             for kit in new { lab.kits.put(kit) }
-            return { for kit in new { lab.kits.remove(kit.id) } }
+            for place in Set(new.compactMap(\.location)) { book.use(place) }
+            return {
+                for kit in new { lab.kits.remove(kit.id) }
+                undoPlaces()
+            }
         }
     }
 
@@ -94,6 +99,9 @@ struct PasteJob {
 }
 
 extension LocationBook {
+    /// Every spot with something in it.
+    var filledPlaces: Set<Place> { Set(list.all.flatMap { box in filled(in: box.id).keys.map { Place(box.id, $0) } }) }
+
     /// Adds locations, outer ones first. The undo leaves any that something has been put in since.
     func add(_ places: [Location]) -> @MainActor () -> Void {
         for place in places { put(place) }

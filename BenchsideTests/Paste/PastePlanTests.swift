@@ -70,8 +70,9 @@ struct PastePlanTests {
         let locale = Locale.autoupdatingCurrent
         try #require(locale.decimalSeparator == ".")
         var plan = PastePlan(sheet, shelf: shelf)
-        #expect(plan.items.map(\.need) == [.unit(50), .percent(10), .unclear("1,000 mM"), .amount, .notPositive, nil])
-        #expect(plan.bareNumber == 50 && plan.barePercent == 10 && plan.ready.count == 1)
+        #expect(plan.items.map(\.need) == [.unit(50), .percent(10), .unclear("1,000 mM"), nil, .notPositive, nil])
+        #expect(plan.bareNumber == 50 && plan.barePercent == 10 && plan.ready.count == 2)
+        #expect(try stock(plan.items[3]).concentration == nil && plan.items[3].notices == [.noStrength])
         sheet.unit = "µg/mL"
         sheet.percent = "% w/v"
         sheet.answer(3, .amount, "1000")
@@ -94,7 +95,8 @@ struct PastePlanTests {
     @Test func plainLinesWorkToo() throws {
         let plan = PastePlan(PasteSheet("# My list\n- 10X Example A\n- Example B (50 mg/mL), old\n- Example C", kind: .stocks), shelf: shelf)
         #expect(plan.items.map(\.name) == ["My list", "Example A", "Example B", "Example C"])
-        #expect(plan.items[0].isSkipped && plan.waiting.map(\.name) == ["Example C"])
+        #expect(plan.items[0].isSkipped && plan.waiting.isEmpty)
+        #expect(try stock(plan.items[3]).concentration == nil && plan.items[3].notices == [.noStrength])
         #expect(try stock(plan.items[2]).note == "old")
     }
 

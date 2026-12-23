@@ -14,6 +14,7 @@ struct KitDraft: Equatable, Identifiable {
     /// One thing on each line.
     var contents = ""
     var note = ""
+    var place = Place()
     let id: UUID
     let isNew: Bool
 
@@ -30,6 +31,7 @@ struct KitDraft: Equatable, Identifiable {
         expires = kit.expires
         contents = kit.contents?.joined(separator: "\n") ?? ""
         note = kit.note ?? ""
+        place = kit.place
     }
 
     mutating func addLine() {
@@ -50,12 +52,16 @@ struct KitDraft: Equatable, Identifiable {
         // A list from somewhere else can be pasted in here with its bullets.
         let contents = PastedTable.words(contents)
         return ReagentKit(
-            id: id, name: name, setup: setup.inOrder, expires: expires, contents: contents.isEmpty ? nil : contents, note: note.nilIfBlank)
+            id: id, name: name, setup: setup.inOrder, expires: expires, contents: contents.isEmpty ? nil : contents, note: note.nilIfBlank,
+            location: place.location, spot: place.location == nil ? nil : place.spot)
     }
 }
 
 /// Words for a kit.
 struct KitText {
+    /// Needed to name a location, as for a bottle.
+    var places = LocationList()
+
     func line(_ setup: ReagentKit.Setup, spoken: Bool = false) -> String {
         "\(setup.text), \(StockText().day(setup.day, spoken: spoken))"
     }
@@ -66,9 +72,9 @@ struct KitText {
         return details.isEmpty ? Copy.text("kit.nothing", kit.name) : "\(kit.name): \(details.joined(separator: "; "))"
     }
 
-    /// What was done, the expiry date, what is in it and the note.
+    /// Where it is, what was done, the expiry date, what is in it and the note.
     func details(_ kit: ReagentKit, spoken: Bool = false) -> [String] {
-        kit.setup.map { line($0, spoken: spoken) }
+        [places.label(kit.place)].compactMap(\.self) + kit.setup.map { line($0, spoken: spoken) }
             + [kit.expires.map { StockText().expiry($0, spoken: spoken) }, kit.contents?.joined(separator: ", "), kit.note].compactMap(\.self)
     }
 }

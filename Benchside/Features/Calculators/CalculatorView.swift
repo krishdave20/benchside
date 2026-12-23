@@ -15,6 +15,7 @@ struct CalculatorView: View {
     @Environment(ItemKeeper<Pipette>.self) private var rack
     @Environment(ItemKeeper<Tube>.self) private var tubes
     @Environment(SessionLog.self) private var log
+    @Environment(ProfileKeeper.self) private var profile
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let last: CalculatorForm.Entries?
@@ -104,6 +105,7 @@ struct CalculatorView: View {
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
             if let answer = form.logged(outcome) { KeepLine(answer: answer, kept: $kept) }
+            if let made = form.madeBottle(initials: profile.profile.initials) { SaveAsBottle(draft: made) }
         }
     }
 

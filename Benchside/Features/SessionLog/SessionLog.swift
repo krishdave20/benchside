@@ -83,14 +83,21 @@ import Observation
     }
 
     /// A calculation somebody asked to keep. Outside a session it goes with the loose notes.
-    @discardableResult func keep(_ calculation: LoggedCalculation) -> Bool {
+    @discardableResult func keep(_ calculation: LoggedCalculation) -> Bool { keepEntry(calculation) != nil }
+
+    /// The same, and says which entry it became.
+    func keepEntry(_ calculation: LoggedCalculation) -> LogEntry.ID? {
         let content = LogEntry.Content.calculation(calculation)
-        if add(content) { return true }
+        let entry = LogEntry(content, at: now())
+        if change({ session, _ in try session.add(entry) }) { return entry.id }
         // A number that cannot be written down would stop every later note from being saved too.
-        guard content.values.allSatisfy(\.value.isFinite) else { return false }
-        looseNotes.put(LogEntry(content, at: now()))
-        return true
+        guard content.values.allSatisfy(\.value.isFinite) else { return nil }
+        looseNotes.put(entry)
+        return entry.id
     }
+
+    /// Takes back an entry that was only just written. The screen that wrote it has its own Undo.
+    func takeBack(_ id: LogEntry.ID) { if remove(id) { removed = nil } }
 
     // MARK: Changing and deleting
 

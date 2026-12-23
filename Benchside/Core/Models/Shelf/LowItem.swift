@@ -8,4 +8,7 @@ struct LowItem: Identifiable, Codable, Hashable, Sendable {
     var day: CalendarDay
     /// Such as how many, or the catalog number. Items saved before have none.
     var note: String?
+    /// The bottle it was, with its label and place as they were then, because an empty bottle is
+    /// often thrown out before the new one comes. Nil for anything else, and for older items.
+    var bottle: Stock?
 }

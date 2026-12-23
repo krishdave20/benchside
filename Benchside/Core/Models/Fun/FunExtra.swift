@@ -6,7 +6,7 @@ enum FunExtra: String, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
 }
 
-/// Extras come in bundles, so that the Features page has a few switches and not dozens. A new bundle
+/// Extras come in bundles, so that the Extras page has a few switches and not dozens. A new bundle
 /// goes here and gets its own list of things.
 enum ExtraBundle: String, CaseIterable, Identifiable, Sendable {
     case fun

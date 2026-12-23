@@ -1,6 +1,8 @@
 import Foundation
 
 extension LabHandler {
+    private var kitText: KitText { KitText(places: book?.list ?? LocationList()) }
+
     func kit(_ request: ThingRequest) -> Decision? {
         guard let name = request.name?.nilIfBlank else {
             return Decision(plan: .missing(.name, question: Copy.text("kit.ask.name")))
@@ -8,7 +10,7 @@ extension LabHandler {
         let kits = request.picked[.name].map { id in lab.kits[id].map { [$0] } ?? [] } ?? lab.kits.items.filter { $0.isCalled(name) }
         guard kits.count <= 1 else {
             let choices = kits.map {
-                ThingRequest.Choice(id: $0.id, label: KitText().label($0), spoken: KitText().label($0, spoken: true))
+                ThingRequest.Choice(id: $0.id, label: kitText.label($0), spoken: kitText.label($0, spoken: true))
             }
             return Decision(plan: .which(.name, choices))
         }
@@ -30,37 +32,39 @@ extension LabHandler {
             return change(old, to: old.adding(line, on: day))
         case .find:
             guard let kit = kits.first else { return refused(Copy.text("kit.unknown", name)) }
-            guard case .words(let what)? = request.details[.text] else { return answer { KitText().label(kit, spoken: $0) } }
+            guard case .words(let what)? = request.details[.text] else { return answer { kitText.label(kit, spoken: $0) } }
             // Only what somebody wrote down. The first "Ethanol added" says nothing about being opened.
             let lines = kit.setup.filter { Self.isAbout(what, $0.text) }
             return answer { spoken in
-                let all = KitText().label(kit, spoken: spoken)
+                let all = kitText.label(kit, spoken: spoken)
                 guard lines.isEmpty else {
-                    return "\(kit.name): \(lines.map { KitText().line($0, spoken: spoken) }.joined(separator: "; "))"
+                    return "\(kit.name): \(lines.map { kitText.line($0, spoken: spoken) }.joined(separator: "; "))"
                 }
                 return kit.setup.isEmpty ? all : "\(Copy.text("kit.noDay")) \(all)"
             }
         case .remove:
             guard let kit = kits.first else { return refused(Copy.text("kit.unknown", name)) }
-            return ready({ Copy.text("kept.delete", KitText().label(kit, spoken: $0)) }) { [self] in
+            return ready({ Copy.text("kept.delete", kitText.label(kit, spoken: $0)) }) { [self] in
                 lab.kits.remove(kit.id)
-                return finished(Copy.text("pipette.deleted", kit.name)) { [self] in lab.kits.put(kit) }
+                return finished(Copy.text("pipette.deleted", kit.name)) { [self] in
+                    if let book { book.putBack(kit, in: lab.kits) } else { lab.kits.put(kit) }
+                }
             }
         case .open, .start, .end: return nil
         }
     }
 
     private func add(_ kit: ReagentKit) -> Decision {
-        ready({ Copy.text("kit.make", KitText().label(kit, spoken: $0)) }) { [self] in
+        ready({ Copy.text("kit.make", kitText.label(kit, spoken: $0)) }) { [self] in
             lab.kits.put(kit)
-            return finished(Copy.text("kept.added", KitText().label(kit))) { [self] in lab.kits.remove(kit.id) }
+            return finished(Copy.text("kept.added", kitText.label(kit))) { [self] in lab.kits.remove(kit.id) }
         }
     }
 
     private func change(_ old: ReagentKit, to new: ReagentKit) -> Decision {
         let line = new.setup.first { new in !old.setup.contains { $0.id == new.id } }
         func words(_ spoken: Bool) -> String {
-            Copy.text("kit.note", old.name, line.map { KitText().line($0, spoken: spoken) } ?? "")
+            Copy.text("kit.note", old.name, line.map { kitText.line($0, spoken: spoken) } ?? "")
         }
         return ready(words) { [self] in
             guard let line, var now = lab.kits[old.id] else { throw ShelfHandler.Changed() }

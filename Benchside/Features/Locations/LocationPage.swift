@@ -6,11 +6,13 @@ struct LocationPage: View {
     let deleted: (UndoOffer) -> Void
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @Environment(ProfileKeeper.self) private var profile
     @Environment(\.dismiss) private var dismiss
     @State private var editing: LocationDraft?
     @State private var asking: LocationDraft?
     @State private var label: StockDraft?
+    @State private var kit: KitDraft?
     @State private var toDelete: Location?
     @State private var offer: UndoOffer?
 
@@ -50,11 +52,13 @@ struct LocationPage: View {
         .sheet(item: $editing) { LocationEditor(draft: $0) }
         .sheet(item: $asking) { KindQuestion(draft: $0) }
         .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $kit) { draft in KitEditor(draft: draft, deleted: { offer = $0 }) }
     }
 
     private func contents(_ location: Location?) -> some View {
         let inner = book.list.locations(in: id)
         let stocks = shelf.items.filter { $0.location == id }.onShelf
+        let kits = lab.kits.items.filter { $0.location == id }.byName
         return List {
             // Only when it is inside something. Otherwise it would repeat the title.
             if let parent = book.list.label(book.list[id]?.inside) {
@@ -90,14 +94,15 @@ struct LocationPage: View {
                 SheetTitle("place.stocks")
                 BottleRows(bottles: stocks) { label = StockDraft($0) }
             }
-            if inner.isEmpty, stocks.isEmpty {
+            KitRows(kits: kits) { kit = KitDraft($0) }
+            if inner.isEmpty, stocks.isEmpty, kits.isEmpty {
                 Text(Copy.text("place.nothing")).foregroundStyle(Look.faintInk).onPage()
             }
             if location != nil {
                 Button(action: addBottle) {
                     Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(InkButtonStyle(isProminent: stocks.isEmpty))
+                .buttonStyle(InkButtonStyle(isProminent: stocks.isEmpty && kits.isEmpty))
                 .onPage()
             }
         }
@@ -123,6 +128,22 @@ struct BottleRows: View {
                 .buttonStyle(.plain)
                 .accessibilityHint(Copy.text("stock.edit.hint"))
                 .onSheet(row: index, of: bottles.count)
+        }
+    }
+}
+
+/// Kits as rows that open, under their own title. Nothing at all if there are none.
+struct KitRows: View {
+    let kits: [ReagentKit]
+    let open: (ReagentKit) -> Void
+
+    var body: some View {
+        if !kits.isEmpty { SheetTitle("kit.title") }
+        ForEach(Array(kits.enumerated()), id: \.element.id) { index, kit in
+            Button { open(kit) } label: { KitRow(kit: kit) }
+                .buttonStyle(.plain)
+                .accessibilityHint(Copy.text("kit.edit.hint"))
+                .onSheet(row: index, of: kits.count, hasIcon: false)
         }
     }
 }

@@ -254,160 +254,6 @@
         }
       }
     },
-    "feature.calculators": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculators"
-          }
-        }
-      }
-    },
-    "feature.calculators.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dilutions, gels, digests, cell counts and more. Each one shows its formula."
-          }
-        }
-      }
-    },
-    "feature.notes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notes"
-          }
-        }
-      }
-    },
-    "feature.notes.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write something down, in a session or out of one, and tag it to find it later."
-          }
-        }
-      }
-    },
-    "feature.protocols": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protocols"
-          }
-        }
-      }
-    },
-    "feature.protocols.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste a protocol or write it out, then follow it one big step at a time. It keeps your place if you close the app."
-          }
-        }
-      }
-    },
-    "feature.sessions": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench sessions"
-          }
-        }
-      }
-    },
-    "feature.sessions.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start one at the bench. Timers, notes and the calculations you say or type go into one record, kept in the Notebook tab."
-          }
-        }
-      }
-    },
-    "feature.stocks": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My stocks"
-          }
-        }
-      }
-    },
-    "feature.stocks.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save what's on a bottle's label. Dilution calculators can fill in the concentration from it."
-          }
-        }
-      }
-    },
-    "feature.timers": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timers"
-          }
-        }
-      }
-    },
-    "feature.timers.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run several at once. Allow notifications and each one tells you when it ends, even with the app closed."
-          }
-        }
-      }
-    },
-    "feature.voice": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice"
-          }
-        }
-      }
-    },
-    "feature.voice.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask for a calculation, set a timer or keep a note out loud. Tap the microphone, or turn on \"Hey Erlen\" and start with those two words."
-          }
-        }
-      }
-    },
     "habits.body": {
       "extractionState": "manual",
       "localizations": {
@@ -481,6 +327,853 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suggestions"
+          }
+        }
+      }
+    },
+    "howto.calculators": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculators"
+          }
+        }
+      }
+    },
+    "howto.calculators.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilutions, gels, cell counts, master mixes and more."
+          }
+        }
+      }
+    },
+    "howto.calculators.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Tools"
+          }
+        }
+      }
+    },
+    "howto.calculators.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how much 100x amp for 10 mL"
+          }
+        }
+      }
+    },
+    "howto.calculators.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 to 50 dilution in 10 mL"
+          }
+        }
+      }
+    },
+    "howto.calculators.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "make it 20 mL"
+          }
+        }
+      }
+    },
+    "howto.calculators.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Tools at the bottom of the Bench page and pick what you're making."
+          }
+        }
+      }
+    },
+    "howto.calculators.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in the boxes. The answer comes with its formula, so you can check it."
+          }
+        }
+      }
+    },
+    "howto.calculators.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or ask out loud. If a number is missing, Erlen asks for it."
+          }
+        }
+      }
+    },
+    "howto.day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day"
+          }
+        }
+      }
+    },
+    "howto.day.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type what's on, and get a schedule."
+          }
+        }
+      }
+    },
+    "howto.day.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day"
+          }
+        }
+      }
+    },
+    "howto.day.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plan my day"
+          }
+        }
+      }
+    },
+    "howto.day.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add PCR at 2 to my day"
+          }
+        }
+      }
+    },
+    "howto.day.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's next"
+          }
+        }
+      }
+    },
+    "howto.day.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Plan my day on the Bench page and type what's on today, one thing on each line. Add a time or a length if you know it, like \"PCR at 2\" or \"email 20 min\"."
+          }
+        }
+      }
+    },
+    "howto.day.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Add. Everything gets a clock time, around your meetings, and short tasks go into the waits of your protocols."
+          }
+        }
+      }
+    },
+    "howto.day.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the circle when something is done. Running late? The rest moves by itself."
+          }
+        }
+      }
+    },
+    "howto.day.step.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunch and the time you leave are under Options."
+          }
+        }
+      }
+    },
+    "howto.notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notebook"
+          }
+        }
+      }
+    },
+    "howto.notes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes and past sessions, easy to find again."
+          }
+        }
+      }
+    },
+    "howto.notes.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Notebook"
+          }
+        }
+      }
+    },
+    "howto.notes.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "note that the pellet looked small"
+          }
+        }
+      }
+    },
+    "howto.notes.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remember to order more tips"
+          }
+        }
+      }
+    },
+    "howto.notes.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Write a note, or say it. It works in a session and out of one."
+          }
+        }
+      }
+    },
+    "howto.notes.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Notebook tab keeps your sessions, notes and stocks together. Put them under topics, or search for a word."
+          }
+        }
+      }
+    },
+    "howto.parts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One thing at a time"
+          }
+        }
+      }
+    },
+    "howto.protocols": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
+          }
+        }
+      }
+    },
+    "howto.protocols.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow one step at a time, hands-free if you like."
+          }
+        }
+      }
+    },
+    "howto.protocols.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Protocols"
+          }
+        }
+      }
+    },
+    "howto.protocols.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "next step"
+          }
+        }
+      }
+    },
+    "howto.protocols.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "start the timer"
+          }
+        }
+      }
+    },
+    "howto.protocols.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "say that again"
+          }
+        }
+      }
+    },
+    "howto.protocols.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste one of your own with Add a protocol, or open one of the ready-made ones."
+          }
+        }
+      }
+    },
+    "howto.protocols.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start it. Each step fills the screen, and it keeps your place if you close the app."
+          }
+        }
+      }
+    },
+    "howto.protocols.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a time in a step to start its timer. If a step needs math, the calculator is on it too."
+          }
+        }
+      }
+    },
+    "howto.protocols.step.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change a step while you work, and choose later if the saved protocol should change as well."
+          }
+        }
+      }
+    },
+    "howto.say": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things to say"
+          }
+        }
+      }
+    },
+    "howto.sessions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bench sessions"
+          }
+        }
+      }
+    },
+    "howto.sessions.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One record of what you did at the bench."
+          }
+        }
+      }
+    },
+    "howto.sessions.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the Bench page"
+          }
+        }
+      }
+    },
+    "howto.sessions.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "note that the pellet looked small"
+          }
+        }
+      }
+    },
+    "howto.sessions.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how long is left"
+          }
+        }
+      }
+    },
+    "howto.sessions.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Start a session when you get to the bench. The screen stays on if Hey Erlen is on."
+          }
+        }
+      }
+    },
+    "howto.sessions.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work as usual. Your timers, notes and calculations go into the record by themselves."
+          }
+        }
+      }
+    },
+    "howto.sessions.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap End session when you're done. The record is in the Notebook tab, ready to share."
+          }
+        }
+      }
+    },
+    "howto.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start here"
+          }
+        }
+      }
+    },
+    "howto.start.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the Bench page, tap the microphone and say what you need, like \"set a timer for 5 minutes\". Stop talking and it's done."
+          }
+        }
+      }
+    },
+    "howto.start.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If Erlen asks something back, answer out loud. The microphone is already open."
+          }
+        }
+      }
+    },
+    "howto.start.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed your mind? Say \"scratch that\". Everything also has a button, so you never have to talk."
+          }
+        }
+      }
+    },
+    "howto.stocks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stocks, kits and locations"
+          }
+        }
+      }
+    },
+    "howto.stocks.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you have, and where it is."
+          }
+        }
+      }
+    },
+    "howto.stocks.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open My stocks"
+          }
+        }
+      }
+    },
+    "howto.stocks.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add a bottle of ethanol"
+          }
+        }
+      }
+    },
+    "howto.stocks.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "where is the ethanol"
+          }
+        }
+      }
+    },
+    "howto.stocks.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "running low on tips"
+          }
+        }
+      }
+    },
+    "howto.stocks.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In My stocks, add a bottle with what its label says."
+          }
+        }
+      }
+    },
+    "howto.stocks.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a list already? Copy it from Notion, a spreadsheet or a message and choose Paste a list. You check it before it's saved."
+          }
+        }
+      }
+    },
+    "howto.stocks.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give a bottle a location, down to the spot in the box. The place names are yours."
+          }
+        }
+      }
+    },
+    "howto.timers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers"
+          }
+        }
+      }
+    },
+    "howto.timers.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As many as you need, each with a name."
+          }
+        }
+      }
+    },
+    "howto.timers.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Timers"
+          }
+        }
+      }
+    },
+    "howto.timers.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set a timer for 10 minutes for the gel"
+          }
+        }
+      }
+    },
+    "howto.timers.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 minutes for the wash and 10 for the gel"
+          }
+        }
+      }
+    },
+    "howto.timers.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how long is left on the gel"
+          }
+        }
+      }
+    },
+    "howto.timers.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start one in the Timers tab, or say it with a name so you can tell them apart."
+          }
+        }
+      }
+    },
+    "howto.timers.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications, and each one tells you when it ends, even with the app closed."
+          }
+        }
+      }
+    },
+    "howto.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talking to Erlen"
+          }
+        }
+      }
+    },
+    "howto.voice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask, answer, correct, take it back."
+          }
+        }
+      }
+    },
+    "howto.voice.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the Bench page"
+          }
+        }
+      }
+    },
+    "howto.voice.say.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how much 100x amp for 10 mL"
+          }
+        }
+      }
+    },
+    "howto.voice.say.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's 12 times 8"
+          }
+        }
+      }
+    },
+    "howto.voice.say.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scratch that"
+          }
+        }
+      }
+    },
+    "howto.voice.step.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the microphone and talk the way you would to a labmate. A short pause means you're done."
+          }
+        }
+      }
+    },
+    "howto.voice.step.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer a question right after it's asked. No tap and no name needed."
+          }
+        }
+      }
+    },
+    "howto.voice.step.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To correct something, say it: \"nope, 20\". To undo it, say \"scratch that\"."
+          }
+        }
+      }
+    },
+    "howto.voice.step.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gloves on? Turn on Hey Erlen next to the microphone. Then start with \"Hey Erlen\" and leave the phone alone."
           }
         }
       }
@@ -1613,7 +2306,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bingo, a rotor game, a victory stamp and labware friends. All off until you turn them on in Settings, under Features."
+            "value": "Bingo, a rotor game, a victory stamp and labware friends. All off until you turn them on in Settings, under Extras."
           }
         }
       }
@@ -1680,6 +2373,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "During a session you can say \"Hey Erlen\" from any tab. A line at the bottom shows when the microphone is on, with a button to mute it. The screen stays on until the session ends."
+          }
+        }
+      }
+    },
+    "news.howto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A page that shows you how"
+          }
+        }
+      }
+    },
+    "news.howto.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use the app, at the top of Settings. A short start, then each part with its steps and things to say."
           }
         }
       }
@@ -2124,6 +2839,28 @@
         }
       }
     },
+    "news.shelf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your shelf, joined up"
+          }
+        }
+      }
+    },
+    "news.shelf.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save what you made as a bottle, keep bottles that have no concentration, and give kits a location. When something you ran out of arrives, the new bottle goes back in the same place."
+          }
+        }
+      }
+    },
     "news.speaking": {
       "extractionState": "manual",
       "localizations": {
@@ -2229,7 +2966,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap Erlen on the Bench page, or the party popper in the corner. It is there if you turned the fun on under Features."
+            "value": "Tap Erlen on the Bench page, or the party popper in the corner. It is there if you turned the fun on under Extras."
           }
         }
       }
@@ -2834,7 +3571,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Features"
+            "value": "Extras"
           }
         }
       }
@@ -2901,6 +3638,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Address: the bench. Before that? Honestly... unclear."
+          }
+        }
+      }
+    },
+    "settings.howto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use the app"
           }
         }
       }

@@ -63,8 +63,8 @@ struct ToolsView: View {
     }
 }
 
-/// What is used while the pipette is in your hand. They are no `BenchTool`, because those are listed
-/// in Settings too. The raw value starts the name of the title in the string files.
+/// What is used while the pipette is in your hand. They are no `BenchTool`, because those are the
+/// things on the shelf. The raw value starts the name of the title in the string files.
 private enum AtBench: String, CaseIterable, Identifiable {
     case plate, mix, rotor, count
     var id: Self { self }

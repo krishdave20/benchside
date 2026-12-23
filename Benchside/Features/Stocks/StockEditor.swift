@@ -45,10 +45,10 @@ struct StockEditor: View {
                     }
                     if let bottle = draft.id.flatMap({ shelf[$0] }) {
                         ThawCard(bottle: bottle)
-                        LowButton(name: bottle.name)
+                        LowButton(bottle: bottle)
                         SessionsUsing(bottle: bottle.id)
                         Button {
-                            deleted(shelf.delete(bottle))
+                            deleted(shelf.delete(bottle, book: book))
                             dismiss()
                         } label: {
                             Label(Copy.text("stock.delete"), systemImage: "trash").frame(maxWidth: .infinity)
@@ -122,7 +122,7 @@ struct StockEditor: View {
             line("stock.name", .name, text: $draft.name, size: 32, hint: "stock.name.example")
                 .submitLabel(.next)
                 .onSubmit { focus = .number }
-            TapeLine(title: Copy.text("stock.concentration"), isWriting: focus == .number, letters: draft.number.count) {
+            TapeLine(title: Copy.text("stock.concentration.title"), isWriting: focus == .number, letters: draft.number.count) {
                 HStack(spacing: 10) {
                     entry("stock.concentration", .number, text: $draft.number, size: 28, hint: "stock.concentration.example")
                         .keyboardType(.decimalPad)
@@ -214,7 +214,8 @@ struct StockEditor: View {
                 Text(draft.unit.rawValue).font(Tape.marker(24))
                 Image(systemName: "chevron.up.chevron.down").font(.caption.bold()).foregroundStyle(Tape.pen)
             }
-            .foregroundStyle(Tape.ink)
+            // Without a number the unit says nothing about this bottle, so it is as pale as an example.
+            .foregroundStyle(draft.number.isBlank ? Tape.print : Tape.ink)
             .fixedSize()
             .frame(minHeight: 44)
             .contentShape(Rectangle())

@@ -4,7 +4,8 @@ extension PastePlan {
     // MARK: Kits
 
     /// Lines under a kit, or rows with its name again or none, are what is in it.
-    static func kits(_ sheet: PasteSheet, _ shelf: PasteShelf) -> [Item] {
+    static func kits(_ sheet: PasteSheet, _ shelf: PasteShelf, _ places: inout PastePlaces) -> [Item] {
+        var used = shelf.filled
         var groups: [(name: String?, rows: [PastedTable.Row])] = []
         let hasHeadings = sheet.table.rows.contains(where: \.isHeading)
         for row in sheet.table.rows {
@@ -24,11 +25,19 @@ extension PastePlan {
             var kit = ReagentKit(name: group.name ?? "")
             var contents: [String] = []
             var notes: [String] = []
+            // Read first, because a skipped kit must not make a location.
+            if sheet.skips[first.id] != true {
+                let (place, placeNotes, placeNotices) = Self.place(sheet, first, shelf, &places, used: used)
+                kit.place = place
+                notes += placeNotes
+                item.notices += placeNotices
+            }
             for row in group.rows {
                 let expires = day(sheet, row, .expires)
                 let opened = day(sheet, row, .opened, last: shelf.today)
                 item.notices += [opened.notice, expires.notice].compactMap(\.self)
                 var own = sheet.extras(row) + [opened.note, expires.note].compactMap(\.self)
+                if row.id != first.id { own += [sheet.labeled(row, .location), sheet.labeled(row, .spot)].compactMap(\.self) }
                 if let day = expires.day {
                     // Two dates in one kit belong to its parts, and neither is the kit's.
                     if row.id == first.id || kit.expires == day { kit.expires = day } else { own += [sheet.labeled(row, .expires)].compactMap(\.self) }
@@ -52,7 +61,10 @@ extension PastePlan {
             let isRepeated = kept.contains { $0.isCalled(name) }
             if isSaved { item.notices.insert(.similar, at: 0) } else if isRepeated { item.notices.insert(.repeated, at: 0) }
             item.isSkipped = isSkipped(sheet, first.id, usually: isSaved || isRepeated)
-            if !item.isSkipped { kept.append(kit) }
+            if !item.isSkipped {
+                kept.append(kit)
+                if kit.spot != nil { used.insert(kit.place) }
+            }
             return item
         }
     }

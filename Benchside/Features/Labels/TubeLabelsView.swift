@@ -20,6 +20,7 @@ struct TubeLabelsView: View {
     var body: some View {
         List {
             VStack(alignment: .leading, spacing: 14) {
+                if name.isBlank, last.isBlank { ListNote(words: Copy.text("labels.body"), labware: .tube, isEmpty: true) }
                 field("labels.name", .name, $name)
                 HStack(alignment: .bottom, spacing: 12) {
                     field("labels.first", .first, $first).keyboardType(.numberPad)

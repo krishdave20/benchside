@@ -95,3 +95,13 @@ private extension LocationHolder {
         list.all.contains { things(in: $0.id).contains(thing) }
     }
 }
+
+extension LocationBook {
+    /// Something deleted comes back where it was. If its spot was filled since, by anything at all,
+    /// it comes back to the box without one.
+    func putBack<Item: Stored>(_ item: Item, in keeper: ItemKeeper<Item>) {
+        var back = item
+        if back.spot != nil, occupant(of: back.place, besides: back.id) != nil { back.spot = nil }
+        keeper.put(back)
+    }
+}

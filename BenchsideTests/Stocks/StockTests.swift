@@ -78,7 +78,7 @@ struct StockTests {
     }
 
     @Test(arguments: [
-        ("", "50", StockDraft.Problem.noName), ("kan", " ", .noNumber), ("kan", "1,5", .unreadable), ("kan", "0", .notPositive),
+        ("", "50", StockDraft.Problem.noName), ("kan", "1,5", .unreadable), ("kan", "0", .notPositive),
     ])
     func aDraftSaysWhatIsWrong(name: String, number: String, problem: StockDraft.Problem) {
         #expect(throws: problem) { try StockDraft(name: name, number: number).stock(among: [], locale: us) }

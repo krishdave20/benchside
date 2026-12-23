@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, backup, locations, units, steps, calendars, look, voice, tell, about, features, news
+    case me, backup, locations, units, steps, calendars, look, voice, tell, about, howto, features, news
 
     var id: Self { self }
 
@@ -27,7 +27,8 @@ enum SettingsPage: String, Identifiable {
         case .voice: "speaker.wave.2"
         case .tell: "bubble.left.and.text.bubble.right"
         case .about: "flask"
-        case .features: "list.bullet"
+        case .howto: "book"
+        case .features: "party.popper"
         case .news: "newspaper"
         }
     }
@@ -46,6 +47,7 @@ struct SettingsView: View {
         NavigationStack(path: $path) {
             SettingsScroll(title: "tab.settings") {
                 MeetErlen()
+                rows([.howto])
                 SettingsSection(title: "settings.you") { rows([.me, .backup]) }
                 SettingsSection(title: "settings.lab") {
                     RuledRows(items: LabRow.all) { row in
@@ -80,11 +82,13 @@ struct SettingsView: View {
                 case .voice: VoicePicker(voices: voices)
                 case .tell: TellPage()
                 case .about: AboutErlen()
-                case .features: FeaturesPage(open: open)
+                case .features: FeaturesPage()
+                case .howto: HowToPage()
                 case .news: NewsPage()
                 }
             }
-            // My stocks and the calculators open here too, as the same pages.
+            .navigationDestination(for: HowTo.self) { HowToPartPage(part: $0, open: open) }
+            // How to use the app opens My stocks and Tools from here.
             .homePages(lexicon: lexicon)
         }
         #if DEBUG
@@ -106,7 +110,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
+    static let all = [LabRow.page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
 
     var id: String {
         switch self {
