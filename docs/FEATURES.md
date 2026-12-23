@@ -47,6 +47,36 @@ full. It is never the only way to do something.
 6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all
    move. Reduce Motion gets still versions, and nothing moves while a number is being read.
 
+## New from the user, 22 December 2026
+
+The user approved all of these. Phase 0 unless marked. Build the first three first, in order.
+
+1. **My stocks.** Save your own bottles once: name, concentration, and an optional note such as
+   where it is kept. Calculators and voice then use your stock, and always show which one they
+   used. With two bottles of the same thing, ask. Never guess a concentration.
+2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
+   undo, and your place is kept if the phone locks or the app closes. This is the plate place
+   keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
+3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
+   hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
+   about. It needs saved protocols first.
+
+Then:
+
+- **Plate map you can follow.** Paint samples onto a plate, then go well by well while
+  pipetting. It shares its grid with number 2.
+- **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
+  off each reagent as it goes in. This is also the missing master mix form.
+- **Snap the label.** Photograph a tube or bottle and read its name and concentration on the
+  phone. It fills in the form, and the person checks it before it is used.
+- **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
+  shows what you wrote and never gives its own advice on saving the experiment.
+- **The flask reacts to your day.** Sleepy on a long incubation, thrilled when a gel works.
+- **Failed experiment funeral.** A tiny send-off, then one line on what you learned, saved as a
+  note. Always optional.
+- **Lab year in review [phase 1].** Gels run, tubes spun, hours spent waiting on PCR. Made on the
+  phone from your own record.
+
 ## More calculators (stage 2)
 
 - DNA, RNA and protein concentration from absorbance, with 260/280 and 260/230 ratios
