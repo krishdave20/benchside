@@ -991,6 +991,17 @@
         }
       }
     },
+    "week.empty.pi.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open questions"
+          }
+        }
+      }
+    },
     "wrap.done.line.1": {
       "extractionState": "manual",
       "localizations": {
