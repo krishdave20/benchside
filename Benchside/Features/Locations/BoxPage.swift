@@ -9,12 +9,14 @@ struct BoxPage: View {
     private enum Page: Identifiable {
         case filling(Well)
         case bottle(StockDraft)
+        case kit(KitDraft)
         case others
 
         var id: String {
             switch self {
             case .filling(let well): "fill \(well.name)"
             case .bottle(let draft): "bottle \(draft.id?.uuidString ?? "new")"
+            case .kit(let draft): "kit \(draft.id)"
             case .others: "others"
             }
         }
@@ -25,6 +27,7 @@ struct BoxPage: View {
 
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @Environment(ProfileKeeper.self) private var profile
     @State private var page: Page?
     @State private var swap: Swap?
@@ -62,6 +65,7 @@ struct BoxPage: View {
             switch page {
             case .filling(let well): SpotFiller(location: location, spot: well, isNew: { add(at: well) }, picked: { move($0, to: well) })
             case .bottle(let draft): StockEditor(draft: draft, deleted: { offer = $0 }, takesLists: true)
+            case .kit(let draft): KitEditor(draft: draft, deleted: { offer = $0 })
             case .others: OtherThings(location: location)
             }
         }
@@ -75,13 +79,13 @@ struct BoxPage: View {
         }
     }
 
-    private func name(_ thing: UUID) -> String { shelf[thing]?.name ?? "?" }
+    private func name(_ thing: UUID) -> String { PlacedThings(shelf: shelf, lab: lab).name(thing) }
 
     private func open(_ well: Well) {
-        if let bottle = book.filled(in: location.id)[well].flatMap({ shelf[$0] }) {
-            page = .bottle(StockDraft(bottle))
-        } else {
-            page = .filling(well)
+        switch book.filled(in: location.id)[well].flatMap({ PlacedThings(shelf: shelf, lab: lab)[$0] }) {
+        case .bottle(let bottle): page = .bottle(StockDraft(bottle))
+        case .kit(let kit): page = .kit(KitDraft(kit))
+        case nil: page = .filling(well)
         }
     }
 
@@ -115,7 +119,7 @@ struct BoxPage: View {
     }
 }
 
-/// What to put in an empty spot: a new bottle, or one that is already saved.
+/// What to put in an empty spot: a new bottle, or a bottle or kit that is already saved.
 private struct SpotFiller: View {
     let location: Location
     let spot: Well
@@ -123,11 +127,13 @@ private struct SpotFiller: View {
     let picked: (UUID) -> Void
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let loose = Set(book.loose(in: location.id))
         let bottles = shelf.items.onShelf
+        let kits = lab.kits.items.byName
         NavigationStack {
             List {
                 Button(action: isNew) {
@@ -136,8 +142,9 @@ private struct SpotFiller: View {
                 .buttonStyle(InkButtonStyle(isProminent: true))
                 .onPage()
                 // The ones that are in this box already, but nobody has said where.
-                section("place.spot.loose", bottles.filter { loose.contains($0.id) })
-                section("place.spot.saved", bottles.filter { !loose.contains($0.id) })
+                section("place.spot.loose", bottles.filter { loose.contains($0.id) }, kits.filter { loose.contains($0.id) })
+                section("place.spot.saved", bottles.filter { !loose.contains($0.id) }, [])
+                section("kit.title", [], kits.filter { !loose.contains($0.id) })
             }
             .placeSheets(title: Copy.text("place.spot.fill", spot.name))
             .toolbar {
@@ -147,16 +154,23 @@ private struct SpotFiller: View {
         .tint(Look.accent)
     }
 
-    @ViewBuilder private func section(_ title: String, _ bottles: [Stock]) -> some View {
-        if !bottles.isEmpty {
+    private func pick(_ thing: UUID) {
+        dismiss()
+        picked(thing)
+    }
+
+    @ViewBuilder private func section(_ title: String, _ bottles: [Stock], _ kits: [ReagentKit]) -> some View {
+        if !bottles.isEmpty || !kits.isEmpty {
             SheetTitle(title)
             ForEach(Array(bottles.enumerated()), id: \.element.id) { index, stock in
-                Button {
-                    dismiss()
-                    picked(stock.id)
-                } label: { BottleRow(stock: stock, twins: 1) }
+                Button { pick(stock.id) } label: { BottleRow(stock: stock, twins: 1) }
                     .buttonStyle(.plain)
-                    .onSheet(row: index, of: bottles.count)
+                    .onSheet(row: index, of: bottles.count + kits.count)
+            }
+            ForEach(Array(kits.enumerated()), id: \.element.id) { index, kit in
+                Button { pick(kit.id) } label: { KitRow(kit: kit) }
+                    .buttonStyle(.plain)
+                    .onSheet(row: bottles.count + index, of: bottles.count + kits.count, hasIcon: false)
             }
         }
     }
@@ -167,15 +181,19 @@ private struct OtherThings: View {
     let location: Location
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @Environment(\.dismiss) private var dismiss
     @State private var label: StockDraft?
+    @State private var kit: KitDraft?
     @State private var offer: UndoOffer?
 
     var body: some View {
         NavigationStack {
             List {
                 let inner = book.list.locations(in: location.id)
-                let bottles = book.loose(in: location.id).compactMap { shelf[$0] }
+                let loose = book.loose(in: location.id)
+                let bottles = loose.compactMap { shelf[$0] }
+                let kits = loose.compactMap { lab.kits[$0] }
                 if !inner.isEmpty {
                     SheetTitle("place.inner")
                     LocationRows(locations: inner) { offer = $0 }
@@ -184,6 +202,7 @@ private struct OtherThings: View {
                     SheetTitle("place.stocks")
                     BottleRows(bottles: bottles) { label = StockDraft($0) }
                 }
+                KitRows(kits: kits) { kit = KitDraft($0) }
             }
             .placeSheets(title: location.name)
             .toolbar {
@@ -193,6 +212,7 @@ private struct OtherThings: View {
         .tint(Look.accent)
         .offersUndo($offer)
         .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $kit) { draft in KitEditor(draft: draft, deleted: { offer = $0 }) }
     }
 }
 

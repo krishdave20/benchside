@@ -46,6 +46,8 @@ struct RecipeCheck: Hashable, Sendable {
         /// The label and the recipe measure different things, such as mg/mL and mM. Turning one into
         /// the other takes a molecular weight, and the app does not guess one.
         case otherUnits([Stock])
+        /// There is a bottle, but no label gives a concentration, so there is nothing to work with.
+        case noStrength([Stock])
     }
 
     struct Line: Identifiable, Hashable, Sendable {
@@ -88,9 +90,11 @@ struct RecipeCheck: Hashable, Sendable {
         guard !bottles.isEmpty else { return .notSaved }
         guard case .concentration(let wanted) = amount else { return .ready(bottles.map { Use(stock: $0, record: nil) }) }
         let pairs = bottles.compactMap { stock in
-            ConcentrationPair(stock: stock.concentration.value, target: wanted.value).map { (stock, $0) }
+            stock.concentration.flatMap { ConcentrationPair(stock: $0.value, target: wanted.value) }.map { (stock, $0) }
         }
-        guard !pairs.isEmpty else { return .otherUnits(bottles) }
+        let labeled = bottles.filter { $0.concentration != nil }
+        guard !labeled.isEmpty else { return .noStrength(bottles) }
+        guard !pairs.isEmpty else { return .otherUnits(labeled) }
         // The same C1V1 = C2V2 as the calculator. It throws when the stock is too weak.
         let uses = pairs.compactMap { stock, pair in
             (try? pair.stockVolume(finalVolume: volume, pipetting: .appDefault)).map {

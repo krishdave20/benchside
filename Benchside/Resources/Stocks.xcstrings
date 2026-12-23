@@ -40,7 +40,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "50"
+            "value": "None"
           }
         }
       }
@@ -419,17 +419,6 @@
         }
       }
     },
-    "stock.problem.noNumber": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The concentration is missing. Copy it from the label."
-          }
-        }
-      }
-    },
     "stock.problem.notPositive": {
       "extractionState": "manual",
       "localizations": {
@@ -668,6 +657,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expiry date was %@"
+          }
+        }
+      }
+    },
+    "stock.concentration.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentration, if the label has one"
+          }
+        }
+      }
+    },
+    "stock.offer.noStrength": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ bottle has no concentration on its label, so there's nothing to fill in."
+          }
+        }
+      }
+    },
+    "stock.madeInto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as a bottle"
+          }
+        }
+      }
+    },
+    "stock.madeInto.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottle saved"
+          }
+        }
+      }
+    },
+    "tool.recipes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipes"
+          }
+        }
+      }
+    },
+    "tool.kits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kits"
+          }
+        }
+      }
+    },
+    "tool.low": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running low"
+          }
+        }
+      }
+    },
+    "tool.labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tube labels"
           }
         }
       }

@@ -4,7 +4,8 @@ import Foundation
 struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     let id: UUID
     var name: String
-    var concentration: LabelConcentration
+    /// Nil for a bottle whose label gives none, such as media or ethanol. Never filled in or guessed.
+    var concentration: LabelConcentration?
     /// Anything else that tells it apart from its twin.
     var note: String?
     // Bottles saved before these three existed have none of them. Reading a missing optional gives
@@ -26,7 +27,7 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     var thawLimit: Int?
 
     init(
-        id: UUID = UUID(), name: String, concentration: LabelConcentration, note: String? = nil,
+        id: UUID = UUID(), name: String, concentration: LabelConcentration? = nil, note: String? = nil,
         location: UUID? = nil, spot: Well? = nil, made: CalendarDay? = nil, initials: String? = nil,
         expires: CalendarDay? = nil
     ) {

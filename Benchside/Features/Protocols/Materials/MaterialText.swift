@@ -5,13 +5,12 @@ import Foundation
     let materials: MaterialDesk
     private var stocks: StockText { StockText(places: materials.book.list) }
 
-    /// "50 mg/mL, C4, Box A, Freezer 2. Running low." The strength is always there, because a list
-    /// that says only "PBS" fits a bottle of 10X too.
+    /// "50 mg/mL, C4, Box A, Freezer 2. Running low." The strength is there whenever the label has
+    /// one, because a list that says only "PBS" fits a bottle of 10X too.
     func line(_ stock: Stock, spoken: Bool = false, inside root: Location? = nil) -> String {
         let text = stocks
-        let strength = text.concentration(stock.concentration, spoken: spoken)
-        let first = [strength, place(stock, inside: root)].compactMap(\.self).joined(separator: ", ")
-        return ([first] + warnings(stock, spoken: spoken)).joined(separator: ". ")
+        let first = [text.strength(stock, spoken: spoken), place(stock, inside: root)].compactMap(\.self).joined(separator: ", ")
+        return ([first.nilIfBlank ?? Copy.text("getout.saved")] + warnings(stock, spoken: spoken)).joined(separator: ". ")
     }
 
     /// "C4, Box A". Under a heading that says "Freezer 2", that part is left out.
@@ -56,7 +55,7 @@ struct UsedBottleText {
 
     func label(_ used: UsedBottle, spoken: Bool = false) -> String {
         [
-            used.name, stocks.concentration(used.concentration, spoken: spoken),
+            used.name, used.concentration.map { stocks.concentration($0, spoken: spoken) },
             used.made.map { Copy.text("stock.made.on", stocks.day($0, spoken: spoken)) }, expiry(used, spoken: spoken), used.note,
         ].compactMap(\.self).joined(separator: ", ")
     }

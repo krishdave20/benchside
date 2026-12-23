@@ -24,7 +24,7 @@ extension ShelfHandler {
             if query.made != nil { undated = self.undated(query, in: nil) }
             return answer(finder.things(query, in: nil), to: request, made: query.made, undated)
         case .at(let place):
-            if request.name == nil, request.kind != .location { query.kinds = [.stock, .location] }
+            if request.name == nil, request.kind != .location { query.kinds = [.stock, .kit, .location] }
             if query.made != nil { undated = self.undated(query, in: place.id) }
             return answer(finder.things(query, in: place.id), to: request, made: query.made, undated)
         case .ask(let plan): return Decision(plan: plan)
@@ -99,7 +99,7 @@ extension ShelfHandler {
             switch thing {
             case .stock(let stock): text.label(stock, spoken: spoken)
             case .location(let place): place.name
-            // The searches here only ask for bottles and locations.
+            // The searches here only ask for bottles, kits and locations.
             case .topic, .session, .note, .kit, .recipe: thing.name
             }
         }

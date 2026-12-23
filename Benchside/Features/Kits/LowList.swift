@@ -20,10 +20,20 @@ extension LabThings {
     var lowList: LowList { LowList(items: low.items) }
 
     /// Puts it on the list. Nil if it is there already or has no name.
-    @discardableResult func runningLow(_ name: String, on day: CalendarDay = .today) -> LowItem? {
+    @discardableResult func runningLow(_ name: String, on day: CalendarDay = .today, from bottle: Stock? = nil) -> LowItem? {
         guard let name = name.nilIfBlank, lowList.item(name) == nil else { return nil }
-        let item = LowItem(name: name, day: day)
+        let item = LowItem(name: name, day: day, bottle: bottle)
         low.put(item)
         return item
+    }
+
+    /// The label for the new bottle of something that ran out. Nil if it was never a bottle.
+    func nextBottle(for item: LowItem, shelf: ItemKeeper<Stock>, book: LocationBook, initials: String?) -> StockDraft? {
+        // The bottle may have moved or been labeled again since.
+        item.bottle.map { old in
+            let now = shelf[old.id] ?? old
+            // The name on the list, unless it is only the label from before somebody renamed the bottle.
+            return StockDraft(after: now, called: item.name == old.name ? now.name : item.name, at: book.placeAfter(now.place), initials: initials)
+        }
     }
 }

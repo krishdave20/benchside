@@ -3,7 +3,7 @@ import Foundation
 extension PastePlan {
     static func stocks(_ sheet: PasteSheet, _ shelf: PasteShelf, _ places: inout PastePlaces) -> [Item] {
         var kept: [Stock] = []
-        var used: Set<Place> = Set(shelf.stocks.filter { $0.spot != nil }.map(\.place))
+        var used: Set<Place> = shelf.filled.union(shelf.stocks.filter { $0.spot != nil }.map(\.place))
         return sheet.table.rows.map { row in
             var (name, amount, more) = nameAndAmount(sheet, row)
             if row.isHeading { (amount, more) = (.none, nil) }
@@ -25,17 +25,21 @@ extension PastePlan {
             item.rest = notes + others.filter { !notes.contains($0) }
 
             guard let name else { item.need = .name; item.isSkipped = wasSkipped; return item }
-            item.need = need(amount)
-            guard item.need == nil, case .read(let number, let symbol, _) = amount, let unit = LabelConcentration.Unit(rawValue: symbol) else {
-                // A heading in the text is hardly a bottle, and is still there to be put back.
-                item.isSkipped = isSkipped(sheet, row.id, usually: row.isHeading)
-                return item
-            }
-            let label: LabelConcentration
-            do { label = try LabelConcentration(number, unit) } catch {
-                item.need = error as? LabelConcentration.Problem == .overOneHundredPercent ? .overOneHundredPercent : .notPositive
-                item.isSkipped = wasSkipped
-                return item
+            var label: LabelConcentration?
+            if amount == .none {
+                // Media and ethanol have none. It is said, because it can also be a forgotten cell.
+                item.notices.append(.noStrength)
+            } else {
+                item.need = need(amount)
+                guard item.need == nil, case .read(let number, let symbol, _) = amount, let unit = LabelConcentration.Unit(rawValue: symbol) else {
+                    item.isSkipped = isSkipped(sheet, row.id, usually: row.isHeading)
+                    return item
+                }
+                do { label = try LabelConcentration(number, unit) } catch {
+                    item.need = error as? LabelConcentration.Problem == .overOneHundredPercent ? .overOneHundredPercent : .notPositive
+                    item.isSkipped = wasSkipped
+                    return item
+                }
             }
             let stock = Stock(
                 name: name, concentration: label, note: notes.isEmpty ? nil : notes.joined(separator: "; "), location: place.location,
@@ -48,7 +52,8 @@ extension PastePlan {
             } else if shelf.stocks.contains(where: { same($0.name, name) && $0.concentration == label }) {
                 item.notices.insert(.similar, at: 0)
             }
-            item.isSkipped = isSkipped(sheet, row.id, usually: false, canAdd: item.canAdd)
+            // A heading in the text is hardly a bottle, and is still there to be put back.
+            item.isSkipped = isSkipped(sheet, row.id, usually: row.isHeading, canAdd: item.canAdd)
             if !item.isSkipped {
                 kept.append(stock)
                 if place.spot != nil { used.insert(place) }
@@ -57,9 +62,9 @@ extension PastePlan {
         }
     }
 
-    /// Where a bottle goes. A spot counts only in a box that has it, and only while it is empty.
+    /// Where a bottle or a kit goes. A spot counts only in a box that has it, and only while it is empty.
     /// Anything else stays in the words of the paste, for the note.
-    private static func place(_ sheet: PasteSheet, _ row: PastedTable.Row, _ shelf: PasteShelf, _ places: inout PastePlaces, used: Set<Place>)
+    static func place(_ sheet: PasteSheet, _ row: PastedTable.Row, _ shelf: PasteShelf, _ places: inout PastePlaces, used: Set<Place>)
         -> (Place, notes: [String], notices: [Notice])
     {
         var notes: [String] = []

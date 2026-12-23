@@ -10,6 +10,7 @@ struct PlacePicker: View {
 
     @Environment(LocationBook.self) private var book
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LabThings.self) private var lab
     @Environment(\.dismiss) private var dismiss
     @Environment(\.staysStill) private var staysStill
     /// The location this step looks into. Nil at the start.
@@ -71,7 +72,7 @@ struct PlacePicker: View {
         }
     }
 
-    private func name(_ thing: UUID) -> String { shelf[thing]?.name ?? "?" }
+    private func name(_ thing: UUID) -> String { PlacedThings(shelf: shelf, lab: lab).name(thing) }
 
     // MARK: The way here
 
@@ -205,10 +206,11 @@ struct PlacePicker: View {
     }
 }
 
-/// The line on a label that says where the bottle is.
+/// The line on a label or a form that says where the thing is.
 struct PlaceField: View {
     let selection: Place
     let thing: UUID?
+    var isOnTape = true
     let picked: (Place) -> Void
     @Environment(LocationBook.self) private var book
     @State private var isPicking = false
@@ -218,11 +220,11 @@ struct PlaceField: View {
         Button { isPicking = true } label: {
             HStack {
                 Text(label == nil ? Copy.text("place.none") : book.list.trail(selection))
-                    .font(Tape.marker(22))
-                    .foregroundStyle(label == nil ? Tape.print : Tape.ink)
+                    .font(isOnTape ? Tape.marker(22) : .body)
+                    .foregroundStyle(isOnTape ? (label == nil ? Tape.print : Tape.ink) : (label == nil ? Look.faintInk : Look.ink))
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)
-                Image(systemName: "chevron.forward").font(.caption.bold()).foregroundStyle(Tape.pen)
+                Image(systemName: "chevron.forward").font(.caption.bold()).foregroundStyle(isOnTape ? Tape.pen : Look.accent)
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())

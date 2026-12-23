@@ -10,13 +10,19 @@ import Lexicon
     let lab: LabThings
     let shelf: ItemKeeper<Stock>
     let lexicon: LabLexicon
+    /// To say where a kit is, and to put it back there. Nil where nothing has a location.
+    let book: LocationBook?
     let today: () -> CalendarDay
     private var planned: (request: ThingRequest, plan: ThingPlan)?
 
-    init(lab: LabThings, shelf: ItemKeeper<Stock>, lexicon: LabLexicon, today: @escaping () -> CalendarDay = { .today }) {
+    init(
+        lab: LabThings, shelf: ItemKeeper<Stock>, lexicon: LabLexicon, book: LocationBook? = nil,
+        today: @escaping () -> CalendarDay = { .today }
+    ) {
         self.lab = lab
         self.shelf = shelf
         self.lexicon = lexicon
+        self.book = book
         self.today = today
     }
 

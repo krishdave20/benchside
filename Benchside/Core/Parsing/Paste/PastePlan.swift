@@ -20,6 +20,8 @@ struct PasteShelf: Sendable {
     var places = LocationList()
     /// Pasted bottles with no location of their own go in this one.
     var box: UUID?
+    /// Spots that something is in, whatever it is.
+    var filled: Set<Place> = []
     /// Names that are on the list already, for lists of only names or words.
     var names: [String] = []
     var grid: GridShape?
@@ -45,6 +47,8 @@ struct PastePlan: Sendable {
         case saved, repeated
         /// Something much like it is saved. The person decides.
         case similar
+        /// A bottle without a concentration. That is fine, and easy to add if it was forgotten.
+        case noStrength
         case ticked
         /// These stay as text in the note.
         case dayOpen(String), notADay(String), notYet(String)
@@ -93,7 +97,7 @@ struct PastePlan: Sendable {
         var places = PastePlaces(shelf.places, adds: sheet.addsLocations)
         items = switch sheet.kind {
         case .stocks: Self.stocks(sheet, shelf, &places)
-        case .kits: Self.kits(sheet, shelf)
+        case .kits: Self.kits(sheet, shelf, &places)
         case .low: Self.low(sheet, shelf)
         case .locations: Self.locations(sheet, &places)
         case .ingredients, .mix: Self.parts(sheet, shelf)

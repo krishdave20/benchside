@@ -5,6 +5,7 @@ import SwiftUI
 struct LowAfterRun: View {
     let item: FollowedRun
     @Environment(LabThings.self) private var lab
+    @Environment(ItemKeeper<Stock>.self) private var shelf
     @AppStorage(Habits.offKey) private var isOff = false
     @State private var isPutAway = false
 
@@ -30,9 +31,14 @@ struct LowAfterRun: View {
         (item.bottles ?? []).map(\.name).reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
     }
 
+    /// Nil if it has been deleted since.
+    private func bottle(_ name: String) -> Stock? {
+        (item.bottles ?? []).first { $0.name == name }.flatMap { shelf[$0.bottle] }
+    }
+
     private func chip(_ name: String) -> some View {
         let low = lab.lowList.item(name)
-        return Button { if let low { lab.low.remove(low.id) } else { lab.runningLow(name) } } label: {
+        return Button { if let low { lab.low.remove(low.id) } else { lab.runningLow(name, from: bottle(name)) } } label: {
             Label(name, systemImage: low == nil ? "circle" : "checkmark.circle.fill")
         }
         .buttonStyle(InkButtonStyle())

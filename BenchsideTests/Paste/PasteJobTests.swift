@@ -9,7 +9,7 @@ import Testing
     private let lab = LabThings(inMemory: true)
     private let book: LocationBook
 
-    init() { book = LocationBook(keeper: ItemKeeper(store: FakeItemStore<Location>()), holders: [shelf]) }
+    init() { book = LocationBook(keeper: ItemKeeper(store: FakeItemStore<Location>()), holders: [shelf, lab.kits]) }
 
     private func save(_ text: String, _ job: PasteJob) -> (@MainActor () -> Void)? {
         job.save(PastePlan(PasteSheet(text, kind: job.kind), shelf: job.shelf()))
@@ -47,7 +47,7 @@ import Testing
     }
 
     @Test func kitsAndLowThings() throws {
-        let kits = try #require(save("- Example kit\n  - Buffer A", .kits(lab)))
+        let kits = try #require(save("- Example kit\n  - Buffer A", .kits(lab, book: book)))
         #expect(lab.kits.items.first?.contents == ["Buffer A"])
         kits()
         let low = try #require(save("Item\tQuantity\nTips\t3 boxes", .low(lab)))
@@ -100,7 +100,7 @@ import Testing
         let day = "03/04/2026"
         let needs: [PastePlan.Need] = [.name, .amount, .unit(5), .percent(5), .unclear("a"), .notPositive, .overOneHundredPercent]
         let notices: [PastePlan.Notice] = [
-            .saved, .repeated, .similar, .ticked, .dayOpen(day), .notADay(day), .notYet(day), .spotTaken("A1"), .noSuchSpot("A1"), .severalPlaces("a"),
+            .saved, .repeated, .similar, .noStrength, .ticked, .dayOpen(day), .notADay(day), .notYet(day), .spotTaken("A1"), .noSuchSpot("A1"), .severalPlaces("a"),
             .noPlace("a"), .size("a"), .kind("a"),
         ]
         let words = (kind.fields + [.leftOut]).map(text.field) + needs.map(text.need) + notices.map(text.notice) + [Copy.text("paste.columns.\(kind.rawValue)")]

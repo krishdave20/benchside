@@ -94,7 +94,7 @@ import SwiftUI
         week = MyWeek(
             log: log, marks: FakeItemStore(), meetings: FakeItemStore(), drafts: FakeItemStore(), defaults: defaults)
         stocks = ItemKeeper(store: bottles)
-        locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
+        locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks, lab.kits])
         pipettes = ItemKeeper(store: rack)
         tubes = ItemKeeper(store: tubeStore)
         profile = ProfileKeeper(defaults: defaults)

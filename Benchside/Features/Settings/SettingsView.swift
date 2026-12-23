@@ -84,7 +84,7 @@ struct SettingsView: View {
                 case .news: NewsPage()
                 }
             }
-            // My stocks and the calculators open here too, as the same pages.
+            // The list of features opens My stocks and Tools from here.
             .homePages(lexicon: lexicon)
         }
         #if DEBUG
@@ -106,7 +106,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.tool(.stocks), .page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
+    static let all = [LabRow.page(.locations), .pipettes, .page(.units), .page(.steps), .page(.calendars), .tool(.reference)]
 
     var id: String {
         switch self {

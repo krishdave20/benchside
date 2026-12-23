@@ -32,8 +32,12 @@ extension ShelfHandler {
         guard let name = request.name?.nilIfBlank else {
             return Decision(plan: .missing(.name, question: Copy.text("stock.problem.noName")))
         }
-        guard case .concentration(let concentration)? = request.details[.concentration] else {
-            return Decision(plan: .missing(.concentration, question: Copy.text("kept.ask.concentration")))
+        // A label can go without one, but only if the person says so. A forgotten one is asked about.
+        let concentration: LabelConcentration?
+        switch request.details[.concentration] {
+        case .concentration(let said)?: concentration = said
+        case .noConcentration?: concentration = nil
+        default: return Decision(plan: .missing(.concentration, question: Copy.text("kept.ask.concentration")))
         }
         // The same starting values as the form: today, and the person's own initials.
         var stock = Stock(name: name, concentration: concentration, made: today(), initials: profile.profile.initials)
@@ -134,7 +138,7 @@ extension ShelfHandler {
 
     private func remove(_ stock: Stock) -> Decision {
         ready({ Copy.text("kept.delete", text.label(stock, spoken: $0)) }) { [self] in
-            let offer = shelf.delete(stock)
+            let offer = shelf.delete(stock, book: book)
             return outcome({ _ in offer.words }, undo: offer.undo)
         }
     }

@@ -99,7 +99,7 @@ struct StocksView: View {
             // The same line is in the menu on the bottle's own page.
             .contextMenu { PinButton(.bottle(stock.id)) }
             .swipeActions {
-                Button(role: .destructive) { offer = shelf.delete(stock) } label: {
+                Button(role: .destructive) { offer = shelf.delete(stock, book: book) } label: {
                     Label(Copy.text("stock.delete"), systemImage: "trash")
                 }
             }
@@ -125,14 +125,9 @@ private struct OwnTitle: ViewModifier {
 
 extension ItemKeeper<Stock> {
     /// Deletes a bottle, and says how to get it back.
-    func delete(_ stock: Stock) -> UndoOffer {
+    func delete(_ stock: Stock, book: LocationBook) -> UndoOffer {
         remove(stock.id)
-        return UndoOffer(words: Copy.text("stock.deleted", stock.name)) { [self] in
-            var back = stock
-            // Its spot may have been filled since. It then comes back to the box without one.
-            if back.spot != nil, items.contains(where: { $0.place == back.place }) { back.spot = nil }
-            put(back)
-        }
+        return UndoOffer(words: Copy.text("stock.deleted", stock.name)) { [self] in book.putBack(stock, in: self) }
     }
 }
 
@@ -142,19 +137,24 @@ struct BottleRow: View {
     /// How many bottles of this reagent there are, this one included.
     let twins: Int
     @Environment(LocationBook.self) private var book
+    @Environment(LabThings.self) private var lab
 
     var body: some View {
         let text = StockText(places: book.list)
+        let isLow = lab.lowList.item(stock.name) != nil
+        let thaws = ThawText().row(stock)
         HStack(spacing: 14) {
             Labware(kind: .bottle, isStill: true).frame(width: 46, height: 56)
             VStack(alignment: .leading, spacing: 2) {
                 Text(stock.name).font(Look.title(.headline))
-                Text(text.concentration(stock.concentration)).font(Look.number(.title2)).monospacedDigit()
+                if let strength = text.strength(stock) { Text(strength).font(Look.number(.title2)).monospacedDigit() }
                 if let place = book.list.label(stock.place) {
                     Label(place, systemImage: "mappin.and.ellipse").labelStyle(.tight).font(.subheadline)
                 }
                 if let made = text.made(stock) { Text(made).font(.subheadline).foregroundStyle(Look.faintInk) }
                 NearExpiry(day: stock.expires)
+                if isLow { mark(Copy.text("low.title"), "list.bullet") }
+                if let thaws { mark(thaws, stock.isAtThawLimit ? "hand.raised.fill" : "snowflake") }
                 if let note = stock.note { Text(note).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if twins > 1 {
                     Label(Copy.text("stock.twins", String(twins)), systemImage: "square.on.square")
@@ -169,6 +169,12 @@ struct BottleRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text.label(stock, spoken: true))
-        .accessibilityValue(twins > 1 ? Copy.text("stock.twins", String(twins)) : "")
+        .accessibilityValue(
+            [twins > 1 ? Copy.text("stock.twins", String(twins)) : nil, isLow ? Copy.text("low.title") : nil, thaws]
+                .compactMap(\.self).joined(separator: ". "))
+    }
+
+    private func mark(_ words: String, _ symbol: String) -> some View {
+        Label(words, systemImage: symbol).labelStyle(.tight).font(.subheadline.weight(.semibold)).monospacedDigit()
     }
 }

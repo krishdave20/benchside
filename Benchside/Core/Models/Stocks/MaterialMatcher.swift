@@ -54,8 +54,9 @@ struct MaterialMatcher: Sendable {
 
     // MARK: Strengths
 
+    /// A bottle that gives no strength never answers for a material that asks for one.
     private func fits(_ stock: Stock, _ name: StatedName, _ wanted: [StatedStrength], noted: [StatedStrength]) -> Bool {
-        let label = StatedStrength(stock.concentration.value)
+        let label = stock.concentration.flatMap { StatedStrength($0.value) }
         let own = name.strengths + [label].compactMap(\.self)
         if wanted.isEmpty {
             // Notes are full of other numbers. They only count against a bottle of another strength.

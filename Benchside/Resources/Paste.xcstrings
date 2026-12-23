@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Columns that work: name, contents, opened, expires and notes. Things indented under a kit go in its contents."
+            "value": "Columns that work: name, contents, location, spot, opened, expires and notes. Things indented under a kit go in its contents."
           }
         }
       }
@@ -485,17 +485,6 @@
         }
       }
     },
-    "paste.need.concentration": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's the concentration?"
-          }
-        }
-      }
-    },
     "paste.need.name": {
       "extractionState": "manual",
       "localizations": {
@@ -877,6 +866,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skip the ones that need something"
+          }
+        }
+      }
+    },
+    "paste.notice.noStrength": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No concentration on this one. Type it here if the label has it."
           }
         }
       }

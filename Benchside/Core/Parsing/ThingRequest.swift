@@ -40,6 +40,8 @@ struct ThingRequest: Hashable, Sendable {
     enum Detail: Hashable, Sendable {
         /// The number and unit exactly as said, because they have to match the label.
         case concentration(LabelConcentration)
+        /// The label gives no concentration, and the person said so.
+        case noConcentration
         /// "Ten percent", before it is clear if that is by weight or by volume.
         case percent(Double)
         case count(Int)

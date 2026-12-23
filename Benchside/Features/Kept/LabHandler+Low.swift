@@ -12,14 +12,15 @@ extension LabHandler {
         }
         // A bottle is written on the list the way its label says it. Two names are two bottles, so
         // then the words stay as they were said.
-        let labels = Set(shelf.items.map(\.name).filter { lexicon.isSameName($0, said) })
+        let bottles = shelf.items.filter { lexicon.isSameName($0.name, said) }
+        let labels = Set(bottles.map(\.name))
         let name = labels.count == 1 ? labels.first ?? said : said
         let there = list.item(name) ?? list.item(said) ?? list.items.first { lexicon.isSameName($0.name, said) }
         switch request.action {
         case .make:
             if let there { return refused(Copy.text("low.already", there.name)) }
             return ready({ _ in Copy.text("low.confirm", name) }) { [self] in
-                guard let item = lab.runningLow(name, on: today()) else { throw ShelfHandler.Changed() }
+                guard let item = lab.runningLow(name, on: today(), from: bottles.count == 1 ? bottles.first : nil) else { throw ShelfHandler.Changed() }
                 return done(Copy.text("low.added", name), isSaved: lab.low.notice != .notSaved) { [self] in lab.low.remove(item.id) }
             }
         case .remove:

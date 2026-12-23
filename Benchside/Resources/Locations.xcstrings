@@ -51,7 +51,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What concentration is on the label?"
+            "value": "What concentration is on the label? Say none if there isn't one."
           }
         }
       }
@@ -2086,7 +2086,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Running low"
+            "value": "Put on the running low list"
           }
         }
       }
@@ -2097,7 +2097,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the running low list"
+            "value": "Take off the running low list"
           }
         }
       }
@@ -2196,7 +2196,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What can you make?"
+            "value": "Recipes"
           }
         }
       }
@@ -2207,7 +2207,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What can you make?"
+            "value": "Recipes"
           }
         }
       }
@@ -2736,6 +2736,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "No day is written down for that."
+          }
+        }
+      }
+    },
+    "recipe.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made it"
+          }
+        }
+      }
+    },
+    "recipe.noStrength": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your bottle has no concentration on its label."
+          }
+        }
+      }
+    },
+    "recipe.noStrength.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add it to the label"
+          }
+        }
+      }
+    },
+    "recipe.notSaved.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a bottle"
+          }
+        }
+      }
+    },
+    "low.got.bottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the new bottle"
+          }
+        }
+      }
+    },
+    "thaw.row": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thawed %1$@ of %2$@ times"
+          }
+        }
+      }
+    },
+    "labels.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbered names to copy onto caps, such as Miniprep 1 to 12. Type a name and the last number."
           }
         }
       }

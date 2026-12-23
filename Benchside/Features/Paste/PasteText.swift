@@ -21,7 +21,7 @@ struct PasteText {
         let words: String =
             switch thing {
             case .stock(let stock): StockText(places: places).detail(stock, spoken: spoken)
-            case .kit(let kit): KitText().details(kit, spoken: spoken).joined(separator: "; ")
+            case .kit(let kit): KitText(places: places).details(kit, spoken: spoken).joined(separator: "; ")
             case .low(let item): item.note ?? ""
             case .location(let place): location(place, spoken: spoken)
             case .part(_, let number, let unit): amount(number, unit, spoken: spoken)
@@ -48,7 +48,7 @@ struct PasteText {
     func need(_ need: PastePlan.Need) -> String {
         switch need {
         case .name: Copy.text("paste.need.name")
-        case .amount: Copy.text(kind == .stocks ? "paste.need.concentration" : "paste.need.amount")
+        case .amount: Copy.text("paste.need.amount")
         case .unit(let number): Copy.text("paste.need.unit", self.number(number))
         case .percent(let number): Copy.text("paste.percent.ask", "\(self.number(number))%")
         case .unclear(let text): Copy.text("paste.need.unclear", text)
@@ -62,6 +62,7 @@ struct PasteText {
         case .saved: Copy.text("paste.notice.saved")
         case .repeated: Copy.text("paste.notice.repeated")
         case .similar: Copy.text(kind == .stocks ? "paste.notice.similar" : "paste.notice.sameName")
+        case .noStrength: Copy.text("paste.notice.noStrength")
         case .ticked: Copy.text("paste.notice.ticked")
         case .dayOpen(let text): Copy.text("paste.notice.dayOpen", text)
         case .notADay(let text): Copy.text("paste.notice.notADay", text)

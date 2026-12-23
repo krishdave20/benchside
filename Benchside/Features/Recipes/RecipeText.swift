@@ -31,13 +31,14 @@ struct RecipeText {
     /// Why a part cannot be done from the shelf. Nil if it can.
     func problem(_ line: RecipeCheck.Line, spoken: Bool = false) -> String? {
         func labels(_ stocks: [Stock]) -> String {
-            stocks.map { StockText().concentration($0.concentration, spoken: spoken) }.formatted(.list(type: .and))
+            stocks.compactMap { StockText().strength($0, spoken: spoken) }.formatted(.list(type: .and))
         }
         return switch line.finding {
         case .ready: nil
         case .notSaved: Copy.text("recipe.notSaved")
         case .tooWeak(let stocks): Copy.text("recipe.tooWeak", labels(stocks))
         case .otherUnits(let stocks): Copy.text("recipe.otherUnits", labels(stocks))
+        case .noStrength: Copy.text("recipe.noStrength")
         }
     }
 

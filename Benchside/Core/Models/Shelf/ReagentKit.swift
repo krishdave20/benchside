@@ -2,7 +2,7 @@ import Foundation
 
 /// A kit somebody opened, and what was done to it, such as "Ethanol added" and the day. The words
 /// are the person's own. The app knows nothing about any kit.
-struct ReagentKit: Identifiable, Codable, Hashable, Sendable {
+struct ReagentKit: Identifiable, Codable, Hashable, Sendable, Stored {
     struct Setup: Identifiable, Codable, Hashable, Sendable {
         var id = UUID()
         var text: String
@@ -19,6 +19,11 @@ struct ReagentKit: Identifiable, Codable, Hashable, Sendable {
     /// What is in the box, one thing each, in the person's own words.
     var contents: [String]?
     var note: String?
+    // Kits saved before these two existed have neither. They work as they do for a bottle.
+    var location: UUID? {
+        didSet { if location != oldValue { spot = nil } }
+    }
+    var spot: Well?
 
     func adding(_ text: String, on day: CalendarDay) -> ReagentKit {
         var kit = self

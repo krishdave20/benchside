@@ -92,6 +92,25 @@ A protocol's materials are joined to the person's own bottles, so nobody has to 
   ethanol for this". The answers come from saved data only.
 - Nothing is ever subtracted from a bottle.
 
+### The shelf, joined up (23 December 2026)
+
+Bottles, kits, recipes, dilutions and the running low list hand things to each other. Each step is one
+quiet button, and nothing opens by itself.
+
+- A bottle can go without a concentration, for media, buffers and ethanol. By voice the app still asks
+  once, and "none" is an answer. A pasted row without one is saved, and says so. No calculator takes
+  such a bottle, and it never matches a material or a recipe line that asks for a strength.
+- "Made it" on a recipe writes the batch in the Notebook, with Undo. A volume is written down only if
+  one bottle could have been used. After that the batch can be saved as a bottle.
+- A recipe line without a bottle opens a new label with the name filled in. The concentration in the
+  recipe is the final one, so it is never put on the label.
+- A dilution can be saved as a bottle, with the final concentration.
+- A running low item that came from a bottle keeps its label and place. Ticking it off offers the new
+  bottle in the same place, or in the same box if the spot is in use.
+- Rows in My stocks show running low, and the thaw count if the person set a limit.
+- Kits can have a location and a spot. A box shows them, and "what's in box A" names them.
+- Recipes, kits, running low and tube labels are in Tools too. My stocks is no longer in Settings.
+
 ### Boxes with spots (asked for by the user, 23 December 2026)
 
 - A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or
@@ -902,7 +921,7 @@ Saving thinking:
   - Built (23 December 2026), at the top of the calculators on the Tools page. Multiplying and
     dividing go first, and a percent after a plus or minus is of everything before it. The parentheses
     under the answer show that. "5 m" is refused, because it could be meters, minutes or molar.
-- **What can I make?** *(built, in My stocks)* Checks a buffer from your own recipes against your stocks, and lists what is
+- **What can I make?** *(built, in Tools and My stocks, as Recipes)* Checks a buffer from your own recipes against your stocks, and lists what is
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.

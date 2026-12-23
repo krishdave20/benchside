@@ -10,7 +10,7 @@ struct KeptFinder: Sendable {
     var sessions: [Session] = []
     var notes: [LogEntry] = []
     var topics = TopicList()
-    /// Only the typed search looks through these two.
+    /// Only the typed search looks through these two, and for kits a question about a location.
     var kits: [ReagentKit] = []
     var recipes: [Recipe] = []
 
@@ -32,6 +32,10 @@ struct KeptFinder: Sendable {
             if let location { bottles = bottles.filter { places.contains($0.location, in: location) } }
             if let days = query.made { bottles = bottles.filter { $0.made.map(days.contains) ?? false } }
             found += sorted(bottles).map(KeptThing.stock)
+        }
+        // By name, kits belong to another handler. In a location they are part of what is there.
+        if query.kinds.contains(.kit), query.name == nil, query.made == nil, let location {
+            found += named(kits, \.name) { places.contains($0.location, in: location) }.map(KeptThing.kit)
         }
         // A location has no date, so it cannot answer a question about when.
         if query.kinds.contains(.location), query.made == nil {

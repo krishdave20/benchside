@@ -86,7 +86,7 @@ struct BottleInFormTests {
     /// Units are not a mass. Nothing may turn one into the other.
     @Test func unitsNeverMeetAMass() throws {
         let enzyme = try LabelConcentration(20, .unitsPerMicroliter)
-        #expect(ConcentrationPair(stock: enzyme.value, target: kan.concentration.value) == nil)
+        #expect(ConcentrationPair(stock: enzyme.value, target: try #require(kan.concentration).value) == nil)
         #expect(!CalculatorForm(.antibiotic).canUse(Stock(name: "x", concentration: enzyme)))
     }
 

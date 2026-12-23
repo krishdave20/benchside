@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The kits somebody has open, each with what was done to it. Reached from My stocks.
 struct KitsView: View {
+    @Environment(LocationBook.self) private var book
     @Environment(LabThings.self) private var lab
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editing: KitDraft?
@@ -17,7 +18,7 @@ struct KitsView: View {
                     .buttonStyle(.plain)
                     .accessibilityHint(Copy.text("kit.edit.hint"))
                     .swipeActions {
-                        Button(role: .destructive) { offer = lab.delete(kit) } label: {
+                        Button(role: .destructive) { offer = lab.delete(kit, book: book) } label: {
                             Label(Copy.text("kit.delete"), systemImage: "trash")
                         }
                     }
@@ -39,18 +40,22 @@ struct KitsView: View {
 
 extension LabThings {
     /// Deletes a kit, and says how to get it back.
-    func delete(_ kit: ReagentKit) -> UndoOffer {
+    func delete(_ kit: ReagentKit, book: LocationBook) -> UndoOffer {
         kits.remove(kit.id)
-        return UndoOffer(words: Copy.text("pipette.deleted", kit.name)) { [self] in kits.put(kit) }
+        return UndoOffer(words: Copy.text("pipette.deleted", kit.name)) { [self] in book.putBack(kit, in: kits) }
     }
 }
 
 struct KitRow: View {
     let kit: ReagentKit
+    @Environment(LocationBook.self) private var book
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(kit.name).font(Look.title(.headline))
+            if let place = book.list.label(kit.place) {
+                Label(place, systemImage: "mappin.and.ellipse").labelStyle(.tight).font(.subheadline)
+            }
             NearExpiry(day: kit.expires)
             ForEach(kit.setup) { setup in
                 VStack(alignment: .leading, spacing: 0) {
@@ -65,7 +70,7 @@ struct KitRow: View {
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(KitText().label(kit, spoken: true))
+        .accessibilityLabel(KitText(places: book.list).label(kit, spoken: true))
     }
 }
 
@@ -77,6 +82,7 @@ struct KitEditor: View {
     private enum Entry { case name, line, contents, note }
 
     @Environment(LabThings.self) private var lab
+    @Environment(LocationBook.self) private var book
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focus: Entry?
     @State private var problem: KitDraft.Problem?
@@ -93,6 +99,12 @@ struct KitEditor: View {
                     }
                     .sketchCard()
                     VStack(alignment: .leading, spacing: 6) {
+                        Text(Copy.text("place.location")).font(.headline).accessibilityHidden(true)
+                        PlaceField(selection: draft.place, thing: draft.id, isOnTape: false) { draft.place = $0 }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .sketchCard()
+                    VStack(alignment: .leading, spacing: 6) {
                         Text(Copy.text("expiry.title")).font(.headline).accessibilityHidden(true)
                         DayField(day: $draft.expires, key: "expiry.title", isOnTape: false)
                     }
@@ -107,14 +119,14 @@ struct KitEditor: View {
                     Button(action: save) { Text(Copy.text("kit.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
                     if draft.isNew, draft.name.isBlank {
-                        PasteLink(job: .kits(lab)) { offer in
+                        PasteLink(job: .kits(lab, book: book)) { offer in
                             if let offer { deleted(offer) }
                             dismiss()
                         }
                     }
                     if let saved = lab.kits[draft.id] {
                         Button {
-                            deleted(lab.delete(saved))
+                            deleted(lab.delete(saved, book: book))
                             dismiss()
                         } label: {
                             Label(Copy.text("kit.delete"), systemImage: "trash").frame(maxWidth: .infinity)
@@ -159,7 +171,7 @@ struct KitEditor: View {
                     .accessibilityLabel(Copy.text("kit.line.remove", line.text))
                 }
             }
-            field("kit.line", .line, $draft.line, hint: "kit.line.example")
+            field("kit.line", .line, $draft.line, hint: "kit.line.example", showsTitle: false)
                 .submitLabel(.done)
                 .onSubmit { draft.addLine() }
             date($draft.day)
@@ -178,9 +190,12 @@ struct KitEditor: View {
             displayedComponents: .date)
     }
 
-    private func field(_ key: String, _ entry: Entry, _ typed: Binding<String>, hint: String, axis: Axis = .horizontal) -> some View {
+    private func field(
+        _ key: String, _ entry: Entry, _ typed: Binding<String>, hint: String, axis: Axis = .horizontal, showsTitle: Bool = true
+    ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(Copy.text(key)).font(.headline).accessibilityHidden(true)
+            // Not under a heading that says the same.
+            if showsTitle { Text(Copy.text(key)).font(.headline).accessibilityHidden(true) }
             TextField("", text: typed, prompt: Text(hint.isEmpty ? "" : Copy.text(hint)).foregroundStyle(Look.faintInk), axis: axis)
                 .focused($focus, equals: entry)
                 .inkField(isFocused: focus == entry)
@@ -190,7 +205,12 @@ struct KitEditor: View {
 
     private func save() {
         do {
-            lab.kits.put(try draft.kit())
+            let kit = try draft.kit()
+            let before = lab.kits[kit.id]?.place
+            // The picker has asked about a spot that was in use.
+            book.makeRoom(at: kit.place, for: kit.id, from: before)
+            lab.kits.put(kit)
+            if kit.place != before { book.use(kit.location) }
             dismiss()
         } catch {
             problem = error as? KitDraft.Problem

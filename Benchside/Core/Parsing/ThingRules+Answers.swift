@@ -14,7 +14,7 @@ extension ThingRules {
         }
         switch field {
         case .concentration:
-            guard let detail = concentration(tokens, in: request) else { return nil }
+            guard let detail = Self.saysNone(tokens) ? .noConcentration : concentration(tokens, in: request) else { return nil }
             request.details[.concentration] = detail
         case .madeOn:
             guard let (day, _) = days.read(tokens) else { return nil }
@@ -80,6 +80,15 @@ extension ThingRules {
         case .percent(let number): .percent(number)
         case .none: nil
         }
+    }
+
+    /// "None", "it doesn't have one" and "no concentration", for media and ethanol.
+    private static func saysNone(_ tokens: [Token]) -> Bool {
+        let words = tokens.map(\.word).filter { !["there", "there's", "it", "it's", "has", "is", "the", "label", "on", "a", "any", "says"].contains($0) }
+        return [
+            ["none"], ["nothing"], ["no", "concentration"], ["without"], ["without", "concentration"], ["isn't", "one"], ["doesn't", "have", "one"],
+            ["does", "not", "have", "one"], ["no", "number"],
+        ].contains(words)
     }
 
     /// "It's in the door", without the words around it.

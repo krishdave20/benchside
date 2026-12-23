@@ -10,7 +10,7 @@ extension PictureScreen {
         checking("paste-stocks-ready", "Name\tConcentration\tLocation\nExample A\t50 mg/mL\tFreezer 2\nExample B\t10X\tFreezer 2") {
             .stocks($0.stocks, book: $0.locations)
         },
-        checking("paste-kits", "- Third kit\n  - Buffer A\n  - Columns\n- Example kit") { .kits($0.lab) },
+        checking("paste-kits", "- Third kit\n  - Buffer A\n  - Columns\n- Example kit") { .kits($0.lab, book: $0.locations) },
         checking("paste-locations", "- Freezer 9\n  - Drawer 1\n    - Box 1\n    - Box 2") { .locations($0.locations) },
         checking("paste-low", "- [ ] Foil\n- [x] Agarose\n- [ ] Gloves") { .low($0.lab) },
         PictureScreen(name: "kit-full") { _ in

@@ -63,7 +63,7 @@ struct PasteCard: View {
                 .inkField()
                 .accessibilityLabel(text.field(.name))
         }
-        if let need = item.need, need != .name { amount } else if answers[.amount] != nil || answers[.unit] != nil { amount }
+        if item.need.map({ $0 != .name }) ?? false || item.notices.contains(.noStrength) || answers[.amount] != nil || answers[.unit] != nil { amount }
     }
 
     private var amount: some View {

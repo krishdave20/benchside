@@ -62,7 +62,7 @@ enum BackupFixtures {
             let strength = try LabelConcentration(50, .milligramsPerMilliliter)
             return try saved(
                 Stock(name: "\(name) µ \"quoted\"", concentration: strength, note: "Line\nbreak", location: place, spot: .init(row: 2, column: 3), initials: "AT").counted(),
-                Stock(name: "\(name) B", concentration: strength))
+                Stock(name: "\(name) B"))
         case .sessions: return try saved(WeekFixtures.session([WeekFixtures.note(name), WeekFixtures.step(name)]))
         case .notes: return try saved(LogEntry(WeekFixtures.note(name, [.question]), at: ProtocolFixtures.start))
         case .topics: return try saved(Topic(name: name, protocols: [UUID()]))
@@ -92,8 +92,12 @@ enum BackupFixtures {
         case .kits:
             var kit = try ReagentKit(name: name).adding("Buffer added", on: WeekFixtures.day(2026, 12, 23))
             kit.expires = try WeekFixtures.day(2027, 6, 30)
+            kit.location = place
+            kit.spot = .init(row: 1, column: 1)
             return try saved(kit)
-        case .low: return try saved(LowItem(name: name, day: WeekFixtures.day(2026, 12, 23)))
+        case .low:
+            let day = try WeekFixtures.day(2026, 12, 23)
+            return try saved(LowItem(name: name, day: day), LowItem(name: "\(name) bottle", day: day, bottle: Stock(name: name, location: place)))
         case .plates:
             var plate = PlateSheet(shape: GridShape(rows: 8, columns: 12))
             plate.map.name = name

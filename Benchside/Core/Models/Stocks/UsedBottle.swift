@@ -10,7 +10,8 @@ struct UsedBottle: Identifiable, Hashable, Codable, Sendable {
     let materialName: String
     let bottle: Stock.ID
     let name: String
-    let concentration: LabelConcentration
+    /// Nil if the label gave none.
+    let concentration: LabelConcentration?
     /// Whatever else the label says, such as a lot number.
     let note: String?
     let made: CalendarDay?

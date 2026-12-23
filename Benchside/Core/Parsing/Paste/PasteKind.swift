@@ -22,7 +22,7 @@ enum PasteKind: String, CaseIterable, Hashable, Sendable {
     var fields: [PasteField] {
         switch self {
         case .stocks: [.name, .amount, .unit, .location, .spot, .made, .expires, .initials, .note]
-        case .kits: [.name, .contents, .opened, .expires, .note]
+        case .kits: [.name, .contents, .location, .spot, .opened, .expires, .note]
         case .low, .words: [.name, .note]
         case .locations: [.name, .inside, .kind, .size]
         case .ingredients, .mix: [.name, .amount, .unit]

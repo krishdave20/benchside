@@ -55,8 +55,8 @@ enum KeptThing: Identifiable, Hashable, Sendable {
 struct KeptQuery: Hashable, Sendable {
     var kinds = Set(KeptThing.Kind.allCases)
     var name: String?
-    /// As the person said it. Things deeper inside it count too. Only bottles and locations are
-    /// ever in a location.
+    /// As the person said it. Things deeper inside it count too. Only bottles, kits and
+    /// locations are ever in a location.
     var location: String?
     /// The day something was made, started or written. Things with no date never match, because
     /// nobody knows when that was.

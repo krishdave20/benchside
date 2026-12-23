@@ -8,18 +8,18 @@ extension CalculatorForm {
     private var stockLine: FormLine? { lines.first { $0.field == calculator.stockField } }
 
     /// Nil if this calculator does not take that kind of concentration. The antibiotic one needs
-    /// a mass, and a bottle marked 1000X does not say one.
+    /// a mass, and a bottle marked 1000X does not say one. A bottle with no concentration fits none.
     private func unit(for stock: Stock) -> UnitChoice? {
-        stockLine?.units.first { $0.symbol == stock.concentration.unit.rawValue }
+        stockLine?.units.first { $0.symbol == stock.concentration?.unit.rawValue }
     }
 
     func canUse(_ stock: Stock) -> Bool { unit(for: stock) != nil }
 
     @discardableResult
     mutating func use(_ stock: Stock, locale: Locale = .autoupdatingCurrent) -> Bool {
-        guard let line = stockLine, let unit = unit(for: stock) else { return false }
+        guard let line = stockLine, let unit = unit(for: stock), let concentration = stock.concentration else { return false }
         setUnit(unit, for: line)
-        setText(NumberEntry.text(stock.concentration.number, locale: locale), for: line.field)
+        setText(NumberEntry.text(concentration.number, locale: locale), for: line.field)
         entries.bottle = stock
         return true
     }
@@ -32,16 +32,17 @@ extension CalculatorForm {
     /// Bottles marked in units per volume, for the enzymes in a digest.
     func enzymes(among stocks: [Stock]) -> [Stock] {
         guard let line = enzymeLine else { return [] }
-        return stocks.filter { stock in line.units.contains { $0.symbol == stock.concentration.unit.rawValue } }
+        return stocks.filter { stock in line.units.contains { $0.symbol == stock.concentration?.unit.rawValue } }
     }
 
     /// Fills in the name and the units per volume, as if they were typed. They can be changed after.
     mutating func use(_ stock: Stock, row: Int, locale: Locale = .autoupdatingCurrent) {
-        guard let line = enzymeLine, let unit = line.units.first(where: { $0.symbol == stock.concentration.unit.rawValue })
+        guard let line = enzymeLine, let concentration = stock.concentration,
+            let unit = line.units.first(where: { $0.symbol == concentration.unit.rawValue })
         else { return }
         rename(row: row, to: stock.name)
         setUnit(unit, for: line, row: row)
-        setText(NumberEntry.text(stock.concentration.number, locale: locale), for: line.field, row: row)
+        setText(NumberEntry.text(concentration.number, locale: locale), for: line.field, row: row)
     }
 
     private var enzymeLine: FormLine? {

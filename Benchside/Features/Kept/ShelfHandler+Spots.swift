@@ -96,13 +96,13 @@ extension ShelfHandler {
             }
             let bottle = shelf[thing]
             return answer { [self] spoken in
-                let what = bottle.map { "\($0.name), \(text.concentration($0.concentration, spoken: spoken))" } ?? self.name(of: thing)
+                let what = bottle.map { [$0.name, text.strength($0, spoken: spoken)].compactMap(\.self).joined(separator: ", ") } ?? self.name(of: thing)
                 return Copy.text("kept.inSpot", well.name, label, what)
             }
         }
     }
 
-    private func name(of thing: UUID) -> String { shelf[thing]?.name ?? Copy.text("kept.something") }
+    private func name(of thing: UUID) -> String { shelf[thing]?.name ?? kits?[thing]?.name ?? Copy.text("kept.something") }
 
     private func last(in grid: GridShape) -> Well { Well(row: grid.rows - 1, column: grid.columns - 1) }
 
