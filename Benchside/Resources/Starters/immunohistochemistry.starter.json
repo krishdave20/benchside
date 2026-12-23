@@ -1,0 +1,89 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Immunohistochemistry",
+  "source": "Ramos-Vara JA. Technical aspects of immunohistochemistry. Vet Pathol 42:405-426 (2005)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Locate a protein in tissue with antibodies.\n\nThis follows Ramos-Vara (2005) as a chromogenic protocol on paraffin sections. Times for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nControls: no-primary control, isotype control, and a tissue known to express the target (positive) and one that does not (negative).\n\nTroubleshooting: high background means more blocking, less antibody, or shorter DAB. No signal means test other retrieval buffers or antibody concentrations.\n\nSafety: DAB is a suspected carcinogen, so handle it with gloves in a fume hood and collect the waste. Xylene needs a fume hood.",
+  "materials": [
+    {
+      "name": "Paraffin sections"
+    },
+    {
+      "name": "Antigen retrieval buffer",
+      "notes": "10 mM sodium citrate pH 6.0 or Tris-EDTA pH 9.0"
+    },
+    {
+      "name": "Steamer, pressure cooker or water bath"
+    },
+    {
+      "name": "3% hydrogen peroxide"
+    },
+    {
+      "name": "Blocking serum",
+      "notes": "5 to 10% normal serum from the secondary antibody species"
+    },
+    {
+      "name": "Primary antibody"
+    },
+    {
+      "name": "HRP-polymer secondary antibody"
+    },
+    {
+      "name": "DAB substrate kit"
+    },
+    {
+      "name": "Hematoxylin"
+    },
+    {
+      "name": "Humid chamber"
+    },
+    {
+      "name": "PBS with 0.05% Tween-20"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deparaffinize and rehydrate",
+      "notes": "Deparaffinize and rehydrate as in H&E, ending in water or PBS."
+    },
+    {
+      "name": "Retrieve the antigen",
+      "notes": "Heat slides in retrieval buffer at 95 to 100 °C for 20 minutes, then cool for 20 minutes at room temperature. Wash in PBS."
+    },
+    {
+      "name": "Block peroxidase",
+      "notes": "Block endogenous peroxidase with 3% hydrogen peroxide for 10 minutes. Wash.",
+      "timer": "10 min"
+    },
+    {
+      "name": "Block with serum",
+      "notes": "Block with normal serum for 1 hour at room temperature.",
+      "timer": "1 h"
+    },
+    {
+      "name": "Add primary antibody",
+      "notes": "Incubate with primary antibody at the validated dilution, overnight at 4 °C in a humid chamber.",
+      "temperature": "4 °C"
+    },
+    {
+      "name": "Wash in PBS-Tween",
+      "notes": "Wash 3 times for 5 minutes in PBS with 0.05% Tween-20."
+    },
+    {
+      "name": "Add HRP-polymer secondary",
+      "notes": "Incubate with HRP-polymer secondary for 30 to 60 minutes. Wash 3 times."
+    },
+    {
+      "name": "Develop with DAB",
+      "notes": "Apply DAB and watch under the microscope for 1 to 10 minutes. Stop in water."
+    },
+    {
+      "name": "Counterstain and mount",
+      "notes": "Counterstain with hematoxylin for 30 to 60 seconds, blue, dehydrate, clear and mount."
+    }
+  ]
+}

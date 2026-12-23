@@ -1,0 +1,67 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Aseptic technique and biosafety cabinet use",
+  "source": "Phelan MC. Basic techniques in mammalian cell tissue culture. Curr Protoc Cell Biol, Unit 1.1 (2007)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Keep cultures free of contamination.\n\nQC and troubleshooting: the cabinet should be certified once a year. UV lights do not replace ethanol wiping. Avoid open flames in a BSC because they disturb airflow. Cloudy medium, a pH shift (yellow) overnight or floating specks under the microscope mean bacterial or fungal contamination: discard flasks, clean the incubator and check your technique.\n\nSafety: wear a lab coat, gloves and eye protection. Put liquid waste in a container with 10% bleach and sharps in a sharps container.",
+  "materials": [
+    {
+      "name": "Class II biosafety cabinet (BSC)"
+    },
+    {
+      "name": "70% ethanol in a spray bottle"
+    },
+    {
+      "name": "Lab coat, gloves and eye protection"
+    },
+    {
+      "name": "Sterile serological pipettes and pipette aid"
+    },
+    {
+      "name": "Liquid waste container",
+      "notes": "10% bleach"
+    },
+    {
+      "name": "Sharps container"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start the cabinet blower",
+      "notes": "Turn the BSC blower on and let it run for at least 5 minutes before work. Check that the airflow gauge is in range and the sash is at the marked height."
+    },
+    {
+      "name": "Wipe down the work surface",
+      "notes": "Wipe the work surface with 70% ethanol. Spray everything you bring in (bottles, racks, flasks) and wipe it before it goes in."
+    },
+    {
+      "name": "Set up three zones",
+      "notes": "Put clean items on one side, the work area in the middle and waste on the other side. Do not cover the front or rear grilles."
+    },
+    {
+      "name": "Work well inside the cabinet",
+      "notes": "Work at least 10 to 15 cm inside the front grille. Keep movements slow and keep hands and arms out of the cabinet as little as possible."
+    },
+    {
+      "name": "Open vessels with care",
+      "notes": "Open bottles and flasks only when you need to. Hold caps in your hand or place them face-down on a sterile wipe. Never pass your hand over open vessels."
+    },
+    {
+      "name": "Use each pipette once",
+      "notes": "Never touch the tip or the neck of a bottle to anything."
+    },
+    {
+      "name": "Clear up and wipe down",
+      "notes": "Discard waste, then spray and wipe the surface."
+    },
+    {
+      "name": "Run the blower after work",
+      "notes": "Run the blower for 5 minutes after you finish.",
+      "timer": "5 min"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "MTT viability assay",
+  "source": "Mosmann T. J Immunol Methods 65:55-63 (1983)",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Measure metabolic activity as a proxy for viability.\n\nAnalysis: subtract the blank, express each well as a percent of the vehicle control, and fit a four-parameter logistic curve to get IC50.\n\nPitfalls: compounds that reduce MTT directly (antioxidants, some plant extracts) give false signals, so run a no-cell control with the compound. MTT reflects metabolic activity, not cell number, and phenol red and serum raise background.",
+  "materials": [
+    {
+      "name": "96-well tissue-culture plates"
+    },
+    {
+      "name": "Cells"
+    },
+    {
+      "name": "Test compounds and vehicle"
+    },
+    {
+      "name": "MTT stock",
+      "concentration": "5 mg/mL",
+      "notes": "In PBS, filter sterilized, stored dark at 4 °C"
+    },
+    {
+      "name": "Solubilizer",
+      "notes": "DMSO, or 10% SDS in 0.01 M HCl"
+    },
+    {
+      "name": "Plate reader"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Seed the plate",
+      "notes": "Seed 5 × 10³ to 1 × 10⁴ cells in 100 µL per well (adjust by line so control wells are not confluent at the end). Leave outer wells for PBS. Include blank wells (medium only)."
+    },
+    {
+      "name": "Add treatments",
+      "notes": "Allow cells to attach overnight, then add treatments (3 to 6 replicate wells each), plus vehicle control wells."
+    },
+    {
+      "name": "Incubate with treatment",
+      "notes": "Incubate for 24, 48 or 72 hours."
+    },
+    {
+      "name": "Add MTT",
+      "notes": "Add 10 µL MTT stock to each well (0.5 mg/mL final). Incubate 2 to 4 hours at 37 °C until purple crystals show."
+    },
+    {
+      "name": "Dissolve the crystals",
+      "notes": "For adherent cells, carefully remove the medium and add 100 µL DMSO per well. For SDS-HCl, add 100 µL and incubate overnight without removing the medium."
+    },
+    {
+      "name": "Shake the plate",
+      "notes": "Shake the plate for 10 minutes.",
+      "timer": "10 min"
+    },
+    {
+      "name": "Read absorbance",
+      "notes": "Read absorbance at 570 nm, with a reference at 630 to 690 nm."
+    }
+  ]
+}

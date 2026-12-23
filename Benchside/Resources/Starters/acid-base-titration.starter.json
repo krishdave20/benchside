@@ -1,0 +1,73 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Acid-base titration",
+  "source": "Harris DC. Quantitative Chemical Analysis, 10th ed. W.H. Freeman (2020)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Find the concentration of an unknown solution.\n\nQC: rinse the burette with titrant (not water) before filling. Keep NaOH solution tightly capped, since it absorbs CO2. Report mean and standard deviation.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "50 mL burette and stand"
+    },
+    {
+      "name": "25 mL pipette"
+    },
+    {
+      "name": "250 mL Erlenmeyer flasks"
+    },
+    {
+      "name": "Sodium hydroxide (NaOH)",
+      "notes": "About 0.1 M"
+    },
+    {
+      "name": "Potassium hydrogen phthalate (KHP)",
+      "notes": "Molar mass 204.22 g/mol. Dry at 110 °C for 1 hour."
+    },
+    {
+      "name": "Phenolphthalein indicator"
+    },
+    {
+      "name": "Unknown acid"
+    },
+    {
+      "name": "Analytical balance"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Weigh KHP and add indicator",
+      "notes": "Weigh 0.4 to 0.5 g KHP to 0.1 mg into a flask, dissolve in about 50 mL of water, and add 2 drops of phenolphthalein."
+    },
+    {
+      "name": "Fill the burette",
+      "notes": "Rinse the burette with a few mL of NaOH, fill it, flush the tip to remove air bubbles, and record the starting volume to 0.01 mL."
+    },
+    {
+      "name": "Titrate KHP to the endpoint",
+      "notes": "Titrate while swirling. Slow to dropwise as the pink color starts to persist. The endpoint is the first faint pink that lasts 30 seconds. Record the final volume."
+    },
+    {
+      "name": "Repeat to three titrations",
+      "notes": "Repeat to get three titrations within 0.2% of each other."
+    },
+    {
+      "name": "Calculate NaOH molarity",
+      "notes": "NaOH molarity = mass of KHP / (204.22 × volume of NaOH in L)."
+    },
+    {
+      "name": "Titrate the unknown acid",
+      "notes": "Pipette 25.00 mL of the unknown acid into a flask, add indicator, and titrate with the standardized NaOH in triplicate."
+    },
+    {
+      "name": "Calculate acid concentration",
+      "notes": "Acid concentration = (M NaOH × V NaOH) / V acid for a monoprotic acid. For diprotic acids use the stoichiometry."
+    },
+    {
+      "name": "Follow with a pH meter (variant)",
+      "notes": "Follow a titration with a pH meter and plot pH against volume. The equivalence point is where the first derivative peaks. A half-equivalence reading gives the pKa for a weak acid."
+    }
+  ]
+}

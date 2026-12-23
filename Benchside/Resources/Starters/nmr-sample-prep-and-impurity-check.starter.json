@@ -1,0 +1,59 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "NMR sample preparation and impurity check",
+  "source": "Fulmer GR et al. NMR chemical shifts of trace impurities. Organometallics 29:2176-2179 (2010)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Prepare a sample and spot solvent or trace impurity peaks.\n\nFollows common practice and the shift tables of Fulmer et al. (2010).\n\nNotes: CDCl3 can become acidic. Filter through basic alumina for acid-sensitive compounds. Use a fresh solvent ampoule for water-sensitive samples. D2O exchanges away OH and NH protons.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Compound",
+      "notes": "5 to 10 mg for 1H NMR, 15 to 30 mg for 13C"
+    },
+    {
+      "name": "Deuterated solvent",
+      "amount": "0.6 mL",
+      "notes": "CDCl3, DMSO-d6, D2O or CD3OD"
+    },
+    {
+      "name": "NMR tube and cap",
+      "notes": "Clean and dry. Rated for the field strength."
+    },
+    {
+      "name": "Glass vial"
+    },
+    {
+      "name": "Pasteur pipette",
+      "notes": "With a small glass wool or cotton plug"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Dissolve the sample",
+      "notes": "Dissolve the sample in 0.6 mL deuterated solvent in a vial. The liquid height in the tube should be 4 to 5 cm."
+    },
+    {
+      "name": "Filter into the tube",
+      "notes": "Filter through the plugged pipette into the NMR tube to remove particulates, which broaden lines."
+    },
+    {
+      "name": "Cap and label the tube",
+      "notes": "Cap, label, and wipe the outside of the tube. Check that no solid or bubbles remain."
+    },
+    {
+      "name": "Submit to the instrument",
+      "notes": "Insert in the spinner at the depth gauge setting and submit to the instrument. The operator locks on the solvent deuterium signal, shims, and acquires."
+    },
+    {
+      "name": "Process the spectrum",
+      "notes": "Phase and baseline correct, then reference the residual solvent peak (CDCl3 at 7.26 ppm for 1H and 77.16 ppm for 13C; DMSO-d6 at 2.50 and 39.52 ppm)."
+    },
+    {
+      "name": "Integrate and check impurities",
+      "notes": "Integrate and assign peaks. Check for common impurities using the Fulmer tables: water in CDCl3 at about 1.56 ppm, acetone 2.17, ethyl acetate 2.05, 4.12 and 1.26, dichloromethane 5.30, hexane 1.25 and 0.88, silicone grease about 0.07."
+    }
+  ]
+}

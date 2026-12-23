@@ -1,0 +1,62 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Image analysis in Fiji",
+  "source": "Schindelin J et al. Fiji: an open-source platform for biological-image analysis. Nat Methods 9:676-682 (2012)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Measure, segment and count in images.\n\nThis follows Schindelin et al. (2012).\n\nQC: apply identical processing to control and test images, analyze blind to condition where possible, and keep the macro and settings with the data.",
+  "materials": [
+    {
+      "name": "Fiji (ImageJ)",
+      "notes": "With the Bio-Formats importer"
+    },
+    {
+      "name": "Raw images",
+      "notes": "Not compressed JPEG"
+    },
+    {
+      "name": "Scale bar or image metadata"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open a duplicate image",
+      "notes": "Open the image with File > Open or Bio-Formats. Keep the raw file untouched and work on a duplicate."
+    },
+    {
+      "name": "Set the scale",
+      "notes": "Analyze > Set Scale, entering the known distance in the image and its pixel length (or use the metadata)."
+    },
+    {
+      "name": "Reduce background",
+      "notes": "Process > Subtract Background (rolling ball radius 50 pixels or larger than the biggest object). Optionally smooth with Gaussian blur (sigma 1 to 2)."
+    },
+    {
+      "name": "Threshold the image",
+      "notes": "Image > Adjust > Threshold. Pick a method (Otsu, Li or Triangle), view the preview, and apply the same method to all images."
+    },
+    {
+      "name": "Clean up the binary image",
+      "notes": "Process > Binary > Fill Holes, then Watershed to split touching objects."
+    },
+    {
+      "name": "Set measurements",
+      "notes": "Analyze > Set Measurements: area, mean gray value, integrated density, shape descriptors."
+    },
+    {
+      "name": "Analyze particles",
+      "notes": "Run Analyze > Analyze Particles with a size range and circularity filter. Add objects to the ROI Manager and save them."
+    },
+    {
+      "name": "Calculate cell fluorescence",
+      "notes": "For fluorescence intensity per cell, corrected total cell fluorescence = integrated density - (area × mean background intensity)."
+    },
+    {
+      "name": "Export and record a macro",
+      "notes": "Export the results table as CSV. Record the steps as a macro (Plugins > Macros > Record) so the same analysis can be repeated."
+    }
+  ]
+}

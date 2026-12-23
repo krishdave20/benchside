@@ -1,0 +1,33 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "His-tag purification (Ni-NTA IMAC)",
+  "source": "Hochuli E et al. Bio/Technology 6:1321-1325 (1988); QIAexpressionist handbook (vendor)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Capture a tagged protein on nickel resin.\n\nEDTA strips nickel from the resin, and high DTT or 2-mercaptoethanol reduces it, so use TCEP at 1 mM or less if you need a reducing agent. Poor binding suggests a buried tag. Try a longer linker, or denaturing purification in 6 M urea or guanidine.",
+  "materials": [
+    { "name": "Cell pellet", "notes": "From the expression protocol" },
+    { "name": "Lysis buffer", "notes": "50 mM Tris or sodium phosphate pH 8.0, 300 mM NaCl, 10 mM imidazole, 5 to 10% glycerol" },
+    { "name": "Wash buffer", "notes": "Same as lysis buffer with 20 to 40 mM imidazole" },
+    { "name": "Elution buffer", "notes": "Same as lysis buffer with 250 to 300 mM imidazole" },
+    { "name": "Lysozyme" },
+    { "name": "DNase I" },
+    { "name": "EDTA-free protease inhibitors" },
+    { "name": "Sonicator" },
+    { "name": "Ni-NTA resin", "notes": "1 to 2 mL" },
+    { "name": "Gravity-flow column" },
+    { "name": "SDS-PAGE materials" }
+  ],
+  "steps": [
+    { "name": "Resuspend and lyse the pellet", "notes": "Resuspend the pellet in 5 mL lysis buffer per gram of cells. Add lysozyme (1 mg/mL), DNase I and protease inhibitors. Rest on ice for 30 minutes.", "timer": "30 min" },
+    { "name": "Sonicate on ice", "notes": "For example 6 cycles of 30 seconds on and 30 seconds off. Keep the sample cold." },
+    { "name": "Clarify the lysate", "notes": "Spin at 20,000 to 30,000 × g for 30 minutes at 4 °C. Keep the supernatant, and filter through 0.45 µm.", "timer": "30 min", "temperature": "4 °C" },
+    { "name": "Equilibrate the resin", "notes": "Equilibrate 1 to 2 mL Ni-NTA resin with 10 column volumes (CV) of lysis buffer." },
+    { "name": "Bind lysate to the resin", "notes": "Bind the clarified lysate to the resin for 1 hour at 4 °C with gentle mixing, or pass it through the column by gravity.", "timer": "1 h", "temperature": "4 °C" },
+    { "name": "Wash the resin", "notes": "Wash with 10 to 20 CV wash buffer until the A280 or Bradford reading of the flow-through returns to baseline." },
+    { "name": "Elute the protein", "notes": "Elute with 5 fractions of 1 CV each of elution buffer. Pool the fractions that hold protein." },
+    { "name": "Check fractions by SDS-PAGE", "notes": "Run flow-through, wash and eluate fractions on SDS-PAGE." },
+    { "name": "Remove imidazole and store", "notes": "Remove imidazole by dialysis or a desalting column into storage buffer. Store at -80 °C in 10 to 20% glycerol, flash frozen in small aliquots." }
+  ]
+}

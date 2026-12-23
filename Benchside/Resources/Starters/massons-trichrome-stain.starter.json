@@ -1,0 +1,82 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Masson's trichrome stain",
+  "source": "Suvarna SK, Layton C, Bancroft JD. Bancroft's Theory and Practice of Histological Techniques, 8th ed. (2019)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Separate collagen from muscle and cytoplasm.\n\nTimes for fixation, retrieval and antibody dilutions depend on the tissue and antibody. Use validated conditions for your target.\n\nExpected result: nuclei black, cytoplasm, muscle and keratin red, collagen blue (or green with light green).\n\nSafety: Bouin's solution contains picric acid, which is explosive when dry, so keep it wet. Picric acid and xylene need a fume hood and gloves.",
+  "materials": [
+    {
+      "name": "Paraffin sections"
+    },
+    {
+      "name": "Bouin's solution",
+      "notes": "Contains picric acid, which is explosive when dry, so keep it wet"
+    },
+    {
+      "name": "Weigert's iron hematoxylin"
+    },
+    {
+      "name": "Biebrich scarlet-acid fuchsin"
+    },
+    {
+      "name": "Phosphomolybdic-phosphotungstic acid"
+    },
+    {
+      "name": "Aniline blue",
+      "notes": "Or light green"
+    },
+    {
+      "name": "1% acetic acid"
+    },
+    {
+      "name": "Ethanol and xylene"
+    },
+    {
+      "name": "Mounting medium"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deparaffinize and rehydrate",
+      "notes": "Deparaffinize and rehydrate to water."
+    },
+    {
+      "name": "Mordant in Bouin's solution",
+      "notes": "For formalin-fixed tissue, mordant in Bouin's solution at 56 °C for 1 hour (or overnight at room temperature). Wash in running water until the yellow color goes."
+    },
+    {
+      "name": "Stain nuclei with hematoxylin",
+      "notes": "Stain nuclei with Weigert's iron hematoxylin for 10 minutes.",
+      "timer": "10 min"
+    },
+    {
+      "name": "Wash in running water",
+      "notes": "Wash in running water for 10 minutes.",
+      "timer": "10 min"
+    },
+    {
+      "name": "Stain in Biebrich scarlet",
+      "notes": "Stain in Biebrich scarlet-acid fuchsin for 10 to 15 minutes. Rinse in water."
+    },
+    {
+      "name": "Treat with phosphoacids",
+      "notes": "Treat with phosphomolybdic-phosphotungstic acid for 10 to 15 minutes, until collagen no longer looks red."
+    },
+    {
+      "name": "Stain in aniline blue",
+      "notes": "Stain in aniline blue for 5 to 10 minutes."
+    },
+    {
+      "name": "Rinse in acetic acid",
+      "notes": "Rinse and place in 1% acetic acid for 1 to 2 minutes."
+    },
+    {
+      "name": "Dehydrate, clear and mount",
+      "notes": "Dehydrate quickly in 95% and 100% ethanol, clear in xylene and mount."
+    }
+  ]
+}

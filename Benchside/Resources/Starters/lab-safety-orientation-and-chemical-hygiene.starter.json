@@ -1,0 +1,68 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Lab safety orientation and chemical hygiene",
+  "source": "OSHA Laboratory Standard, 29 CFR 1910.1450; National Research Council, Prudent Practices in the Laboratory (2011)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Set rules for PPE, spills, waste and emergencies.\n\nFollows the OSHA Laboratory Standard (29 CFR 1910.1450) and Prudent Practices in the Laboratory (National Research Council, 2011). Run this as a 45 to 60 minute session before any bench work, and repeat the main points before each new hazard.\n\nBiology classes: add BSL-1 practices (disinfect surfaces before and after, no open cultures leaving the room). Chemistry classes: add fume hood use and the hazard check for each experiment.\n\nCheck your school's safety rules. They apply alongside this outline.",
+  "materials": [
+    {
+      "name": "Tour route"
+    },
+    {
+      "name": "Sample safety data sheets (SDS)"
+    },
+    {
+      "name": "GHS pictogram chart"
+    },
+    {
+      "name": "Safety contract",
+      "notes": "For signature"
+    },
+    {
+      "name": "Short quiz"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Check required dress",
+      "notes": "Splash goggles (ANSI Z87.1), lab coat, long pants, closed-toe shoes, hair tied back, and gloves matched to the chemical (nitrile for most aqueous and many organic reagents; check the SDS)."
+    },
+    {
+      "name": "Set house rules",
+      "notes": "No eating, drinking or applying cosmetics. No mouth pipetting. No unsupervised work. Wash hands before leaving."
+    },
+    {
+      "name": "Walk through the room",
+      "notes": "Point out exits, eyewash and shower, fire extinguisher and blanket, first aid kit, spill kit, and the master gas and power switches."
+    },
+    {
+      "name": "Demonstrate the eyewash",
+      "notes": "Hold the eyelids open and flush for 15 minutes. Practice the route to the shower.",
+      "timer": "15 min"
+    },
+    {
+      "name": "Explain labels and the SDS",
+      "notes": "Read the signal word, pictograms, hazards, first aid and disposal sections. Everything in a secondary container gets a label."
+    },
+    {
+      "name": "Cover storage and incompatibilities",
+      "notes": "Keep acids away from bases, oxidizers away from flammables, and flammables in a rated cabinet."
+    },
+    {
+      "name": "Sort the waste",
+      "notes": "Separate bins for broken glass, sharps, biohazard, halogenated solvents, non-halogenated solvents, and aqueous waste. Never pour unknown material down the drain."
+    },
+    {
+      "name": "Review emergency steps",
+      "notes": "Stop work, alert the instructor, evacuate if told to, and report every incident including near misses."
+    },
+    {
+      "name": "Sign contract and take quiz",
+      "notes": "Have students sign the safety contract and pass a short quiz before the first lab."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Diffusion and osmosis investigation",
+  "source": "College Board. AP Biology Investigative Labs (2012)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Measure water movement across membranes.\n\nBased on the College Board AP Biology Investigative Labs (2012). The AP Biology investigations differ between editions of the College Board manual, so follow the version you teach.\n\nAnalysis: percent change in mass = (final - initial) / initial × 100. Plot percent change against sucrose molarity. The point where the line crosses zero shows the molarity that is isotonic with the cell or bag contents.\n\nExtension: calculate solute potential, ψs = -iCRT, with i = 1 for sucrose, C the molarity, R = 0.0831 liter bar per mole per kelvin, and T in kelvin. For potato cores, the same plan works with cores in sucrose solutions.\n\nDiscussion: why bags in water gain mass, and the difference between solute potential and water potential.\n\nCheck your school's safety rules before you run this lab.",
+  "materials": [
+    {
+      "name": "Dialysis tubing"
+    },
+    {
+      "name": "Sucrose solutions",
+      "notes": "0, 0.2, 0.4, 0.6, 0.8 and 1.0 M"
+    },
+    {
+      "name": "Distilled water"
+    },
+    {
+      "name": "Beakers"
+    },
+    {
+      "name": "String or clips"
+    },
+    {
+      "name": "Balance"
+    },
+    {
+      "name": "Paper towels"
+    },
+    {
+      "name": "Stopwatch"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Cut and soak tubing",
+      "notes": "Cut 6 strips of dialysis tubing about 15 cm long. Soak them in water for 5 to 10 minutes so they open."
+    },
+    {
+      "name": "Fill the bags",
+      "notes": "Tie or clip one end of each strip to make a bag. Fill each bag with 15 mL of a different sucrose solution. Squeeze out air, and tie the other end, leaving room for expansion."
+    },
+    {
+      "name": "Weigh the bags",
+      "notes": "Rinse the outside of each bag with water, blot dry, and weigh it (initial mass)."
+    },
+    {
+      "name": "Place bags in water",
+      "notes": "Place each bag in a beaker of distilled water, labeled to match."
+    },
+    {
+      "name": "Weigh again after 30 min",
+      "notes": "After 30 minutes, remove each bag, blot dry, and weigh it. Return it to the beaker for another interval (up to 90 minutes in total) if you want a time course.",
+      "timer": "30 min"
+    },
+    {
+      "name": "Calculate percent change",
+      "notes": "Percent change in mass = (final - initial) / initial × 100."
+    },
+    {
+      "name": "Plot and find isotonic point",
+      "notes": "Plot percent change against sucrose molarity. The point where the line crosses zero shows the molarity that is isotonic with the cell or bag contents."
+    }
+  ]
+}

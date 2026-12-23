@@ -1,0 +1,95 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Genomic DNA extraction",
+  "source": "Green MR, Sambrook J. Molecular Cloning: A Laboratory Manual, 4th ed. CSHL Press (2012)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Isolate high-quality DNA from cells or tissue.\n\nThis is the phenol-chloroform version, adapted from Green and Sambrook. A silica-column kit is faster and avoids phenol. Use a kit when yield and purity needs are modest.\n\nQC: A260/280 of about 1.8 and A260/230 above 2.0. Run 100 ng on a 0.8% gel and look for a high-molecular-weight band with little smear. Low A260/230 means carry-over of phenol or salt. Re-precipitate.\n\nSafety: phenol and chloroform need a fume hood or an approved alternative.",
+  "materials": [
+    {
+      "name": "Cells or tissue",
+      "notes": "1 to 5 × 10⁶ cells or 25 mg tissue"
+    },
+    {
+      "name": "Lysis buffer",
+      "notes": "10 mM Tris-HCl pH 8.0, 100 mM EDTA pH 8.0, 0.5% SDS"
+    },
+    {
+      "name": "RNase A",
+      "concentration": "20 µg/mL"
+    },
+    {
+      "name": "Proteinase K",
+      "concentration": "100 µg/mL"
+    },
+    {
+      "name": "Phenol:chloroform:isoamyl alcohol",
+      "notes": "25:24:1, pH 8"
+    },
+    {
+      "name": "Sodium acetate",
+      "notes": "3 M, pH 5.2"
+    },
+    {
+      "name": "Ethanol, 100%",
+      "notes": "Ice-cold"
+    },
+    {
+      "name": "Ethanol, 70%"
+    },
+    {
+      "name": "TE or 10 mM Tris pH 8.0"
+    },
+    {
+      "name": "Microcentrifuge"
+    },
+    {
+      "name": "Water bath"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Resuspend cells in lysis buffer",
+      "notes": "Pellet cells and resuspend in 500 µL lysis buffer with RNase A."
+    },
+    {
+      "name": "Incubate with RNase A",
+      "notes": "Incubate at 37 °C for 1 hour.",
+      "timer": "1 h",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Digest with proteinase K",
+      "notes": "Add proteinase K and incubate at 50 °C for 3 hours to overnight, until the lysate is clear and viscous.",
+      "temperature": "50 °C"
+    },
+    {
+      "name": "Extract with phenol-chloroform",
+      "notes": "Add an equal volume of phenol:chloroform:isoamyl alcohol. Mix by gentle inversion. Do not vortex, because shear breaks long DNA. Spin at 5000 × g for 10 minutes.",
+      "timer": "10 min",
+      "speed": "5000 × g"
+    },
+    {
+      "name": "Repeat the extraction",
+      "notes": "Move the upper aqueous phase to a new tube with a wide-bore tip. Repeat the extraction once."
+    },
+    {
+      "name": "Precipitate the DNA",
+      "notes": "Add 1/10 volume 3 M sodium acetate and 2 to 2.5 volumes cold ethanol. Mix and spin at 12,000 × g for 15 minutes at 4 °C. Or spool the DNA with a glass hook.",
+      "timer": "15 min",
+      "temperature": "4 °C",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Wash with 70% ethanol",
+      "notes": "Wash the pellet with 70% ethanol and spin for 5 minutes. Remove the ethanol and air dry for 5 to 10 minutes. Do not let it dry completely."
+    },
+    {
+      "name": "Dissolve the DNA in TE",
+      "notes": "Dissolve in 50 to 100 µL TE at 4 °C overnight or at 55 °C for 10 minutes."
+    }
+  ]
+}

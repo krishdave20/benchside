@@ -1,0 +1,59 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Seed germination assay",
+  "source": "ISTA International Rules for Seed Testing (use current edition)",
+  "version": 1,
+  "fields": [
+    "plantBiology"
+  ],
+  "notes": "Compare germination rate across treatments.\n\nBased on ISTA rules and typical research practice. The example uses Arabidopsis thaliana.\n\nAnalysis: compare treatments with ANOVA on percentages (after arcsine transformation), or fit a logistic or log-rank model to germination time. Report n per plate and the number of plates.",
+  "materials": [
+    {
+      "name": "Seeds",
+      "notes": "From the genotypes or treatments"
+    },
+    {
+      "name": "Petri dishes"
+    },
+    {
+      "name": "Filter paper or half-strength MS agar"
+    },
+    {
+      "name": "Treatment solutions",
+      "notes": "For example 100 to 150 mM NaCl or 0.5 to 1 µM abscisic acid for stress tests"
+    },
+    {
+      "name": "Growth chamber"
+    },
+    {
+      "name": "Stereo microscope or hand lens"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare the seeds",
+      "notes": "Surface sterilize seeds if plating on agar. Use equal-age, same-lot seed stored under the same conditions."
+    },
+    {
+      "name": "Set up the plates",
+      "notes": "Prepare at least 3 plates per condition with 50 to 100 seeds each. For paper, moisten with 3 to 5 mL of water or treatment solution."
+    },
+    {
+      "name": "Stratify if needed",
+      "notes": "If the seed has dormancy, stratify (Arabidopsis: 2 to 4 days at 4 °C in the dark)."
+    },
+    {
+      "name": "Move to the growth chamber",
+      "notes": "Move to the growth chamber at set conditions (for example 22 °C with 16 hours light)."
+    },
+    {
+      "name": "Score germination",
+      "notes": "Score germination as visible radicle protrusion through the seed coat. Count every 12 to 24 hours for 5 to 7 days."
+    },
+    {
+      "name": "Calculate germination measures",
+      "notes": "Calculate final germination percentage and the time to 50% germination (T50) or a germination rate index."
+    }
+  ]
+}

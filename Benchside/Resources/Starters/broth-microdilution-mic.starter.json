@@ -1,0 +1,28 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Broth microdilution MIC",
+  "source": "CLSI M07, Methods for Dilution Antimicrobial Susceptibility Tests for Bacteria That Grow Aerobically (use current edition)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Finds the lowest antibiotic concentration that stops growth.\n\nFollows Wiegand, Hilpert and Hancock (Nat Protoc 2008) and CLSI M07. Use polypropylene plates for cationic peptides and standard polystyrene plates for most antibiotics, and state the plate type when you report.\n\nQC: the QC strain must land within its published range in the current CLSI M100 table (for example, E. coli ATCC 25922 against ciprofloxacin is 0.004 to 0.016 µg/mL). Confirm QC ranges in the current edition. Growth control must be turbid. Sterility control must be clear. Run each strain in at least three independent experiments and report the mode or median.\n\nTroubleshooting: skipped wells or trailing endpoints point to inoculum errors or drug precipitation. Edge-well evaporation raises apparent MIC, so seal plates or add water to unused wells. Check final DMSO is 1% or less.",
+  "materials": [
+    { "name": "Cation-adjusted Mueller-Hinton broth (CAMHB)" },
+    { "name": "Sterile 96-well plates with lids" },
+    { "name": "Antibiotic stock powder", "notes": "Known potency" },
+    { "name": "Sterile saline" },
+    { "name": "0.5 McFarland standard or a densitometer" },
+    { "name": "Overnight agar plate", "notes": "Colonies from 18 to 24 h" },
+    { "name": "Multichannel pipette" },
+    { "name": "QC strain", "notes": "E. coli ATCC 25922 for Gram-negatives, S. aureus ATCC 29213 for Gram-positives" }
+  ],
+  "steps": [
+    { "name": "Prepare the antibiotic working solution", "notes": "Prepare the antibiotic stock in the right solvent at 1000 µg/mL or more, filter sterilize if needed, and make a working solution at 2× the highest test concentration in CAMHB." },
+    { "name": "Add medium and drug to the plate", "notes": "Add 100 µL CAMHB to columns 2 to 11. Add 200 µL of the 2× working solution to column 1." },
+    { "name": "Make the dilution series", "notes": "Transfer 100 µL from column 1 to column 2, mix 5 times, and continue to column 10. Discard 100 µL from column 10. Column 11 is the growth control (no drug). Column 12 is the sterility control (medium only, no cells). Each well now holds 100 µL, so concentrations are 2×." },
+    { "name": "Prepare the inoculum", "notes": "Pick 3 to 5 colonies and suspend in saline to 0.5 McFarland (about 1 to 2 × 10⁸ CFU/mL). Dilute 1:100 in CAMHB to about 1 × 10⁶ CFU/mL." },
+    { "name": "Inoculate the plate", "notes": "Within 15 min, add 100 µL of the diluted inoculum to wells in columns 1 to 11, which halves the drug and brings cells to about 5 × 10⁵ CFU/mL. Add 100 µL sterile CAMHB to column 12. (If you used a 50 µL/50 µL layout, as in the Nat Protoc paper, the same final concentrations apply with half the volumes.)" },
+    { "name": "Incubate the plate", "notes": "Cover and incubate without stacking plates at 35 to 37 °C for 16 to 20 h." },
+    { "name": "Read the MIC", "notes": "Read the MIC as the lowest concentration with no visible growth (use a mirror or an OD600 reading). For plates read by OD, call growth at OD above the sterility control plus 0.05 to 0.1." }
+  ]
+}

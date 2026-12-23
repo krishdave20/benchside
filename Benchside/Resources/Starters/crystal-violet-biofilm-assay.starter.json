@@ -1,0 +1,29 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Crystal violet biofilm assay",
+  "source": "O'Toole GA. Microtiter dish biofilm formation assay. J Vis Exp 47:2437 (2011)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Quantifies biofilm biomass in microtiter plates.\n\nFollows O'Toole (J Vis Exp 2011). Concentrations and volumes below match that paper.\n\nAnalysis: subtract the medium-only wells, then compare means across strains. Normalize to growth (OD600 of the culture before washing) if growth rates differ.\n\nSafety and troubleshooting: crystal violet is a mutagen and stains skin and surfaces. Wear gloves and collect the waste. Uneven washing is the biggest source of noise, so use the same rhythm and force across the plate. Ring-shaped stain at the air-liquid interface is real biofilm and should not be washed off harder in some wells than others.",
+  "materials": [
+    { "name": "Overnight culture" },
+    { "name": "Growth medium" },
+    { "name": "96-well U-bottom polystyrene plates", "notes": "Non-tissue-culture treated, with lid" },
+    { "name": "Crystal violet", "notes": "0.1% in water" },
+    { "name": "Acetic acid", "notes": "30% in water (or 95% ethanol)" },
+    { "name": "Flat-bottom plate", "notes": "For reading" },
+    { "name": "Plate reader", "notes": "550 nm" },
+    { "name": "Tray of water", "notes": "For washing" },
+    { "name": "Incubator" }
+  ],
+  "steps": [
+    { "name": "Dilute the overnight culture", "notes": "Dilute the overnight culture 1:100 in fresh medium." },
+    { "name": "Inoculate the plate", "notes": "Add 100 µL per well, 6 to 8 replicate wells per strain, plus medium-only wells. Incubate statically at the chosen temperature for 8 to 24 h." },
+    { "name": "Wash off planktonic cells", "notes": "Flick the plate to remove planktonic cells, and wash by submerging in a tray of tap water and flicking, 2 to 3 times." },
+    { "name": "Stain with crystal violet", "notes": "Add 125 µL of 0.1% crystal violet to each well. Stain for 10 to 15 min at room temperature." },
+    { "name": "Wash and dry the plate", "notes": "Flick out the stain into waste, then wash 3 to 4 times in water. Invert the plate and dry, at least an hour or overnight." },
+    { "name": "Solubilize the stain", "notes": "Add 125 µL of 30% acetic acid per well and solubilize for 10 to 15 min." },
+    { "name": "Read absorbance", "notes": "Transfer 125 µL from each well into a clean flat-bottom plate. Read absorbance at 550 nm, using 30% acetic acid as the blank." }
+  ]
+}

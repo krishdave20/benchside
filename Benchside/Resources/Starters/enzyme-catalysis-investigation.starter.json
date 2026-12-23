@@ -1,0 +1,76 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Enzyme catalysis investigation",
+  "source": "College Board. AP Biology Investigative Labs: An Inquiry-Based Approach (2012)",
+  "version": 1,
+  "fields": [
+    "teachingLab"
+  ],
+  "notes": "Test how conditions change reaction rate.\n\nUses the catalase disk-flotation approach common in AP Biology investigations (College Board, AP Biology Investigative Labs, 2012). Editions differ, so follow the version you teach.\n\nAnalysis: plot mean rate against the variable and add error bars. Look for an optimum for pH and temperature and for saturation with substrate.\n\nSafety: hydrogen peroxide irritates skin and eyes. Handle raw liver with gloves, and wash hands and surfaces afterwards.\n\nCheck your school's safety rules and get approval for any biological material before you run this lab.",
+  "materials": [
+    {
+      "name": "Catalase source",
+      "notes": "Fresh liver homogenate, or yeast suspension, kept cold"
+    },
+    {
+      "name": "Hydrogen peroxide",
+      "notes": "1 to 3%"
+    },
+    {
+      "name": "Filter paper discs",
+      "notes": "6 mm, from a hole punch"
+    },
+    {
+      "name": "Buffers",
+      "notes": "pH 4, 7 and 10 (or a pH series)"
+    },
+    {
+      "name": "Beakers or cups"
+    },
+    {
+      "name": "Forceps"
+    },
+    {
+      "name": "Stopwatch"
+    },
+    {
+      "name": "Thermometer and water baths",
+      "notes": "At set temperatures"
+    },
+    {
+      "name": "Goggles and gloves"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare the enzyme",
+      "notes": "Blend 10 g of liver in 100 mL cold water and filter through cheesecloth. Keep on ice. For yeast, suspend 1 g in 100 mL of warm water."
+    },
+    {
+      "name": "Soak the filter discs",
+      "notes": "Soak 10 filter paper discs in the enzyme solution for 10 seconds, blot lightly on paper towels.",
+      "timer": "10 s"
+    },
+    {
+      "name": "Add disc to peroxide",
+      "notes": "Fill a beaker with 30 mL hydrogen peroxide solution. Drop a disc to the bottom."
+    },
+    {
+      "name": "Time the disc",
+      "notes": "Start the stopwatch when the disc touches the bottom. Stop it when the disc floats to the surface (oxygen bubbles stick to it). Record the time."
+    },
+    {
+      "name": "Repeat for each condition",
+      "notes": "Repeat with at least 5 discs per condition. Rate = 1 / time."
+    },
+    {
+      "name": "Vary one factor",
+      "notes": "Vary one factor at a time: pH (use buffers), temperature (water baths at about 4, 20, 37 and 60 °C), substrate concentration (several H₂O₂ dilutions), or enzyme concentration."
+    },
+    {
+      "name": "Run the controls",
+      "notes": "Controls: boiled enzyme disc, and a disc with water instead of enzyme."
+    }
+  ]
+}

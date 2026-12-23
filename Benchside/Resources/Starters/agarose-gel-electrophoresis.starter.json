@@ -1,0 +1,66 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Agarose gel electrophoresis",
+  "source": "Lee PY et al. Agarose gel electrophoresis for the separation of DNA fragments. J Vis Exp 62:3923 (2012)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Separate and size DNA fragments.\n\nTAE gives better resolution of large fragments and works for DNA recovery. TBE gives sharper bands for small fragments but inhibits some downstream enzymes. Use fresh buffer and never reuse it for gels you will clone from.\n\nSafety: ethidium bromide is a mutagen and needs a fume hood or an approved alternative.",
+  "materials": [
+    {
+      "name": "Agarose"
+    },
+    {
+      "name": "TAE or TBE buffer",
+      "notes": "1× working strength"
+    },
+    {
+      "name": "DNA stain",
+      "notes": "SYBR Safe at 1:10,000, or ethidium bromide at 0.5 µg/mL (a mutagen)"
+    },
+    {
+      "name": "Casting tray and comb"
+    },
+    {
+      "name": "Electrophoresis tank and power supply"
+    },
+    {
+      "name": "Loading dye",
+      "notes": "6×"
+    },
+    {
+      "name": "DNA ladder"
+    },
+    {
+      "name": "Imager"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Weigh agarose and melt",
+      "notes": "Weigh agarose for the gel percentage: 0.7% for 5 to 10 kb fragments, 1% for 0.5 to 7 kb, 1.5 to 2% for under 0.5 kb. Add buffer and microwave in short bursts until fully dissolved."
+    },
+    {
+      "name": "Cool, stain and pour",
+      "notes": "Cool to 55 to 60 °C, add the stain, mix and pour into the tray with the comb. Let it set for 20 to 30 minutes."
+    },
+    {
+      "name": "Place the gel in the tank",
+      "notes": "Place in the tank, cover with the same buffer (1 to 2 mm over the gel), and remove the comb."
+    },
+    {
+      "name": "Load samples and ladder",
+      "notes": "Mix samples with loading dye (1 part dye to 5 parts sample) and load. Load the ladder in one lane."
+    },
+    {
+      "name": "Run the gel",
+      "notes": "Run at 5 to 8 V per cm of distance between electrodes (for example 100 V on a medium gel) for 30 to 60 minutes, until the dye front is about two thirds down."
+    },
+    {
+      "name": "Image the gel",
+      "notes": "Image under blue or UV light."
+    }
+  ]
+}

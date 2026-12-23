@@ -1,0 +1,75 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Plasmid miniprep (alkaline lysis)",
+  "source": "Birnboim HC, Doly J. Nucleic Acids Res 7:1513-1523 (1979)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Purify plasmid DNA from bacteria.\n\nThis follows Birnboim and Doly (1979). Commercial kits use the same three solutions.\n\nQC: a high-copy plasmid gives about 2 to 10 µg from 3 mL. A260/280 about 1.8. Check by restriction digest and agarose gel. Supercoiled, nicked and linear bands run differently. Sequence with a primer outside the insert for any construct you plan to use.",
+  "materials": [
+    {
+      "name": "Overnight culture",
+      "notes": "3 mL in LB with the right antibiotic (ampicillin 100 µg/mL, kanamycin 50 µg/mL)"
+    },
+    {
+      "name": "P1",
+      "notes": "50 mM Tris pH 8.0, 10 mM EDTA, 100 µg/mL RNase A"
+    },
+    {
+      "name": "P2",
+      "notes": "0.2 M NaOH, 1% SDS, made fresh"
+    },
+    {
+      "name": "P3",
+      "notes": "3 M potassium acetate pH 5.5"
+    },
+    {
+      "name": "Isopropanol"
+    },
+    {
+      "name": "Ethanol, 70%"
+    },
+    {
+      "name": "TE or water"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Pellet the culture",
+      "notes": "Pellet 1.5 mL of culture at 12,000 × g for 1 minute. Repeat once into the same tube for low-copy plasmids. Remove all the medium.",
+      "timer": "1 min",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Resuspend in P1",
+      "notes": "Resuspend completely in 100 µL P1."
+    },
+    {
+      "name": "Lyse with P2",
+      "notes": "Add 200 µL P2 and invert gently 4 to 6 times. Do not vortex. Do not let lysis go longer than 5 minutes."
+    },
+    {
+      "name": "Neutralize with P3",
+      "notes": "Add 150 µL P3, invert, and put on ice for 5 minutes. A white precipitate forms.",
+      "timer": "5 min"
+    },
+    {
+      "name": "Clear the lysate",
+      "notes": "Spin at 12,000 × g for 10 minutes. Move the supernatant to a new tube.",
+      "timer": "10 min",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Precipitate with isopropanol",
+      "notes": "Add 0.7 volume isopropanol, mix, and spin at 12,000 × g for 15 minutes.",
+      "timer": "15 min",
+      "speed": "12000 × g"
+    },
+    {
+      "name": "Wash and dissolve",
+      "notes": "Wash the pellet with 70% ethanol, dry for 5 minutes, and dissolve in 30 to 50 µL TE or water."
+    }
+  ]
+}

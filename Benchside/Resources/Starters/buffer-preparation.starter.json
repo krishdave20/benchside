@@ -1,0 +1,70 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Buffer preparation",
+  "source": "Good NE et al. Hydrogen ion buffers for biological research. Biochemistry 5:467-477 (1966)",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Make a buffer at a target pH and ionic strength.\n\nExample 2: 0.1 M sodium phosphate pH 7.4 from 0.1 M Na2HPO4 and 0.1 M NaH2PO4. Mix about 81 mL of the dibasic with 19 mL of the monobasic, then adjust on the meter.\n\nNotes: do not adjust pH back with the opposite acid or base after overshooting, since that adds ions. Make the buffer again. Concentrated stocks (10×) are convenient, but pH shifts on dilution, so check the diluted pH. Add DTT, protease inhibitors and similar reagents on the day of use.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Buffer components"
+    },
+    {
+      "name": "Analytical balance"
+    },
+    {
+      "name": "Calibrated pH meter and standards",
+      "notes": "pH 4, 7 and 10"
+    },
+    {
+      "name": "Stir plate and bar"
+    },
+    {
+      "name": "Volumetric flask or graduated cylinder"
+    },
+    {
+      "name": "HCl",
+      "concentration": "1 M"
+    },
+    {
+      "name": "NaOH",
+      "concentration": "1 M"
+    },
+    {
+      "name": "0.22 µm filter"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Choose a buffer",
+      "notes": "Choose a buffer with a pKa within 1 unit of the target pH (for example acetate 4.76, MES 6.15, phosphate 7.21, HEPES 7.48, Tris 8.07 at 25 °C)."
+    },
+    {
+      "name": "Plan with Henderson-Hasselbalch",
+      "notes": "Use the Henderson-Hasselbalch equation as a guide: pH = pKa + log([base] / [acid])."
+    },
+    {
+      "name": "Weigh the components",
+      "notes": "Example for 1 L of 50 mM Tris-HCl pH 8.0: 6.057 g Tris base (121.14 g/mol) in about 800 mL water."
+    },
+    {
+      "name": "Calibrate the pH meter",
+      "notes": "Calibrate the pH meter with at least two standards that bracket your pH. Set the buffer at the temperature you will use it (Tris pH falls by about 0.03 for every 1 °C rise)."
+    },
+    {
+      "name": "Adjust the pH",
+      "notes": "Adjust the pH with concentrated HCl dropwise while stirring until it reads 8.0."
+    },
+    {
+      "name": "Bring to final volume",
+      "notes": "Bring to final volume in a graduated cylinder or volumetric flask. Recheck pH."
+    },
+    {
+      "name": "Filter and label",
+      "notes": "Filter through 0.22 µm if it is for sterile use or chromatography. Label with contents, pH, temperature, date and initials."
+    }
+  ]
+}

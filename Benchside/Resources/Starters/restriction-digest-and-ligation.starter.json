@@ -1,0 +1,70 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Restriction digest and ligation",
+  "source": "New England Biolabs protocols (vendor)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Cut and join DNA for cloning.\n\nEnzyme units, buffers and incubation times change by supplier. Use the manufacturer's sheet for the exact product.\n\nQC: the vector-only control should give far fewer colonies than the full ligation. Many colonies on the control mean incomplete digestion or no dephosphorylation. Screen colonies by colony PCR or miniprep and digest.",
+  "materials": [
+    {
+      "name": "Vector and insert DNA"
+    },
+    {
+      "name": "Restriction enzymes",
+      "notes": "Use the recommended buffer, for example rCutSmart"
+    },
+    {
+      "name": "T4 DNA ligase and buffer",
+      "notes": "Buffer contains ATP"
+    },
+    {
+      "name": "Alkaline phosphatase",
+      "notes": "Optional, for the vector"
+    },
+    {
+      "name": "Gel extraction kit"
+    },
+    {
+      "name": "Competent cells"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Digest the DNA",
+      "notes": "Digest 1 µg DNA in 50 µL with 5 to 10 U of each enzyme for 1 hour at 37 °C. Keep enzyme at 10% of the reaction volume or less, because glycerol in the enzyme causes star activity.",
+      "timer": "1 h",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Dephosphorylate the vector",
+      "notes": "Use 1 U alkaline phosphatase for 30 minutes at 37 °C if you cut with a single enzyme or with compatible ends.",
+      "timer": "30 min",
+      "temperature": "37 °C"
+    },
+    {
+      "name": "Purify the bands on a gel",
+      "notes": "Run the digest on a gel and purify the bands you need with a gel extraction kit. Heat inactivation alone is not enough for ligation."
+    },
+    {
+      "name": "Calculate the insert amount",
+      "notes": "Measure DNA concentration. Calculate the insert amount for a 3:1 insert:vector molar ratio: insert (ng) = 3 × vector (ng) × insert length / vector length. Example: 50 ng of a 5000 bp vector with a 1000 bp insert needs 3 × 50 × 1000 / 5000 = 30 ng."
+    },
+    {
+      "name": "Set up the ligation",
+      "notes": "Set up a 20 µL ligation: 1× buffer, vector, insert, 1 µL T4 DNA ligase. Incubate for 10 minutes to 1 hour at room temperature, or at 16 °C overnight. Include a vector-only ligation control."
+    },
+    {
+      "name": "Heat inactivate",
+      "notes": "Heat inactivate at 65 °C for 10 minutes if needed.",
+      "timer": "10 min",
+      "temperature": "65 °C"
+    },
+    {
+      "name": "Transform the ligation",
+      "notes": "Transform 2 to 5 µL."
+    }
+  ]
+}

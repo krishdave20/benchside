@@ -1,0 +1,25 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Enzyme kinetics (Michaelis-Menten)",
+  "source": "Copeland RA. Enzymes: A Practical Introduction to Structure, Mechanism, and Data Analysis, 2nd ed. Wiley-VCH (2000)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Measure Km and kcat.\n\nThis example uses a chromogenic substrate, for instance nitrocefin with a beta-lactamase (change in extinction coefficient about 20,500 M⁻¹ cm⁻¹ at 486 nm), or p-nitrophenyl substrates read at 405 nm.\n\nAnalysis: v (M per s) = slope (absorbance per s) / (extinction coefficient × path length). Fit v = Vmax [S] / (Km + [S]) by nonlinear least squares. Do not use Lineweaver-Burk plots for fitting, since they distort errors. Calculate kcat = Vmax / [E]total and report kcat/Km as the specificity constant.\n\nIf v falls at high [S], fit a substrate-inhibition model. Report buffer, pH, temperature and enzyme concentration. Check that enzyme activity is stable over the time of the assay.",
+  "materials": [
+    { "name": "Purified enzyme", "notes": "Known concentration" },
+    { "name": "Substrate stock" },
+    { "name": "Assay buffer", "notes": "At the enzyme's optimal pH" },
+    { "name": "Spectrophotometer or plate reader", "notes": "Kinetic mode and temperature control" },
+    { "name": "96-well plate or cuvettes" }
+  ],
+  "steps": [
+    { "name": "Run an enzyme pilot", "notes": "Find an enzyme concentration that gives a linear increase in signal over 5 to 10 minutes, using less than 10% of the substrate." },
+    { "name": "Prepare substrate dilutions", "notes": "Prepare 8 to 12 substrate concentrations, roughly 0.2 to 5 times the expected Km (2-fold or 1.5-fold dilutions)." },
+    { "name": "Start the reactions", "notes": "Pre-warm buffer, substrate and enzyme to the assay temperature. Start each reaction by adding enzyme (last), mix, and read absorbance every 10 to 15 seconds." },
+    { "name": "Run replicates and controls", "notes": "Run each concentration in triplicate. Include no-enzyme and no-substrate controls to catch spontaneous hydrolysis and background." },
+    { "name": "Fit initial slopes", "notes": "Fit the initial slope (first linear part) for each concentration and convert to rate: v (M per s) = slope (absorbance per s) / (extinction coefficient × path length)." },
+    { "name": "Fit the Michaelis-Menten curve", "notes": "Fit v = Vmax [S] / (Km + [S]) by nonlinear least squares. Do not use Lineweaver-Burk plots for fitting, since they distort errors." },
+    { "name": "Calculate kcat and kcat/Km", "notes": "Calculate kcat = Vmax / [E]total and report kcat/Km as the specificity constant." }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Kohler illumination setup",
+  "source": "Nikon MicroscopyU, Kohler illumination tutorial (microscopyu.nikon.com)",
+  "version": 1,
+  "fields": [
+    "microscopyHistology"
+  ],
+  "notes": "Align a brightfield scope for even, high-contrast images.\n\nThis follows the standard procedure described by Nikon MicroscopyU.\n\nResult: even illumination across the field, with the best balance of resolution and contrast. Closing the aperture too far adds contrast but loses resolution and creates fringes.",
+  "materials": [
+    {
+      "name": "Upright brightfield microscope",
+      "notes": "With a field diaphragm, and a condenser with aperture diaphragm and centering screws"
+    },
+    {
+      "name": "Stained slide",
+      "notes": "With clear details"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Focus on a specimen",
+      "notes": "Put a specimen on the stage and focus with the 10× objective."
+    },
+    {
+      "name": "Close the field diaphragm",
+      "notes": "Close the field diaphragm (the one near the light source) until you see a small polygon of light."
+    },
+    {
+      "name": "Focus the condenser",
+      "notes": "Move the condenser up or down until the edges of the polygon are sharp."
+    },
+    {
+      "name": "Center the polygon",
+      "notes": "Center the polygon with the condenser centering screws."
+    },
+    {
+      "name": "Open the field diaphragm",
+      "notes": "Open the field diaphragm until its edge is just outside the field of view."
+    },
+    {
+      "name": "Set the aperture diaphragm",
+      "notes": "Remove an eyepiece (or use a phase telescope), look at the back of the objective and close the aperture until it covers about 70 to 80% of the bright circle."
+    },
+    {
+      "name": "Replace the eyepiece",
+      "notes": "Put the eyepiece back. Repeat steps 2 to 6 when you change objectives, or at least adjust the aperture and field diaphragm."
+    }
+  ]
+}

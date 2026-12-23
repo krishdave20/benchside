@@ -1,0 +1,66 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Liquid-liquid extraction",
+  "source": "Pavia DL et al. Introduction to Organic Laboratory Techniques",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Separate compounds by solubility.\n\nTroubleshooting: emulsions break with brine, patience or filtering through a pad of Celite. Vent carefully with bicarbonate (CO2 forms) and with ether (volatile).\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Separatory funnel with stopper and ring stand"
+    },
+    {
+      "name": "Organic solvent",
+      "notes": "Ethyl acetate, dichloromethane or diethyl ether"
+    },
+    {
+      "name": "Aqueous solutions",
+      "notes": "Water, 1 M HCl, saturated sodium bicarbonate, brine"
+    },
+    {
+      "name": "Anhydrous sodium sulfate or magnesium sulfate"
+    },
+    {
+      "name": "Flasks"
+    },
+    {
+      "name": "Filter paper"
+    },
+    {
+      "name": "Rotary evaporator"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Check the funnel",
+      "notes": "Check that the stopcock is closed and does not leak. Fill the funnel no more than two thirds."
+    },
+    {
+      "name": "Mix and vent",
+      "notes": "Add the organic solution and the aqueous wash. Stopper, invert with the stem pointing up and away from people, and open the stopcock to vent pressure at once. Shake gently, venting often."
+    },
+    {
+      "name": "Separate the layers",
+      "notes": "Place the funnel in the ring and let layers separate. Remove the stopper, then drain the bottom layer. (Dichloromethane is denser than water and sits at the bottom. Ethyl acetate and ether sit on top.) Keep both layers until you are sure of the product's location."
+    },
+    {
+      "name": "Re-extract the aqueous layer",
+      "notes": "Extract the aqueous layer 2 to 3 times with fresh organic solvent. Several small extractions beat one large one."
+    },
+    {
+      "name": "Wash by acid-base logic",
+      "notes": "Use acid-base logic: sodium bicarbonate removes carboxylic acids to the water layer, 1 M NaOH removes phenols and acids, and 1 M HCl removes amines."
+    },
+    {
+      "name": "Wash with brine",
+      "notes": "Wash the combined organic layers with brine to remove most of the dissolved water."
+    },
+    {
+      "name": "Dry and evaporate",
+      "notes": "Dry over anhydrous sodium sulfate or magnesium sulfate until the powder is free-flowing. Filter and remove the solvent by rotary evaporation."
+    }
+  ]
+}

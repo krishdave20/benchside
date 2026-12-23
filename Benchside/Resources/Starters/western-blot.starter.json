@@ -1,0 +1,35 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Western blot",
+  "source": "Towbin H, Staehelin T, Gordon J. Proc Natl Acad Sci USA 76:4350-4354 (1979)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Detect a specific protein with an antibody.\n\nAntibody dilutions and buffer compositions depend on your protein and reagents. Treat the numbers as starting points and follow the supplier's sheet where one exists.\n\nTroubleshooting: high background means more blocking or washing, or too much antibody. No signal means check Ponceau for transfer, antibody activity and exposure. Use TBS rather than PBS for phospho-antibodies, because phosphate interferes. Big proteins (above 150 kDa) transfer better with lower methanol and longer time. Small proteins can blow through, so use a 0.2 µm membrane.",
+  "materials": [
+    { "name": "Finished SDS-PAGE gel" },
+    { "name": "PVDF or nitrocellulose membrane" },
+    { "name": "Transfer buffer", "notes": "25 mM Tris, 192 mM glycine, 20% methanol" },
+    { "name": "Filter paper and sponges" },
+    { "name": "Ponceau S", "notes": "0.1% in 5% acetic acid" },
+    { "name": "Blocking buffer", "notes": "5% non-fat milk in TBST, or 5% BSA for phospho-proteins" },
+    { "name": "TBST", "notes": "20 mM Tris pH 7.6, 150 mM NaCl, 0.1% Tween-20" },
+    { "name": "Primary antibody" },
+    { "name": "HRP-conjugated secondary antibody" },
+    { "name": "ECL substrate" },
+    { "name": "Imager" }
+  ],
+  "steps": [
+    { "name": "Soak gel and filter paper", "notes": "Soak the gel and filter paper in transfer buffer for 10 minutes. Activate PVDF in methanol for 30 seconds, then equilibrate in transfer buffer. Nitrocellulose just needs wetting.", "timer": "10 min" },
+    { "name": "Build the transfer sandwich", "notes": "Stack sponge, filter paper, gel, membrane, filter paper, sponge, with the membrane on the anode (+) side. Remove bubbles by rolling." },
+    { "name": "Transfer the proteins", "notes": "Transfer in a wet tank at 100 V for 1 hour (with an ice pack) or 30 V overnight at 4 °C. Semi-dry systems use the manufacturer's time." },
+    { "name": "Check transfer with Ponceau S", "notes": "Stain with Ponceau S for 1 minute to check transfer, photograph, and destain with water or TBST.", "timer": "1 min" },
+    { "name": "Block the membrane", "notes": "Block for 1 hour at room temperature.", "timer": "1 h" },
+    { "name": "Incubate with primary antibody", "notes": "Use the datasheet dilution (commonly 1:500 to 1:5000) in blocking buffer. Incubate overnight at 4 °C with rocking.", "temperature": "4 °C" },
+    { "name": "Wash the membrane", "notes": "Wash 3 times, 5 to 10 minutes each, in TBST." },
+    { "name": "Incubate with secondary antibody", "notes": "Use the secondary antibody at the datasheet dilution (commonly 1:5000 to 1:10,000) for 1 hour at room temperature.", "timer": "1 h" },
+    { "name": "Wash after secondary", "notes": "Wash 3 times, 10 minutes each." },
+    { "name": "Add ECL and image", "notes": "Add ECL for 1 to 5 minutes and image with several exposures." },
+    { "name": "Strip and reprobe", "notes": "Strip and reprobe for a loading control (actin, tubulin or GAPDH), or use total-protein stain for normalization." }
+  ]
+}

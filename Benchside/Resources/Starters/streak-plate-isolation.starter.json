@@ -1,0 +1,25 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Streak plate isolation",
+  "source": "Sanders ER. Aseptic laboratory techniques: plating methods. J Vis Exp 63:e3064 (2012)",
+  "version": 1,
+  "fields": ["microbiology"],
+  "notes": "Gets single colonies from a mixed culture.\n\nExpected result: dense growth in sector 1 and well-separated single colonies in sector 3 or 4.\n\nQC and troubleshooting: if colonies merge everywhere, you carried too much inoculum or did not flame between sectors. Pick an isolated colony and re-streak once more to confirm purity. Inverting the plate stops condensation from dripping onto the surface.",
+  "materials": [
+    { "name": "Agar plate", "notes": "LB, TSA or the medium the organism needs" },
+    { "name": "Sterile loop or needle" },
+    { "name": "Bunsen burner or loop sterilizer" },
+    { "name": "Mixed culture or colony" },
+    { "name": "Marker" },
+    { "name": "Incubator" }
+  ],
+  "steps": [
+    { "name": "Label the plate", "notes": "Label the bottom of the plate with strain, medium and date. Divide it into four sectors (quadrants) with the marker if you like." },
+    { "name": "Flame and cool the loop", "notes": "Flame the loop until red and let it cool for 10 s, or touch a clean agar edge to test.", "timer": "10 s" },
+    { "name": "Streak sector 1", "notes": "Pick up a small inoculum. Streak back and forth across about one quarter of the plate (sector 1) without gouging the agar." },
+    { "name": "Streak sector 2", "notes": "Flame the loop and cool it. Rotate the plate about 90°. Pull the loop once through the end of sector 1 and streak into sector 2." },
+    { "name": "Streak sectors 3 and 4", "notes": "Flame again. Rotate and pull once through the end of sector 2 into sector 3. Repeat for sector 4 if used." },
+    { "name": "Incubate the plate inverted", "notes": "Incubate inverted (agar side up) at the organism's growth temperature, 37 °C for most E. coli, for 18 to 24 h." }
+  ]
+}

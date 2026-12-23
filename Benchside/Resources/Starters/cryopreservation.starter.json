@@ -1,0 +1,63 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Cryopreservation",
+  "source": "ATCC Animal Cell Culture Guide",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Freeze down master and working stocks.\n\nTroubleshooting: low recovery usually comes from cells that were overgrown or unhealthy at freezing, slow handling in DMSO (DMSO is toxic at room temperature), or leaving vials at -80 °C for months before the move to liquid nitrogen.\n\nFreezing medium and density differ by line. Confirm them with the ATCC or supplier data sheet.",
+  "materials": [
+    {
+      "name": "Log-phase cells",
+      "notes": "Above 90% viable"
+    },
+    {
+      "name": "Freezing medium",
+      "notes": "Complete medium with 5 to 10% DMSO, or 90% serum with 10% DMSO, or a commercial serum-free freezing medium"
+    },
+    {
+      "name": "Cryovials"
+    },
+    {
+      "name": "Controlled-rate freezing container",
+      "notes": "Isopropanol-filled or alcohol-free, or use a controlled-rate freezer"
+    },
+    {
+      "name": "-80 °C freezer"
+    },
+    {
+      "name": "Liquid nitrogen tank"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Harvest and count cells",
+      "notes": "Harvest cells as for passaging. Count and check viability."
+    },
+    {
+      "name": "Spin and resuspend",
+      "notes": "Spin at 200 × g for 5 minutes and resuspend at 1 to 5 × 10⁶ cells/mL in cold freezing medium.",
+      "timer": "5 min",
+      "speed": "200 × g"
+    },
+    {
+      "name": "Aliquot into cryovials",
+      "notes": "Aliquot 1 mL into labelled cryovials (line, passage number, date, number of cells)."
+    },
+    {
+      "name": "Freeze at -80 °C overnight",
+      "notes": "Place in the freezing container and move to -80 °C overnight, which cools at about 1 °C per minute.",
+      "temperature": "-80 °C"
+    },
+    {
+      "name": "Move to liquid nitrogen",
+      "notes": "Transfer to liquid nitrogen storage (vapor phase) the next day. Record location in the inventory."
+    },
+    {
+      "name": "Test a vial after a week",
+      "notes": "After a week, thaw one vial to confirm recovery and test for mycoplasma."
+    }
+  ]
+}

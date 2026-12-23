@@ -1,0 +1,33 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "SDS-PAGE",
+  "source": "Laemmli UK. Nature 227:680-685 (1970)",
+  "version": 1,
+  "fields": ["proteinBiochemistry"],
+  "notes": "Separate proteins by size.\n\nGel recipes depend on your protein and reagents. Treat the numbers as starting points.\n\nChoose gel percentage by size: 15% for under 30 kDa, 12% for 15 to 100 kDa, 8% for over 80 kDa.\n\nTroubleshooting: smiling bands mean the gel overheated, so lower the voltage. Smeared bands suggest too much protein or incomplete reduction.\n\nSafety: acrylamide monomer is a neurotoxin, so wear gloves.",
+  "materials": [
+    { "name": "30% acrylamide/bis (29:1)", "notes": "Acrylamide monomer is a neurotoxin. Wear gloves." },
+    { "name": "1.5 M Tris-HCl pH 8.8" },
+    { "name": "1.0 M Tris-HCl pH 6.8" },
+    { "name": "10% SDS" },
+    { "name": "10% ammonium persulfate (APS)", "notes": "Make fresh" },
+    { "name": "TEMED" },
+    { "name": "Running buffer", "notes": "25 mM Tris, 192 mM glycine, 0.1% SDS" },
+    { "name": "4× sample buffer", "notes": "250 mM Tris pH 6.8, 8% SDS, 40% glycerol, 0.02% bromophenol blue, plus 20% 2-mercaptoethanol or 200 mM DTT added fresh" },
+    { "name": "Molecular-weight marker" },
+    { "name": "Gel casting and tank system" },
+    { "name": "Coomassie stain", "notes": "0.1% Coomassie R-250 in 40% methanol and 10% acetic acid" }
+  ],
+  "steps": [
+    { "name": "Pour the resolving gel", "notes": "Assemble the casting plates. For 10 mL of 12% resolving gel mix 3.3 mL water, 4.0 mL acrylamide/bis, 2.5 mL 1.5 M Tris pH 8.8, 0.1 mL 10% SDS, 0.1 mL 10% APS and 4 µL TEMED. Pour, leaving room for the stacker, and overlay with water or isopropanol. Let set for 30 minutes.", "timer": "30 min" },
+    { "name": "Pour the stacking gel", "notes": "Pour off the overlay. For 5 mL of 4% stacking gel mix 3.4 mL water, 0.83 mL acrylamide/bis, 0.63 mL 1.0 M Tris pH 6.8, 0.05 mL 10% SDS, 0.05 mL 10% APS and 5 µL TEMED. Pour, insert the comb, and let set for 20 minutes.", "timer": "20 min" },
+    { "name": "Mix samples with sample buffer", "notes": "Mix samples with sample buffer to 1×." },
+    { "name": "Heat the samples", "notes": "Heat at 95 °C for 5 minutes. For multi-pass membrane proteins, which aggregate when boiled, use 37 to 70 °C for 15 to 30 minutes instead. Spin briefly.", "timer": "5 min", "temperature": "95 °C" },
+    { "name": "Set up the tank", "notes": "Place the gel in the tank, fill with running buffer, remove the comb, and flush the wells." },
+    { "name": "Load the gel", "notes": "Load 10 to 30 µg of cell lysate per lane (0.5 to 2 µg of purified protein) and a marker lane." },
+    { "name": "Run the gel", "notes": "Run at 80 V until the dye passes through the stacker, then 120 to 150 V until the dye reaches the bottom (60 to 90 minutes)." },
+    { "name": "Stain with Coomassie", "notes": "Stain with 0.1% Coomassie R-250 in 40% methanol and 10% acetic acid for 1 hour. Or use a colloidal or fluorescent stain.", "timer": "1 h" },
+    { "name": "Destain the gel", "notes": "Destain in 40% methanol and 10% acetic acid until the background clears." }
+  ]
+}

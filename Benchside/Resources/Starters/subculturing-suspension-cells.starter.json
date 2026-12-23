@@ -1,0 +1,47 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Subculturing suspension cells",
+  "source": "ATCC Animal Cell Culture Guide",
+  "version": 1,
+  "fields": [
+    "cellCulture"
+  ],
+  "notes": "Maintain suspension lines at the right density.\n\nKeep the flask volume within the manufacturer's range so gas exchange is adequate. Clumps are normal for some lines but a lot of debris and low viability call for a medium change and a fresh vial.\n\nDensity limits differ by line. Confirm them with the ATCC or supplier data sheet.",
+  "materials": [
+    {
+      "name": "Suspension culture",
+      "notes": "For example Jurkat or K562"
+    },
+    {
+      "name": "Fresh medium"
+    },
+    {
+      "name": "Centrifuge"
+    },
+    {
+      "name": "Cell counter"
+    },
+    {
+      "name": "Flasks"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Mix and sample",
+      "notes": "Mix the flask gently and take a small sample for a count."
+    },
+    {
+      "name": "Calculate the dilution",
+      "notes": "Calculate the dilution to bring the density back to the lower end of the range for the line (often 1 to 3 × 10⁵ cells/mL; do not let most lines go above 1 to 2 × 10⁶ cells/mL)."
+    },
+    {
+      "name": "Dilute or change medium",
+      "notes": "Either dilute directly into fresh medium, or spin at 200 × g for 5 minutes and resuspend if the medium is exhausted or you need to change it."
+    },
+    {
+      "name": "Return flasks to the incubator",
+      "notes": "Subculture every 2 to 3 days."
+    }
+  ]
+}

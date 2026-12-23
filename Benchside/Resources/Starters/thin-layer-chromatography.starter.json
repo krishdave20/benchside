@@ -1,0 +1,66 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Thin-layer chromatography",
+  "source": "Pavia DL, Lampman GM, Kriz GS, Engel RG. Introduction to Organic Laboratory Techniques: A Small Scale Approach. Cengage",
+  "version": 1,
+  "fields": [
+    "chemistry"
+  ],
+  "notes": "Follow a reaction and pick a solvent system.\n\nInterpretation: the co-spot lane shows whether two spots are really different. For flash chromatography, aim for Rf of about 0.2 to 0.4 for the product. Raise polarity if spots stay low. Lower it if they run with the front.\n\nTroubleshooting: streaking means overloading, or an acidic or basic compound (add 0.5 to 1% acetic acid or triethylamine). Uneven fronts mean the chamber was not saturated or the plate touched the wall.\n\nSafety: do a hazard check and read the safety data sheet for every solvent and reagent before you start. Work in a fume hood with eye protection and gloves.",
+  "materials": [
+    {
+      "name": "Silica gel 60 F254 plates"
+    },
+    {
+      "name": "Pencil"
+    },
+    {
+      "name": "Capillary spotters"
+    },
+    {
+      "name": "Developing chamber with lid and filter paper"
+    },
+    {
+      "name": "Solvent system",
+      "notes": "For example hexanes and ethyl acetate 4:1"
+    },
+    {
+      "name": "UV lamp",
+      "notes": "254 nm"
+    },
+    {
+      "name": "Stain",
+      "notes": "Potassium permanganate, p-anisaldehyde or ninhydrin"
+    },
+    {
+      "name": "Heat gun"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Draw the baseline and lanes",
+      "notes": "Draw a light pencil baseline 1 cm from the bottom. Mark lanes: starting material (SM), a co-spot (SM plus reaction mixture) and the reaction mixture (RXN)."
+    },
+    {
+      "name": "Saturate the chamber",
+      "notes": "Pour solvent to a depth of about 0.5 cm, place a filter paper wick, close the lid and let the chamber saturate for 5 to 10 minutes."
+    },
+    {
+      "name": "Spot the plate",
+      "notes": "Dilute samples in a volatile solvent. Touch the capillary briefly to the baseline to make small spots (2 mm)."
+    },
+    {
+      "name": "Develop the plate",
+      "notes": "Place the plate in the chamber so the baseline is above the solvent. Develop until the front is about 1 cm from the top. Mark the front with pencil right away."
+    },
+    {
+      "name": "Dry and visualize",
+      "notes": "Dry the plate. View under 254 nm and circle spots. Then stain and heat if needed."
+    },
+    {
+      "name": "Calculate Rf",
+      "notes": "Rf = distance traveled by the spot / distance traveled by the solvent front."
+    }
+  ]
+}

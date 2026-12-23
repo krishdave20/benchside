@@ -1,0 +1,51 @@
+{
+  "format": "erlen-protocol",
+  "formatVersion": 1,
+  "name": "Gibson assembly",
+  "source": "Gibson DG et al. Nat Methods 6:343-345 (2009)",
+  "version": 1,
+  "fields": [
+    "molecularBiology"
+  ],
+  "notes": "Join several fragments in one isothermal reaction.\n\nThis follows Gibson et al. (2009): a 5' exonuclease, a DNA polymerase and a ligase work at 50 °C to join fragments with overlapping ends. Enzyme units, buffers and incubation times change by supplier. Use the manufacturer's sheet for the exact product.\n\nQC: include a vector-only control. Screen colonies by colony PCR and confirm junctions by sequencing.",
+  "materials": [
+    {
+      "name": "DNA fragments",
+      "notes": "15 to 40 bp overlaps"
+    },
+    {
+      "name": "Gibson or HiFi master mix",
+      "notes": "2×"
+    },
+    {
+      "name": "PCR products",
+      "notes": "Purified. Remove template with DpnI if needed"
+    },
+    {
+      "name": "Competent cells"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Design the overlaps",
+      "notes": "Design primers so each fragment shares 15 to 40 bp with its neighbor. Design the vector backbone linearized by PCR or digest."
+    },
+    {
+      "name": "Amplify and purify fragments",
+      "notes": "Amplify with a high-fidelity polymerase, treat with DpnI to remove plasmid template, and gel or column purify."
+    },
+    {
+      "name": "Calculate fragment amounts",
+      "notes": "Calculate pmol: pmol = (ng × 1000) / (bp × 650). Use 0.03 to 0.2 pmol of total fragments for 2 to 3 fragments, or 0.2 to 0.5 pmol for 4 to 6 fragments, at equimolar ratio. Use a 5-fold excess for fragments below 200 bp."
+    },
+    {
+      "name": "Assemble at 50 °C",
+      "notes": "Mix DNA with an equal volume of 2× master mix (for example 10 µL DNA and 10 µL mix). Incubate at 50 °C for 15 minutes for 2 to 3 fragments, or 60 minutes for 4 to 6.",
+      "temperature": "50 °C"
+    },
+    {
+      "name": "Transform and plate",
+      "notes": "Transform 2 µL into competent cells. Plate."
+    }
+  ]
+}
