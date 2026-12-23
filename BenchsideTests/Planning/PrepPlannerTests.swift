@@ -15,7 +15,7 @@ import Testing
         return P.Need(job: UUID(), ahead: ahead, number: 2, step: step, lead: lead, moved: moved)
     }
 
-    private func work(_ range: Range<Int>, _ name: String = "Knead") -> P.Busy { .init(range: range, step: name) }
+    private func work(_ range: Range<Int>, _ name: String = "Knead") -> P.Busy { .init(range: range, what: .work(name)) }
 
     private func one(_ need: P.Need, _ busy: P.Busy...) throws -> P.Item {
         try #require(P.plan([need], around: busy).groups.first?.first)
@@ -51,13 +51,13 @@ import Testing
 
     @Test func longWorkIsAClashWithChoices() throws {
         let item = try one(need(9000..<9600), work(3000..<8800))
-        #expect(item.clash == .init(step: "Knead", before: 3000, during: 8400, after: 8800))
+        #expect(item.clash == .init(what: .work("Knead"), before: 3000, during: 8400, after: 8800))
         #expect(item.at == 3000 && item.isEarly)
     }
 
     @Test func handsBusySinceTheStartLeaveNoMomentBefore() throws {
         let item = try one(need(3000..<3600), work(0..<2700))
-        #expect(item.clash == .init(step: "Knead", before: nil, during: 2400, after: 2700))
+        #expect(item.clash == .init(what: .work("Knead"), before: nil, during: 2400, after: 2700))
         #expect(item.at == 2400)
         // The same if it should have been done by now.
         let late = try one(need(300..<900), work(0..<300))
@@ -65,8 +65,13 @@ import Testing
     }
 
     @Test func lunchCanBeInTheWay() throws {
-        let item = try one(need(9000..<9600), .init(range: 7000..<8800, step: nil))
-        #expect(item.clash?.step == nil && item.clash?.after == 8800)
+        let item = try one(need(9000..<9600), .init(range: 7000..<8800, what: .lunch))
+        #expect(item.clash?.what == .lunch && item.clash?.after == 8800)
+    }
+
+    @Test func aMeetingUnderWayIsInTheWay() throws {
+        let item = try one(need(3000..<3600), .init(range: -600..<2700, what: .meeting("Lab meeting")))
+        #expect(item.clash == .init(what: .meeting("Lab meeting"), before: nil, during: 2400, after: 2700))
     }
 
     @Test func theirOwnTimeWins() throws {

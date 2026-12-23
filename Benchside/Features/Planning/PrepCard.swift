@@ -109,7 +109,7 @@ struct PrepCard: View {
     @ViewBuilder private func notes(_ item: PrepPlanner.Item) -> some View {
         if let clash = item.clash {
             VStack(alignment: .leading, spacing: 10) {
-                ProblemLabel(text: clash.step.map { Copy.text("prep.clash", $0) } ?? Copy.text("prep.clash.lunch"))
+                ProblemLabel(text: inTheWay(clash.what))
                 if let before = clash.before { choice("prep.before", before, item) }
                 choice("prep.during", clash.during, item)
                 choice("prep.after", clash.after, item)
@@ -121,6 +121,14 @@ struct PrepCard: View {
             Text(Copy.text("prep.short", text.minutes(item.leaves, up: false), text.minutes(item.need.lead)))
                 .font(.subheadline)
                 .accessibilityLabel(Copy.text("prep.short", text.spokenMinutes(item.leaves, up: false), text.spokenMinutes(item.need.lead)))
+        }
+    }
+
+    private func inTheWay(_ what: PrepPlanner.Obstacle) -> String {
+        switch what {
+        case .work(let step): Copy.text("prep.clash", step)
+        case .meeting(let title): Copy.text("prep.clash.meeting", title)
+        case .lunch: Copy.text("prep.clash.lunch")
         }
     }
 

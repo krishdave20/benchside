@@ -31,17 +31,22 @@ enum PrepPlanner {
         let isInHand: Bool
     }
 
-    /// Lunch, or hands-on work.
+    /// What keeps someone from getting things ready.
+    enum Obstacle: Hashable, Sendable {
+        /// Hands-on work, by the name of the step.
+        case work(String)
+        case meeting(String)
+        case lunch
+    }
+
     struct Busy: Hashable, Sendable {
         let range: Range<Int>
-        /// Nil for lunch.
-        let step: String?
+        let what: Obstacle
     }
 
     /// No good moment, so the person chooses.
     struct Clash: Hashable, Sendable {
-        /// What is in the way. Nil for lunch.
-        let step: String?
+        let what: Obstacle
         /// Before it begins. Nil if it has begun already.
         let before: Int?
         /// In the middle of it, at the time they asked for.
@@ -117,7 +122,7 @@ enum PrepPlanner {
         while let later = busy.first(where: { $0.range.upperBound > to && $0.range.lowerBound <= to }) { to = later.range.upperBound }
         // Something that begins at the very start of the plan has begun already.
         if from > 0, latest - from <= mostEarly { return Item(need: need, at: from, isEarly: true) }
-        let clash = Clash(step: hit.step, before: from > 0 ? from : nil, during: latest, after: to)
+        let clash = Clash(what: hit.what, before: from > 0 ? from : nil, during: latest, after: to)
         return Item(need: need, at: from > 0 ? from : latest, isEarly: from > 0, clash: clash)
     }
 
