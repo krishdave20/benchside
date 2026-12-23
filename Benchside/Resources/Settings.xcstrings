@@ -111,6 +111,17 @@
         }
       }
     },
+    "about.policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
     "about.privacy": {
       "extractionState": "manual",
       "localizations": {

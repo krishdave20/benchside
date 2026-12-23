@@ -15,6 +15,11 @@ struct AboutErlen: View {
                     title: Copy.text("about.\(part.rawValue)"), text: Copy.text("about.\(part.rawValue).body"))
             }
             NavigationLink(Copy.text("credits.title")) { CreditsPage() }.buttonStyle(InkButtonStyle())
+            if let policy = AppFacts.privacyPolicy {
+                Link(Copy.text("about.policy"), destination: policy)
+                    .buttonStyle(InkButtonStyle())
+                    .accessibilityHint(Copy.text("settings.website.hint"))
+            }
         }
     }
 }

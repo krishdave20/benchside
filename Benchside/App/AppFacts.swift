@@ -4,6 +4,7 @@ import Foundation
 enum AppFacts {
     /// Opens in the browser. The app itself never goes online.
     static let website = URL(string: "https://erlen-app.vercel.app")
+    static let privacyPolicy = URL(string: "https://erlen-app.vercel.app/privacy.html")
 
     /// Read from the app itself, such as "0.1.7".
     static var version: String? { fact("CFBundleShortVersionString") }

@@ -3,17 +3,17 @@
 A voice-first bench companion for researchers. You talk, it runs the timer, does the
 math, and writes down what you did.
 
-Status: early, and not yet tried on a real iPhone. The rest of this page describes where it
-is headed. So far:
+Status: alpha. It runs on a real iPhone and features are still landing. It is not in the App Store.
+What it does now:
 
-- Works: say or type a calculation, hear or see it read back, and get the result with its
-  inputs, formula and warnings. Dilutions, molarity, percent solutions, agarose gels,
-  antibiotics, OD600 and more.
-- Partly built: timers. The logic is there, the screens and alerts are not.
-- Under way: saved protocols. The library, adding from text, the editor, following one step by
-  step, repeating a past run and planning several into one day are built. Voice for them, and
-  sharing them, are not.
-- Not started: the session record and export.
+- **Protocols.** Paste one in, write one or start from a ready-made one, then follow it step by step by
+  touch or by voice, with timers on the Lock Screen.
+- **Calculations.** Dilutions, molarity, percent solutions, gels, master mixes, plates, cell counts and
+  more. Every answer comes with its inputs, formula and warnings.
+- **Your lab.** Bottles, places and boxes with spots, pipettes, kits and what is running low.
+- **The record.** Bench sessions with a time on every entry, exported as Markdown, CSV or PDF.
+- **Voice.** "Hey Erlen", hands-free. It asks when it is not sure. It still mishears often, most of all in
+  noise.
 
 Check every number before you use it. Some defaults are estimates.
 
