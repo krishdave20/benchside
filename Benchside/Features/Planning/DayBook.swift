@@ -64,12 +64,15 @@ import Observation
         func date(_ seconds: Int) -> Date { start.addingTimeInterval(Double(seconds)) }
     }
 
+    /// What is in the plan, without any times.
+    var rows: [Row] { plan.items.compactMap(row) }
+
     /// The whole day as it looks at `date`. Nothing that has not begun is planned in the past, so a
     /// late start moves the rest by itself.
     func day(at date: Date) -> Day {
         // Whole minutes, so the times on screen do not flicker.
         let minute = Date(timeIntervalSinceReferenceDate: (date.timeIntervalSinceReferenceDate / 60).rounded(.down) * 60)
-        let rows = plan.items.compactMap(row)
+        let rows = rows
         let isRunning = rows.contains { if case .underWay = $0.state { true } else { false } }
         let start = isRunning ? minute : max(minute, plan.startsAt)
         let jobs = rows.compactMap { row -> DayPlanner.Job? in

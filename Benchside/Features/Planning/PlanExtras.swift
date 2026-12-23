@@ -3,7 +3,9 @@ import SwiftUI
 /// At the end of the plan: things that go with the day whether or not anything is planned.
 struct PlanExtras: View {
     @Environment(LeavingBook.self) private var leaving
+    @Environment(ThawBook.self) private var thaw
     @State private var isLeaving = false
+    @State private var isThawing = false
 
     var body: some View {
         let count = leaving.list.items.count
@@ -12,6 +14,8 @@ struct PlanExtras: View {
             detail: count == 0 ? Copy.text("leave.count.none") : ProtocolText().counted("leave.count", count)
         ) { isLeaving = true }
             .sheet(isPresented: $isLeaving) { LeavingEditor() }
+        PlanLink(title: Copy.text("thaw.title"), detail: ThawText().status(thaw)) { isThawing = true }
+            .sheet(isPresented: $isThawing) { ThawSheet() }
     }
 }
 

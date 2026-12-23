@@ -538,6 +538,8 @@ Out of the lab:
 - **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.
   It uses the same grid as the place keeper.
 - **Thaw reminders.** A nudge the night before, from what you planned and marked as frozen.
+  - Built, in Plan my day, and off until it is turned on. One notification at the time they set, for
+    protocols in the plan that have not begun. It says nothing about how long to thaw.
 
 Just for fun:
 
