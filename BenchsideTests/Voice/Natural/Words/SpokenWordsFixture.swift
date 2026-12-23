@@ -7,7 +7,7 @@ enum Spoken {
     static let american = Result { try SpokenWords(accent: .american) }
     static let british = Result { try SpokenWords(accent: .british) }
 
-    static func words(_ accent: Accent) throws -> SpokenWords { try (accent == .british ? british : american).get() }
+    static func words(_ accent: SpokenAccent) throws -> SpokenWords { try (accent == .british ? british : american).get() }
 
     /// Every symbol in the `tokenizer.json` of Kokoro-82M v1.0.
     static let alphabet = "$;:,.!?—…\"()“” \u{303}ʣʥʦʨᵝꭧAIOQSTWYᵊabcdefhijklmnopqrstuvwxyzɑɐɒæβɔɕçɖðʤəɚɛɜɟɡɥɨɪʝɯɰŋɳɲɴøɸθœɹɾɻʁɽʂʃʈʧʊʋʌɣɤχʎʒʔˈˌːʰʲ↓→↗↘ᵻ"

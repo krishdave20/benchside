@@ -4,7 +4,7 @@ import Testing
 @testable import Benchside
 
 @Suite struct PackedWordBookTests {
-    private func file(_ accent: Accent) throws -> URL {
+    private func file(_ accent: SpokenAccent) throws -> URL {
         let name = accent == .british ? "WordBook-British" : "WordBook-American"
         return try #require(Bundle.main.url(forResource: name, withExtension: "words"))
     }

@@ -3,8 +3,10 @@ enum WordParts {
     enum Ending { case plural, past, ongoing }
 
     static let everyday: Set = [
-        "is", "it", "be", "as", "am", "at", "us", "he", "do", "go", "so", "no", "or", "on", "in", "if", "an", "me", "my", "we", "up",
-        "by", "to", "of", "add", "all", "and", "are", "but", "can", "did", "for", "not", "now", "out", "the", "you", "who", "was",
+        "is", "it", "be", "as", "am", "at", "us", "he", "do", "go", "so", "no", "or", "on", "in", "if", "an", "me", "my",
+        "we", "up",
+        "by", "to", "of", "add", "all", "and", "are", "but", "can", "did", "for", "not", "now", "out", "the", "you", "who",
+        "was",
     ]
 
     /// What a word may be with its ending taken off. The spelling decides which of them exist.
@@ -33,14 +35,16 @@ enum WordParts {
 
     static let starts: [(String, american: String, british: String)] = [
         ("re", "ɹˌi", "ɹˌiː"), ("un", "ˌʌn", "ˌʌn"), ("pre", "pɹˌi", "pɹˌiː"), ("non", "nˌɑn", "nˌɒn"), ("sub", "sˌʌb", "sˌʌb"),
-        ("de", "dˌi", "dˌiː"), ("co", "kˌO", "kˌQ"), ("dis", "dˌɪs", "dˌɪs"), ("mis", "mˌɪs", "mˌɪs"), ("anti", "ˌænti", "ˌanti"),
+        ("de", "dˌi", "dˌiː"), ("co", "kˌO", "kˌQ"), ("dis", "dˌɪs", "dˌɪs"), ("mis", "mˌɪs", "mˌɪs"),
+        ("anti", "ˌænti", "ˌanti"),
         ("multi", "mˌʌlti", "mˌʌlti"), ("micro", "mˌIkɹO", "mˌIkɹQ"), ("nano", "nˌænO", "nˌanQ"), ("mini", "mˌɪni", "mˌɪni"),
         ("ultra", "ˌʌltɹə", "ˌʌltɹə"), ("inter", "ˌɪntəɹ", "ˌɪntə"), ("super", "sˌupəɹ", "sˌuːpə"), ("over", "ˌOvəɹ", "ˌQvə"),
         ("under", "ˌʌndəɹ", "ˌʌndə"), ("auto", "ˌɔɾO", "ˌɔːtQ"), ("bio", "bˌIO", "bˌIQ"), ("photo", "fˌOɾO", "fˌQtQ"),
-        ("thermo", "θˌɜɹmO", "θˌɜːmQ"), ("cryo", "kɹˌIO", "kɹˌIQ"), ("immuno", "ˌɪmjənO", "ˌɪmjʊnQ"), ("electro", "əlˌɛktɹO", "ɪlˌɛktɹQ"),
+        ("thermo", "θˌɜɹmO", "θˌɜːmQ"), ("cryo", "kɹˌIO", "kɹˌIQ"), ("immuno", "ˌɪmjənO", "ˌɪmjʊnQ"),
+        ("electro", "əlˌɛktɹO", "ɪlˌɛktɹQ"),
     ]
 
-    static func start(_ word: String, _ accent: Accent) -> String? {
+    static func start(_ word: String, _ accent: SpokenAccent) -> String? {
         starts.first { $0.0 == word }.map { accent == .british ? $0.british : $0.american }
     }
 }

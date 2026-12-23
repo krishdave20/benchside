@@ -57,7 +57,7 @@ enum WordRoles {
         case "use", "uses": return isBefore(beforeNouns) ? .noun : nil
         default:
             if isBefore(beforeVerbs) { return .verb }
-            if before == nil, isAfter(afterOrders) { return .verb }
+            if before == nil, isAfter(afterOrders) || after.map(NumberWords.isNumber) == true { return .verb }
             if isBefore(beforeNouns) || mostlyNouns.contains(word) { return .noun }
             return nil
         }

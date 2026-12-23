@@ -3,7 +3,7 @@
 ///
 /// Numbers are in `LabReader+Numbers.swift`, names and codes in `LabReader+Names.swift`.
 struct LabReader {
-    let accent: Accent
+    let accent: SpokenAccent
     let hand: HandWords
     let units: UnitWords
     /// True for a word that the dictionary has, in any capitals.
@@ -16,7 +16,7 @@ struct LabReader {
     private var isInQuotes = false
 
     init(
-        _ text: String, accent: Accent, hand: HandWords, units: UnitWords = UnitWords(), decimalMark: Character = ".",
+        _ text: String, accent: SpokenAccent, hand: HandWords, units: UnitWords = UnitWords(), decimalMark: Character = ".",
         isKnown: @escaping (String) -> Bool
     ) {
         self.accent = accent
@@ -200,7 +200,8 @@ struct LabReader {
         func isLetter(_ piece: TextPiece?) -> Bool { piece?.text.count == 1 && piece?.text.first?.isUppercase == true }
         guard touching(place) != nil, isLetter(touching(place + 1)) else { return false }
         if digits(touching(place - 1)) != nil { return isLetter(piece(place - 2)) && digits(touching(place + 2)) != nil }
-        return isLetter(piece(place - 1)) && isEnd(place + 2) && ["rows", "wells", "lanes", "row"].contains(piece(place - 2)?.text.lowercased())
+        return isLetter(piece(place - 1)) && isEnd(place + 2)
+            && ["rows", "wells", "lanes", "row"].contains(piece(place - 2)?.text.lowercased())
     }
 
     private func isDecimal(_ piece: TextPiece?) -> Bool {
