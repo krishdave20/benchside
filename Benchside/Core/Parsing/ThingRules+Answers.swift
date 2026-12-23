@@ -44,7 +44,9 @@ extension ThingRules {
         var request = request
         if let detail = concentration(tokens, in: request), request.details[.concentration] != nil {
             request.details[.concentration] = detail
-        } else if let (day, _) = days.read(tokens), request.action == .make || request.details[.madeOn] != nil || request.details[.thaws] != nil {
+        } else if let (day, _) = days.read(tokens), request.action == .make || request.details[.madeOn] != nil || request.details[.thaws] != nil
+            || request.kind == .kit && request.action == .change
+        {
             request.details[.madeOn] = day
         } else if request.details[.location] != nil, let words = Self.reply(tokens),
             Self.isContainer(words) || SpotWords(words) != nil

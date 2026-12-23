@@ -29,6 +29,7 @@ struct LabRules {
 
     private func kit(_ utterance: Utterance) -> ThingRequest? {
         guard utterance.words.contains("kit") else { return nil }
+        if let request = kitDay(utterance) ?? kitDone(utterance) { return request }
         if let rest = Self.rest(utterance, after: ["add a kit called", "add a new kit called", "new kit called", "add a kit named", "new kit named"]) {
             return ThingRequest(action: .make, kind: .kit, name: ThingRules.name(rest, keepsNouns: true))
         }
@@ -58,7 +59,7 @@ struct LabRules {
     }
 
     /// The words before "kit". In a question more can follow: "is the miniprep kit set up?"
-    private static func kitName(_ tokens: ArraySlice<Token>, isLoose: Bool = false) -> String? {
+    static func kitName(_ tokens: ArraySlice<Token>, isLoose: Bool = false) -> String? {
         guard let kit = tokens.lastIndex(where: { $0.word == "kit" }), isLoose || kit == tokens.endIndex - 1 else { return nil }
         return ThingRules.name(Array(tokens[tokens.startIndex..<kit]), keepsNouns: true)
     }
@@ -70,7 +71,7 @@ struct LabRules {
         openings.first(where: utterance.starts).map { Array(utterance.trimmed.dropFirst($0.split(separator: " ").count)) }
     }
 
-    private func takeDay(from rest: inout [Token], into request: inout ThingRequest) {
+    func takeDay(from rest: inout [Token], into request: inout ThingRequest) {
         guard let (day, range) = days.read(rest) else { return }
         request.details[.madeOn] = day
         rest.removeSubrange(range)

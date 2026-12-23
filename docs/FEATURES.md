@@ -799,6 +799,8 @@ At the bench:
 Remembering for you:
 
 - **Kit setup.** *(built: My stocks, Kits)* Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
+  By voice: "ethanol added to the miniprep kit" or "I opened the miniprep kit", read back with the day before it
+  is saved. "When did I open the miniprep kit?" answers only from what was written down.
 - **Expiry and thaw counts.** *(both built, on each bottle; kits have an expiry date too)* Tap a stock each time it is thawed. The person sets the limits, and
   Erlen never says a reagent is still good.
 - **Monday catch-up.** Where you stopped, and what is still in the incubator.
