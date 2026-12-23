@@ -37,13 +37,16 @@ extension ProtocolFile {
         var fields: [String: JSONValue] = ["name": .text(step.name)]
         fields["notes"] = json(step.notes)
         fields["timer"] = step.timer.map(json)
+        fields["temperature"] = step.temperature.map { .text(FileQuantity.write($0)) }
+        fields["speed"] = step.speed.map { .text(write($0.quantity)) }
         return .object(fields)
     }
 
+    /// Opens the `any` box, so the quantity's own units can be used.
+    private static func write(_ quantity: some Quantity) -> String { FileQuantity.write(quantity) }
+
     private static func json(_ timer: TimerProgram) -> JSONValue {
-        if let time = timer.stages.first?.steps.first?.duration, timer == .single(time) {
-            return .text(FileQuantity.write(time))
-        }
+        if let time = timer.singleTime { return .text(FileQuantity.write(time)) }
         let stages = timer.stages.map { stage in
             JSONValue.object([
                 "repeats": .number(Double(stage.repeats)), "steps": .array(stage.steps.map(json)),

@@ -33,6 +33,7 @@ struct SavedItems<Item: Sendable>: Sendable {
 /// the others.
 enum ItemFile: String {
     case stocks = "Stocks"
+    case protocols = "Protocols"
 
     /// `cloudKitDatabase: .none` keeps SwiftData from ever syncing, whatever the project allows.
     func container(inMemory: Bool = false) throws -> ModelContainer {

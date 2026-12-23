@@ -7,6 +7,8 @@ struct ProtocolContent: Hashable, Codable, Sendable {
         case noName
         case stepWithoutName(step: Int)
         case badTimer(step: Int, TimerRun.Problem)
+        case badTemperature(step: Int)
+        case badSpeed(step: Int)
         /// Two steps with the same ID.
         case repeatedStep(step: Int)
         case materialWithoutName(material: Int)
@@ -37,6 +39,8 @@ struct ProtocolContent: Hashable, Codable, Sendable {
             switch step.problem {
             case .noName: throw Problem.stepWithoutName(step: index + 1)
             case .badTimer(let reason): throw Problem.badTimer(step: index + 1, reason)
+            case .badTemperature: throw Problem.badTemperature(step: index + 1)
+            case .badSpeed: throw Problem.badSpeed(step: index + 1)
             case nil: break
             }
         }
@@ -47,6 +51,8 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
     enum Problem: Hashable, Sendable {
         case noName
         case badTimer(TimerRun.Problem)
+        case badTemperature
+        case badSpeed
     }
 
     /// Stays the same when the step is edited, so a run can tell which step an edit belongs to.
@@ -54,16 +60,26 @@ struct ProtocolStep: Identifiable, Hashable, Codable, Sendable {
     var name: String
     var notes: String
     var timer: TimerProgram?
+    /// For the whole step. A program can also have a temperature for each of its parts.
+    var temperature: Temperature?
+    var speed: SpinSpeed?
 
-    init(id: UUID = UUID(), name: String, notes: String = "", timer: TimerProgram? = nil) {
+    init(
+        id: UUID = UUID(), name: String, notes: String = "", timer: TimerProgram? = nil,
+        temperature: Temperature? = nil, speed: SpinSpeed? = nil
+    ) {
         self.id = id
         self.name = name
         self.notes = notes
         self.timer = timer
+        self.temperature = temperature
+        self.speed = speed
     }
 
     var problem: Problem? {
         if name.isBlank { return .noName }
+        if let temperature, !temperature.isPossible { return .badTemperature }
+        if let speed, !speed.isPossible { return .badSpeed }
         guard let timer else { return nil }
         // Starting a run is what checks a program, so a step can never hold a timer that
         // would refuse to start.
@@ -113,7 +129,34 @@ struct Material: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
+/// A centrifuge setting, as written. The two cannot be turned into each other without the
+/// rotor's radius, so they stay apart.
+enum SpinSpeed: Hashable, Codable, Sendable {
+    case rpm(RotationalSpeed)
+    case force(CentrifugalForce)
+
+    var quantity: any Quantity {
+        switch self {
+        case .rpm(let speed): speed
+        case .force(let force): force
+        }
+    }
+
+    var isPossible: Bool { quantity.baseValue > 0 && quantity.baseValue.isFinite }
+}
+
+extension Temperature {
+    /// Above absolute zero, which is -273.15 °C.
+    var isPossible: Bool { baseValue.isFinite && baseValue > -273.15 }
+}
+
 extension TimerProgram {
+    /// The time, if this is one step with a set time and nothing else to it.
+    var singleTime: TimeSpan? {
+        guard let time = stages.first?.steps.first?.duration, self == .single(time) else { return nil }
+        return time
+    }
+
     /// One step with a set time.
     static func single(_ duration: TimeSpan) -> TimerProgram {
         TimerProgram(stages: [Stage(steps: [Step(duration: duration)], repeats: 1)])

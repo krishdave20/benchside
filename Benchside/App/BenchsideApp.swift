@@ -9,6 +9,7 @@ struct BenchsideApp: App {
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
     @State private var stocks: ItemKeeper<Stock>
+    @State private var protocols: ItemKeeper<SavedProtocol>
     private let lexicon: LabLexicon?
 
     init() {
@@ -22,6 +23,8 @@ struct BenchsideApp: App {
         _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
         let stockStore = (try? ItemFile.stocks.container()).map { ItemStore<Stock>(container: $0) }
         _stocks = State(initialValue: ItemKeeper(store: stockStore))
+        let protocolStore = (try? ItemFile.protocols.container()).map { ItemStore<SavedProtocol>(container: $0) }
+        _protocols = State(initialValue: ItemKeeper(store: protocolStore))
         Self.useSerifTitles()
     }
 
@@ -32,6 +35,7 @@ struct BenchsideApp: App {
                     // Any screen under this one can ask for the shelf, without each screen in
                     // between having to pass it on.
                     .environment(stocks)
+                    .environment(protocols)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }

@@ -673,28 +673,6 @@
         }
       }
     },
-    "empty.protocols.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It eats protocols. They aren't built yet, so it's having a nap. Back soon!"
-          }
-        }
-      }
-    },
-    "empty.protocols.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This clipboard is hungry!"
-          }
-        }
-      }
-    },
     "empty.timers.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2582,7 +2560,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Protocols aren't built yet. Nothing was started."
+            "value" : "Starting a protocol by voice isn't built yet. Nothing was started."
           }
         }
       }

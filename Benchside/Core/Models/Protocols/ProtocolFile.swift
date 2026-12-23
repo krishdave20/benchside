@@ -30,6 +30,8 @@ enum ProtocolFile {
         /// A real unit, but for something else, such as mL for a time.
         case wrongUnit(String)
         case notPositive
+        /// Below absolute zero.
+        case tooCold
         case badTimer(TimerRun.Problem)
     }
 
@@ -65,12 +67,26 @@ enum ProtocolFile {
     }
 
     private static func step(_ fields: Fields) throws -> ProtocolStep {
-        try fields.allowOnly(["name", "notes", "timer"])
+        try fields.allowOnly(["name", "notes", "timer", "temperature", "speed"])
         let step = try ProtocolStep(
             name: fields.name("name"), notes: fields.optionalText("notes") ?? "",
-            timer: fields.has("timer") ? timer(in: fields) : nil)
-        if case .badTimer(let reason) = step.problem { throw fields.error("timer", .badTimer(reason)) }
-        return step
+            timer: fields.has("timer") ? timer(in: fields) : nil,
+            temperature: fields.quantity("temperature", as: [Temperature.self]) as? Temperature,
+            speed: speed(in: fields))
+        switch step.problem {
+        case .badTimer(let reason): throw fields.error("timer", .badTimer(reason))
+        case .badTemperature: throw fields.error("temperature", .tooCold)
+        case .badSpeed: throw fields.error("speed", .notPositive)
+        case .noName, nil: return step
+        }
+    }
+
+    private static func speed(in step: Fields) throws -> SpinSpeed? {
+        switch try step.quantity("speed", as: [RotationalSpeed.self, CentrifugalForce.self]) {
+        case let speed as RotationalSpeed: .rpm(speed)
+        case let force as CentrifugalForce: .force(force)
+        default: nil
+        }
     }
 
     private static func timer(in step: Fields) throws -> TimerProgram {

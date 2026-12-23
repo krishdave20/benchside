@@ -20,7 +20,7 @@ struct RootView: View {
             TimersView(board: board)
                 .tabItem { Label(Copy.text("tab.timers"), systemImage: "timer") }
                 .tag(1)
-            EmptyPlace(name: "protocols", labware: .clipboard)
+            ProtocolsView()
                 .tabItem { Label(Copy.text("tab.protocols"), systemImage: "list.clipboard.fill") }
                 .tag(2)
             EmptyPlace(name: "notebook", labware: .plate)
