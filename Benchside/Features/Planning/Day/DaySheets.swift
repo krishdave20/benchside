@@ -10,6 +10,7 @@ enum DaySheet: Identifiable, Hashable {
 
 struct DaySheetView: View {
     let sheet: DaySheet
+    @Binding var offer: UndoOffer?
 
     var body: some View {
         switch sheet {
@@ -18,7 +19,7 @@ struct DaySheetView: View {
         case .thaw: ThawSheet()
         case .reminders: ReminderSheet()
         case .tomorrow: TomorrowSheet()
-        case .edit(let id): DayEditSheet(id: id)
+        case .edit(let id): DayEditSheet(id: id, offer: $offer)
         case .time(let id, let step): StepTimesView(id: id, only: step.id)
         case .meeting(let id): MeetingSheet(id: id)
         case .prep(let ids): PrepSheet(ids: ids)

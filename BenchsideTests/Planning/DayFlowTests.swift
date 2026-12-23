@@ -282,8 +282,12 @@ import Testing
 
     // MARK: In words
 
-    @Test func whatIsNextInWords() {
+    @Test func whatIsNextInWords() throws {
         let talk = DayTalk(book: book)
+        _ = try timers.start(name: "Eggs", program: ProtocolFixtures.minutes(8))
+        #expect(talk.whatIsNext().text.hasPrefix("Next: Eggs"))
+        #expect(talk.nextLine(at: clock.now) == nil, "The Bench shows timers already.")
+        timers.set = TimerSet()
         #expect(talk.whatIsNext().text.hasPrefix("Nothing planned"))
         add("tea\nemail Sam at 10")
         let answer = talk.whatIsNext()

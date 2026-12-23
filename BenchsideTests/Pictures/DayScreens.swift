@@ -32,11 +32,11 @@ extension PictureScreen {
         },
         PictureScreen(name: "day-options") { world in
             try fill(world)
-            return DaySheetView(sheet: .options)
+            return DaySheetView(sheet: .options, offer: .constant(nil))
         },
         PictureScreen(name: "day-edit") { world in
             let added = world.dayBook.add(world.dayBook.read("Email Sam").entries).added
-            return DaySheetView(sheet: .edit(added.first?.id ?? world.example.id))
+            return DaySheetView(sheet: .edit(added.first?.id ?? world.example.id), offer: .constant(nil))
         },
         PictureScreen(name: "day-times") { world in
             world.dayBook.change { $0.toggle(world.example.id) }

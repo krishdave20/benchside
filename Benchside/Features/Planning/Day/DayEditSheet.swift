@@ -3,7 +3,10 @@ import SwiftUI
 /// Changes one thing in the day: what it is, how long, and when.
 struct DayEditSheet: View {
     @State var id: UUID
+    /// The day behind the sheet can take back a move.
+    @Binding var offer: UndoOffer?
     @Environment(DayBook.self) private var book
+    @Environment(\.dismiss) private var dismiss
     @State private var words: String?
     @State private var isTiming = false
 
@@ -15,7 +18,13 @@ struct DayEditSheet: View {
             if let task { length(task) } else if let row = day.rows.first(where: { $0.id == id }) {
                 PlanLink(title: Copy.text("plan.row.times"), detail: ProtocolText().stepCount(row.steps.count)) { isTiming = true }
             }
-            if day.rows.first(where: { $0.id == id })?.isUnderWay != true { when(day) }
+            if day.rows.first(where: { $0.id == id })?.isUnderWay != true {
+                when(day)
+                VStack(spacing: 10) {
+                    DayMoves(id: id, name: book.name(id) ?? "", offer: $offer, isLeft: day.left.contains(id), moved: { if save() { dismiss() } })
+                }
+                .buttonStyle(InkButtonStyle())
+            }
         }
         .sheet(isPresented: $isTiming) { StepTimesView(id: id) }
     }

@@ -49,7 +49,7 @@ struct DayPlanView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button(Copy.text("day.options")) { sheet = .options } }
         }
-        .sheet(item: $sheet) { DaySheetView(sheet: $0) }
+        .sheet(item: $sheet) { DaySheetView(sheet: $0, offer: $offer) }
         .fullScreenCover(item: $following) { FollowView(id: $0.id) }
     }
 

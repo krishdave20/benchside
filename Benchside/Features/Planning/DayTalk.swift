@@ -34,12 +34,19 @@ struct DayAnswer: Hashable, Sendable {
         }
     }
 
-    /// "Next: PCR, 2:00 PM", for the Bench. Nil if nothing was asked for today.
+    /// "Next: PCR, 2:00 PM", for the Bench. Nil if nothing was asked for today. The Bench has its own
+    /// place for timers, and a to-do that was only filled in is not what the day is about.
     func nextLine(at date: Date) -> String? {
         let look = book.look(at: date)
         let extra = Set(look.day.tasks.filter(\.isExtra).map(\.id))
-        return coming(look).first { line in if case .task(let id) = line.kind { !extra.contains(id) } else { line.kind != .lunch } }
-            .map { next($0, look) }
+        let line = coming(look).first { line in
+            switch line.kind {
+            case .task(let id): !extra.contains(id)
+            case .lunch, .timer: false
+            default: true
+            }
+        }
+        return line.map { next($0, look) }
     }
 
     /// What asks something of somebody. A wait does not.

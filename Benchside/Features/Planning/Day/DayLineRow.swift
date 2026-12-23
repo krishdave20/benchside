@@ -42,7 +42,7 @@ struct DayLineRow: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(text.title(line)).font(Look.title(.headline))
-            if let detail = text.detail(line) { Text(detail).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(4) }
+            if let detail = text.detail(line) { Text(detail).font(.subheadline).foregroundStyle(Look.faintInk) }
             HStack(spacing: 6) {
                 if let length = text.length(line) { Text(length).monospacedDigit() }
                 if line.isUnset { Label(Copy.text("day.unset"), systemImage: "questionmark.circle") }
@@ -101,11 +101,9 @@ struct DayLineRow: View {
     @ViewBuilder private var trailing: some View {
         switch line.kind {
         case .task(let id):
-            HStack(spacing: 0) {
-                menu(id)
-                TickButton(isDone: false, label: look.name(id)) {
-                    offer = UndoOffer(words: Copy.text("day.ticked", look.name(id)), undo: book.setDone(id, true))
-                }
+            // Later, tomorrow and the rest are a tap on the line away, which leaves room for the words.
+            TickButton(isDone: false, label: look.name(id)) {
+                offer = UndoOffer(words: Copy.text("day.ticked", look.name(id)), undo: book.setDone(id, true))
             }
         case .work(let id, _): if look.movable(line) != nil { menu(id) }
         case .thaw(let id):
@@ -138,22 +136,20 @@ struct DayMoves: View {
     let name: String
     @Binding var offer: UndoOffer?
     var isLeft = false
+    var moved: () -> Void = {}
     @Environment(DayBook.self) private var book
 
     var body: some View {
-        if !isLeft {
-            Button(Copy.text("day.later"), systemImage: "arrow.down") {
-                offer = UndoOffer(words: Copy.text("day.moved", name), undo: book.later(id))
-            }
-        }
-        Button(Copy.text("day.tomorrow"), systemImage: "sunrise") {
-            offer = UndoOffer(words: Copy.text("day.putOff", name), undo: book.putOff(id))
-        }
+        if !isLeft { button("day.later", "arrow.down", said: "day.moved") { book.later(id) } }
+        button("day.tomorrow", "sunrise", said: "day.putOff") { book.putOff(id) }
         // A to-do goes when it is ticked or deleted in My week, so here it can only wait.
-        if book.canDrop(id) {
-            Button(Copy.text("plan.row.remove"), systemImage: "minus.circle") {
-                offer = UndoOffer(words: Copy.text("day.dropped", name), undo: book.drop(id))
-            }
-        }
+        if book.canDrop(id) { button("plan.row.remove", "minus.circle", said: "day.dropped") { book.drop(id) } }
+    }
+
+    private func button(_ key: String, _ symbol: String, said: String, _ act: @escaping () -> DayBook.Undo) -> some View {
+        Button {
+            offer = UndoOffer(words: Copy.text(said, name), undo: act())
+            moved()
+        } label: { Label(Copy.text(key), systemImage: symbol).frame(maxWidth: .infinity) }
     }
 }
