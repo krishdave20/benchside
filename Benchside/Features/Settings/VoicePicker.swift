@@ -22,8 +22,13 @@ struct VoicePicker: View {
             } else {
                 if voices.hasOnlyBasicVoices { basicOnly }
                 // The first row has no voice of its own: it means the best one there is.
-                InkSheet(items: [Choice(voice: nil)] + voices.options.map { Choice(voice: $0) }, hasIcon: false) { row($0.voice) }
-                if !voices.hasOnlyBasicVoices {
+                if voices.naturalOptions.isEmpty {
+                    sheet([nil] + voices.phoneOptions)
+                } else {
+                    sheet([nil] + voices.naturalOptions)
+                    SettingsSection(title: "voice.phone") { sheet(voices.phoneOptions) }
+                }
+                if voices.naturalOptions.isEmpty, !voices.hasOnlyBasicVoices {
                     SettingsSection(title: "voice.more") { Text(Copy.text("voice.steps")).sketchCard() }
                 }
             }
@@ -40,6 +45,10 @@ struct VoicePicker: View {
     private struct Choice: Identifiable {
         let voice: VoiceOption?
         var id: String { voice?.id ?? "" }
+    }
+
+    private func sheet(_ options: [VoiceOption?]) -> some View {
+        InkSheet(items: options.map { Choice(voice: $0) }, hasIcon: false) { row($0.voice) }
     }
 
     private var basicOnly: some View {

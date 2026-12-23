@@ -31,3 +31,15 @@ silver dictionaries look like the output of espeak-ng, which is under the GPL. N
 copied or derived from them.
 
 `HandWords.tsv` in the same folder is our own work, written by hand, and MIT licensed.
+
+## Kokoro-82M
+
+- What: the voice model and six of its voices.
+- Where from: <https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX>, a conversion of hexgrad's
+  <https://huggingface.co/hexgrad/Kokoro-82M>. `Tools/fetch-voices.sh` gets them. Not changed.
+- License: Apache License 2.0, as its publisher states.
+
+## ONNX Runtime
+
+- What: version 1.28.0, by Microsoft, which runs the model. Not changed.
+- License: MIT. Its license and its own third-party notices are in `Benchside/Resources/Licenses`.

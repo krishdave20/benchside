@@ -188,6 +188,61 @@
         }
       }
     },
+    "credits.apache": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apache License 2.0"
+          }
+        }
+      }
+    },
+    "credits.notices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ONNX Runtime notices"
+          }
+        }
+      }
+    },
+    "credits.runtime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ONNX Runtime license"
+          }
+        }
+      }
+    },
+    "credits.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits"
+          }
+        }
+      }
+    },
+    "credits.voices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The six voices are from Kokoro-82M and the word list behind them is from misaki, both by hexgrad under the Apache License 2.0. They run on ONNX Runtime by Microsoft, under the MIT License. The word list was packed smaller and a few words were left out."
+          }
+        }
+      }
+    },
     "feature.calculators": {
       "extractionState": "manual",
       "localizations": {
@@ -1706,6 +1761,28 @@
         }
       }
     },
+    "news.naturalVoice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen sounds like a person now"
+          }
+        }
+      }
+    },
+    "news.naturalVoice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Six new voices, made on your phone with no signal needed. Pick one in Settings, under Voice."
+          }
+        }
+      }
+    },
     "news.outside": {
       "extractionState": "manual",
       "localizations": {
@@ -2505,6 +2582,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volume"
+          }
+        }
+      }
+    },
+    "voice.phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voices on this phone"
+          }
+        }
+      }
+    },
+    "voice.quality.natural": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natural"
           }
         }
       }

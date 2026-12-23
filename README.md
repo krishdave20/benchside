@@ -43,10 +43,12 @@ already uses. It does not try to replace one.
 ## Building it
 
 Needs Xcode with Swift 6. The app targets iOS 17. It has one outside dependency, ONNX Runtime (MIT, by
-Microsoft), for a trial of natural voices. Get it once, before opening the project:
+Microsoft), for its natural voices. The voices
+(Kokoro-82M, Apache-2.0, about 89 MB) are too large for git. Get both once, before opening the project:
 
 ```bash
 sh Benchside/Core/SpeechRuntime/fetch-runtime.sh
+sh Tools/fetch-voices.sh
 ```
 
 Then open

@@ -1,13 +1,14 @@
 import Foundation
 
-/// A voice that comes with the app. The raw value is saved as the person's choice, so do not rename it.
+/// A voice that comes with the app, best first, and with the first few as different as they can be, since
+/// the welcome shows only those. The raw value is saved as the person's choice, so do not rename it.
 enum NaturalVoice: String, CaseIterable, Sendable {
     case heart = "erlen.heart"
-    case bella = "erlen.bella"
     case puck = "erlen.puck"
-    case fenrir = "erlen.fenrir"
     case emma = "erlen.emma"
     case george = "erlen.george"
+    case bella = "erlen.bella"
+    case fenrir = "erlen.fenrir"
 
     static let model = "model_q8f16.onnx"
     static let tokenizer = "tokenizer.json"

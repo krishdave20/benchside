@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One change worth telling people about. `Release` says which version it came with.
 enum News: String, CaseIterable, Identifiable {
-    case tapErlen, choosing, pausing, filling, dumping, reminding, hearsYou, outside, samples, passing, writeUp, speaking, backup, toolbox, yours, fun, following, filing, ahead, kits, boxes, calendars, loading, bottles, leaving, topics, book, meetings, again, pipettes, planning, hearing, versions, dressing, account, label, deleting, locations, protocols, voice, settings, sessions, stocks
+    case naturalVoice, tapErlen, choosing, pausing, filling, dumping, reminding, hearsYou, outside, samples, passing, writeUp, speaking, backup, toolbox, yours, fun, following, filing, ahead, kits, boxes, calendars, loading, bottles, leaving, topics, book, meetings, again, pipettes, planning, hearing, versions, dressing, account, label, deleting, locations, protocols, voice, settings, sessions, stocks
 
     var id: String { rawValue }
 }

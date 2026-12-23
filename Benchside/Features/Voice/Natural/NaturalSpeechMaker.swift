@@ -15,8 +15,7 @@ enum NaturalSpeechError: Error, Equatable {
     case runtime(String)
 }
 
-/// Makes speech from phonemes with a Kokoro model, on this phone. A trial: nothing in the app
-/// uses it yet.
+/// Makes speech from phonemes with a Kokoro model, on this phone.
 ///
 /// An actor runs one call at a time. This one runs on its own queue, because making speech keeps
 /// a thread busy for a second or more, and Swift's shared threads are too few to block.

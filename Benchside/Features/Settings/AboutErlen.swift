@@ -14,6 +14,7 @@ struct AboutErlen: View {
                 SettingsText(
                     title: Copy.text("about.\(part.rawValue)"), text: Copy.text("about.\(part.rawValue).body"))
             }
+            NavigationLink(Copy.text("credits.title")) { CreditsPage() }.buttonStyle(InkButtonStyle())
         }
     }
 }
