@@ -295,7 +295,7 @@ full. It is never the only way to do something.
      tuned on, three clear synthetic voices came out right at once, after one yes or after picking
      one of two in 89 of 108 quiet clips and 77 of 108 noisy ones. Two robotic voices managed 45 and
      33 of 72. None of the 360 was wrong without a question. Not tested on real voices yet.
-   - "Teach Erlen my voice" on the voice page has forty lines to read aloud, once somewhere quiet and
+   - "How well Erlen hears me" on the voice page has forty lines to read aloud, once somewhere quiet and
      once near equipment. Each can be read again or skipped, and it can be stopped at any time. It
      counts what was right the first time, right after one question, missed, and wrong without asking.
      No sound is recorded. The words that were heard stay on the phone, are never in a backup, can be

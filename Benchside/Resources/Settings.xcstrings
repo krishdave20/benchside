@@ -1607,6 +1607,28 @@
         }
       }
     },
+    "news.hearsMe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how well Erlen hears you"
+          }
+        }
+      }
+    },
+    "news.hearsMe.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read 40 lines aloud and get a score, in Settings under Voice. Erlen also makes better guesses at lab words and your own timer names, and asks when unsure."
+          }
+        }
+      }
+    },
     "news.hearsYou": {
       "extractionState": "manual",
       "localizations": {
@@ -2240,7 +2262,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read these out loud and see how many Erlen gets right. Once somewhere quiet, then once next to something that hums. Skip any line, and stop whenever you like. For now this only checks his hearing. It doesn't change it."
+            "value": "Read these out loud and see how many Erlen gets right. Once somewhere quiet, then once next to something that hums. Skip any line, and stop whenever you like. This only checks how well Erlen hears you. It doesn't teach anything yet."
           }
         }
       }
@@ -2295,7 +2317,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete what he heard for every line?"
+            "value": "Delete what was heard for every line?"
           }
         }
       }
@@ -2306,7 +2328,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "He heard: %@"
+            "value": "Heard: %@"
           }
         }
       }
@@ -2317,7 +2339,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read a few lines aloud and see how many he gets right."
+            "value": "Read a few lines aloud and see how many come out right."
           }
         }
       }
@@ -2383,7 +2405,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No sound is recorded. The words he heard stay on this phone and out of your backups, and they go if you delete your account."
+            "value": "No sound is recorded. The words that were heard stay on this phone and out of your backups, and they go if you delete your account."
           }
         }
       }
@@ -2416,7 +2438,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Missed it. He would have asked before doing anything."
+            "value": "Missed it. Erlen would have asked before doing anything."
           }
         }
       }
@@ -2438,7 +2460,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wrong, and he would not have asked."
+            "value": "Wrong, and Erlen would not have asked."
           }
         }
       }
@@ -2449,7 +2471,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How he did"
+            "value": "The score"
           }
         }
       }
@@ -2548,7 +2570,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Teach Erlen my voice"
+            "value": "How well Erlen hears me"
           }
         }
       }
