@@ -74,6 +74,22 @@ This is for stocks only.
 - Bottles saved before this have neither, and the app never guesses them.
 - The date helps tell two bottles apart. The app does not say when something has expired.
 
+## Change or remove anything (asked for by the user, 23 December 2026)
+
+Whatever a person makes in Erlen, they can edit and delete: notes, entries, sessions, stocks,
+locations, tubes, plates, protocols and steps. By swipe, from a visible menu, and by voice.
+
+- One small thing goes at once, with an Undo for a few seconds.
+- Something that holds other things asks first and says what goes with it or what stays.
+
+## Animations like the website's (asked for by the user, 23 December 2026)
+
+Lines that draw themselves, liquid that sloshes, labware that hops and lands, a swipe of highlighter.
+Short and playful, never blocking a tap or moving behind numbers, off with Reduce Motion.
+
+The look stays inked by hand: thick outlines, flat fill, serif titles, roomy rows on one sheet. No
+glows, soft shadows or glass.
+
 ## A calmer Bench screen (asked for by the user, 23 December 2026)
 
 The user found the home screen cluttered. Each side has one main thing and at most six things to

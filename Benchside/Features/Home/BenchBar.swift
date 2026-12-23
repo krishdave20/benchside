@@ -6,17 +6,20 @@ struct BenchBar: View {
     @State private var isTyping = false
     @Environment(\.atBench) private var atBench
 
+    /// The height of the mic. The side buttons center on it, so all three labels share a line.
+    private var row: CGFloat { atBench ? 100 : 84 }
+
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 16) {
             if isTyping { TypeField(flow: flow) { isTyping = false } }
-            HStack(alignment: .center, spacing: 8) {
+            HStack(alignment: .top, spacing: 8) {
                 side(
                     "bar.type", symbol: isTyping ? "keyboard.chevron.compact.down" : "keyboard",
                     caption: Copy.text("bar.type"), isOn: isTyping
                 ) { isTyping.toggle() }
                 mic
                 side(
-                    "handsFree.title", symbol: flow.isHandsFree ? "ear.fill" : "ear",
+                    "bar.wakeName", symbol: flow.isHandsFree ? "ear.fill" : "ear",
                     caption: Copy.text("bar.handsFree", handsFree), isOn: flow.isHandsFree
                 ) { flow.setHandsFree(!flow.isHandsFree) }
                 .accessibilityValue(handsFree)
@@ -34,44 +37,18 @@ struct BenchBar: View {
     }
 
     private var mic: some View {
-        let size: CGFloat = atBench ? 92 : 72
-        return Button { flow.tapTarget() } label: {
-            VStack(spacing: 6) {
-                Image(systemName: flow.micSymbol)
-                    .font(.system(size: size * 0.42, weight: .semibold))
-                    .symbolEffect(.variableColor.iterative, isActive: flow.isListening)
-                    .foregroundStyle(flow.isListening ? Look.onAccent : Look.accent)
-                    .frame(width: size, height: size)
-                    .background(flow.isListening ? Look.accent : Look.card, in: Circle())
-                    .overlay { Circle().stroke(Look.ink, lineWidth: Look.line) }
-                Text(flow.micTitle)
-                    .font(.system(.subheadline, design: .rounded, weight: .bold))
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .contentShape(Rectangle())
+        Button { flow.tapTarget() } label: {
+            MicFace(symbol: flow.micSymbol, title: flow.micTitle, isListening: flow.isListening, size: row)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .accessibilityLabel(flow.micTitle)
     }
 
     private func side(
         _ label: String, symbol: String, caption: String, isOn: Bool, action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
-            VStack(spacing: 4) {
-                Image(systemName: symbol)
-                    .font(.title3)
-                    .foregroundStyle(isOn ? Look.onAccent : Look.ink)
-                    .frame(width: 48, height: 40)
-                    .background(isOn ? Look.accent : .clear, in: Capsule())
-                Text(caption).font(.caption.weight(.semibold)).multilineTextAlignment(.center)
-            }
-            .frame(width: 88)
-            .frame(minHeight: 64)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
+        Button(action: action) { BarFace(symbol: symbol, title: caption, isOn: isOn, row: row) }
+        .buttonStyle(PressStyle())
         .accessibilityLabel(Copy.text(label))
         .accessibilityShowsLargeContentViewer { Label(caption, systemImage: symbol) }
     }
