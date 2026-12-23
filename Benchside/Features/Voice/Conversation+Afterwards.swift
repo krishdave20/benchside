@@ -9,6 +9,10 @@ extension Conversation {
     /// Call after a timer or a note was made. Anything else is not something to correct.
     mutating func remember(_ intent: Intent, canReplace: Bool) {
         switch intent {
+        // A reminder is a timer with a name.
+        case .remind(let reminder):
+            guard case .after(let time) = reminder.when else { return lastDone = LastDone(intent: intent, canReplace: false) }
+            lastDone = LastDone(intent: .startNamedTimer(name: reminder.text, duration: time), canReplace: canReplace)
         case .startNamedTimer, .startTimer, .note: lastDone = LastDone(intent: intent, canReplace: canReplace)
         default: break
         }

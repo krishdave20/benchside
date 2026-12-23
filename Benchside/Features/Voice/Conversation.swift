@@ -345,7 +345,7 @@ struct Conversation {
             propose(request, parsed.issues)
         case .unrecognized(let text):
             if case .asking = phase { markUnclear() } else { phase = .notice(.notUnderstood(text)) }
-        case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer: suggest(parsed)
+        case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer, .remind: suggest(parsed)
         // Always read back before anything changes, so nothing has to be asked first.
         case .thing(let request): phase = .thing(.plan(request))
         case .startProtocol(let name):
@@ -363,6 +363,13 @@ struct Conversation {
         if case .timeLeft = parsed.intent, parsed.issues == [.reworded] { return phase = .ready(parsed.intent) }
         if case .startNamedTimer(let name, nil) = parsed.intent, parsed.issues == [.missingDuration] {
             return phase = .askingTime(name: name, wasUnclear: false)
+        }
+        if case .remind(let reminder) = parsed.intent {
+            // "In 2 days at 9 am to split cells" left half a time in the words.
+            let isPartial = ["at", "on", "in"].contains(reminder.text.split(separator: " ").first.map { $0.lowercased() })
+            if parsed.issues == [.missingTime], !isPartial { return phase = .askingTime(name: reminder.text, wasUnclear: false) }
+            // A yes would not say whether nine is in the morning.
+            if parsed.issues.contains(.ambiguousTime) { return phase = .notice(.sayAgain([.ambiguousTime])) }
         }
         phase = switch parsed.confidence {
         case .high: .ready(parsed.intent)

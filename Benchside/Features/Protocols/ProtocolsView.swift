@@ -31,6 +31,7 @@ struct ProtocolsView: View {
             .navigationTitle(Copy.text("tab.protocols"))
             .navigationDestination(for: UUID.self) { ProtocolPage(id: $0, path: $path) { following = RunLink(id: $0) } }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) { TalkButton() }
                 if !isEmpty {
                     ToolbarItem(placement: .primaryAction) {
                         Button { adding = AddLink() } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }

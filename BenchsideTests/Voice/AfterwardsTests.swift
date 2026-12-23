@@ -86,6 +86,47 @@ import Testing
         #expect(flow.conversation.phase == .idle && minutes == [5])
     }
 
+    // MARK: Reminders
+
+    @Test func aReminderIsATimerWithAName() async {
+        await type("remind me in 40 minutes to check the plates")
+        #expect(minutes == [40] && board.timers.runs.first?.name == "check the plates")
+        await type("no, fifteen")
+        await type("yes")
+        #expect(minutes == [15] && board.timers.runs.first?.name == "check the plates")
+    }
+
+    @Test func aReminderWithoutATimeAsks() async {
+        await type("remind me to order tips")
+        #expect(flow.conversation.phase == .askingTime(name: "order tips", wasUnclear: false))
+        await type("ten minutes")
+        #expect(minutes == [10] && board.timers.runs.first?.name == "order tips")
+    }
+
+    @Test(arguments: ["remind me to take an OD every thirty minutes six times", "remind me to take the plates out at nine", "remind me in 2 days at 9 am to split cells"])
+    func aReminderItCannotKeepSetsNothing(phrase: String) async {
+        await type(phrase)
+        await type("yes")
+        #expect(board.timers.runs.isEmpty)
+    }
+
+    @Test func clockTimesCountFromNow() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let noon = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 12)))
+        func hours(_ hour: Int, _ period: ClockTime.Period?, _ day: Reminder.Day?) -> Double? {
+            Reminder(text: "x", when: .at(ClockTime(hour: hour, minute: 0, period: period), day: day))
+                .duration(from: noon, calendar: calendar)?.value(in: .hours)
+        }
+        #expect(hours(3, .pm, nil) == 3)
+        #expect(hours(9, .am, nil) == 21)
+        #expect(hours(9, .am, .today) == nil, "already over")
+        #expect(hours(1, .pm, .tomorrow) == 25)
+        #expect(hours(12, .am, nil) == 12)
+        #expect(hours(15, nil, nil) == 3)
+        #expect(hours(15, .pm, nil) == nil)
+    }
+
     /// "Okay" could mean "I heard you", so it never counts as a yes.
     @Test func okayIsNotAYes() async {
         await type("set a timer for fifty minutes")

@@ -1045,6 +1045,17 @@
           }
         }
       }
+    },
+    "said.reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's with the timers."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -275,8 +275,10 @@ full. It is never the only way to do something.
    - Built so far: calculations, timers, notes, protocol steps and bottles, on the Bench page and on
      every tab during a session. "No, fifteen" after a timer changes that timer and "scratch that"
      takes the last timer or note back. A long step is read in parts, with "go on" for the next.
-     "Say that again" also repeats what he said without being asked. "Okay" is never a yes. Not yet:
-     interrupting him while he talks.
+     "Say that again" also repeats what he said without being asked. "Okay" is never a yes. "Remind
+     me in 40 minutes to check the plates" sets a timer with that name. Outside a session, a
+     microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. Not yet:
+     interrupting him while he talks, and reminders that repeat.
    - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
      tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out
      right at once or after one yes, and 1 of 320 was wrong without a question. Not tested on real

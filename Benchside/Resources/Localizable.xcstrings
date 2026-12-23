@@ -2967,7 +2967,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders aren't built yet. Nothing was set."
+            "value" : "Repeating reminders don't work yet. Nothing was set."
           }
         }
       }
@@ -5146,6 +5146,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "go on"
+          }
+        }
+      }
+    },
+    "listen.talk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk to Erlen"
           }
         }
       }
