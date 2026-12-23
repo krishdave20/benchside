@@ -82,15 +82,20 @@ struct BenchsideApp: App {
 
     private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {
         VoiceFlow(
-            parser: IntentParser(lexicon: lexicon), listener: OnDeviceListener(), speaker: SpeechReader(voices: voices),
+            parser: IntentParser(lexicon: lexicon), listener: BestListener(), speaker: SpeechReader(voices: voices),
             // Until the field question arrives in stage 7, everyone gets the phase 0 toolkits.
             phrases: lexicon.contextualStrings(for: [.core, .molecular, .microbialCulture, .cellCulture]),
+            interpreter: makeInterpreter(),
             alwaysNeedsYes: {
                 // At the largest text sizes a read-back may need scrolling, so a number could
                 // be out of sight when the time runs out.
                 UIAccessibility.isVoiceOverRunning
                     || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory
             })
+    }
+
+    private static func makeInterpreter() -> (any Interpreting)? {
+        if #available(iOS 26.0, *) { OnDeviceInterpreter.ifAvailable() } else { nil }
     }
 
     /// SwiftUI has no setting for the font of a navigation title, so this goes through UIKit.

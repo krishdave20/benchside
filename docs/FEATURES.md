@@ -164,11 +164,13 @@ full. It is never the only way to do something.
 1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
    digest and a master mix still need forms, because they take a sequence or a list.
    Protocols have a library, an editor and a screen to follow.
-2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
-   with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
-   the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
-   bench before and after. Training our own network is not planned: it needs far more
-   recorded speech than we have.
+2. **Hear lab words correctly.** On iOS 26 and later, two of Apple's on-device models listen
+   together, and the parser picks the guess that makes sense. Two good guesses that disagree
+   always need a yes. A custom language model (`SFCustomLanguageModelData`) was tried and got
+   the same 46 of 72 test clips right as a plain word list, so it is not used. Show the exact
+   words heard, so they can be fixed by tapping. Measure it on recordings made at a
+   bench before and after. Training our own recognizer is not planned: it needs far more
+   recorded speech than we have. A small network for the name alone is built.
 3. **Understand ordinary sentences.** Where Apple's on-device model is available, let it turn
    a sentence into one of our commands. The user suggested iOS 27 and later. Rules for it:
    - It never does math and never supplies a value. Every number and unit has to appear in
@@ -184,6 +186,13 @@ full. It is never the only way to do something.
    - Off until the user turns it on. It listens only while the app is open, and the screen
      shows that it is listening.
    - Recognition stays on the phone, and nothing heard before the wake word is kept.
+   - A small network trained on the sound of "Hey Erlen" helps when the recognizer writes the
+     name wrong. It only counts together with a greeting in the transcript until it has been
+     tested on real voices. See `Tools/WakeWord`.
+   - After the name, casual wording works too. The rules read a request first. If they can't,
+     Apple's on-device language model rewords it as one plain command, and the app checks that
+     no number, unit or reagent was added, changed or dropped. A reworded request always waits
+     for a yes, and the model never does the math.
    - A command heard this way always waits for a yes before it is recorded, since it could
      have come from someone else in the room.
    - Built so far: calculations on the Bench screen. Not yet: timers and protocol steps by

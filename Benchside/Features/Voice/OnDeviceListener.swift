@@ -1,55 +1,24 @@
 import AVFoundation
 import Speech
 
-/// The microphone and Apple's recognizer, on the device only.
+/// Apple's older recognizer, on the device only. Used before iOS 26, and when the newer models
+/// are not on the phone.
 @MainActor final class OnDeviceListener: SpeechListening {
     private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en_US"))
-    private let engine = AVAudioEngine()
+    private let microphone = Microphone()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
     private var stream: AsyncThrowingStream<Transcript, any Error>.Continuation?
-    private var isActive = false
-    private var observers: [any NSObjectProtocol] = []
 
-    var hasToAskPermission: Bool {
-        AVAudioApplication.shared.recordPermission == .undetermined
-            || SFSpeechRecognizer.authorizationStatus() == .notDetermined
-    }
-
-    // MARK: Getting ready
+    var hasToAskPermission: Bool { Microphone.hasToAskPermission }
 
     func prepare() async -> ListenProblem? {
-        guard await AVAudioApplication.requestRecordPermission() else { return .microphoneOff }
-        switch await Self.requestSpeechPermission() {
-        case .authorized: break
-        case .restricted: return .restricted
-        default: return .speechOff
-        }
+        if let problem = await Microphone.askPermission() { return problem }
         // iOS ignores `requiresOnDeviceRecognition` when this is false and would use a server.
         guard let recognizer, recognizer.supportsOnDeviceRecognition else { return .notOnDevice }
         guard recognizer.isAvailable else { return .unavailable }
         return nil
     }
-
-    private func activateSession(isHandsFree: Bool) throws {
-        let session = AVAudioSession.sharedInstance()
-        try session.setCategory(
-            .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP, isHandsFree ? .mixWithOthers : .duckOthers])
-        // Without this, iOS mutes haptics while the microphone is on.
-        try session.setAllowHapticsAndSystemSoundsDuringRecording(true)
-        try session.setActive(true)
-        isActive = true
-    }
-
-    /// `nonisolated` matters. The system calls back on a background thread, and a closure made
-    /// inside main actor code would crash there.
-    private nonisolated static func requestSpeechPermission() async -> SFSpeechRecognizerAuthorizationStatus {
-        await withCheckedContinuation { done in
-            SFSpeechRecognizer.requestAuthorization { done.resume(returning: $0) }
-        }
-    }
-
-    // MARK: Listening
 
     func listen(for phrases: [String], isHandsFree: Bool) -> AsyncThrowingStream<Transcript, any Error> {
         cancel()
@@ -61,51 +30,36 @@ import Speech
             end(throwing: .notOnDevice)
             return stream
         }
-        do { try activateSession(isHandsFree: isHandsFree) } catch {
-            end(throwing: .stopped)
-            return stream
-        }
-        let input = engine.inputNode
-        let format = input.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else {
-            end(throwing: .noMicrophone)
-            return stream
-        }
-
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = true
         request.contextualStrings = phrases
         request.taskHint = .dictation
         self.request = request
-
-        Self.connect(input, format, to: request)
-        task = Self.recognize(request, with: recognizer, into: continuation)
-        watchForInterruptions()
-        do {
-            engine.prepare()
-            try engine.start()
+        var ear: NameEar?
+        do throws(ListenProblem) {
+            try microphone.start(isHandsFree: isHandsFree, onInterruption: { [weak self] in self?.end(throwing: .stopped) }) { source in
+                ear = isHandsFree ? NameEar(source: source) : nil
+                return Self.feed(request, ear)
+            }
+            task = Self.recognize(request, with: recognizer, ear, into: continuation)
         } catch {
-            end(throwing: .stopped)
+            end(throwing: error)
         }
         return stream
     }
 
     func finish() {
-        stopMicrophone()
+        microphone.stop()
         request?.endAudio()
     }
 
     func cancel() { end(throwing: nil) }
 
-    func release() {
-        guard isActive else { return }
-        isActive = false
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-    }
+    func release() { microphone.release() }
 
     private func end(throwing problem: ListenProblem?) {
-        stopMicrophone()
+        microphone.stop()
         task?.cancel()
         task = nil
         request = nil
@@ -113,42 +67,30 @@ import Speech
         stream = nil
     }
 
-    private func stopMicrophone() {
-        observers.forEach(NotificationCenter.default.removeObserver)
-        observers = []
-        guard engine.isRunning || request != nil else { return }
-        engine.stop()
-        engine.inputNode.removeTap(onBus: 0)
-    }
-
-    /// A phone call, or a headset connecting, stops the microphone. Say so rather than sit there
-    /// looking as if the app is listening.
-    private func watchForInterruptions() {
-        let names = [AVAudioSession.interruptionNotification, .AVAudioEngineConfigurationChange]
-        observers = names.map { name in
-            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.end(throwing: .stopped) }
-            }
-        }
-    }
-
     // MARK: Callbacks from other threads
 
-    private nonisolated static func connect(
-        _ input: AVAudioInputNode, _ format: AVAudioFormat, to request: SFSpeechAudioBufferRecognitionRequest
-    ) {
+    private nonisolated static func feed(
+        _ request: SFSpeechAudioBufferRecognitionRequest, _ ear: NameEar?
+    ) -> @Sendable (AVAudioPCMBuffer) -> Void {
         // `append` is made to be called from the audio thread, which Swift cannot check.
         nonisolated(unsafe) let request = request
-        input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in request.append(buffer) }
+        return {
+            ear?.hear($0)
+            request.append($0)
+        }
     }
 
     private nonisolated static func recognize(
         _ request: SFSpeechAudioBufferRecognitionRequest, with recognizer: SFSpeechRecognizer,
-        into stream: AsyncThrowingStream<Transcript, any Error>.Continuation
+        _ ear: NameEar?, into stream: AsyncThrowingStream<Transcript, any Error>.Continuation
     ) -> SFSpeechRecognitionTask {
         recognizer.recognitionTask(with: request) { result, error in
             if let result {
-                stream.yield(Transcript(text: result.bestTranscription.formattedString, isFinal: result.isFinal))
+                stream.yield(
+                    Transcript(
+                        text: result.bestTranscription.formattedString, isFinal: result.isFinal,
+                        hasName: ear?.hasHeardName ?? false,
+                        guesses: result.transcriptions.map(\.formattedString)))
                 if result.isFinal { stream.finish() }
             }
             if let error {

@@ -21,4 +21,18 @@ struct WakeNameTests {
     func ignoresOtherTalk(heard: String) {
         #expect(WakeName.command(in: heard) == nil)
     }
+
+    /// The spotter heard the name, and the recognizer wrote something else for it.
+    @Test(arguments: [
+        ("hey girl and how much amp", "how much amp"), ("Hey Aaron same again", "same again"), ("hay early", ""),
+        ("put it there hey now what is 5 mL", "what is 5 mL"), ("Hey Erlen how much amp", "how much amp"),
+    ])
+    func trustsTheSpotterAfterAGreeting(heard: String, command: String) {
+        #expect(WakeName.command(in: heard, wasHeard: true) == command)
+    }
+
+    @Test(arguments: ["how much amp", "okay so how much amp", "hey", ""])
+    func theSpotterAloneIsNotEnough(heard: String) {
+        #expect(WakeName.command(in: heard, wasHeard: true) == nil)
+    }
 }

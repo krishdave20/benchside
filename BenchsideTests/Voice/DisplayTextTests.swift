@@ -89,6 +89,7 @@ import Testing
         .noMolecularWeight(reagent: "Tris"), .noPreset(reagent: "Tris"), .invalidBase("Z", position: 3), .sequenceTooShort,
     ]
     static let issues: [ParseIssue] = [
+        .reworded,
         .ambiguousUnit(spoken: "mikes", candidates: [.volume(volume), .mass(Mass(50, .micrograms))]),
         .possibleMishearing(heard: "can", meant: "kanamycin"), .unusedNumber("12"), .missingUnit(12),
         .severalReagents(["amp", "kan"]), .mismatchedUnits, .missingDuration, .missingTime, .missingCycles,

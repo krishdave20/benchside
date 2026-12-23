@@ -5,7 +5,8 @@ enum Intent: Hashable, Sendable {
     /// `name` is lower case without "the" or "timer". `duration` is nil if it has to be asked for.
     case startNamedTimer(name: String?, duration: TimeSpan?)
     case calculate(CalculationRequest)
-    /// The words after "note", exactly as the recognizer wrote them.
+    /// The words after "note" or "remember that", exactly as the recognizer wrote them. Empty if
+    /// only the opening was said, as in "remember this", so the note is still to come.
     case note(String)
     /// The words after "no, make that". The app applies them to the last entry.
     case correct(String)
