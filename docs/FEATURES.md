@@ -688,6 +688,9 @@ In a bench session:
 - **Lab soundtrack.** Your own music dips when a timer ends, then comes back.
 - **Handoff card.** "My gel comes out at 3:15" as a picture to send through the share sheet. The
   person picks who gets it, and Erlen sends nothing itself.
+  - Built, together with the shared equipment card: the share button on a running timer. It has the
+    timer's name, the time and the day, and a line if they type one. A name is on it only if they put
+    it there. A timer that is paused, or waits for someone, has no time to give and no button.
 
 Out of the lab:
 
@@ -747,6 +750,7 @@ At the bench:
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
   - Built for touch, on the Timers tab while there is something to count. It counts to the end of
+  Built as one thing with the handoff card.
     the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
     waits nothing is timing are named and not counted.
 - **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
