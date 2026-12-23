@@ -291,10 +291,10 @@ full. It is never the only way to do something.
      on screen. If several things have that name, he lists them and gives no number. "Now do that
      for 50 mL" repeats the last calculation, unless another reagent is named. Not yet:
      interrupting him while he talks, and reminders that repeat.
-   - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
-     tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out
-     right at once or after one yes, and 1 of 320 was wrong without a question. Not tested on real
-     voices yet.
+   - Two recognizers listen. What only one of them understood is asked about. On 36 phrases nobody
+     tuned on, three clear synthetic voices came out right at once, after one yes or after picking
+     one of two in 89 of 108 quiet clips and 77 of 108 noisy ones. Two robotic voices managed 45 and
+     33 of 72. None of the 360 was wrong without a question. Not tested on real voices yet.
    - "Teach Erlen my voice" on the voice page has forty lines to read aloud, once somewhere quiet and
      once near equipment. Each can be read again or skipped, and it can be stopped at any time. It
      counts what was right the first time, right after one question, missed, and wrong without asking.
