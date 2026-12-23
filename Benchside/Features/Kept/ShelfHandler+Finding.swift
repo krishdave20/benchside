@@ -34,9 +34,11 @@ extension ShelfHandler {
         guard places.count == 1 else { return Decision(plan: .which(.name, places.map(choice))) }
         let things = finder.things(KeptQuery(), in: place.id)
         let label = book.list.label(place.id) ?? place.name
-        let words = things.isEmpty ? Copy.text("kept.emptyPlace", label) : Copy.text("kept.inPlace", label, list(things))
+        func words(_ spoken: Bool) -> String {
+            things.isEmpty ? Copy.text("kept.emptyPlace", label) : Copy.text("kept.inPlace", label, list(things, spoken))
+        }
         return ready(words, needsYes: false) { [self] in
-            ThingOutcome(message: words, open: { [self] in show([.location(place)]) })
+            outcome(words, open: { [self] in show([.location(place)]) })
         }
     }
 
@@ -46,20 +48,20 @@ extension ShelfHandler {
             guard request.kind != nil || request.name == nil else { return nil }
             return request.name.map { refused("kept.noBottle", $0) } ?? refused("kept.nothing")
         }
-        var words = Copy.text("kept.found", list(things))
-        if things.count == 1, case .stock(let stock) = things[0], book.list[stock.location] == nil {
-            words += " " + Copy.text("kept.noLocation")
+        func words(_ spoken: Bool) -> String {
+            let found = Copy.text("kept.found", list(things, spoken))
+            guard things.count == 1, case .stock(let stock) = things[0], book.list[stock.location] == nil else { return found }
+            return found + " " + Copy.text("kept.noLocation")
         }
-        let message = words
-        return ready(message, needsYes: false) { [self] in
-            ThingOutcome(message: message, open: { [self] in show(things) })
+        return ready(words, needsYes: false) { [self] in
+            outcome(words, open: { [self] in show(things) })
         }
     }
 
-    private func list(_ things: [KeptThing]) -> String {
+    private func list(_ things: [KeptThing], _ spoken: Bool) -> String {
         let named = things.prefix(Self.most).map { thing in
             switch thing {
-            case .stock(let stock): text.label(stock)
+            case .stock(let stock): text.label(stock, spoken: spoken)
             case .location(let place): place.name
             }
         }

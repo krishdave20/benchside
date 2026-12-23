@@ -35,7 +35,7 @@ import Testing
     }
 
     private func readBack(_ request: ThingRequest) throws -> String {
-        guard case .ready(let words, _)? = handler.plan(request) else {
+        guard case .ready(let words, _, _)? = handler.plan(request) else {
             throw Unexpected(plan: String(describing: handler.plan(request)))
         }
         return words
@@ -70,7 +70,7 @@ import Testing
 
     @Test func optionalThingsAreNotAskedFor() throws {
         let request = ask(.make, .stock, "amp", [.concentration: .concentration(try LabelConcentration(1, .molar))])
-        #expect(handler.plan(request).map { if case .ready(_, let needsYes) = $0 { needsYes } else { false } } == true)
+        #expect(handler.plan(request).map { if case .ready(_, _, let needsYes) = $0 { needsYes } else { false } } == true)
     }
 
     @Test func aLocationThatIsNotSavedIsAskedAboutAgain() throws {
@@ -178,13 +178,33 @@ import Testing
 
     @Test func findingLooksAndNeedsNoYes() throws {
         for request in [ask(.find, nil, "kan"), ask(.find, .location, "box A"), ask(.find, .stock, nil, [.location: .words("freezer 2")])] {
-            guard case .ready(let words, false)? = handler.plan(request) else {
+            guard case .ready(let words, _, false)? = handler.plan(request) else {
                 Issue.record("\(request)")
                 continue
             }
             #expect(words.contains("50"), "The number comes from the saved bottle.")
         }
         #expect(handler.plan(ask(.find, .stock, "tet")) == .refused(Copy.text("kept.noBottle", "tet")))
+    }
+
+    @Test func unitsAreShownShortAndSaidInFull() {
+        guard case .ready(let shown, let said?, _)? = handler.plan(ask(.find, .stock, "kan")) else {
+            Issue.record("There is one kan.")
+            return
+        }
+        #expect(shown.contains("mg/mL") && said.contains("milligrams per milliliter"))
+    }
+
+    @Test func savedIsNotTheWholeStoryWhenTheFileFails() throws {
+        let store = FakeItemStore<Stock>()
+        let shelf = ItemKeeper(store: store)
+        shelf.put(kan)
+        let defaults = try #require(UserDefaults(suiteName: "shelf.\(UUID())"))
+        let handler = ShelfHandler(
+            shelf: shelf, book: book, profile: ProfileKeeper(defaults: defaults), lexicon: handler.lexicon)
+        store.isBroken = true
+        let outcome = try handler.carryOut(ask(.change, .stock, "kan", [.text: .words("second prep")]))
+        #expect(outcome.message.contains(Copy.text("stock.notice.notSaved")))
     }
 
     @Test func whatWasFoundCanBeOpened() throws {

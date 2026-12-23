@@ -40,7 +40,7 @@ extension ShelfHandler {
         if let ask = fill(&stock, from: request) { return Decision(plan: ask) }
         guard !shelf.items.contains(where: { $0.looksLike(stock) }) else { return refused("stock.problem.twin") }
         let made = stock
-        return ready(Copy.text("kept.add", text.label(made))) { [self] in
+        return ready({ Copy.text("kept.add", text.label(made, spoken: $0)) }) { [self] in
             shelf.put(made)
             book.use(made.location)
             return done("kept.added", made) { [self] in shelf.remove(made.id) }
@@ -93,7 +93,7 @@ extension ShelfHandler {
         guard !shelf.items.contains(where: { $0.id != changed.id && $0.looksLike(changed) }) else {
             return refused("stock.problem.twin")
         }
-        return ready(Copy.text("kept.change", text.label(old), text.label(changed))) { [self] in
+        return ready({ Copy.text("kept.change", text.label(old, spoken: $0), text.label(changed, spoken: $0)) }) { [self] in
             shelf.put(changed)
             if changed.location != old.location { book.use(changed.location) }
             return done("kept.changedTo", changed) { [self] in shelf.put(old) }
@@ -101,21 +101,21 @@ extension ShelfHandler {
     }
 
     private func remove(_ stock: Stock) -> Decision {
-        ready(Copy.text("kept.delete", text.label(stock))) { [self] in
+        ready({ Copy.text("kept.delete", text.label(stock, spoken: $0)) }) { [self] in
             let offer = shelf.delete(stock)
-            return ThingOutcome(message: offer.words, undo: offer.undo)
+            return outcome({ _ in offer.words }, undo: offer.undo)
         }
     }
 
     private func open(_ stock: Stock) -> Decision {
-        ready(text.label(stock), needsYes: false) { [self] in
-            ThingOutcome(message: text.label(stock), open: { [self] in show([.stock(stock)]) })
+        ready({ text.label(stock, spoken: $0) }, needsYes: false) { [self] in
+            outcome({ text.label(stock, spoken: $0) }, open: { [self] in show([.stock(stock)]) })
         }
     }
 
     private func done(_ key: String, _ stock: Stock, undo: @escaping @MainActor () -> Void) -> ThingOutcome {
-        ThingOutcome(
-            message: Copy.text(key, text.label(stock)), undo: undo, open: { [self] in show([.stock(stock)]) })
+        outcome(
+            { Copy.text(key, text.label(stock, spoken: $0)) }, undo: undo, open: { [self] in show([.stock(stock)]) })
     }
 }
 

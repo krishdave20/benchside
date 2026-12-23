@@ -51,8 +51,7 @@ extension ShelfHandler {
         case .ask(let plan): return Decision(plan: plan)
         }
         return checked(draft) { made in
-            ready(Copy.text("kept.addPlace", label(made))) { [self] in
-                // Made anew each time it is asked about, so undo needs the one that was saved.
+            ready({ _ in Copy.text("kept.addPlace", label(made)) }) { [self] in
                 book.put(made)
                 return done("kept.added", made) { [self] in _ = book.remove(made.id) }
             }
@@ -71,7 +70,7 @@ extension ShelfHandler {
         }
         return checked(draft) { new in
             guard new != old else { return refused("kept.same") }
-            return ready(Copy.text("kept.change", label(old), label(new))) { [self] in
+            return ready({ _ in Copy.text("kept.change", label(old), label(new)) }) { [self] in
                 book.put(new)
                 return done("kept.changedTo", new) { [self] in book.put(old) }
             }
@@ -92,19 +91,19 @@ extension ShelfHandler {
         let kept = LocationText().deleteMessage(things: things, inner: inner)
         let move = things > 0 ? target.map { Copy.text("kept.moveThings", label($0)) } : nil
         let words = [Copy.text("kept.delete", label(place)), kept.nilIfBlank, move].compactMap(\.self)
-        return ready(words.joined(separator: " ")) { [self] in
+        return ready({ _ in words.joined(separator: " ") }) { [self] in
             let undo = book.remove(place.id, movingThingsTo: target?.id)
-            return ThingOutcome(message: Copy.text("place.deleted", place.name), undo: undo)
+            return outcome({ _ in Copy.text("place.deleted", place.name) }, undo: undo)
         }
     }
 
     private func open(_ place: Location) -> Decision {
-        ready(label(place), needsYes: false) { [self] in
-            ThingOutcome(message: label(place), open: { [self] in show([.location(place)]) })
+        ready({ _ in label(place) }, needsYes: false) { [self] in
+            outcome({ _ in label(place) }, open: { [self] in show([.location(place)]) })
         }
     }
 
     private func done(_ key: String, _ place: Location, undo: @escaping @MainActor () -> Void) -> ThingOutcome {
-        ThingOutcome(message: Copy.text(key, label(place)), undo: undo, open: { [self] in show([.location(place)]) })
+        outcome({ _ in Copy.text(key, label(place)) }, undo: undo, open: { [self] in show([.location(place)]) })
     }
 }

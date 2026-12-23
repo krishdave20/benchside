@@ -81,7 +81,7 @@ import Lexicon
     var finder: KeptFinder { KeptFinder(stocks: shelf.items, places: book.list, lexicon: lexicon) }
     var text: StockText { StockText(places: book.list) }
 
-    func choice(_ stock: Stock) -> ThingRequest.Choice { .init(id: stock.id, label: text.label(stock)) }
+    func choice(_ stock: Stock) -> ThingRequest.Choice { .init(id: stock.id, label: text.label(stock), spoken: text.label(stock, spoken: true)) }
     func choice(_ place: Location) -> ThingRequest.Choice {
         .init(id: place.id, label: book.list.label(place.id) ?? place.name)
     }
@@ -90,8 +90,23 @@ import Lexicon
         Decision(plan: .refused(words.isEmpty ? Copy.text(key) : Copy.text(key, words[0])))
     }
 
-    func ready(_ readBack: String, needsYes: Bool = true, act: @escaping @MainActor () -> ThingOutcome) -> Decision {
-        Decision(plan: .ready(readBack: readBack, needsYes: needsYes), act: act)
+    /// `words` is called twice: for the screen, "mg/mL", and for the voice, "milligrams per milliliter".
+    func ready(
+        _ words: (_ spoken: Bool) -> String, needsYes: Bool = true, act: @escaping @MainActor () -> ThingOutcome
+    ) -> Decision {
+        Decision(plan: .ready(readBack: words(false), spoken: words(true), needsYes: needsYes), act: act)
+    }
+
+    /// Says what was done. If it did not reach the file, it says that too, so "saved" is never
+    /// heard for something that will be gone tomorrow.
+    func outcome(
+        _ words: (_ spoken: Bool) -> String, undo: (@MainActor () -> Void)? = nil, open: (@MainActor () -> Void)? = nil
+    ) -> ThingOutcome {
+        var warnings: [String] = []
+        if shelf.notice == .notSaved { warnings.append(text.notice(.notSaved)) }
+        if book.keeper.notice == .notSaved { warnings.append(LocationText().notice(.notSaved)) }
+        func all(_ spoken: Bool) -> String { ([words(spoken)] + warnings).joined(separator: " ") }
+        return ThingOutcome(message: all(false), spoken: all(true), undo: undo, open: open)
     }
 
     /// A location that was said with the request. It is optional, so nothing is asked unless the
