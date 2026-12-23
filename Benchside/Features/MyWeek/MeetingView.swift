@@ -106,7 +106,7 @@ struct MeetingView: View {
                     Label(Copy.text("entry.delete"), systemImage: "trash")
                 }
             }
-            .onSheet(row: index, of: points.count)
+            .onSheet(row: index, of: points.count, hasIcon: false)
         }
         .onMove { from, to in week.change(id) { $0.move(in: section, from: from, to: to) } }
     }

@@ -14,7 +14,7 @@ struct RecipesView: View {
     var body: some View {
         List {
             if let notice = lab.recipes.notice { KitNotice(notice: notice) }
-            Text(Copy.text("recipe.body")).foregroundStyle(Look.faintInk).onPage()
+            ListNote(words: Copy.text("recipe.body"), labware: .flask, isEmpty: lab.recipes.items.isEmpty).onPage()
             let recipes = lab.recipes.items.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             ForEach(Array(recipes.enumerated()), id: \.element.id) { index, recipe in
                 let check = lab.check(recipe, shelf: shelf, lexicon: lexicon)

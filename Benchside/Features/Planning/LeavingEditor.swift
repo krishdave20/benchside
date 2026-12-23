@@ -12,9 +12,9 @@ struct LeavingEditor: View {
         let items = book.list.items
         NavigationStack {
             List {
-                Text(Copy.text(items.isEmpty ? "leave.empty" : "leave.hint")).foregroundStyle(Look.faintInk).onPage()
+                ListNote(words: Copy.text(items.isEmpty ? "leave.empty" : "leave.hint"), labware: .clipboard, isEmpty: items.isEmpty).onPage()
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    row(item).onSheet(row: index, of: items.count)
+                    row(item).onSheet(row: index, of: items.count, hasIcon: false)
                 }
                 Button { writing = WordsRequest(title: Copy.text("leave.add")) { words in book.change { $0.add(words) } } } label: {
                     Label(Copy.text("leave.add"), systemImage: "plus").frame(maxWidth: .infinity)

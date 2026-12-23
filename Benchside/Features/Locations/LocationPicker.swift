@@ -30,11 +30,10 @@ struct LocationPicker: View {
                     .focused($isTyping)
                     .inkField(isFocused: isTyping)
                     .accessibilityLabel(Copy.text("place.pick.find"))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    .onPage()
                 if let name = typed.nilIfBlank { found(name) } else { everything }
             }
-            .placeList(title: Copy.text(title))
+            .placeSheets(title: Copy.text(title))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(Copy.text("place.cancel")) { dismiss() } }
             }
@@ -46,29 +45,26 @@ struct LocationPicker: View {
     // MARK: Nothing typed
 
     @ViewBuilder private var everything: some View {
-        Section { row(Copy.text(none), isPicked: book.list[selection] == nil) { pick(nil) } }
-            .listRowBackground(Look.card)
+        row(Copy.text(none), isPicked: book.list[selection] == nil) { pick(nil) }.onSheet()
         let recent = book.list.recent(3).filter { recent in lines.contains { $0.id == recent.id } }
         // With a handful of locations, a second list of the same ones is only clutter.
         if lines.count > 5, !recent.isEmpty {
-            Section(Copy.text("place.pick.recent")) {
-                ForEach(recent) { location in
-                    row(book.list.label(location.id) ?? location.name, isPicked: location.id == selection) { pick(location.id) }
-                }
+            SheetTitle("place.pick.recent")
+            ForEach(Array(recent.enumerated()), id: \.element.id) { index, location in
+                row(book.list.label(location.id) ?? location.name, isPicked: location.id == selection) { pick(location.id) }
+                    .onSheet(row: index, of: recent.count, hasIcon: false)
             }
-            .listRowBackground(Look.card)
         }
         if lines.isEmpty {
-            Text(Copy.text("place.pick.nothing")).foregroundStyle(Look.faintInk).listRowBackground(Look.card)
+            Text(Copy.text("place.pick.nothing")).foregroundStyle(Look.faintInk).onPage()
         } else {
-            Section(Copy.text("place.pick.all")) {
-                ForEach(lines) { line in
-                    row(line.location.name, spoken: book.list.label(line.id), depth: line.depth, isPicked: line.id == selection) {
-                        pick(line.id)
-                    }
+            SheetTitle("place.pick.all")
+            ForEach(Array(lines.enumerated()), id: \.element.id) { index, line in
+                row(line.location.name, spoken: book.list.label(line.id), depth: line.depth, isPicked: line.id == selection) {
+                    pick(line.id)
                 }
+                .onSheet(row: index, of: lines.count, hasIcon: false)
             }
-            .listRowBackground(Look.card)
         }
     }
 
@@ -79,22 +75,22 @@ struct LocationPicker: View {
         let close = lines.filter { line in
             line.location.name.localizedStandardContains(name) && !same.contains(line)
         }
-        if !same.isEmpty { Section(Copy.text("place.pick.exists")) { matches(same) }.listRowBackground(Look.card) }
-        if !close.isEmpty { Section { matches(close) }.listRowBackground(Look.card) }
-        Section {
-            Button { adding = LocationDraft(name: name) } label: {
-                Label(Copy.text("place.pick.add", name), systemImage: "plus")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
+        if !same.isEmpty {
+            SheetTitle("place.pick.exists")
+            matches(same)
         }
-        .listRowBackground(Look.card)
+        matches(close)
+        Button { adding = LocationDraft(name: name) } label: {
+            Label(Copy.text("place.pick.add", name), systemImage: "plus").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(InkButtonStyle())
+        .onPage()
     }
 
     private func matches(_ lines: [LocationList.Line]) -> some View {
-        ForEach(lines) { line in
+        ForEach(Array(lines.enumerated()), id: \.element.id) { index, line in
             row(book.list.label(line.id) ?? line.location.name, isPicked: line.id == selection) { pick(line.id) }
+                .onSheet(row: index, of: lines.count, hasIcon: false)
         }
     }
 
@@ -111,7 +107,7 @@ struct LocationPicker: View {
             }
             // Deep nesting must not squeeze the name off the row.
             .padding(.leading, CGFloat(min(depth, 4)) * 20)
-            .frame(minHeight: 52)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -131,7 +127,7 @@ extension View {
         inkList().navigationTitle(title).navigationBarTitleDisplayMode(.inline)
     }
 
-    /// The look of a picker of locations.
+    /// The look of a form about a location.
     func placeList(title: String) -> some View {
         scrollContentBackground(.hidden)
             .background { PageBackground() }

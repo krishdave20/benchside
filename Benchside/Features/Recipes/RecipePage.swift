@@ -41,7 +41,7 @@ struct RecipePage: View {
                             .symbolRenderingMode(.multicolor)
                             .sketchCard()
                     }
-                    InkSheet(items: check.lines) { line in row(line) }
+                    InkSheet(items: check.lines, hasIcon: false) { line in row(line) }
                     VStack(alignment: .leading, spacing: 6) {
                         Text(Copy.text("recipe.fill", text.volume(volume))).font(.headline)
                             .accessibilityLabel(Copy.text("recipe.fill", text.volume(volume, spoken: true)))

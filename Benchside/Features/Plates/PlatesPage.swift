@@ -21,18 +21,18 @@ struct PlatesPage: View {
                     .frame(maxWidth: .infinity)
                 }
                 Text(Copy.text("plate.new")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
-                Wrap {
+                KeyGrid(narrowest: 100) {
                     ForEach(PlateFormat.allCases, id: \.self) { format in
-                        Button(Copy.text("plate.size.wells", String(format.rawValue))) { start(format.shape) }
+                        size(Copy.text("plate.size.wells", String(format.rawValue)), format.shape)
                     }
                     // A common rack to begin with. The size can be changed on the next screen.
-                    Button(Copy.text("plate.new.rack")) { start(GridShape(rows: 4, columns: 6)) }
+                    size(Copy.text("plate.new.rack"), GridShape(rows: 4, columns: 6))
                 }
                 .buttonStyle(InkButtonStyle())
             }
             .onPage()
             ForEach(Array(sheets.enumerated()), id: \.element.id) { index, sheet in
-                row(sheet).onSheet(row: index, of: sheets.count)
+                row(sheet).onSheet(row: index, of: sheets.count, hasIcon: false)
             }
         }
         .inkList()
@@ -40,6 +40,10 @@ struct PlatesPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $opened) { PlatePage(id: $0) }
         .offersUndo($offer)
+    }
+
+    private func size(_ words: String, _ shape: GridShape) -> some View {
+        Button { start(shape) } label: { Text(words).frame(maxWidth: .infinity) }
     }
 
     private func start(_ shape: GridShape) {

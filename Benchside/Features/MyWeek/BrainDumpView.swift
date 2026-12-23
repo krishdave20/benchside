@@ -73,7 +73,7 @@ struct DumpsView: View {
                     }
                     .frame(minHeight: 44)
                 }
-                .onSheet(row: index, of: dumps.count)
+                .onSheet(row: index, of: dumps.count, hasIcon: false)
                 .swipeActions {
                     Button(role: .destructive) { week.log.remove(dump.id) } label: {
                         Label(Copy.text("entry.delete"), systemImage: "trash")
@@ -103,7 +103,7 @@ struct SortView: View {
             WeekNotice()
             Text(Copy.text("week.sort.about")).foregroundStyle(Look.faintInk).onPage()
             ForEach(Array(lines.enumerated()), id: \.element) { index, line in
-                row(line).onSheet(row: index, of: lines.count)
+                row(line).onSheet(row: index, of: lines.count, hasIcon: false)
             }
             if lines.count > 1 || lines.first != text {
                 WeekTitle(Copy.text("week.sort.exact"))
@@ -131,7 +131,7 @@ struct SortView: View {
             if let suggested {
                 Text(Copy.text("week.sort.suggested", Copy.text("week.kind.\(suggested.rawValue)"))).font(.footnote.weight(.semibold))
             }
-            Wrap(spacing: 8, lineSpacing: 8) {
+            Wrap(spacing: 8, lineSpacing: 8, isCentered: false) {
                 ForEach(LineKind.allCases, id: \.self) { kind in
                     Button { week.sort(line, of: id, as: current == kind ? nil : kind) } label: {
                         if current == kind {

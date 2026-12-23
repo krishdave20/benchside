@@ -31,10 +31,12 @@ private struct KindPicker: View {
     var body: some View {
         NavigationStack {
             List {
-                row(nil)
-                ForEach(LocationKind.allCases) { row($0) }
+                let choices = [nil] + LocationKind.allCases.map(Optional.some)
+                ForEach(Array(choices.enumerated()), id: \.offset) { index, choice in
+                    row(choice).onSheet(row: index, of: choices.count, hasIcon: choice != nil)
+                }
             }
-            .placeList(title: Copy.text("place.kind"))
+            .placeSheets(title: Copy.text("place.kind"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(Copy.text("place.cancel")) { dismiss() } }
             }
@@ -47,7 +49,6 @@ private struct KindPicker: View {
             kind = choice
             dismiss()
         }
-        .listRowBackground(Look.card)
     }
 }
 
@@ -66,7 +67,7 @@ struct KindRow: View {
                 Spacer(minLength: 8)
                 if isPicked { Image(systemName: "checkmark").font(.headline).foregroundStyle(Look.accent) }
             }
-            .frame(minHeight: 60)
+            .frame(minHeight: 46)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

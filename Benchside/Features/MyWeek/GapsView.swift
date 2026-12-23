@@ -13,7 +13,7 @@ struct GapsView: View {
         List {
             Text(Copy.text(gaps.isEmpty ? "week.gaps.none" : "week.gaps.about")).foregroundStyle(Look.faintInk).onPage()
             ForEach(Array(gaps.enumerated()), id: \.element.id) { index, gap in
-                row(gap).onSheet(row: index, of: gaps.count)
+                row(gap).onSheet(row: index, of: gaps.count, hasIcon: false)
             }
         }
         .inkList()
@@ -27,7 +27,7 @@ struct GapsView: View {
         let words = MeetingText().words(gap, in: gap.source.session.flatMap { week.log[$0] })
         return VStack(alignment: .leading, spacing: 10) {
             NavigationLink { SourcePage(source: gap.source) } label: { Text(words).frame(minHeight: 44) }
-            Wrap {
+            Wrap(isCentered: false) {
                 Button(Copy.text("week.gaps.note")) {
                     writing = WordsRequest(title: Copy.text("week.gaps.note"), about: words) { note in
                         week.log.writeNote(note, in: gap.source.session)

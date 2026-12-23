@@ -40,7 +40,7 @@ struct LookPage: View {
     private func choices<Choice: Identifiable & Equatable & RawRepresentable>(
         _ name: String, _ selection: Binding<Choice>, _ all: [Choice]
     ) -> some View where Choice.RawValue == String {
-        InkSheet(items: all) { choice in
+        InkSheet(items: all, hasIcon: false) { choice in
             ChoiceRow(isChosen: choice == selection.wrappedValue) { selection.wrappedValue = choice } label: {
                 Text(Copy.text("\(name).\(choice.rawValue)"))
             }
