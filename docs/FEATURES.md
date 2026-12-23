@@ -623,7 +623,7 @@ protocols exist.
 At the bench:
 
 - **Glove notes.** One giant scratchpad that opens at once and saves to the session.
-- **Tube labels.** "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
+- **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
   - Built for touch, on the Timers tab while there is something to count. It counts to the end of
