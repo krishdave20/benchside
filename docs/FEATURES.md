@@ -369,8 +369,12 @@ Then:
     and it goes when the ticks are cleared for the next reagent.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
-  - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
+  - Built, on the Tools page. Mixes have names and a list, the one used last at the top. A half ticked one
+    opens by itself. Everything is saved as it is typed. A reagent whose amount
     changes after it went in loses its tick and says how much is already in the tube.
+  - A plate whose samples all have wells can start its own mix. Each painted well is one reaction, and the
+    extra is never filled in without being shown. Reagents can come from an earlier mix. Once everything is
+    in the tube, one button takes the volume for each well back to the plate and starts the filling.
 - **Snap the label.** Photograph a tube or bottle and read its name and concentration on the
   phone. It fills in the form, and the person checks it before it is used.
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
@@ -594,8 +598,9 @@ Built so far (23 December 2026):
   person's own topics. A topic whose name was written down comes first. Otherwise Apple's model picks a
   number from the list, on phones that have it, and any other answer is dropped. Nothing is filed
   without a tap, and brain dumps are not read.
-- **Plates and tubes.** A finished plate or rack goes into the record with what is in each well. One that
-  is half full is listed under loose ends when a session closes.
+- **Plates and tubes.** A finished plate or rack goes into the record with what is in each well. The
+  layout can also be kept before that, and it says how many wells were planned and which were filled. "Write
+  what you saw" makes a note with the name of the plate. A plate that is half full is listed under loose ends when a session closes.
 
 Not yet: photos in the record. The camera comes later.
 
@@ -799,6 +804,7 @@ At the bench:
   - Built: the Note button during a session opens it. Closing it saves it. Tags and topics are one
     tap away, on the usual note page.
 - **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
+  The same tubes can go on a plate as its samples, and the samples of a plate can be listed as labels.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
   Built as one thing with the handoff card.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
