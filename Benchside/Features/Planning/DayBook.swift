@@ -50,6 +50,7 @@ import Observation
         let notBefore: Date?
         /// The timer of the step in hand, if it was started and is still on the board.
         var timer: TimerRun.ID?
+        var materials: [Material] = []
         /// Empty if it is done, or if a time is missing.
         var placed: [DayPlanner.Placed] = []
     }
@@ -107,13 +108,14 @@ import Observation
             let left = run.run.isEnded ? [] : run.run.steps.filter { !$0.isSettled }.map(\.step)
             return Row(
                 id: item.id, name: run.name, state: run.run.isEnded ? .done : .underWay(run.id), steps: left,
-                missing: plan.missing(left), notBefore: nil, timer: timer(run)?.id)
+                missing: plan.missing(left), notBefore: nil, timer: timer(run)?.id,
+                materials: run.run.original.materials)
         }
         guard let saved = library[item.protocolID] else { return nil }
         let steps = saved.content.steps
         return Row(
             id: item.id, name: saved.content.name, state: .waiting, steps: steps, missing: plan.missing(steps),
-            notBefore: item.notBefore)
+            notBefore: item.notBefore, materials: saved.content.materials)
     }
 
     /// What is left on the timer of the step in hand, in seconds. Nil if it has none running.

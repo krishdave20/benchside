@@ -151,4 +151,18 @@ import Testing
         #expect(next?.isEstimate == true)
         #expect(abs((next?.date ?? .distantPast).timeIntervalSince(F.at(3600))) <= 60)
     }
+
+    // MARK: Fits in the gap
+
+    @Test func aSecondProtocolFitsInTheFirstWait() throws {
+        let book = book()
+        try answerPour(book)
+        book.change { $0.toggle(tea); $0.toggle(toast) }
+        let look = try #require(book.gapLook(book.day(at: clock.now)))
+        #expect(look.gap.step == "Steep")
+        #expect(look.filling.fits.map(\.id) == [toast])
+        // Moved to later on purpose, so it is not offered.
+        book.change { $0.items[1].notBefore = F.at(7200) }
+        #expect(book.gapLook(book.day(at: clock.now)) == nil)
+    }
 }

@@ -109,6 +109,7 @@ struct DayPlanView: View {
         }
         pick("plan.pick.change", isProminent: false)
         agenda(day)
+        GapCards(day: day)
         PlanSettings(book: book)
     }
 

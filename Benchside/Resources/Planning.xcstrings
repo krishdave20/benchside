@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "batch.check": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched by name. Check that it's the same thing before making it once."
+          }
+        }
+      }
+    },
+    "batch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In more than one protocol"
+          }
+        }
+      }
+    },
     "break.button": {
       "extractionState": "manual",
       "localizations": {
@@ -118,6 +140,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until about %@"
+          }
+        }
+      }
+    },
+    "gap.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing else in the plan fits."
+          }
+        }
+      }
+    },
+    "gap.scope": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes by the times alone. Nothing is added for setting up."
+          }
+        }
+      }
+    },
+    "gap.starts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only has to be started"
+          }
+        }
+      }
+    },
+    "gap.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fits in the gap"
+          }
+        }
+      }
+    },
+    "gap.untimed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left out, no time set"
+          }
+        }
+      }
+    },
+    "gap.while": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
           }
         }
       }

@@ -233,7 +233,7 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      answers are kept for next time and do not change the protocol.
    - The times are worked out again every minute, so a late start moves the rest. Starting an item
      opens it in follow-along. Starting its timers is still a tap there.
-   - Not yet: machines that are free or taken, passive time overnight, and "fits in the gap".
+   - Not yet: machines that are free or taken, and passive time overnight.
 
 Then:
 
@@ -606,6 +606,9 @@ separate features.
   the same time, with a gap the person sets. If two moments would collide, it says so first.
 - **Fits in the gap, batch it** (plan my day). Which planned steps fit in a wait, and what is being
   made twice. Steps with no time set are left out and named.
+  - Built for touch, in Plan my day. It looks at the next wait. A protocol fits if its first stretch
+    of hands-on steps does, up to where it waits by itself. Materials and steps that two protocols
+    share are matched by name, and their amounts are shown as written and never added up.
 - **What changed, contamination trail, "is this normal?" album** (compare). Lists differences and
   shared stocks, and shows the person's own photos side by side. It never names a cause.
 - **Shadow mode** (add a protocol). Records someone showing a protocol and drafts steps to check.
