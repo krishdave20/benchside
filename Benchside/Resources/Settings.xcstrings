@@ -1046,6 +1046,28 @@
         }
       }
     },
+    "news.meetings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for lab meeting"
+          }
+        }
+      }
+    },
+    "news.meetings.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My week is new in the Notebook tab. Turn your notes into talking points, practice them, and keep a list of questions for your PI. There is room for a brain dump too."
+          }
+        }
+      }
+    },
     "news.planning": {
       "extractionState": "manual",
       "localizations": {

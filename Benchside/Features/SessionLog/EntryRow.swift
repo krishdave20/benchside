@@ -26,6 +26,7 @@ struct EntryRow: View {
             if entry.isNote {
                 Button { isEditing = true } label: { Label(Copy.text("note.edit"), systemImage: "pencil") }
             }
+            AskPIButton(entry: entry)
             Button(role: .destructive) { log.remove(entry.id) } label: { deleteLabel }
         } label: {
             Image(systemName: "ellipsis")

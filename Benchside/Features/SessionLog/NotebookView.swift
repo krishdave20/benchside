@@ -47,7 +47,8 @@ struct NotebookView: View {
                     .badge(log.notes.count)
                     .frame(minHeight: 44)
                 }
-                .onSheet()
+                .onSheet(row: 0, of: 2)
+                MyWeekLink().onSheet(row: 1, of: 2)
                 if let session = log.current {
                     SheetTitle("notebook.now")
                     row(session).onSheet()
