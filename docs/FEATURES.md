@@ -510,9 +510,19 @@ Built so far:
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
+- **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  "Something went wrong" saves a note, with or without starting the step again. A step marked done
+  by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
+  closes, and a protocol has one run under way at a time.
+- **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
+  only. The last page offers to save them to the protocol or as a new one.
+- **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
+  During a bench session, each settled step and note goes into the session too.
 
-Not built yet: running a protocol, sending and opening protocol files, recently run, and changing a
-timer that has several parts.
+Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+was done.
 
 The plan:
 

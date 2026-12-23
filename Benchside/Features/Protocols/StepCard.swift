@@ -36,6 +36,7 @@ struct StepNumber: View {
 /// Side by side if they fit, and stacked if the text is large.
 struct FactRow: View {
     let facts: [ProtocolText.Fact]
+    var style = Font.TextStyle.subheadline
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -47,7 +48,7 @@ struct FactRow: View {
     private var labels: some View {
         ForEach(facts) { fact in
             Label(fact.screen, systemImage: fact.symbol)
-                .font(Look.number(.subheadline))
+                .font(Look.number(style))
                 .monospacedDigit()
                 .labelStyle(FactLabelStyle())
                 .accessibilityLabel(fact.spoken)

@@ -4,7 +4,9 @@ import SwiftUI
 struct ProtocolPage: View {
     let id: UUID
     @Binding var path: [UUID]
+    let follow: (UUID) -> Void
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @Environment(ProtocolDesk.self) private var desk
     @State private var action: ProtocolActions.Request?
     @State private var isEditing = false
     private let text = ProtocolText()
@@ -20,6 +22,7 @@ struct ProtocolPage: View {
                 Text(item.content.name).font(Look.title(.largeTitle)).accessibilityAddTraits(.isHeader)
                 Text(text.stepCount(item.content.steps.count)).foregroundStyle(Look.faintInk)
                 if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
+                if !item.content.steps.isEmpty || desk.underWay(of: item.id) != nil { start(item) }
                 if !item.content.notes.isBlank { Text(item.content.notes) }
                 if !item.content.materials.isEmpty { materials(item.content.materials) }
                 if item.content.steps.isEmpty {
@@ -46,6 +49,19 @@ struct ProtocolPage: View {
         }
         .sheet(isPresented: $isEditing) { ProtocolEditor(id: item.id, content: item.content) }
         .modifier(ProtocolActions(item: item, request: $action) { path = [] })
+    }
+
+    /// Starts a run, or goes back to the one under way.
+    private func start(_ item: SavedProtocol) -> some View {
+        let open = desk.underWay(of: item.id)
+        return VStack(alignment: .leading, spacing: 8) {
+            Button { if let run = try? desk.start(item) { follow(run) } } label: {
+                Label(Copy.text(open == nil ? "protocol.run.start" : "protocol.run.resume"), systemImage: "play.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(InkButtonStyle(isProminent: true))
+            if let open { Text(RunText().place(open.run)).font(.subheadline).foregroundStyle(Look.faintInk) }
+        }
     }
 
     private func materials(_ materials: [Material]) -> some View {

@@ -3,24 +3,26 @@ import SwiftUI
 /// The library: saved protocols, with search and favorites.
 struct ProtocolsView: View {
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @Environment(ProtocolDesk.self) private var desk
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The protocols opened on top of the list. Adding an ID here opens its page.
     @State private var path: [UUID] = []
     @State private var search = ""
     @State private var isAdding = false
+    @State private var following: RunLink?
     private let text = ProtocolText()
 
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if library.items.isEmpty { empty } else { list }
+                if isEmpty { empty } else { list }
             }
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text("tab.protocols"))
-            .navigationDestination(for: UUID.self) { ProtocolPage(id: $0, path: $path) }
+            .navigationDestination(for: UUID.self) { ProtocolPage(id: $0, path: $path) { following = RunLink(id: $0) } }
             .toolbar {
-                if !library.items.isEmpty {
+                if !isEmpty {
                     ToolbarItem(placement: .primaryAction) {
                         Button { isAdding = true } label: { Label(Copy.text("protocol.add"), systemImage: "plus") }
                     }
@@ -28,7 +30,12 @@ struct ProtocolsView: View {
             }
         }
         .sheet(isPresented: $isAdding) { QuickAddView { path = [$0] } }
+        // Covers the tabs, so a glove cannot land on one. Close goes back, and keeps the place.
+        .fullScreenCover(item: $following) { FollowView(id: $0.id) }
     }
+
+    /// A run under way is still listed after its protocol is deleted.
+    private var isEmpty: Bool { library.items.isEmpty && desk.underWay.isEmpty }
 
     private var empty: some View {
         ScrollView {
@@ -49,6 +56,7 @@ struct ProtocolsView: View {
 
     @ViewBuilder private var notice: some View {
         if let notice = library.notice { Text(text.notice(notice)).font(.callout).sketchCard() }
+        if desk.unreadable > 0 { Text(text.counted("protocol.notice.runs", desk.unreadable)).font(.callout).sketchCard() }
     }
 
     // MARK: List
@@ -58,9 +66,10 @@ struct ProtocolsView: View {
         return List {
             Group {
                 notice
+                if search.isBlank { underWay }
                 section("protocol.favorites", found.filter(\.isFavorite))
                 section(found.contains(where: \.isFavorite) ? "protocol.others" : nil, found.filter { !$0.isFavorite })
-                if found.isEmpty { nothingFound }
+                if found.isEmpty, !search.isBlank { nothingFound }
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
@@ -70,6 +79,29 @@ struct ProtocolsView: View {
         .scrollContentBackground(.hidden)
         .searchable(text: $search, prompt: Copy.text("protocol.search"))
         .animation(reduceMotion ? nil : .default, value: library.items)
+    }
+
+    @ViewBuilder private var underWay: some View {
+        if !desk.underWay.isEmpty {
+            Text(Copy.text("protocol.run.underWay")).font(Look.title(.title3)).accessibilityAddTraits(.isHeader)
+            ForEach(desk.underWay) { item in
+                Button { following = RunLink(id: item.id) } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.name).font(Look.title(.headline))
+                            Text(RunText().place(item.run)).font(.subheadline).foregroundStyle(Look.faintInk)
+                        }
+                        .multilineTextAlignment(.leading)
+                        Spacer(minLength: 8)
+                        Image(systemName: "play.fill").foregroundStyle(Look.accent).accessibilityHidden(true)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .sketchCard()
+            }
+        }
     }
 
     @ViewBuilder private func section(_ title: String?, _ items: [SavedProtocol]) -> some View {

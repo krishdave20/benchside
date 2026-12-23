@@ -11,6 +11,7 @@ struct BenchsideApp: App {
     @State private var log: SessionLog
     @State private var stocks: ItemKeeper<Stock>
     @State private var protocols: ItemKeeper<SavedProtocol>
+    @State private var desk: ProtocolDesk
     private let lexicon: LabLexicon?
 
     init() {
@@ -21,14 +22,19 @@ struct BenchsideApp: App {
         _voices = State(initialValue: voices)
         _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
-        _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
-        _log = State(initialValue: SessionLog(
+        let board = TimerBoard(alerts: NotificationAlerts(), store: store)
+        _board = State(initialValue: board)
+        let log = SessionLog(
             sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
-            notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
+            notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
+        _log = State(initialValue: log)
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         _stocks = State(initialValue: ItemKeeper(store: stockStore))
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
-        _protocols = State(initialValue: ItemKeeper(store: protocolStore))
+        let protocols = ItemKeeper(store: protocolStore)
+        _protocols = State(initialValue: protocols)
+        let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
+        _desk = State(initialValue: ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log))
         Self.useSerifTitles()
     }
 
@@ -41,6 +47,8 @@ struct BenchsideApp: App {
                     .environment(stocks)
                     .environment(log)
                     .environment(protocols)
+                    .environment(desk)
+                    .environment(board)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
