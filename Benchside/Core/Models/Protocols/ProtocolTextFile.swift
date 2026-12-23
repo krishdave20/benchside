@@ -1,28 +1,49 @@
 import Foundation
+import PDFKit
+import UniformTypeIdentifiers
 
-/// Reads the text out of a text or Markdown file.
+/// Reads the text out of a file: plain text, Markdown, RTF, or a PDF that contains real text.
 enum ProtocolTextFile {
-    enum Problem: Error, Hashable { case tooLarge, notText, unreadable }
+    enum Problem: Error, Hashable {
+        case tooLarge, notText, unreadable, wordFile
+        case pdfTooLarge, tooManyPages, locked
+        /// Every page is a picture, as in a scan.
+        case noTextInPDF
+    }
 
-    /// Far more than any protocol, and small enough to never stall the app.
+    struct Opened: Hashable, Sendable {
+        var text: String
+        /// Pages with nothing to read, counted from 1. They may be pictures, so the person is told.
+        var emptyPages: [Int] = []
+    }
+
+    /// Far more than any protocol, and small enough to never stall the app. Also the limit for
+    /// the text that comes out of a PDF.
     static let mostBytes = 1_000_000
+    /// A PDF is mostly fonts and pictures, so the file itself can be larger.
+    static let mostPDFBytes = 25_000_000
+    static let mostPages = 100
 
-    static func read(_ url: URL) throws(Problem) -> String {
+    /// What the file picker offers. Word files are in it so that picking one gets an answer.
+    /// Markdown has no constant of its own, so it is looked up by its file ending.
+    static let types = [.plainText, .pdf, .rtf] + ["md", "docx", "doc"].compactMap { UTType(filenameExtension: $0) }
+
+    static func open(_ url: URL) throws(Problem) -> Opened {
         // A file from outside the app opens only between these two calls.
         let isScoped = url.startAccessingSecurityScopedResource()
         defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
         guard let file = try? FileHandle(forReadingFrom: url) else { throw .unreadable }
         defer { try? file.close() }
-        // One byte too many is enough to know, without reading all of a huge file.
-        let data: Data
-        do {
-            // Nil means the file is empty.
-            data = try file.read(upToCount: mostBytes + 1) ?? Data()
-        } catch {
-            throw .unreadable
+        var data = try bytes(file, upTo: mostBytes + 1)
+        // The first bytes say what a file is. Its name may be wrong.
+        guard data.starts(with: Data("%PDF-".utf8)) else {
+            if isWord(data, name: url.pathExtension) { throw .wordFile }
+            guard data.count <= mostBytes else { throw .tooLarge }
+            return Opened(text: data.starts(with: Data("{\\rtf".utf8)) ? try richText(data) : try text(data))
         }
-        guard data.count <= mostBytes else { throw .tooLarge }
-        return try text(data)
+        data += try bytes(file, upTo: mostPDFBytes + 1 - data.count)
+        guard data.count <= mostPDFBytes else { throw .pdfTooLarge }
+        return try pdf(data)
     }
 
     /// Only encodings that can be told for sure. A wrong one turns µ into something else.
@@ -32,5 +53,44 @@ enum ProtocolTextFile {
             throw .notText
         }
         return text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
+    }
+
+    static func pdf(_ data: Data) throws(Problem) -> Opened {
+        guard let document = PDFDocument(data: data) else { throw .unreadable }
+        guard !document.isLocked else { throw .locked }
+        guard document.pageCount <= mostPages else { throw .tooManyPages }
+        let pages = (0..<document.pageCount).map { document.page(at: $0)?.string ?? "" }
+        guard pages.contains(where: { !$0.isBlank }) else { throw .noTextInPDF }
+        let text = pages.joined(separator: "\n")
+        guard text.utf8.count <= mostBytes else { throw .pdfTooLarge }
+        return Opened(
+            text: WrappedLines.joinPage(text),
+            emptyPages: pages.indices.filter { pages[$0].isBlank }.map { $0 + 1 })
+    }
+
+    // MARK: Parts
+
+    /// Reading may stop at one byte too many, which is enough to know without the rest.
+    private static func bytes(_ file: FileHandle, upTo count: Int) throws(Problem) -> Data {
+        do {
+            // Nil means there is nothing left.
+            return try file.read(upToCount: count) ?? Data()
+        } catch {
+            throw .unreadable
+        }
+    }
+
+    private static func richText(_ data: Data) throws(Problem) -> String {
+        guard let text = try? NSAttributedString(
+            data: data, options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        else { throw .unreadable }
+        // A picture in the text leaves this mark behind.
+        return text.string.replacingOccurrences(of: "\u{FFFC}", with: "")
+    }
+
+    /// iOS has nothing that reads Word files. The new kind is a zip file, so its name decides.
+    private static func isWord(_ data: Data, name: String) -> Bool {
+        let isZip = data.starts(with: [0x50, 0x4B, 3, 4]) && ["docx", "docm", "dotx"].contains(name.lowercased())
+        return isZip || data.starts(with: [0xD0, 0xCF, 0x11, 0xE0])
     }
 }

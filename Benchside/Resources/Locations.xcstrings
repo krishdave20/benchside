@@ -1,6 +1,325 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "kept.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save this bottle: %@."
+          }
+        }
+      }
+    },
+    "kept.addPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New location: %@."
+          }
+        }
+      }
+    },
+    "kept.added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved: %@."
+          }
+        }
+      }
+    },
+    "kept.ask.bottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which bottle?"
+          }
+        }
+      }
+    },
+    "kept.ask.concentration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What concentration is on the label?"
+          }
+        }
+      }
+    },
+    "kept.ask.day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which day was it made?"
+          }
+        }
+      }
+    },
+    "kept.ask.futureDay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That day hasn't happened yet. Which day was it made?"
+          }
+        }
+      }
+    },
+    "kept.ask.location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no location called %@. Say another one, or say \"no location\"."
+          }
+        }
+      }
+    },
+    "kept.ask.place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which location?"
+          }
+        }
+      }
+    },
+    "kept.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change %1$@ to %2$@."
+          }
+        }
+      }
+    },
+    "kept.changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something changed in the meantime, so nothing was saved. Ask again."
+          }
+        }
+      }
+    },
+    "kept.changedTo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed to %@."
+          }
+        }
+      }
+    },
+    "kept.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@."
+          }
+        }
+      }
+    },
+    "kept.emptyPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is saved in %@."
+          }
+        }
+      }
+    },
+    "kept.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@."
+          }
+        }
+      }
+    },
+    "kept.gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That one isn't saved any more."
+          }
+        }
+      }
+    },
+    "kept.inPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "kept.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and %@ more"
+          }
+        }
+      }
+    },
+    "kept.moveIntoSelf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things can't move into the location that is going away. Pick another one."
+          }
+        }
+      }
+    },
+    "kept.moveThings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in it goes to %@."
+          }
+        }
+      }
+    },
+    "kept.noBottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No bottle called %@ is saved."
+          }
+        }
+      }
+    },
+    "kept.noLocation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location is saved for it."
+          }
+        }
+      }
+    },
+    "kept.noPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location called %@ is saved."
+          }
+        }
+      }
+    },
+    "kept.nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing saved fits that."
+          }
+        }
+      }
+    },
+    "kept.which": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one?"
+          }
+        }
+      }
+    },
+    "kept.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing called %@ is saved."
+          }
+        }
+      }
+    },
+    "kept.undone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken back."
+          }
+        }
+      }
+    },
+    "kept.undoNothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's nothing to take back."
+          }
+        }
+      }
+    },
+    "kept.same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It already says that."
+          }
+        }
+      }
+    },
     "place.add": {
       "extractionState": "manual",
       "localizations": {
@@ -122,6 +441,17 @@
         }
       }
     },
+    "place.delete.spots": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spots in it are cleared."
+          }
+        }
+      }
+    },
     "place.delete.things.one": {
       "extractionState": "manual",
       "localizations": {
@@ -162,6 +492,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ deleted"
+          }
+        }
+      }
+    },
+    "place.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -261,6 +602,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "What is it in?"
+          }
+        }
+      }
+    },
+    "place.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is it?"
+          }
+        }
+      }
+    },
+    "place.kind.box": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Box"
+          }
+        }
+      }
+    },
+    "place.kind.freezer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freezer"
+          }
+        }
+      }
+    },
+    "place.kind.fridge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fridge"
+          }
+        }
+      }
+    },
+    "place.kind.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boxes, racks and plates can have spots. Or leave it."
+          }
+        }
+      }
+    },
+    "place.kind.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
+          }
+        }
+      }
+    },
+    "place.kind.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else"
+          }
+        }
+      }
+    },
+    "place.kind.plate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate"
+          }
+        }
+      }
+    },
+    "place.kind.rack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rack"
+          }
+        }
+      }
+    },
+    "place.kind.room": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room"
+          }
+        }
+      }
+    },
+    "place.kind.shelf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelf or drawer"
           }
         }
       }
@@ -452,6 +914,28 @@
         }
       }
     },
+    "place.problem.losesSpot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in use, and would be gone. Move what is in it first."
+          }
+        }
+      }
+    },
+    "place.problem.losesSpots": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@ more spots are in use, and would be gone. Move what is in them first."
+          }
+        }
+      }
+    },
     "place.problem.noName": {
       "extractionState": "manual",
       "localizations": {
@@ -485,6 +969,259 @@
         }
       }
     },
+    "place.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows and columns"
+          }
+        }
+      }
+    },
+    "place.size.columns": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Columns"
+          }
+        }
+      }
+    },
+    "place.size.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count them on the real one. You can change it later."
+          }
+        }
+      }
+    },
+    "place.size.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another size"
+          }
+        }
+      }
+    },
+    "place.size.pick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set rows and columns"
+          }
+        }
+      }
+    },
+    "place.size.rows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows"
+          }
+        }
+      }
+    },
+    "place.size.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ rows, %2$@ columns"
+          }
+        }
+      }
+    },
+    "place.spot.another": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another"
+          }
+        }
+      }
+    },
+    "place.spot.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "empty"
+          }
+        }
+      }
+    },
+    "place.spot.fill": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put in %@"
+          }
+        }
+      }
+    },
+    "place.spot.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full. Not one spot left."
+          }
+        }
+      }
+    },
+    "place.spot.loose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In here, no spot yet"
+          }
+        }
+      }
+    },
+    "place.spot.moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is in %2$@"
+          }
+        }
+      }
+    },
+    "place.spot.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next free spot: %@"
+          }
+        }
+      }
+    },
+    "place.spot.others": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also in here, no spot: %@"
+          }
+        }
+      }
+    },
+    "place.spot.replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put it here, and leave %@ with no spot"
+          }
+        }
+      }
+    },
+    "place.spot.saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved bottles"
+          }
+        }
+      }
+    },
+    "place.spot.swap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap the two"
+          }
+        }
+      }
+    },
+    "place.spot.taken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is in %2$@"
+          }
+        }
+      }
+    },
+    "place.step.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it in %@"
+          }
+        }
+      }
+    },
+    "place.step.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a location in it"
+          }
+        }
+      }
+    },
+    "place.step.spot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a spot"
+          }
+        }
+      }
+    },
+    "place.step.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
     "place.stocks": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +1240,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locations"
+          }
+        }
+      }
+    },
+    "place.where": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where is it?"
           }
         }
       }

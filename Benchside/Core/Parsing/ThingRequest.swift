@@ -35,6 +35,8 @@ struct ThingRequest: Hashable, Sendable {
     enum Detail: Hashable, Sendable {
         /// The number and unit exactly as said, because they have to match the label.
         case concentration(LabelConcentration)
+        /// "Ten percent", before it is clear if that is by weight or by volume.
+        case percent(Double)
         case count(Int)
         /// A location, a new name, initials or a note, exactly as heard.
         case words(String)

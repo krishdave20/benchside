@@ -16,6 +16,7 @@ struct RootView: View {
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
     @Environment(SessionLog.self) private var log
+    @Environment(ProtocolInbox.self) private var inbox
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -45,6 +46,8 @@ struct RootView: View {
             Task { await voices.refresh() }
         }
         .task { await voices.refresh() }
+        .onOpenURL { url in Task { await inbox.receive(url) } }
+        .task(id: inbox.waiting) { await showArrival() }
         .task { await flow.resumeAfterInterruptions() }
         // Timers go into the session's record from here, whichever screen they were started on.
         .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
@@ -69,6 +72,23 @@ struct RootView: View {
             guard let next = ends.min() else { return }
             try? await Task.sleep(for: .seconds(max(0, next.timeIntervalSince(now)) + 0.1))
         }
+    }
+
+    /// Shows a file from the share sheet once nothing covers the tabs. A sheet may hold something half
+    /// typed, and iOS can't put a second one next to it.
+    private func showArrival() async {
+        guard let next = inbox.waiting.first else { return }
+        // Right after a launch, the first screens may be on their way in.
+        try? await Task.sleep(for: .seconds(0.5))
+        if FrontScreen.isCovered, !Task.isCancelled {
+            FrontScreen.say(
+                Copy.text("protocol.file.waiting.title", next.name), Copy.text("protocol.file.waiting.body"),
+                button: Copy.text("protocol.file.waiting.ok"))
+        }
+        while FrontScreen.isCovered, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.4)) }
+        guard !Task.isCancelled else { return }
+        tab = .protocols
+        inbox.showNext()
     }
 
     #if DEBUG

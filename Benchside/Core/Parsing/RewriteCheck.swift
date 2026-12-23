@@ -15,8 +15,8 @@ extension IntentParser {
         let parsed = parse(command)
         switch parsed.intent {
         // "Yes", "next" and corrections act on what is already there, so they are never guessed.
-        // An empty note has no words to check.
-        case .command, .correct, .startProtocol, .startTimer, .unrecognized, .note(""): return nil
+        // Things people saved have names the model has never seen. An empty note has no words to check.
+        case .command, .correct, .startProtocol, .startTimer, .thing, .unrecognized, .note(""): return nil
         case .note, .startNamedTimer, .calculate, .timeLeft, .stopTimer, .remind, .repeatCalculation: break
         }
         let scanner = Scanner(units: UnitReader(lexicon: lexicon))

@@ -17,6 +17,7 @@ struct StockEditor: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focus: Entry?
     @State private var problem: StockDraft.Problem?
+    @State private var isLooking = false
     private let text = StockText()
 
     var body: some View {
@@ -71,7 +72,7 @@ struct StockEditor: View {
     private var filled: Double {
         let lines = [
             draft.name.nilIfBlank != nil, draft.number.nilIfBlank != nil, draft.made != nil,
-            draft.initials.nilIfBlank != nil, draft.location != nil, draft.note.nilIfBlank != nil,
+            draft.initials.nilIfBlank != nil, draft.place.location != nil, draft.note.nilIfBlank != nil,
         ]
         return Double(lines.count { $0 }) / Double(lines.count)
     }
@@ -79,9 +80,11 @@ struct StockEditor: View {
     private func save() {
         do {
             let stock = try draft.stock(among: shelf.items)
-            let before = shelf[stock.id]?.location
+            let before = shelf[stock.id]?.place
+            // The picker has asked about a spot that was in use.
+            book.makeRoom(at: stock.place, for: stock.id, from: before)
             shelf.put(stock)
-            if let place = stock.location, place != before { book.use(place) }
+            if stock.place != before { book.use(stock.location) }
             profile.remember(initials: stock.initials)
             saved(stock)
             dismiss()
@@ -114,7 +117,17 @@ struct StockEditor: View {
                 VStack(alignment: .leading, spacing: 12) { made; initials }
             }
             TapeLine(title: Copy.text("place.location")) {
-                LocationField(selection: draft.location, isOnTape: true) { draft.location = $0 }
+                PlaceField(selection: draft.place, thing: draft.id) { draft.place = $0 }
+            }
+            if book.list.spot(of: draft.place) != nil {
+                Button { isLooking = true } label: {
+                    Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse")
+                        .font(Tape.marker(20))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .foregroundStyle(Tape.pen)
+                .sheet(isPresented: $isLooking) { WhereIsIt(name: draft.name, place: draft.place) }
             }
             line("stock.note", .note, text: $draft.note, size: 22, hint: "stock.note.example").submitLabel(.done)
         }

@@ -23,6 +23,7 @@ struct TimersView: View {
                             }
                         }
                     }
+                    BreakButton(board: board)
                     newTimer
                 }
                 .padding(20)
@@ -103,6 +104,8 @@ struct TimerCard: View {
                     Button(Copy.text("timers.pause")) { board.pause(run.id) }
                 } else if phase == .paused {
                     Button(Copy.text("timers.resume")) { board.resume(run.id) }
+                } else if run.nextWait(at: date) != nil {
+                    Button(Copy.text("timers.next")) { board.skip(run.id) }
                 }
                 Button(Copy.text(phase == .finished ? "timers.clear" : "timers.stop")) {
                     if phase == .finished { board.remove(run.id) } else { isAskingToStop = true }

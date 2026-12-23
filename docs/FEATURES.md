@@ -69,6 +69,21 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   and by being named in `BenchsideApp`.
 - The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
+### Boxes with spots (asked for by the user, 23 December 2026)
+
+- A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or
+  something else. Each has a small drawing. Leaving it out is fine, and older locations have none.
+- Boxes, racks and plates have rows and columns, once the person picks them. The size used last is
+  offered first, and none is assumed. A size that would lose a spot in use is refused, with the reason.
+- A thing can have a spot, such as C4. Two never share one: a spot in use offers to swap.
+- Choosing goes step by step: the fridge, the box in it, a spot in the box. Any step can be the last.
+- An open box is drawn from above. Tap a cap to open it, tap a ring to fill it, or drag a cap. While
+  spots are drawn small, a tap only comes closer, so a glove cannot hit the wrong one.
+- "Where is it?" on a bottle opens its box with the spot marked.
+- Moving or renaming a box keeps what is in it. Deleting it keeps the things and clears their spots.
+- All moves go through `LocationBook+Spots`. `WellGrid` is the one grid, also for tubes and plates.
+- Not yet: voice.
+
 ## Date made and initials (asked for by the user, 23 December 2026)
 
 Each bottle in My stocks has the date it was made and the maker's initials, like a real label.
@@ -320,6 +335,19 @@ Everything is answered on the phone, so no question ever leaves it.
 - If he doesn't know, he says so and offers to keep the question for later. He never guesses.
 - An online lookup would send the question to someone else's server. It is not planned.
 
+Built so far (23 December 2026):
+
+- **The book.** `Reference` in Core reads `reference.json` and the lexicon. It has all 118 elements,
+  the chemicals in the lexicon with their formulas, 15 more common ones, five constants and the SI
+  prefixes. A file with a fact that names no source does not load.
+- **Formulas are added up** from IUPAC's atomic weights. One that can't be read gives the reason.
+- **One call for voice:** `answer(about:)` gives one entry, a list to choose from, or nothing. Salts and
+  hydrates, close spellings, and letters such as PBS that also read as a formula are always asked about.
+- **A page to look things up by touch,** with Copy and Keep for later. A question with no answer can be
+  kept as a note to ask someone. The page still has to be linked from Tools.
+- Not yet: a larger list of chemicals, a glossary and explanations. The sources are in
+  `docs/REFERENCE_SOURCES.md`, and nothing is downloaded before the user says yes.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
@@ -542,6 +570,9 @@ protocols exist.
      be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
+   - Built for touch: the list starts empty and holds only what the person writes. It shows up at
+     the end of a session, and is changed there or in Plan my day. An empty list asks once whether
+     to make one. The ticks are not recorded.
 
 At the bench:
 
@@ -549,6 +580,9 @@ At the bench:
 - **Tube labels.** "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
+  - Built for touch, on the Timers tab while there is something to count. It counts to the end of
+    the step a timer is on, or to the next hold if a thermocycler is cycling. Paused timers and
+    waits nothing is timing are named and not counted.
 - **Two experiments at once.** Each gets a color and a name, and keeps its own timers, tubes and
   notes. Never by color alone.
 
@@ -683,20 +717,47 @@ Built so far:
   duplicate, delete and favorite are in one menu, the same on the list and on the page.
 - **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
   Markdown heading becomes the name, later headings and lines under a list item become notes. The
-  line itself is kept word for word.
+  line itself is kept word for word. A numbered step that wraps is joined. "a.", "ii." and "1.2"
+  become steps of their own, and "E. coli" keeps its E. A table becomes steps if its first column
+  counts 1, 2, 3, and otherwise goes into the notes of the step above it. A materials list before
+  the steps becomes the protocol's notes, and one tap on the check screen turns it into steps. If a
+  step's number changes, the check screen shows the old one.
+- **Files.** PDFs that contain real text, plain text, Markdown and RTF, from the file picker or the
+  share sheet. Lines that a page broke in the middle of a sentence are joined, and nothing is left
+  out. A PDF can have 25 MB and 100 pages, and pages without text are named on the check screen. A
+  scan and a Word file get a message that says what to do. A file that arrives while another sheet
+  is open waits until that one is closed.
 - **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
-  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 times for 5 min",
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
-  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+  saved until each is settled. A line can have several timers: "spin 1 min, then wait 5 min" has two,
+  and "3 x 5 min" is one time done three times. Each is asked about on its own. The top of the
+  screen says how many steps have a timer. One tap opens a timer to change it, removes it, or adds
+  one. A time in a note is offered and never set by itself. Several timers in a step are saved as a
+  timer program with a hold between them, so the next one waits for a tap. Volumes and concentrations are not read, only shown in the text.
 - **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
 - **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
-  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done. It is
+  the largest thing on the page. When it ends the page says what comes next and waits for a tap. A
+  setting, off at first, starts the timer when its step opens.
   "Something went wrong" saves a note, with or without starting the step again. A step marked done
   by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
   closes, and a protocol has one run under way at a time.
+- **Get ready.** The app looks ahead for ice, preheating, prewarming, chilling and thawing, and for a
+  saved temperature above 25 °C or below 20 °C. These are fixed rules on the step's own words and
+  numbers. "Remove from ice" and "do not preheat" don't count. The check screen and the step editor
+  show what was found as small marks, which can be changed, removed or added in the person's own
+  words. Each kind has a reminder time, 10 minutes until it is changed. If every step up to then has
+  a time and the timer is running, the step page gives the clock time to start. If one has none, it
+  is said as the last such step starts, with no time. "Got it" counts for that run only.
+- **Around a run.** The first step offers a list of what the protocol names, to tick off, with how
+  long the timed steps add up to and how many steps have no time. A step shows the note written on it
+  in an earlier run, word for word, with its date. The last page asks how it went and keeps the note
+  with the run. `RunCues` gives the same lines for Erlen to say, including a heads up two minutes
+  before a timer of four minutes or longer ends.
 - **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
   only. The last page offers to save them to the protocol or as a new one.
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
@@ -708,7 +769,7 @@ Built so far:
   the content comes from the user, with sources.
 
 Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
-changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 
 The plan:

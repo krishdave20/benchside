@@ -1,9 +1,10 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 /// The one place to add a protocol: paste, type or open the steps, then check them on the next
 /// screen. Any later way in only has to make a `ProtocolDraft` for that same screen.
 struct QuickAddView: View {
+    /// A file from the share sheet. It goes straight to the check screen.
+    var arrival: ProtocolInbox.Arrival?
     /// Gets the ID of the protocol once it is saved.
     let saved: (UUID) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +12,9 @@ struct QuickAddView: View {
     @State private var fileName: String?
     @State private var draft: ProtocolDraft?
     @State private var problem: String?
+    @State private var emptyPages: [Int] = []
+    @State private var isReading = false
+    @State private var hasArrived = false
     @State private var isPickingFile = false
     @State private var isAskingToDiscard = false
     @State private var isNaming = false
@@ -19,9 +23,6 @@ struct QuickAddView: View {
     @Environment(StarterShelf.self) private var shelf
     @Environment(ProfileKeeper.self) private var keeper
     @FocusState private var isTyping: Bool
-
-    /// Markdown has no constant of its own, so it is looked up by its file ending.
-    private static let fileTypes = [UTType.plainText, UTType(filenameExtension: "md")].compactMap(\.self)
 
     var body: some View {
         NavigationStack {
@@ -34,6 +35,7 @@ struct QuickAddView: View {
                         HStack(spacing: 12) { sources }
                         VStack(alignment: .leading, spacing: 12) { sources }
                     }
+                    if isReading { ProgressView(Copy.text("protocol.file.reading")).frame(minHeight: 44) }
                     if let problem { ProblemLabel(text: problem).sketchCard() }
                     Button(action: check) { Text(Copy.text("protocol.paste.check")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
@@ -68,7 +70,7 @@ struct QuickAddView: View {
                 }
             }
             .navigationDestination(item: $draft) { draft in
-                StepCheckView(draft: draft, name: draft.name ?? fileName ?? "") {
+                StepCheckView(draft: draft, name: draft.name ?? fileName ?? "", emptyPages: emptyPages) {
                     saved($0)
                     dismiss()
                 }
@@ -82,8 +84,17 @@ struct QuickAddView: View {
             Button(Copy.text("protocol.cancel"), role: .cancel) {}
             Button(Copy.text("protocol.create"), action: createBlank)
         }
-        .fileImporter(isPresented: $isPickingFile, allowedContentTypes: Self.fileTypes, onCompletion: open)
-        .onChange(of: source) { problem = nil }
+        .fileImporter(isPresented: $isPickingFile, allowedContentTypes: ProtocolTextFile.types, onCompletion: open)
+        .onChange(of: source) {
+            problem = nil
+            if source.isBlank { emptyPages = [] }
+        }
+        .onAppear {
+            // Also called on the way back from the check screen, and once is enough.
+            guard let arrival, !hasArrived else { return }
+            hasArrived = true
+            add(arrival)
+        }
     }
 
     private var editor: some View {
@@ -124,19 +135,39 @@ struct QuickAddView: View {
     }
 
     private func open(_ result: Result<URL, any Error>) {
-        do {
-            let url = try result.get()
-            let text = try ProtocolTextFile.read(url)
-            if source.isBlank { fileName = url.deletingPathExtension().lastPathComponent }
-            add(text)
-        } catch let problem as ProtocolTextFile.Problem {
-            switch problem {
-            case .tooLarge: show("protocol.file.tooLarge")
-            case .notText: show("protocol.file.notText")
-            case .unreadable: show("protocol.file.unreadable")
-            }
-        } catch {
-            show("protocol.file.unreadable")
+        guard let url = try? result.get() else { return show("protocol.file.unreadable") }
+        isReading = true
+        Task {
+            // Away from the main thread, since a long PDF takes a moment.
+            let arrival = await Task.detached { ProtocolInbox.read(url) }.value
+            isReading = false
+            add(arrival)
+        }
+    }
+
+    /// With nothing typed yet there is nothing to mix it with, so the steps come up at once.
+    private func add(_ arrival: ProtocolInbox.Arrival) {
+        switch arrival.content {
+        case .success(let opened):
+            let isAlone = source.isBlank
+            if isAlone { (fileName, emptyPages) = (arrival.name, []) }
+            emptyPages += opened.emptyPages
+            add(opened.text)
+            if isAlone { check() }
+        case .failure(let problem): show(words(problem))
+        }
+    }
+
+    private func words(_ problem: ProtocolTextFile.Problem) -> String {
+        switch problem {
+        case .tooLarge: "protocol.file.tooLarge"
+        case .notText: "protocol.file.notText"
+        case .unreadable: "protocol.file.unreadable"
+        case .wordFile: "protocol.file.word"
+        case .pdfTooLarge: "protocol.file.pdfTooLarge"
+        case .tooManyPages: "protocol.file.tooManyPages"
+        case .locked: "protocol.file.locked"
+        case .noTextInPDF: "protocol.file.pictures"
         }
     }
 

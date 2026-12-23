@@ -6,9 +6,12 @@ struct StocksView: View {
     let lexicon: LabLexicon
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(ProfileKeeper.self) private var profile
+    @Environment(LocationBook.self) private var book
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("stock.order") private var order = ShelfOrder.name
     @State private var editing: StockDraft?
+    /// The bottle somebody is looking for.
+    @State private var looking: Stock?
     @State private var offer: UndoOffer?
     @State private var showsLocations = false
     @State private var line = Int.random(in: 1...5)
@@ -37,6 +40,7 @@ struct StocksView: View {
         .navigationDestination(isPresented: $showsLocations) { LocationsView() }
         .offersUndo($offer)
         .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $looking) { WhereIsIt(name: $0.name, place: $0.place) }
     }
 
     private var more: some View {
@@ -77,6 +81,12 @@ struct StocksView: View {
                         Label(Copy.text("stock.delete"), systemImage: "trash")
                     }
                 }
+                .swipeActions(edge: .leading) {
+                    if book.list.spot(of: stock.place) != nil {
+                        Button { looking = stock } label: { Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse") }
+                            .tint(Look.accent)
+                    }
+                }
             }
         } header: {
             Text(Copy.text("stock.shelf.line.\(line)"))
@@ -92,7 +102,12 @@ extension ItemKeeper<Stock> {
     /// Deletes a bottle, and says how to get it back.
     func delete(_ stock: Stock) -> UndoOffer {
         remove(stock.id)
-        return UndoOffer(words: Copy.text("stock.deleted", stock.name)) { [self] in put(stock) }
+        return UndoOffer(words: Copy.text("stock.deleted", stock.name)) { [self] in
+            var back = stock
+            // Its spot may have been filled since. It then comes back to the box without one.
+            if back.spot != nil, items.contains(where: { $0.place == back.place }) { back.spot = nil }
+            put(back)
+        }
     }
 }
 
@@ -110,7 +125,7 @@ struct BottleRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(stock.name).font(Look.title(.headline))
                 Text(text.concentration(stock.concentration)).font(Look.number(.title2)).monospacedDigit()
-                if let place = book.list.label(stock.location) {
+                if let place = book.list.label(stock.place) {
                     Label(place, systemImage: "mappin.and.ellipse").font(.subheadline)
                 }
                 if let made = text.made(stock) { Text(made).font(.subheadline).foregroundStyle(Look.faintInk) }

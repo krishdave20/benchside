@@ -39,6 +39,11 @@ extension StepReader {
             isDoubtful = !number.isClear
         }
 
+        /// Something that is there and cannot be read for sure.
+        init(range: Range<String.Index>, doubtful options: [Value]) {
+            (self.range, self.options, isDoubtful) = (range, options, true)
+        }
+
         /// The value, if there is only one way to read it.
         var clear: Value? { isDoubtful || options.count != 1 ? nil : options.first }
 
@@ -54,14 +59,15 @@ extension StepReader {
         }
 
         /// Looks at the words on both sides for anything that changes the meaning.
-        mutating func check(_ place: Place, make: (Double) -> Value) {
+        /// Times count their repeats on their own, so they pass false.
+        mutating func check(_ place: Place, repeats: Bool = true, make: (Double) -> Value) {
             if place.isPartOfNumber {
                 // "13 000" and "1/2": the digits found are not the whole number.
                 doubt([])
             } else if let low = place.rangeStart {
                 // "5 ± 1 min" is about the 5.
                 doubt(place.isTolerance ? [make(low)] : [make(low)] + options)
-            } else if place.isQualified || place.isRepeated {
+            } else if place.isQualified || (repeats && place.isRepeated) {
                 isDoubtful = true
             }
         }
@@ -76,6 +82,8 @@ extension StepReader {
             before = text[..<range.lowerBound]
             after = text[range.upperBound...]
         }
+
+        init(before: Substring, after: Substring) { (self.before, self.after) = (before, after) }
 
         var isPartOfNumber: Bool {
             before.contains(/(?:\d\s|[\/½¼¾⅓⅔.,]\s*)$/) && !before.contains(/[.,]\s+$/)

@@ -5,6 +5,9 @@ import Observation
 @MainActor protocol LocationHolder: AnyObject {
     func things(in location: UUID) -> [UUID]
     func move(_ things: [UUID], to location: UUID?)
+    /// Nil if it is not one of this list's.
+    func place(of thing: UUID) -> Place?
+    func put(_ thing: UUID, at place: Place)
 }
 
 extension ItemKeeper: LocationHolder where Item: Stored {
@@ -17,13 +20,21 @@ extension ItemKeeper: LocationHolder where Item: Stored {
             put(item)
         }
     }
+
+    func place(of thing: UUID) -> Place? { self[thing]?.place }
+
+    func put(_ thing: UUID, at place: Place) {
+        guard var item = self[thing] else { return }
+        item.place = place
+        put(item)
+    }
 }
 
 /// The locations, together with every list that points at them. Deleting a location has to reach
 /// all of those lists, and must never delete what is in them.
 @MainActor @Observable final class LocationBook {
     let keeper: ItemKeeper<Location>
-    @ObservationIgnored private let holders: [any LocationHolder]
+    @ObservationIgnored let holders: [any LocationHolder]
 
     var list: LocationList { LocationList(keeper.items) }
 
@@ -51,6 +62,7 @@ extension ItemKeeper: LocationHolder where Item: Stored {
         guard let location = list[id] else { return {} }
         let target = other == id ? nil : list[other]?.id
         let moved = holders.map { ($0, $0.things(in: id)) }
+        let places = moved.flatMap { holder, things in things.compactMap { thing in holder.place(of: thing).map { (thing, $0) } } }
         let inner = list.locations(in: id).map(\.id)
         for (holder, things) in moved { holder.move(things, to: target) }
         inside(inner, are: location.inside)
@@ -63,6 +75,8 @@ extension ItemKeeper: LocationHolder where Item: Stored {
                 let here = target.map { Set(holder.things(in: $0)) }
                 holder.move(things.filter { here?.contains($0) ?? !holder.isPlaced($0, in: list) }, to: id)
             }
+            // Then back to their spots.
+            restore(places.map { thing, old in Move(thing: thing, from: old, to: Place(id)) })
         }
     }
 
