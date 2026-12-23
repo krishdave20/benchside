@@ -1024,6 +1024,28 @@
         }
       }
     },
+    "news.planning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day"
+          }
+        }
+      }
+    },
+    "news.planning.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick your protocols and get one timeline, with the waits overlapped and lunch where you want it. It's on the Bench tab, outside a session."
+          }
+        }
+      }
+    },
     "news.protocols": {
       "extractionState": "manual",
       "localizations": {
