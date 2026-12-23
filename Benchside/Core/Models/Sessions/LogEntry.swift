@@ -57,6 +57,10 @@ struct Note: Hashable, Codable, Sendable {
         case voice
         /// Something to do. `NoteMark` says if it is done.
         case toDo
+        /// Something to try or think about.
+        case idea
+        /// A brain dump, in its exact words. What was sorted out of it are notes of their own.
+        case dump
     }
 
     var text: String

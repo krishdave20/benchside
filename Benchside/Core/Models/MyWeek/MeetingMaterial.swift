@@ -1,7 +1,8 @@
 import Foundation
 
 /// Everything in the record that could go into a meeting. The person picks. Nothing here is sorted
-/// into good or bad: what was seen is every plain note, in the words it was written in.
+/// into good or bad: what was seen is every plain note, in the words it was written in. A brain
+/// dump stays private, and only what was sorted out of it is offered.
 struct MeetingMaterial: Hashable, Sendable {
     struct Item: Identifiable, Hashable, Sendable {
         enum What: Hashable, Sendable {
@@ -51,7 +52,9 @@ struct MeetingMaterial: Hashable, Sendable {
                 } else {
                     found.append(item(.next, entry))
                 }
-            } else if isNew(entry.at) {
+            } else if tags.contains(.idea) {
+                if isNew(entry.at) { found.append(item(.next, entry)) }
+            } else if !tags.contains(.dump), isNew(entry.at) {
                 found.append(item(.saw, entry))
             }
         }

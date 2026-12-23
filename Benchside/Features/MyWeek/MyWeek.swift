@@ -50,7 +50,7 @@ import Observation
     }
 
     /// Notes that could become a question with one tap, newest first.
-    var plainNotes: [LogEntry] { log.notes.filter { $0.note?.tags.isDisjoint(with: [.question, .toDo]) == true } }
+    var plainNotes: [LogEntry] { log.notes.filter { $0.note?.tags.isDisjoint(with: [.question, .toDo, .dump]) == true } }
 
     /// The one function for voice and touch alike. It saves the exact words in the session they are
     /// about, which is the running one unless another is named. Without a session it is a note on
@@ -79,9 +79,11 @@ import Observation
     /// `origin` is what it was made from, if anything. Nil only if the words are blank.
     @discardableResult func addToDo(_ words: String, from origin: NoteMark.Origin? = nil) -> LogEntry.ID? {
         let id = log.writeNote(words, tags: [.toDo])
-        if let id, let origin { change(id) { $0.origin = origin } }
+        if let id, let origin { setOrigin(id, origin) }
         return id
     }
+
+    func setOrigin(_ id: LogEntry.ID, _ origin: NoteMark.Origin) { change(id) { $0.origin = origin } }
 
     /// The to-dos made from a question or a meeting.
     func toDos(from id: UUID) -> [LogEntry] { toDos.filter { mark($0.id).origin?.id == id } }

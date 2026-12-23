@@ -146,7 +146,7 @@ import Testing
             "handsFree.goAhead", "said.timer.line.", "protocol.empty.", "notebook.empty.", "notes.empty.", "wrap.done.line.",
             "stock.empty.", "stock.shelf.line.", "welcome.", "calc.group.line.", "meet.",
             "voice.basicOnly.body", "look.loud.detail", "place.empty.title", "about.name.body", "about.parents.body", "about.goodAt.body",
-            "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body", "week.empty.",
+            "about.badAt.body", "about.dislikes.body", "settings.foot.", "news.settings.body", "week.empty.", "week.dump.prompt",
         ]
         for (key, text) in strings {
             for character in ["—", "–", "“", "”", "’"] {

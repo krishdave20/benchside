@@ -19,17 +19,19 @@ struct MyWeekView: View {
                 WeekRow(
                     title: Copy.text("week.meetings"), symbol: "person.2.wave.2", detail: week.comingMeetings.first.map(text.when))
             }
-            .onSheet(row: 0, of: 3)
+            .onSheet(row: 0, of: 4)
             NavigationLink { QuestionsView() } label: {
                 WeekRow(
                     title: Copy.text("week.pi.title", text.mentorName), symbol: "questionmark.bubble",
                     count: week.openQuestions.count)
             }
-            .onSheet(row: 1, of: 3)
+            .onSheet(row: 1, of: 4)
             NavigationLink { ToDosView() } label: {
                 WeekRow(title: Copy.text("week.toDos"), symbol: "checklist", count: week.openToDos.count)
             }
-            .onSheet(row: 2, of: 3)
+            .onSheet(row: 2, of: 4)
+            NavigationLink { BrainDumpView() } label: { WeekRow(title: Copy.text("week.dump"), symbol: "cloud.rain") }
+                .onSheet(row: 3, of: 4)
         }
         .inkList()
         .navigationTitle(Copy.text("week.title"))
