@@ -116,4 +116,28 @@ import Testing
         first.change { $0.toggle(tea) }
         #expect(book().plan == first.plan)
     }
+
+    @Test func thePlanGoesAroundTheCalendar() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        let start = book.day(at: clock.now).start
+        var meeting = PlanMeeting(id: "a", title: "Seminar", start: start, end: start.addingTimeInterval(1800))
+        book.calendar = { [meeting] in [meeting] }
+        #expect(try row(book, toast).placed.map(\.start) == [1800])
+        #expect(book.day(at: clock.now).shownMeetings == [meeting])
+        meeting.isLeftOut = true
+        book.calendar = { [meeting] in [meeting] }
+        #expect(try row(book, toast).placed.map(\.start) == [0])
+        #expect(book.day(at: clock.now).shownMeetings == [meeting], "It stays in the list, to put it back.")
+    }
+
+    /// Put on the calendar from the plan, a protocol comes back as an event with its own name.
+    @Test func aProtocolDoesNotBlockItself() throws {
+        let book = book()
+        book.change { $0.toggle(toast) }
+        let start = book.day(at: clock.now).start
+        book.calendar = { [PlanMeeting(id: "a", title: "Toast", start: start, end: start.addingTimeInterval(300))] }
+        #expect(try row(book, toast).placed.map(\.start) == [0])
+        #expect(book.day(at: clock.now).meetings.isEmpty)
+    }
 }

@@ -56,14 +56,14 @@ enum DayPlanner {
 
     /// Jobs earlier in the list get their time first. One the person moved goes before the rest,
     /// so the others are planned around it.
-    static func plan(_ jobs: [Job], lunch: Range<Int>?) -> Plan {
+    static func plan(_ jobs: [Job], lunch: Range<Int>?, meetings: Meetings = Meetings()) -> Plan {
         let lunch = lunch.map { afterCurrentStep($0, jobs) }
         var plan = Plan(lunch: lunch)
         var busy = lunch.map { $0.isEmpty ? [] : [$0] } ?? []
         let order = jobs.filter(\.isUnderWay) + jobs.filter { !$0.isUnderWay && $0.earliest > 0 }
             + jobs.filter { !$0.isUnderWay && $0.earliest <= 0 }
         for job in order {
-            let placed = job.isUnderWay ? stretch(job, around: busy) : slide(job, around: busy)
+            let placed = place(job, around: busy, meetings)
             plan.placed += placed
             busy += placed.filter { $0.block.isHandsOn && $0.block.seconds > 0 }.map { $0.start..<$0.end }
         }
@@ -83,7 +83,7 @@ enum DayPlanner {
 
     /// Moves the whole job later until none of its hands-on steps meets anything. Each move is the
     /// smallest that clears one overlap, so the first fit found is the earliest there is.
-    private static func slide(_ job: Job, around busy: [Range<Int>]) -> [Placed] {
+    static func slide(_ job: Job, around busy: [Range<Int>]) -> [Placed] {
         let offsets = offsets(job.blocks)
         let hands = zip(job.blocks, offsets).filter { $0.0.isHandsOn && $0.0.seconds > 0 }
         var start = max(0, job.earliest)
@@ -102,7 +102,7 @@ enum DayPlanner {
     }
 
     /// Starts at once. A hands-on step waits for free hands, which makes the wait before it longer.
-    private static func stretch(_ job: Job, around busy: [Range<Int>]) -> [Placed] {
+    static func stretch(_ job: Job, around busy: [Range<Int>]) -> [Placed] {
         var time = 0
         return job.blocks.map { block in
             let due = time
