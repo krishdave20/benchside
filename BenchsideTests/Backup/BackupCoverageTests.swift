@@ -78,7 +78,8 @@ struct BackupCoverageTests {
     @Test(.enabled(if: isInApp)) func everyFileOnThePhoneIsKnown() throws {
         let stores = ItemFile.allCases.map(\.rawValue) + [TimerStore.name]
         let known = Set(stores.flatMap { ["\($0).store", "\($0).store-shm", "\($0).store-wal"] } + ["Before restore"])
-        let files = try FileManager.default.contentsOfDirectory(atPath: URL.applicationSupportDirectory.path)
+        // None while everything is kept in memory, as for pictures.
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: URL.applicationSupportDirectory.path)) ?? []
         for file in files where !file.hasPrefix(".") { #expect(known.contains(file), "\(file) is not in a backup.") }
         // iOS puts files from the share sheet in Inbox.
         let documents = (try? FileManager.default.contentsOfDirectory(atPath: URL.documentsDirectory.path)) ?? []

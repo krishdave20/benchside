@@ -3,7 +3,11 @@ import Observation
 
 /// Keeps the thaw list, and one notification for the evening before.
 @MainActor @Observable final class ThawBook {
-    enum Notice: Hashable { case notificationsOff, refused }
+    enum Notice: Hashable {
+        case notificationsOff, refused
+        /// On, but this phone never asked. The list came with a backup from another one.
+        case notAsked
+    }
 
     private(set) var list: ThawList
     private(set) var notice: Notice?
@@ -59,7 +63,11 @@ import Observation
         let isSet = await alerts.replace(with: permission == .allowed ? wanted : nil)
         // Something changed meanwhile, and a newer call has the last word.
         guard wanted == reminder else { return }
-        notice = if list.isOn, permission == .denied { .notificationsOff } else if !isSet { .refused } else { nil }
+        notice = switch permission {
+        case .denied where list.isOn: .notificationsOff
+        case .notAsked where list.isOn: .notAsked
+        default: isSet ? nil : .refused
+        }
     }
 }
 
