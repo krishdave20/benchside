@@ -1,0 +1,99 @@
+import SwiftUI
+
+enum NotebookPage: Hashable {
+    case session(Session.ID)
+    case calculation(LoggedCalculation)
+    case notes
+    case topic(Topic.ID)
+    case loose
+    case ran(ProtocolShelf.ID)
+}
+
+extension View {
+    func notebookPages() -> some View {
+        navigationDestination(for: NotebookPage.self) { page in
+            switch page {
+            case .session(let id): SessionView(id: id)
+            case .notes: NotesView()
+            case .topic(let id): TopicPage(id: id)
+            case .loose: LoosePages()
+            case .ran(let id): ProtocolSessions(id: id)
+            case .calculation(let made):
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        RecordView(record: made.record, reagent: made.reagent)
+                        if let bottle = made.bottle { Text(Copy.text("entry.bottle", bottle.name)) }
+                    }
+                    .sketchCard()
+                    .padding(20)
+                }
+                .background { PageBackground() }
+                .foregroundStyle(Look.ink)
+            }
+        }
+    }
+
+    func notebookList() -> some View { inkList().undoBar().modifier(TopicUndo()) }
+}
+
+private struct TopicUndo: ViewModifier {
+    @Environment(TopicBook.self) private var topics
+
+    func body(content: Content) -> some View {
+        // `@Bindable` makes `$topics` available, because an environment value has no bindings itself.
+        @Bindable var topics = topics
+        content.offersUndo($topics.offer)
+    }
+}
+
+/// Said wherever the record is shown, because it changes what someone writes down on paper.
+struct LogNotice: View {
+    @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
+
+    var body: some View {
+        if log.isNotSaved || topics.keeper.notice == .notSaved { label(Copy.text("log.notSaved")) }
+        if unreadable > 0 { label(SessionText().count("log.unreadable", unreadable)) }
+    }
+
+    private var unreadable: Int {
+        if case .unreadable(let count) = topics.keeper.notice { log.unreadable + count } else { log.unreadable }
+    }
+
+    private func label(_ words: String) -> some View {
+        Label(words, systemImage: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor).font(.callout)
+    }
+}
+
+/// A drawing, a line, and sometimes one thing to do.
+struct EmptyPage<Action: View>: View {
+    let title: String
+    var detail: String?
+    let labware: Labware.Kind
+    @ViewBuilder let action: Action
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Labware(kind: labware, mood: .asleep).frame(height: 150).lands()
+            Text(Copy.text(title)).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
+            if let detail { Text(Copy.text(detail)).foregroundStyle(Look.faintInk) }
+            action.padding(.top, 8)
+        }
+        .multilineTextAlignment(.center)
+        .foregroundStyle(Look.ink)
+        .padding(.vertical, 20)
+        .frame(maxWidth: .infinity)
+        .onPage()
+    }
+}
+
+/// A heading between two sheets.
+struct SheetTitle: View {
+    private let words: String
+    init(_ key: String) { words = Copy.text(key) }
+    init(words: String) { self.words = words }
+
+    var body: some View {
+        Text(words).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage()
+    }
+}

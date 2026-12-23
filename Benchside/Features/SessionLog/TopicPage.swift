@@ -1,0 +1,124 @@
+import SwiftUI
+
+/// One topic: the smaller topics in it, and its sessions.
+struct TopicPage: View {
+    let id: Topic.ID
+    @State private var editing: TopicDraft?
+    @State private var isMerging = false
+    @Environment(TopicBook.self) private var topics
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let inner = topics.list.topics(in: id)
+        let sessions = topics.sessions(in: id)
+        List {
+            if let parent = topics.list.parent(of: id) {
+                Label(parent.name, systemImage: "bookmark").font(.headline).foregroundStyle(Look.faintInk)
+                    .accessibilityLabel(Copy.text("topic.in", parent.name))
+                    .onPage()
+            }
+            ForEach(Array(inner.enumerated()), id: \.element.id) { index, topic in
+                NavigationLink(value: NotebookPage.topic(topic.id)) {
+                    Label(topic.name, systemImage: "bookmark.fill")
+                        .font(.system(.title3, design: .rounded, weight: .semibold))
+                        .badge(topics.sessions(in: topic.id).count)
+                        .frame(minHeight: 44)
+                }
+                .onSheet(row: index, of: inner.count)
+            }
+            if !inner.isEmpty, !sessions.isEmpty { SheetTitle("topic.sessions") }
+            SessionRows(sessions: sessions)
+            if inner.isEmpty, sessions.isEmpty {
+                Text(Copy.text("topic.nothing")).foregroundStyle(Look.faintInk).onPage()
+            }
+        }
+        .notebookList()
+        .navigationTitle(topics.list[id]?.name ?? "")
+        .toolbar { if let topic = topics.list[id] { menu(topic) } }
+        .sheet(item: $editing) { TopicEditor(draft: $0) }
+        .sheet(isPresented: $isMerging) { MergePicker(id: id) { dismiss() } }
+    }
+
+    private func menu(_ topic: Topic) -> some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Menu {
+                Button(Copy.text("topic.edit"), systemImage: "pencil") { editing = TopicDraft(topic) }
+                if topics.list.parent(of: id) == nil {
+                    Button(Copy.text("topic.new.inside"), systemImage: "plus") { editing = TopicDraft(inside: id) }
+                }
+                if !topics.list.canMerge(id).isEmpty {
+                    Button(Copy.text("topic.merge"), systemImage: "arrow.triangle.merge") { isMerging = true }
+                }
+                // No question first. Every session stays, and Undo brings the topic back.
+                Button(Copy.text("topic.delete"), systemImage: "trash", role: .destructive) {
+                    topics.remove(id)
+                    dismiss()
+                }
+            } label: { Label(Copy.text("entry.more"), systemImage: "ellipsis.circle") }
+        }
+    }
+}
+
+/// Sessions in no topic.
+struct LoosePages: View {
+    @Environment(TopicBook.self) private var topics
+
+    var body: some View {
+        List { SessionRows(sessions: topics.loose) }
+            .notebookList()
+            .navigationTitle(Copy.text("topic.loose"))
+    }
+}
+
+/// The sessions that ran one protocol.
+struct ProtocolSessions: View {
+    let id: ProtocolShelf.ID
+    @Environment(SessionLog.self) private var log
+    @Environment(ItemKeeper<SavedProtocol>.self) private var library
+
+    var body: some View {
+        let shelf = ProtocolShelf.all(from: log.all).first { $0.id == id }
+        List { SessionRows(sessions: shelf?.sessions ?? []) }
+            .notebookList()
+            .navigationTitle(shelf?.title(in: library) ?? "")
+    }
+}
+
+/// In a session: its topic, or one quiet suggestion. Nothing at all until there is a topic to name.
+struct TopicLine: View {
+    let session: Session
+    @State private var isPicking = false
+    @Environment(TopicBook.self) private var topics
+
+    var body: some View {
+        content.sheet(isPresented: $isPicking) { TopicPicker(session: session.id) }
+    }
+
+    @ViewBuilder private var content: some View {
+        if let label = topics.list.label(session.topic) {
+            button(label, symbol: "bookmark.fill") { isPicking = true }.accessibilityHint(Copy.text("topic.change.hint"))
+        } else if let suggestion = topics.suggestion(for: session) {
+            button(Copy.text("topic.suggest", name(suggestion)), symbol: "bookmark") { topics.accept(suggestion, for: session.id) }
+        } else if session.isEnded, !session.isTopicChosen, !topics.list.all.isEmpty {
+            button(Copy.text("topic.pick"), symbol: "bookmark") { isPicking = true }
+        }
+    }
+
+    private func name(_ suggestion: TopicFiler.Suggestion) -> String {
+        switch suggestion {
+        case .topic(let id): topics.list.label(id) ?? ""
+        case .new(_, let name): name
+        }
+    }
+
+    private func button(_ words: String, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(words, systemImage: symbol).font(.headline).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        // In a list, a plain button would also react to a tap anywhere in the row.
+        .buttonStyle(.borderless)
+        .foregroundStyle(Look.accent)
+    }
+}

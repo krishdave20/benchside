@@ -936,6 +936,28 @@
         }
       }
     },
+    "news.book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A science book"
+          }
+        }
+      }
+    },
+    "news.book.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up elements, formulas, molar masses and constants with no signal, and see where each number came from. It is in Tools and in Settings, with chapters to look through."
+          }
+        }
+      }
+    },
     "news.deleting": {
       "extractionState": "manual",
       "localizations": {
@@ -1046,6 +1068,50 @@
         }
       }
     },
+    "news.meetings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for lab meeting"
+          }
+        }
+      }
+    },
+    "news.meetings.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My week is new in the Notebook tab. Turn your notes into talking points, practice them, and keep a list of questions for your PI. There is room for a brain dump too."
+          }
+        }
+      }
+    },
+    "news.pipettes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own pipettes"
+          }
+        }
+      }
+    },
+    "news.pipettes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add them in Settings with their colors, and each answer names the ones that fit. Calculations also go in the Notebook now, and Tools has a master mix with boxes to tick."
+          }
+        }
+      }
+    },
     "news.planning": {
       "extractionState": "manual",
       "localizations": {
@@ -1152,6 +1218,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save a bottle once, and the dilution calculators can use what its label says."
+          }
+        }
+      }
+    },
+    "news.topics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A notebook with dividers"
+          }
+        }
+      }
+    },
+    "news.topics.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My stocks is in the Notebook too, and one search looks through everything. Sessions can go in topics, and one that runs a saved protocol files itself."
           }
         }
       }

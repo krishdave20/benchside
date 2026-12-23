@@ -54,6 +54,8 @@ The names and numbers are placeholders. This is not a real protocol.
 A material has a `name`, and can have an `amount`, a `concentration` and `notes`.
 
 A step has a `name`, and can have `notes`, a `timer`, a `temperature` and a centrifuge `speed`.
+What to get ready for a step is not in the file. The app finds it again from the step itself, so
+marks that a person changed stay on their phone.
 
 A timer is either one time, such as `"5 min"`, or a list of `stages` for a program with
 several parts. Each stage has:

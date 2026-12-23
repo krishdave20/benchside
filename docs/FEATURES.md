@@ -161,8 +161,8 @@ minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
 This comes before anything else on the list. Voice is a shortcut for when your hands are
 full. It is never the only way to do something.
 
-1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
-   digest and a master mix still need forms, because they take a sequence or a list.
+1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting and
+   a digest still need forms, because they take a sequence or a list.
    Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** On iOS 26 and later, two of Apple's on-device models listen
    together, and the parser picks the guess that makes sense. Two good guesses that disagree
@@ -241,6 +241,8 @@ Then:
   pipetting. It shares its grid with number 2.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
+  - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
+    changes after it went in loses its tick and says how much is already in the tube.
 - **Snap the label.** Photograph a tube or bottle and read its name and concentration on the
   phone. It fills in the form, and the person checks it before it is used.
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
@@ -318,6 +320,19 @@ Everything is answered on the phone, so no question ever leaves it.
 - If he doesn't know, he says so and offers to keep the question for later. He never guesses.
 - An online lookup would send the question to someone else's server. It is not planned.
 
+Built so far (23 December 2026):
+
+- **The book.** `Reference` in Core reads `reference.json` and the lexicon. It has all 118 elements,
+  the chemicals in the lexicon with their formulas, 15 more common ones, five constants and the SI
+  prefixes. A file with a fact that names no source does not load.
+- **Formulas are added up** from IUPAC's atomic weights. One that can't be read gives the reason.
+- **One call for voice:** `answer(about:)` gives one entry, a list to choose from, or nothing. Salts and
+  hydrates, close spellings, and letters such as PBS that also read as a formula are always asked about.
+- **A page to look things up by touch,** with Copy and Keep for later. A question with no answer can be
+  kept as a note to ask someone. The page still has to be linked from Tools.
+- Not yet: a larger list of chemicals, a glossary and explanations. The sources are in
+  `docs/REFERENCE_SOURCES.md`, and nothing is downloaded before the user says yes.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
@@ -361,7 +376,23 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- A calculation can name the saved bottle it used, for the compare screen later.
+- **Dividers.** Tabs along the top of the Notebook: Sessions, My week and My stocks. My stocks is the same page
+  and the same bottles as in Tools. More dividers can join once they have something to show.
+- **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
+  deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
+  a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
+  person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
+  from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
+- **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
+  to begin a word in the text. A result is the saved item, never a copy.
+- A calculation can name the saved bottle it used. The session then lists the bottle, matched by its
+  saved id only. Deleting the bottle leaves the session as it was. The other direction,
+  `SessionsUsing`, is built but not on the bottle's page yet.
+- **Calculations by touch.** A finished answer goes into the session by itself. It is finished when
+  the number pad is away and it has stood for three seconds, or when it is cleared or its page is
+  left. Outside a session a "Keep this" button puts it with the loose notes.
 - **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
   entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
   entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
@@ -370,10 +401,9 @@ Built so far (23 December 2026):
 
 Not yet:
 
-- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
-  have to call `SessionLog.add`.
 - Notes and timers by voice, photos and tubes in the record
-- Search, sharing and adding a note to a past session, on screen
+- Sharing, and adding a note to a past session, on screen
+- Topics suggested by the on-device model
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
@@ -575,8 +605,13 @@ Catching mistakes:
   well, or the volumes add up to more than the tube holds. It uses the pipette ranges and tube
   sizes the person entered, and says nothing when it has none. It never blocks a result or
   changes a number.
+  - Built: it compares with the largest tube size entered, since nobody has said which one is in use.
+    Plates and culture vessels are left out, because what goes in them is not one tube.
 - **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
   use. If two fit, it says both.
+  - Built: a page to enter them, with an optional name and plunger color. The color is only ever the
+    one the person picked, since codes differ between makers and labs. Its name is always written out.
+    An old record in the Notebook does not name a pipette.
 - **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
   go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
   hand, and point to the rotor's manual.
@@ -666,20 +701,47 @@ Built so far:
   duplicate, delete and favorite are in one menu, the same on the list and on the page.
 - **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
   Markdown heading becomes the name, later headings and lines under a list item become notes. The
-  line itself is kept word for word.
+  line itself is kept word for word. A numbered step that wraps is joined. "a.", "ii." and "1.2"
+  become steps of their own, and "E. coli" keeps its E. A table becomes steps if its first column
+  counts 1, 2, 3, and otherwise goes into the notes of the step above it. A materials list before
+  the steps becomes the protocol's notes, and one tap on the check screen turns it into steps. If a
+  step's number changes, the check screen shows the old one.
+- **Files.** PDFs that contain real text, plain text, Markdown and RTF, from the file picker or the
+  share sheet. Lines that a page broke in the middle of a sentence are joined, and nothing is left
+  out. A PDF can have 25 MB and 100 pages, and pages without text are named on the check screen. A
+  scan and a Word file get a message that says what to do. A file that arrives while another sheet
+  is open waits until that one is closed.
 - **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
-  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 times for 5 min",
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
-  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+  saved until each is settled. A line can have several timers: "spin 1 min, then wait 5 min" has two,
+  and "3 x 5 min" is one time done three times. Each is asked about on its own. The top of the
+  screen says how many steps have a timer. One tap opens a timer to change it, removes it, or adds
+  one. A time in a note is offered and never set by itself. Several timers in a step are saved as a
+  timer program with a hold between them, so the next one waits for a tap. Volumes and concentrations are not read, only shown in the text.
 - **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
 - **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
-  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done. It is
+  the largest thing on the page. When it ends the page says what comes next and waits for a tap. A
+  setting, off at first, starts the timer when its step opens.
   "Something went wrong" saves a note, with or without starting the step again. A step marked done
   by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
   closes, and a protocol has one run under way at a time.
+- **Get ready.** The app looks ahead for ice, preheating, prewarming, chilling and thawing, and for a
+  saved temperature above 25 °C or below 20 °C. These are fixed rules on the step's own words and
+  numbers. "Remove from ice" and "do not preheat" don't count. The check screen and the step editor
+  show what was found as small marks, which can be changed, removed or added in the person's own
+  words. Each kind has a reminder time, 10 minutes until it is changed. If every step up to then has
+  a time and the timer is running, the step page gives the clock time to start. If one has none, it
+  is said as the last such step starts, with no time. "Got it" counts for that run only.
+- **Around a run.** The first step offers a list of what the protocol names, to tick off, with how
+  long the timed steps add up to and how many steps have no time. A step shows the note written on it
+  in an earlier run, word for word, with its date. The last page asks how it went and keeps the note
+  with the run. `RunCues` gives the same lines for Erlen to say, including a heads up two minutes
+  before a timer of four minutes or longer ends.
 - **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
   only. The last page offers to save them to the protocol or as a new one.
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
@@ -691,7 +753,7 @@ Built so far:
   the content comes from the user, with sources.
 
 Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
-changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 
 The plan:

@@ -7,6 +7,7 @@ struct StepPage: View {
     let start: () -> Void
     let reopen: () -> Void
     @Environment(TimerBoard.self) private var board
+    @Environment(ProtocolDesk.self) private var desk
     private let text = RunText()
 
     var body: some View {
@@ -25,6 +26,9 @@ struct StepPage: View {
             }
             .sketchCard()
             timer
+            if let earlier = desk.everyRun.note(on: step.step.id, before: item.run) {
+                Label(RunCueText.lastTime(earlier), systemImage: "clock.arrow.circlepath")
+            }
             ForEach(Array(item.run.notes(on: step.id).enumerated()), id: \.offset) { _, note in
                 Label(note, systemImage: "pencil.line").foregroundStyle(Look.faintInk)
             }
@@ -41,14 +45,9 @@ struct StepPage: View {
     }
 
     @ViewBuilder private var timer: some View {
-        if let id = item.timers[step.id], let run = board.timers[id] {
-            // Redraws once a second. The board keeps dates, so nothing has to count.
-            TimelineView(.periodic(from: .now, by: 1)) { TimerCard(run: run, date: $0.date, board: board) }
-        } else if step.step.timer != nil, !step.isSettled {
-            Button(action: start) {
-                Label(Copy.text("protocol.run.timer"), systemImage: "timer").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(InkButtonStyle())
+        let run = item.timers[step.id].flatMap { board.timers[$0] }
+        if let program = run?.program ?? step.step.timer {
+            StepTimer(program: program, run: run, isSettled: step.isSettled, next: item.run.upNext?.step.name, start: start)
         }
     }
 }
@@ -69,6 +68,7 @@ struct RunDonePage: View {
                 ForEach(text.tally(item.run.tally), id: \.self) { Text($0).font(Look.number(.title3)).monospacedDigit() }
             }
             if let line = text.doneLine(item.run) { Text(line).font(.title3).foregroundStyle(Look.faintInk) }
+            RunNote(item: item)
             if desk.hasUnsavedEdits(item.id) { edits }
         }
     }

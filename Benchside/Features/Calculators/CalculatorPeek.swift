@@ -6,6 +6,7 @@ struct CalculatorPeek: View {
     let unreadable: String?
     /// The saved bottle in use. An answer from a bottle always says which one.
     var bottle: Stock?
+    var kit = BenchKit()
 
     private let text = CalculationText()
 
@@ -15,13 +16,13 @@ struct CalculatorPeek: View {
         case .unreadable: problem(unreadable ?? "")
         case .refused(let error): problem(text.error(error))
         case .done(let record):
-            if let main = record.results.first { answer(main, hasWarning: !record.warnings.isEmpty) }
+            if let main = record.results.first { answer(main, record) }
         }
     }
 
-    private func answer(_ item: RecordedItem, hasWarning: Bool) -> some View {
+    private func answer(_ item: RecordedItem, _ record: CalculationRecord) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            number(item, hasWarning: hasWarning)
+            number(item, record)
             if let bottle { Text(Copy.text("stock.from", StockText().label(bottle))).font(.footnote) }
         }
         .lineLimit(1)
@@ -29,12 +30,14 @@ struct CalculatorPeek: View {
         .strip()
     }
 
-    private func number(_ item: RecordedItem, hasWarning: Bool) -> some View {
-        HStack(spacing: 10) {
+    private func number(_ item: RecordedItem, _ record: CalculationRecord) -> some View {
+        let found = kit.looksOff(record)
+        return HStack(spacing: 10) {
             Text(text.label(item)).font(.subheadline)
             Spacer(minLength: 8)
             // The reasons are in the record. A number that comes with one must never look clean.
-            if hasWarning { Image(systemName: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor) }
+            if !found.isEmpty { Image(systemName: LooksOffLine.symbol) }
+            if !record.warnings(besides: found).isEmpty { Image(systemName: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor) }
             if item.isEstimate { Image(systemName: "plusminus") }
             Text(QuantityText().screen(item.value, field: item.field, precision: .result))
                 .font(Look.number(.title2))
