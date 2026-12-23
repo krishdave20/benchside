@@ -10,6 +10,7 @@ struct BenchsideApp: App {
     @State private var board: TimerBoard
     @State private var log: SessionLog
     @State private var stocks: ItemKeeper<Stock>
+    @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
     /// Made once, because it reads every bundled file.
@@ -55,6 +56,7 @@ struct BenchsideApp: App {
                     .environment(protocols)
                     .environment(desk)
                     .environment(shelf)
+                    .environment(profile)
                     .environment(board)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")

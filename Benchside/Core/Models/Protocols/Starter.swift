@@ -7,8 +7,7 @@ struct Starter: Identifiable, Hashable, Sendable {
     let version: Int
     /// Where the protocol comes from, shown with it.
     let source: String
-    /// The fields it is for, by the names the profile uses.
-    let fields: Set<String>
+    let fields: Set<LabField>
     let content: ProtocolContent
 
     static let fileEnding = ".starter.json"
@@ -21,7 +20,11 @@ struct Starter: Identifiable, Hashable, Sendable {
         source = try file.name("source").trimmed
         version = try file.wholeNumber("version")
         guard version > 0 else { throw file.error("version", .notPositive) }
-        fields = Set(try file.names("fields"))
+        fields = Set(try file.names("fields").map { name in
+            // A misspelled field would otherwise hide the starter from everyone.
+            guard let field = LabField(rawValue: name) else { throw file.error("fields", .unknownChoice(name)) }
+            return field
+        })
         content = try ProtocolFile.content(file)
         guard !content.steps.isEmpty else { throw file.error("steps", .blank) }
         // The same rules as for any saved protocol, so opening one cannot fail.

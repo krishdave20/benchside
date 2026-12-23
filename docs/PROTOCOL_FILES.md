@@ -72,7 +72,7 @@ A starter is a protocol that comes with the app. Its file ends in `.starter.json
 |---|---|
 | `source` | Text. Where the protocol comes from. It is shown with the protocol. |
 | `version` | A whole number from 1. Raise it with each change to the file. |
-| `fields` | List of the fields it is for, by the names the profile saves |
+| `fields` | List of the fields it is for: `microbiology`, `cellCulture`, `molecularBiology`, `proteinBiochemistry`, `chemistry`, `microscopyHistology`, `plantBiology`, `teachingLab` |
 
 A starter needs at least one step. Keep the file name once it has shipped, because copies point
 back to it. A file that breaks a rule is left out of the app, and a test fails on it.

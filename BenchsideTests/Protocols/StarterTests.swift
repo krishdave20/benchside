@@ -7,14 +7,14 @@ import Testing
 enum StarterFixtures {
     static func file(
         name: String = "Tea", source: String? = #""The kettle's manual""#, version: String? = "1",
-        fields: String? = #"["kitchen"]"#, steps: String = #"[{"name": "Boil the kettle"}, {"name": "Pour"}]"#
+        fields: String? = #"["teachingLab"]"#, steps: String = #"[{"name": "Boil the kettle"}, {"name": "Pour"}]"#
     ) -> Data {
         let extras = [("source", source), ("version", version), ("fields", fields)]
             .compactMap { name, value in value.map { "\"\(name)\": \($0), " } }.joined()
         return Data(#"{"format": "erlen-protocol", "formatVersion": 1, "name": "\#(name)", \#(extras)"steps": \#(steps)}"#.utf8)
     }
 
-    static func starter(_ id: String = "tea", name: String = "Tea", fields: String = #"["kitchen"]"#) throws -> Starter {
+    static func starter(_ id: String = "tea", name: String = "Tea", fields: String = #"["teachingLab"]"#) throws -> Starter {
         try Starter(id: id, file: file(name: name, fields: fields))
     }
 }
@@ -32,10 +32,10 @@ enum StarterFixtures {
     }
 
     @Test func aStarterReads() throws {
-        let starter = try F.starter(fields: #"["kitchen", "garden"]"#)
+        let starter = try F.starter(fields: #"["teachingLab", "plantBiology"]"#)
         #expect(starter.source == "The kettle's manual")
         #expect(starter.version == 1)
-        #expect(starter.fields == ["kitchen", "garden"])
+        #expect(starter.fields == [.teachingLab, .plantBiology])
         #expect(starter.content.steps.map(\.name) == ["Boil the kettle", "Pour"])
     }
 
@@ -51,7 +51,8 @@ enum StarterFixtures {
         #expect(error(F.file(fields: nil)) == .init(place: "fields", problem: .missing))
         #expect(error(F.file(fields: "[]")) == .init(place: "fields", problem: .blank))
         #expect(error(F.file(fields: #"[" "]"#)) == .init(place: "fields", problem: .blank))
-        #expect(error(F.file(fields: #""kitchen""#)) == .init(place: "fields", problem: .wrongKind(expected: .list)))
+        #expect(error(F.file(fields: #""teachingLab""#)) == .init(place: "fields", problem: .wrongKind(expected: .list)))
+        #expect(error(F.file(fields: #"["teachinglab"]"#)) == .init(place: "fields", problem: .unknownChoice("teachinglab")))
         #expect(error(F.file(steps: "[]")) == .init(place: "steps", problem: .blank))
     }
 

@@ -20,6 +20,8 @@ enum ProtocolFile {
         /// Written by a later version of the app.
         case newerFormat(Int)
         case missing, blank, unknownField
+        /// Not one of the values this field can have.
+        case unknownChoice(String)
         case givenTwice(field: String)
         case wrongKind(expected: Kind)
         /// Quantities are a number, a space and a unit.
