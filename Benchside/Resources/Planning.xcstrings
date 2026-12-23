@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "batch.check": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched by name. Check that it's the same thing before making it once."
+          }
+        }
+      }
+    },
+    "batch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In more than one protocol"
+          }
+        }
+      }
+    },
     "break.button": {
       "extractionState": "manual",
       "localizations": {
@@ -118,6 +140,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until about %@"
+          }
+        }
+      }
+    },
+    "gap.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing else in the plan fits."
+          }
+        }
+      }
+    },
+    "gap.scope": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes by the times alone. Nothing is added for setting up."
+          }
+        }
+      }
+    },
+    "gap.starts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only has to be started"
+          }
+        }
+      }
+    },
+    "gap.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fits in the gap"
+          }
+        }
+      }
+    },
+    "gap.untimed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left out, no time set"
+          }
+        }
+      }
+    },
+    "gap.while": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
           }
         }
       }
@@ -305,6 +393,468 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is your own list. Anything you left off it isn't here."
+          }
+        }
+      }
+    },
+    "plan.leave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave by a set time"
+          }
+        }
+      }
+    },
+    "plan.leave.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave by"
+          }
+        }
+      }
+    },
+    "plan.leave.over": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs %@ past when you want to leave."
+          }
+        }
+      }
+    },
+    "prep.after": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After it, at %@"
+          }
+        }
+      }
+    },
+    "prep.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %@"
+          }
+        }
+      }
+    },
+    "prep.before": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before it, at %@"
+          }
+        }
+      }
+    },
+    "prep.by": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By %@"
+          }
+        }
+      }
+    },
+    "prep.clash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your hands are busy then: %@"
+          }
+        }
+      }
+    },
+    "prep.clash.lunch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's during lunch."
+          }
+        }
+      }
+    },
+    "prep.during": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the middle of it, at %@"
+          }
+        }
+      }
+    },
+    "prep.early": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little early, because your hands are busy after that."
+          }
+        }
+      }
+    },
+    "prep.leads": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How early"
+          }
+        }
+      }
+    },
+    "prep.legend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A triangle is something to get ready."
+          }
+        }
+      }
+    },
+    "prep.move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the time"
+          }
+        }
+      }
+    },
+    "prep.now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "prep.ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked as ready"
+          }
+        }
+      }
+    },
+    "prep.rivals": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %1$@ is needed at two temperatures at once: %2$@ and %3$@."
+          }
+        }
+      }
+    },
+    "prep.rivals.step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, step %2$@"
+          }
+        }
+      }
+    },
+    "prep.scope": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions. How early is your own setting. Erlen doesn't know how long your equipment takes."
+          }
+        }
+      }
+    },
+    "prep.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That leaves %1$@ before the step. You asked for %2$@."
+          }
+        }
+      }
+    },
+    "prep.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not needed today"
+          }
+        }
+      }
+    },
+    "prep.skipped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken off the list"
+          }
+        }
+      }
+    },
+    "prep.suggested": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the suggested time"
+          }
+        }
+      }
+    },
+    "prep.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "prep.unplaced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clock time yet. A step in this protocol has none."
+          }
+        }
+      }
+    },
+    "prep.when": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When this starts: %@"
+          }
+        }
+      }
+    },
+    "thaw.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else that's frozen"
+          }
+        }
+      }
+    },
+    "thaw.alert.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You marked: %@"
+          }
+        }
+      }
+    },
+    "thaw.alert.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the freezer, needed tomorrow"
+          }
+        }
+      }
+    },
+    "thaw.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark what is frozen. The reminder names those things and nothing else."
+          }
+        }
+      }
+    },
+    "thaw.noPlan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick protocols for the day first. Then mark what is frozen here."
+          }
+        }
+      }
+    },
+    "thaw.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off, so there won't be a reminder. Turn them on in Settings."
+          }
+        }
+      }
+    },
+    "thaw.on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me the evening before"
+          }
+        }
+      }
+    },
+    "thaw.refused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS refused the reminder. Turn it off and on to try again."
+          }
+        }
+      }
+    },
+    "thaw.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        }
+      }
+    },
+    "thaw.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "thaw.status.late": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The evening before has passed. Move the start of the plan to a later day to get one."
+          }
+        }
+      }
+    },
+    "thaw.status.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is marked as frozen yet."
+          }
+        }
+      }
+    },
+    "thaw.status.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "thaw.status.set": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set for %@"
+          }
+        }
+      }
+    },
+    "thaw.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At"
+          }
+        }
+      }
+    },
+    "thaw.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thaw reminders"
           }
         }
       }

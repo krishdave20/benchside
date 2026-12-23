@@ -97,4 +97,22 @@ import Testing
         plan.answers[UUID()] = .init(step: "Pour", seconds: 60, isHandsOn: true)
         #expect(try JSONDecoder().decode(DayPlan.self, from: JSONEncoder().encode(plan)) == plan)
     }
+
+    @Test func aPlanRunningPastTheTimeToLeaveSaysByHowMuch() {
+        var plan = DayPlan(startsAt: date(10, 9))
+        #expect(plan.pastLeaving(from: date(10, 9), to: date(10, 23), calendar: calendar) == nil)
+        plan.leave = 17 * 60 + 30
+        #expect(plan.pastLeaving(from: date(10, 9), to: date(10, 17, 30), calendar: calendar) == nil)
+        #expect(plan.pastLeaving(from: date(10, 9), to: date(10, 18), calendar: calendar) == 1800)
+        // Already past it: only what is left to do counts.
+        #expect(plan.pastLeaving(from: date(10, 18), to: date(10, 19), calendar: calendar) == 3600)
+        #expect(plan.pastLeaving(from: date(10, 9), to: date(10, 9), calendar: calendar) == nil)
+    }
+
+    /// The JSON of the first version, which knew nothing of leaving or getting ready.
+    @Test func aPlanSavedEarlierStillReads() throws {
+        let saved = #"{"startsAt":800000000,"items":[],"answers":[]}"#
+        let plan = try JSONDecoder().decode(DayPlan.self, from: Data(saved.utf8))
+        #expect(plan.leave == nil && plan.prep == nil && plan.startsAt == F.start)
+    }
 }

@@ -23,6 +23,7 @@ struct BenchsideApp: App {
     @State private var inbox = ProtocolInbox()
     @State private var dayBook: DayBook
     @State private var leaving = LeavingBook()
+    @State private var thaw: ThawBook
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -37,7 +38,9 @@ struct BenchsideApp: App {
         let flow = lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) }
         _flow = State(initialValue: flow)
         let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
-        let board = TimerBoard(alerts: NotificationAlerts(), store: store)
+        let alerts = NotificationAlerts()
+        // One place is kept for the thaw reminder.
+        let board = TimerBoard(alerts: alerts, store: store, reserved: 1)
         _board = State(initialValue: board)
         let log = SessionLog(
             sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
@@ -82,6 +85,7 @@ struct BenchsideApp: App {
         let dayBook = DayBook(library: protocols, desk: desk, board: board)
         dayBook.calendar = { calendar.planMeetings }
         _dayBook = State(initialValue: dayBook)
+        _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
         Self.useSerifTitles()
     }
 
@@ -107,6 +111,8 @@ struct BenchsideApp: App {
                     .environment(inbox)
                     .environment(dayBook)
                     .environment(leaving)
+                    .environment(thaw)
+                    .keepsThawReminder(thaw)
                     .environment(shelf)
                     .environment(board)
             } else {
