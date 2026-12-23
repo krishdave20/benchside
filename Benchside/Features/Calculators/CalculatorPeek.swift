@@ -4,6 +4,8 @@ import SwiftUI
 struct CalculatorPeek: View {
     let outcome: CalculatorForm.Outcome
     let unreadable: String?
+    /// The saved bottle in use. An answer from a bottle always says which one.
+    var bottle: Stock?
 
     private let text = CalculationText()
 
@@ -18,6 +20,16 @@ struct CalculatorPeek: View {
     }
 
     private func answer(_ item: RecordedItem, hasWarning: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            number(item, hasWarning: hasWarning)
+            if let bottle { Text(Copy.text("stock.from", StockText().label(bottle))).font(.footnote) }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .strip()
+    }
+
+    private func number(_ item: RecordedItem, hasWarning: Bool) -> some View {
         HStack(spacing: 10) {
             Text(text.label(item)).font(.subheadline)
             Spacer(minLength: 8)
@@ -29,9 +41,6 @@ struct CalculatorPeek: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.6)
-        .strip()
     }
 
     private func problem(_ message: String) -> some View {

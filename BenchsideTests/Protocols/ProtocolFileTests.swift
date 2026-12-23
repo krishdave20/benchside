@@ -28,7 +28,7 @@ import Testing
     private func plain(_ content: ProtocolContent) -> [String] {
         [content.name, content.notes]
             + content.materials.map { "\($0.name)|\(String(describing: $0.amount))|\(String(describing: $0.concentration))|\($0.notes)" }
-            + content.steps.map { "\($0.name)|\($0.notes)|\(String(describing: $0.timer))" }
+            + content.steps.map { "\($0.name)|\($0.notes)|\(String(describing: $0.timer))|\(String(describing: $0.temperature))|\(String(describing: $0.speed))" }
     }
 
     private let full = ProtocolContent(
@@ -42,7 +42,8 @@ import Testing
         ],
         steps: [
             ProtocolStep(name: "Step A", notes: "Wait", timer: .single(TimeSpan(5, .minutes))),
-            ProtocolStep(name: "Step B"),
+            ProtocolStep(name: "Step B", temperature: Temperature(-20, .celsius), speed: .force(CentrifugalForce(500, .timesGravity))),
+            ProtocolStep(name: "Step B2", speed: .rpm(RotationalSpeed(1200, .rpm))),
             ProtocolStep(
                 name: "Step C",
                 timer: TimerProgram(stages: [
@@ -109,6 +110,9 @@ import Testing
         (#""name": "Step A", "timer": "0 min""#, "step 1, timer", .badTimer(.badDuration)),
         (#""name": "Step A", "timer": 5"#, "step 1, timer", .wrongKind(expected: .textOrObject)),
         (#""name": "Step A", "tmer": "5 min""#, "step 1, tmer", .unknownField),
+        (#""name": "Step A", "speed": "500 g""#, "step 1, speed", .wrongUnit("g")),
+        (#""name": "Step A", "speed": "0 rpm""#, "step 1, speed", .notPositive),
+        (#""name": "Step A", "temperature": "-300 °C""#, "step 1, temperature", .tooCold),
         (#""name": " ""#, "step 1, name", .blank),
         (#""notes": "x""#, "step 1, name", .missing),
         (#""name": 4"#, "step 1, name", .wrongKind(expected: .text)),
@@ -194,6 +198,13 @@ import Testing
         for type in FileQuantity.amounts + FileQuantity.concentrations { try check(type) }
         try check(TimeSpan.self)
         try check(Temperature.self)
+        try check(RotationalSpeed.self)
+        try check(CentrifugalForce.self)
+    }
+
+    @Test(arguments: ["500 x g", "500 × g"]) func aForceCanBeTypedEitherWay(text: String) throws {
+        let step = try read(file(step: "\"name\": \"Step A\", \"speed\": \"\(text)\"")).steps[0]
+        #expect(step.speed == .force(CentrifugalForce(500, .timesGravity)))
     }
 
     @Test func noUnitSymbolMeansTwoThings() {

@@ -24,6 +24,15 @@ struct CalculationRecord: Hashable, Codable, Sendable {
     let formula: String
     let results: [RecordedItem]
     let warnings: [CalculationWarning]
+
+    /// The same record, with a note of where one input came from.
+    func naming(source: String, of field: Field) -> CalculationRecord {
+        let inputs = inputs.map { item in
+            item.field == field
+                ? RecordedItem(field, item.value, name: item.name, isEstimate: item.isEstimate, source: source) : item
+        }
+        return CalculationRecord(kind: kind, inputs: inputs, formula: formula, results: results, warnings: warnings)
+    }
 }
 
 struct RecordedItem: Hashable, Codable, Sendable {
@@ -32,7 +41,7 @@ struct RecordedItem: Hashable, Codable, Sendable {
     let name: String?
     let value: RecordedValue
     let isEstimate: Bool
-    /// Where a constant came from. Nil for numbers the user gave.
+    /// Where a constant came from, or which saved bottle. Nil for numbers the user typed.
     let source: String?
 
     init(_ field: Field, _ value: RecordedValue, name: String? = nil, isEstimate: Bool = false, source: String? = nil) {

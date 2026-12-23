@@ -10,7 +10,7 @@ extension VoiceFlow {
             guard !Task.isCancelled else { return }
         }
         _ = conversation.hear(text, reworded: command)
-        if isContested { conversation.requireYes() }
+        if isContested { conversation.doubt() }
     }
 
     func warmUpInterpreter() {

@@ -33,13 +33,14 @@ struct ThingRequest: Hashable, Sendable {
     }
 
     enum Detail: Hashable, Sendable {
-        /// The number and unit exactly as said, already checked for being possible.
-        case value(RecordedValue)
+        /// The number and unit exactly as said, because they have to match the label.
+        case concentration(LabelConcentration)
         case count(Int)
         /// A location, a new name, initials or a note, exactly as heard.
         case words(String)
-        /// Year, month and day only.
-        case day(DateComponents)
+        case day(CalendarDay)
+        /// Such as "last week", to search by.
+        case days(ClosedRange<CalendarDay>)
     }
 
     /// One of several things that match, worded so that people can tell them apart.

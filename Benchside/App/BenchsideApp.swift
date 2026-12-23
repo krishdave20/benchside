@@ -8,6 +8,15 @@ struct BenchsideApp: App {
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
+    @State private var log: SessionLog
+    @State private var stocks: ItemKeeper<Stock>
+    @State private var locations: LocationBook
+    @State private var profile = ProfileKeeper()
+    @State private var protocols: ItemKeeper<SavedProtocol>
+    @State private var desk: ProtocolDesk
+    /// Made once, because it reads every bundled file.
+    @State private var shelf = StarterShelf(
+        Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
     private let lexicon: LabLexicon?
 
     init() {
@@ -16,9 +25,28 @@ struct BenchsideApp: App {
         self.lexicon = lexicon
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
-        _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
-        let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
-        _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
+        let flow = lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) }
+        _flow = State(initialValue: flow)
+        let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
+        let board = TimerBoard(alerts: NotificationAlerts(), store: store)
+        _board = State(initialValue: board)
+        let log = SessionLog(
+            sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
+        _log = State(initialValue: log)
+        let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
+        let stocks = ItemKeeper(store: stockStore)
+        _stocks = State(initialValue: stocks)
+        let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
+        // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
+        _locations = State(initialValue: LocationBook(keeper: ItemKeeper(store: places), holders: [stocks]))
+        let helper = BenchHelper(board: board, log: log)
+        flow?.carryOut = { helper.carryOut($0) }
+        let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
+        let protocols = ItemKeeper(store: protocolStore)
+        _protocols = State(initialValue: protocols)
+        let runStore = (try? ItemFile.runs.container(inMemory: Self.isForScreenshots)).map { ItemStore<FollowedRun>(container: $0) }
+        _desk = State(initialValue: ProtocolDesk(runs: runStore, library: protocols, timers: board, log: log))
         Self.useSerifTitles()
     }
 
@@ -26,10 +54,30 @@ struct BenchsideApp: App {
         WindowGroup {
             if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
+                    // Any screen under this one can ask for the shelf and the log, without each screen in
+                    // between having to pass them on.
+                    .environment(stocks)
+                    .environment(locations)
+                    .environment(profile)
+                    .environment(voices)
+                    .environment(log)
+                    .environment(protocols)
+                    .environment(desk)
+                    .environment(shelf)
+                    .environment(board)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
         }
+    }
+
+    /// Screenshots start from an empty app and leave nothing behind.
+    private static var isForScreenshots: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "shot.memory")
+        #else
+        false
+        #endif
     }
 
     private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {

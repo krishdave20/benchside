@@ -254,6 +254,19 @@ import Testing
         await until { flow.activity == .waiting && listener.isOpen }
     }
 
+    /// The end of a phone call must not turn the microphone on where nobody can see it.
+    @Test func staysOffWhileTheScreenIsAway() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        flow.leaveScreen()
+        let openings = listener.openings
+        flow.resumeWaiting()
+        await settle()
+        #expect(listener.openings == openings)
+        flow.returnToScreen(handsFree: true)
+        await until { flow.activity == .waiting && listener.isOpen }
+    }
+
     @Test func waitsAgainOnceTheMicrophoneIsBack() async throws {
         let flow = try makeFlow()
         await startWaiting(flow)

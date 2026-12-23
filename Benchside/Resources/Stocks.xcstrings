@@ -1,0 +1,589 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "stock.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a bottle"
+          }
+        }
+      }
+    },
+    "stock.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "stock.concentration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentration on the label"
+          }
+        }
+      }
+    },
+    "stock.concentration.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50"
+          }
+        }
+      }
+    },
+    "stock.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete bottle"
+          }
+        }
+      }
+    },
+    "stock.deleted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ deleted"
+          }
+        }
+      }
+    },
+    "stock.edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the label"
+          }
+        }
+      }
+    },
+    "stock.edit.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the label to change it"
+          }
+        }
+      }
+    },
+    "stock.empty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save what's on a label once. Calculators can then fill in the concentration, and they always say which bottle it came from."
+          }
+        }
+      }
+    },
+    "stock.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So much shelf... so few bottles!"
+          }
+        }
+      }
+    },
+    "stock.from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your bottle: %@"
+          }
+        }
+      }
+    },
+    "stock.inUse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your bottle"
+          }
+        }
+      }
+    },
+    "stock.initials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initials"
+          }
+        }
+      }
+    },
+    "stock.initials.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You?"
+          }
+        }
+      }
+    },
+    "stock.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made on"
+          }
+        }
+      }
+    },
+    "stock.made.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the date it was made"
+          }
+        }
+      }
+    },
+    "stock.made.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the date"
+          }
+        }
+      }
+    },
+    "stock.made.on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "made %@"
+          }
+        }
+      }
+    },
+    "stock.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in it"
+          }
+        }
+      }
+    },
+    "stock.name.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanamycin"
+          }
+        }
+      }
+    },
+    "stock.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New bottle"
+          }
+        }
+      }
+    },
+    "stock.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "stock.note.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anything else?"
+          }
+        }
+      }
+    },
+    "stock.notice.notSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last change to your bottles isn't saved. Free up some space on the phone, then change one again."
+          }
+        }
+      }
+    },
+    "stock.notice.unreadable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles that couldn't be read: %@. They're missing from this list, so check it before you rely on it."
+          }
+        }
+      }
+    },
+    "stock.offer.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save your %@ bottle"
+          }
+        }
+      }
+    },
+    "stock.offer.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your %@"
+          }
+        }
+      }
+    },
+    "stock.offer.pick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use one of my bottles"
+          }
+        }
+      }
+    },
+    "stock.offer.which": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which %@ bottle?"
+          }
+        }
+      }
+    },
+    "stock.offer.wrongUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your bottle says %@. This one needs a mass per volume, such as mg/mL."
+          }
+        }
+      }
+    },
+    "stock.offer.wrongUnits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of your %@ bottles gives a mass per volume, such as mg/mL. This one needs that."
+          }
+        }
+      }
+    },
+    "stock.order": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by"
+          }
+        }
+      }
+    },
+    "stock.order.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "stock.order.newest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        }
+      }
+    },
+    "stock.page.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorting and locations"
+          }
+        }
+      }
+    },
+    "stock.pick.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which bottle?"
+          }
+        }
+      }
+    },
+    "stock.problem.madeInTheFuture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That day hasn't happened yet. Check the date on the label."
+          }
+        }
+      }
+    },
+    "stock.problem.noName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in the bottle? It needs a name."
+          }
+        }
+      }
+    },
+    "stock.problem.noNumber": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The concentration is missing. Copy it from the label."
+          }
+        }
+      }
+    },
+    "stock.problem.notPositive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The concentration has to be more than zero."
+          }
+        }
+      }
+    },
+    "stock.problem.overOneHundredPercent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percent by volume can't go over 100."
+          }
+        }
+      }
+    },
+    "stock.problem.twin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That bottle is already saved. Add a note to tell the two apart."
+          }
+        }
+      }
+    },
+    "stock.problem.unreadable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That concentration doesn't read clearly. Type digits only."
+          }
+        }
+      }
+    },
+    "stock.putBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put the bottle back"
+          }
+        }
+      }
+    },
+    "stock.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save bottle"
+          }
+        }
+      }
+    },
+    "stock.shelf.line.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All facing forward?! Like nobody's shelf EVER!"
+          }
+        }
+      }
+    },
+    "stock.shelf.line.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels you can READ. What a lab!"
+          }
+        }
+      }
+    },
+    "stock.shelf.line.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mystery tubes here..."
+          }
+        }
+      }
+    },
+    "stock.shelf.line.4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one is \"Tris NEW new\"?!"
+          }
+        }
+      }
+    },
+    "stock.shelf.line.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody is squinting at handwriting today!"
+          }
+        }
+      }
+    },
+    "stock.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your bottle, %@"
+          }
+        }
+      }
+    },
+    "stock.twins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of these. Check the label."
+          }
+        }
+      }
+    },
+    "tool.stocks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My stocks"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

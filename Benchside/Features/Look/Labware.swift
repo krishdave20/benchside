@@ -2,14 +2,21 @@ import SwiftUI
 
 /// The drawn labware. Decoration only: VoiceOver skips it, and nothing depends on seeing it.
 struct Labware: View {
-    enum Kind { case flask, tube, timer, clipboard, plate }
+    enum Kind { case flask, tube, timer, clipboard, plate, bottle }
     enum Mood { case calm, listening, talking, thinking, unsure, happy, asleep }
 
     let kind: Kind
     var mood: Mood = .calm
     /// The outline. Changes where the drawing sits on a colored panel.
     var line: Color = Look.ink
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.staysStill) private var staysStill
+
+    /// For small drawings in a list. Twenty of them blinking would be a distraction.
+    var isStill = false
+    /// Nil wears what was chosen in Settings. Only the flask dresses up.
+    var outfit: FlaskOutfit?
+    @AppStorage(FlaskOutfit.key) private var chosenOutfit = FlaskOutfit.none
+    @AppStorage(FlaskLiquid.key) private var liquid = FlaskLiquid.copperSulfate
 
     /// Resting drawings only blink, so they redraw less often and save battery.
     private var isLively: Bool { mood == .listening || mood == .talking || mood == .thinking }
@@ -17,36 +24,51 @@ struct Labware: View {
     var body: some View {
         // The clock drives small movements: a blink, a wave, a bubble. A still picture is drawn
         // at a moment when the eyes are open.
-        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: reduceMotion)) { clock in
-            let time = reduceMotion ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
+        let (wearing, color) = (outfit ?? chosenOutfit, liquid.color)
+        TimelineView(.animation(minimumInterval: isLively ? 1 / 20 : 1 / 8, paused: staysStill || isStill)) { clock in
+            let time = staysStill || isStill ? 1 : clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1000)
             Canvas { context, size in
                 let scale = min(size.width / 100, size.height / 120)
                 context.translateBy(x: (size.width - 100 * scale) / 2, y: (size.height - 120 * scale) / 2)
                 context.scaleBy(x: scale, y: scale)
-                Sketch(context: context, line: line, mood: mood, time: time).draw(kind)
+                Sketch(context: context, line: line, mood: mood, time: time, outfit: wearing, flaskLiquid: color)
+                    .draw(kind)
             }
         }
         .aspectRatio(100 / 120, contentMode: .fit)
         .rotationEffect(.degrees(mood == .listening ? 6 : 0), anchor: .bottom)
-        .animation(reduceMotion ? nil : .bouncy, value: mood)
+        .animation(staysStill ? nil : .bouncy, value: mood)
         .accessibilityHidden(true)
     }
 }
 
-/// Draws on a sheet 100 wide and 120 high.
-private struct Sketch {
+/// Draws on a sheet 100 wide and 120 high. What the flask wears is in `Labware+Outfits.swift`.
+struct Sketch {
     let context: GraphicsContext
     let line: Color
     let mood: Labware.Mood
     let time: Double
+    let outfit: FlaskOutfit
+    let flaskLiquid: Color
 
     func draw(_ kind: Labware.Kind) {
         switch kind {
+        case .flask where outfit == .partyHat:
+            // The hat needs headroom, so the flask under it is a little smaller.
+            var smaller = context
+            smaller.translateBy(x: 50, y: 120)
+            smaller.scaleBy(x: 0.72, y: 0.72)
+            smaller.translateBy(x: -50, y: -120)
+            let sketch = Sketch(
+                context: smaller, line: line, mood: mood, time: time, outfit: outfit, flaskLiquid: flaskLiquid)
+            sketch.flask()
+            sketch.partyHat()
         case .flask: flask()
         case .tube: tube()
         case .timer: timer()
         case .clipboard: clipboard()
         case .plate: plate()
+        case .bottle: bottle()
         }
     }
 
@@ -64,10 +86,12 @@ private struct Sketch {
         glass.addLine(to: CGPoint(x: 62, y: 12))
         glass.closeSubpath()
         context.fill(glass, with: .color(Look.card))
-        liquid(in: glass, top: 64, color: Look.liquid)
+        liquid(in: glass, top: 64, color: flaskLiquid)
         stroke(glass)
         rim(CGRect(x: 32, y: 5, width: 36, height: 9))
         ticks([(67, 60), (72, 70)])
+        // Under the face, so the eyes still show what the flask is doing.
+        if outfit == .goggles { goggles() }
         face(x: 50, y: 88)
     }
 
@@ -141,9 +165,39 @@ private struct Sketch {
         face(x: 50, y: 64)
     }
 
+    private func bottle() {
+        let glass = Path { path in
+            path.move(to: CGPoint(x: 37, y: 24))
+            path.addLine(to: CGPoint(x: 37, y: 32))
+            path.addQuadCurve(to: CGPoint(x: 17, y: 52), control: CGPoint(x: 17, y: 35))
+            path.addLine(to: CGPoint(x: 16, y: 106))
+            path.addQuadCurve(to: CGPoint(x: 24, y: 115), control: CGPoint(x: 16, y: 115))
+            path.addLine(to: CGPoint(x: 77, y: 114))
+            path.addQuadCurve(to: CGPoint(x: 84, y: 105), control: CGPoint(x: 85, y: 114))
+            path.addLine(to: CGPoint(x: 83, y: 52))
+            path.addQuadCurve(to: CGPoint(x: 63, y: 32), control: CGPoint(x: 83, y: 36))
+            path.addLine(to: CGPoint(x: 63, y: 24))
+            path.closeSubpath()
+        }
+        context.fill(glass, with: .color(Look.card))
+        liquid(in: glass, top: 50, color: Look.liquid)
+        stroke(glass)
+        let cap = Path(roundedRect: CGRect(x: 32, y: 7, width: 36, height: 17), cornerRadius: 4)
+        context.fill(cap, with: .color(Look.blush))
+        stroke(cap)
+        for x in [41.0, 50, 59] {
+            stroke(Path { $0.move(to: CGPoint(x: x, y: 12)); $0.addLine(to: CGPoint(x: x, y: 19)) }, width: 1.5)
+        }
+        // The label, which is the point of the whole feature.
+        let label = SketchBox(corner: 5).path(in: CGRect(x: 23, y: 60, width: 54, height: 42))
+        context.fill(label, with: .color(Look.card))
+        stroke(label, width: 2)
+        face(x: 50, y: 82)
+    }
+
     // MARK: Parts
 
-    private func stroke(_ path: Path, width: CGFloat = 3) {
+    func stroke(_ path: Path, width: CGFloat = 3) {
         context.stroke(path, with: .color(line), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
 

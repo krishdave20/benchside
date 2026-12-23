@@ -39,6 +39,15 @@ import Testing
     }
 
     @Test(arguments: [
+        ("Kan", "kanamycin", true), ("kanamycin", "KAN", true), ("Loading dye", "loading-dye", true),
+        ("kanamycin", "ampicillin", false), ("kanamycin plasmid prep", "kanamycin", false), ("", "", false),
+        ("?", "!", false),
+    ])
+    func namesForTheSameThing(a: String, b: String, isSame: Bool) {
+        #expect(lexicon.isSameName(a, b) == isSame)
+    }
+
+    @Test(arguments: [
         ("e coli", "E. coli"), ("ecoli", "E. coli"), ("DH5α", "DH5-alpha"),
         ("dh5 alpha", "DH5-alpha"), ("xgal", "X-gal"), ("β-mercaptoethanol", "beta-mercaptoethanol"),
         ("BME", "beta-mercaptoethanol"), ("mini prep", "miniprep"), ("od 600", "OD600"),

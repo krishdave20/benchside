@@ -35,6 +35,13 @@ import Testing
         await until { if case .answered = flow.conversation.phase { true } else { false } }
     }
 
+    @Test func aTimerWithoutATimeIsAskedAboutWithoutTheModel() async throws {
+        let flow = try makeFlow()
+        flow.submit(typed: "set a timer")
+        await until { if case .askingTime = flow.conversation.phase { true } else { false } }
+        #expect(model.asked.isEmpty)
+    }
+
     @Test func plainCommandsNeverReachTheModel() async throws {
         let flow = try makeFlow()
         flow.submit(typed: command)

@@ -10,7 +10,9 @@ is headed. So far:
   inputs, formula and warnings. Dilutions, molarity, percent solutions, agarose gels,
   antibiotics, OD600 and more.
 - Partly built: timers. The logic is there, the screens and alerts are not.
-- Not started: the session record, saved protocols and export.
+- Under way: saved protocols. The library, adding from text, the editor and following one step by
+  step are built. Voice for them, and sharing them, are not.
+- Not started: the session record and export.
 
 Check every number before you use it. Some defaults are estimates.
 
@@ -25,7 +27,8 @@ session that exports to markdown, CSV, or PDF.
 
 ## Privacy
 
-Speech recognition runs on the device. The app makes no network calls and has no accounts.
+Speech recognition runs on the device. The app makes no network calls.
+An account is optional and stays on the phone: no sign-in, no email and no password.
 Your session data stays on your phone until you export it.
 
 ## Scope

@@ -53,7 +53,7 @@ The names and numbers are placeholders. This is not a real protocol.
 
 A material has a `name`, and can have an `amount`, a `concentration` and `notes`.
 
-A step has a `name`, and can have `notes` and a `timer`.
+A step has a `name`, and can have `notes`, a `timer`, a `temperature` and a centrifuge `speed`.
 
 A timer is either one time, such as `"5 min"`, or a list of `stages` for a program with
 several parts. Each stage has:
@@ -62,6 +62,22 @@ several parts. Each stage has:
 - `steps`: each has a `time`, and can have a `name` and a `temperature`
 
 The `time` is a quantity, or `"hold"` to wait until someone moves on. It cannot be left out.
+
+## Starters
+
+A starter is a protocol that comes with the app. Its file ends in `.starter.json`, sits in
+`Benchside/Resources/Starters`, and has three more fields. All three are needed.
+
+| Field | Value |
+|---|---|
+| `source` | Text. Where the protocol comes from. It is shown with the protocol. |
+| `version` | A whole number from 1. Raise it with each change to the file. |
+| `fields` | List of the fields it is for: `microbiology`, `cellCulture`, `molecularBiology`, `proteinBiochemistry`, `chemistry`, `microscopyHistology`, `plantBiology`, `teachingLab` |
+
+A starter needs at least one step. Keep the file name once it has shipped, because copies point
+back to it. A file that breaks a rule is left out of the app, and a test fails on it.
+
+These fields are not allowed in other protocol files.
 
 ## Quantities
 
@@ -72,10 +88,12 @@ A quantity is a number, a space and a unit, in quotes: `"5 mL"`. Use a point for
 |---|---|
 | `time`, `timer` | s, min, h, d |
 | `temperature` | °C |
+| `speed` | rpm, × g |
 | `amount` | L, mL, µL, nL, kg, g, mg, µg, ng, pg, mol, mmol, µmol, nmol, pmol, fmol, U |
 | `concentration` | M, mM, µM, nM, pM, g/L, mg/mL, µg/µL, µg/mL, ng/µL, ng/mL, X, % w/v, % v/v, U/µL, U/mL, cells/mL, OD600 |
 
-Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`.
+Capitals matter. You can type `u` for `µ`, and a small `l` for liters, as in `ul`. `x g` works
+for `× g`. Erlen never turns rpm into × g, since that depends on the rotor.
 
 Erlen does not guess units. `"5"`, `"5 m"` and `"5 %"` are errors, because each could
 mean more than one thing.

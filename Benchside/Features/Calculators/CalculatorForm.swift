@@ -16,10 +16,12 @@ struct CalculatorForm: Equatable {
         var text: [String: String] = [:]
         var units: [String: String] = [:]
         var choice: String?
+        /// The saved bottle that the stock concentration came from.
+        var bottle: Stock?
     }
 
     let calculator: Calculator
-    private(set) var entries = Entries()
+    var entries = Entries()
 
     init(_ calculator: Calculator, remembering last: Entries? = nil) {
         self.calculator = calculator
@@ -37,16 +39,30 @@ struct CalculatorForm: Equatable {
     // MARK: Filling in
 
     func text(_ field: Field) -> String { entries.text[field.rawValue] ?? "" }
-    mutating func setText(_ text: String, for field: Field) { entries.text[field.rawValue] = text }
-    mutating func pick(_ choice: String?) { entries.choice = choice }
-    mutating func refill(from last: Entries) { entries = last }
-    mutating func clear() { entries.text = [:] }
+    mutating func setText(_ text: String, for field: Field) {
+        putBottleBackIfChanged { $0.entries.text[field.rawValue] = text }
+    }
+
+    mutating func pick(_ choice: String?) {
+        // Another antibiotic is another bottle. Its concentration must not stay behind.
+        if choice != entries.choice { putBottleBack() }
+        entries.choice = choice
+    }
+
+    mutating func clear() {
+        entries.text = [:]
+        entries.bottle = nil
+    }
 
     func unit(_ line: FormLine) -> UnitChoice? {
         line.units.first { $0.symbol == entries.units[line.field.rawValue] } ?? line.units.first
     }
 
     mutating func setUnit(_ unit: UnitChoice, for line: FormLine) {
+        putBottleBackIfChanged { $0.changeUnit(unit, for: line) }
+    }
+
+    private mutating func changeUnit(_ unit: UnitChoice, for line: FormLine) {
         entries.units[line.field.rawValue] = unit.symbol
         guard calculator.matchedFields.contains(line.field) else { return }
         for other in lines where other.field != line.field && calculator.matchedFields.contains(other.field) {
@@ -76,7 +92,7 @@ struct CalculatorForm: Equatable {
         }
         guard !isMissing else { return .incomplete }
         do {
-            return .done(try calculator.run(form, lexicon: lexicon))
+            return .done(namingBottle(in: try calculator.run(form, lexicon: lexicon)))
         } catch let error as CalculationError {
             return .refused(error)
         } catch {

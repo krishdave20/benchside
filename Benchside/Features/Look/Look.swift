@@ -24,7 +24,7 @@ enum Look {
     static func title(_ style: Font.TextStyle = .title) -> Font { .system(style, design: .serif, weight: .bold) }
     static func number(_ style: Font.TextStyle) -> Font { .system(style, design: .rounded, weight: .bold) }
 
-    private static func pair(_ light: UInt32, _ dark: UInt32) -> Color {
+    static func pair(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
     }
 }
@@ -62,19 +62,34 @@ struct SketchBox: Shape {
 
 /// Grid paper or chalkboard, behind every screen.
 struct PageBackground: View {
+    @AppStorage(PaperStyle.key) private var paper = PaperStyle.grid
+
     var body: some View {
+        // Read here, not in the drawing code, so a new choice redraws the page.
+        let paper = paper
         Canvas { context, size in
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Look.page))
-            var grid = Path()
-            for x in stride(from: 0, through: size.width, by: 22) {
-                grid.move(to: CGPoint(x: x, y: 0))
-                grid.addLine(to: CGPoint(x: x, y: size.height))
+            let columns = stride(from: 0, through: size.width, by: 22)
+            let rows = stride(from: 0, through: size.height, by: 22)
+            switch paper {
+            case .grid, .lined:
+                var lines = Path()
+                for x in columns where paper == .grid {
+                    lines.move(to: CGPoint(x: x, y: 0))
+                    lines.addLine(to: CGPoint(x: x, y: size.height))
+                }
+                for y in rows {
+                    lines.move(to: CGPoint(x: 0, y: y))
+                    lines.addLine(to: CGPoint(x: size.width, y: y))
+                }
+                context.stroke(lines, with: .color(Look.grid), lineWidth: 1)
+            case .dots:
+                var dots = Path()
+                for x in columns {
+                    for y in rows { dots.addEllipse(in: CGRect(x: x - 1.5, y: y - 1.5, width: 3, height: 3)) }
+                }
+                context.fill(dots, with: .color(Look.grid))
             }
-            for y in stride(from: 0, through: size.height, by: 22) {
-                grid.move(to: CGPoint(x: 0, y: y))
-                grid.addLine(to: CGPoint(x: size.width, y: y))
-            }
-            context.stroke(grid, with: .color(Look.grid), lineWidth: 1)
             let margin = Path(CGRect(x: 9, y: -2, width: 0.5, height: size.height + 4))
             context.stroke(margin, with: .color(Look.margin), lineWidth: 1.5)
         }
@@ -83,15 +98,21 @@ struct PageBackground: View {
     }
 }
 
+extension EnvironmentValues {
+    /// True during a bench session. Buttons are then larger, for gloves.
+    @Entry var atBench = false
+}
+
 /// A hand-drawn outline button.
 struct InkButtonStyle: ButtonStyle {
     var isProminent = false
+    @Environment(\.atBench) private var atBench
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.headline, design: .rounded, weight: .bold))
+            .font(.system(atBench ? .title3 : .headline, design: .rounded, weight: .bold))
             .padding(.horizontal, 18)
-            .frame(minHeight: 48)
+            .frame(minHeight: atBench ? 64 : 48)
             .foregroundStyle(isProminent ? Look.onAccent : Look.ink)
             .background(isProminent ? Look.accent : Look.card, in: SketchBox(corner: 16))
             .overlay { SketchBox(corner: 16).stroke(Look.ink, lineWidth: Look.line) }

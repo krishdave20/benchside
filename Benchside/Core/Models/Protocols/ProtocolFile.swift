@@ -20,6 +20,8 @@ enum ProtocolFile {
         /// Written by a later version of the app.
         case newerFormat(Int)
         case missing, blank, unknownField
+        /// Not one of the values this field can have.
+        case unknownChoice(String)
         case givenTwice(field: String)
         case wrongKind(expected: Kind)
         /// Quantities are a number, a space and a unit.
@@ -30,11 +32,19 @@ enum ProtocolFile {
         /// A real unit, but for something else, such as mL for a time.
         case wrongUnit(String)
         case notPositive
+        /// Below absolute zero.
+        case tooCold
         case badTimer(TimerRun.Problem)
     }
 
     /// Reads one protocol. It gets a new ID and starts at version 1. Throws `ReadError`.
     static func read(_ data: Data) throws -> BenchProtocol {
+        try BenchProtocol(content(open(data)))
+    }
+
+    /// The fields of the whole file, once it is known to be a protocol this version can read.
+    /// `extra` names fields that are allowed on top of the usual ones.
+    static func open(_ data: Data, extra: Set<String> = []) throws -> Fields {
         guard let json = try? JSONDecoder().decode(JSONValue.self, from: data) else {
             throw ReadError(problem: .notJSON)
         }
@@ -47,12 +57,15 @@ enum ProtocolFile {
         // Before anything else, since a later format may have fields this one does not.
         guard version <= formatVersion else { throw file.error("formatVersion", .newerFormat(version)) }
         guard version > 0 else { throw file.error("formatVersion", .badNumber("\(version)")) }
-        try file.allowOnly(["format", "formatVersion", "name", "notes", "materials", "steps"])
-        return try BenchProtocol(
-            ProtocolContent(
-                name: file.name("name"), notes: file.optionalText("notes") ?? "",
-                materials: file.has("materials") ? file.list("materials", each: "material").map(material) : [],
-                steps: file.list("steps", each: "step").map(step)))
+        try file.allowOnly(extra.union(["format", "formatVersion", "name", "notes", "materials", "steps"]))
+        return file
+    }
+
+    static func content(_ file: Fields) throws -> ProtocolContent {
+        try ProtocolContent(
+            name: file.name("name"), notes: file.optionalText("notes") ?? "",
+            materials: file.has("materials") ? file.list("materials", each: "material").map(material) : [],
+            steps: file.list("steps", each: "step").map(step))
     }
 
     private static func material(_ fields: Fields) throws -> Material {
@@ -65,12 +78,26 @@ enum ProtocolFile {
     }
 
     private static func step(_ fields: Fields) throws -> ProtocolStep {
-        try fields.allowOnly(["name", "notes", "timer"])
+        try fields.allowOnly(["name", "notes", "timer", "temperature", "speed"])
         let step = try ProtocolStep(
             name: fields.name("name"), notes: fields.optionalText("notes") ?? "",
-            timer: fields.has("timer") ? timer(in: fields) : nil)
-        if case .badTimer(let reason) = step.problem { throw fields.error("timer", .badTimer(reason)) }
-        return step
+            timer: fields.has("timer") ? timer(in: fields) : nil,
+            temperature: fields.quantity("temperature", as: [Temperature.self]) as? Temperature,
+            speed: speed(in: fields))
+        switch step.problem {
+        case .badTimer(let reason): throw fields.error("timer", .badTimer(reason))
+        case .badTemperature: throw fields.error("temperature", .tooCold)
+        case .badSpeed: throw fields.error("speed", .notPositive)
+        case .noName, nil: return step
+        }
+    }
+
+    private static func speed(in step: Fields) throws -> SpinSpeed? {
+        switch try step.quantity("speed", as: [RotationalSpeed.self, CentrifugalForce.self]) {
+        case let speed as RotationalSpeed: .rpm(speed)
+        case let force as CentrifugalForce: .force(force)
+        default: nil
+        }
     }
 
     private static func timer(in step: Fields) throws -> TimerProgram {

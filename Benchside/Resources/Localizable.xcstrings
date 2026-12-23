@@ -651,72 +651,6 @@
         }
       }
     },
-    "empty.notebook.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The session log isn't built yet. Results stay on the Bench tab until the next one."
-          }
-        }
-      }
-    },
-    "empty.notebook.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shh! The plate is asleep."
-          }
-        }
-      }
-    },
-    "empty.protocols.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It eats protocols. They aren't built yet, so it's having a nap. Back soon!"
-          }
-        }
-      }
-    },
-    "empty.protocols.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This clipboard is hungry!"
-          }
-        }
-      }
-    },
-    "empty.timers.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timers aren't built yet. The thermocycler will have to beep for itself."
-          }
-        }
-      }
-    },
-    "empty.timers.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nobody is counting yet."
-          }
-        }
-      }
-    },
     "error.chooseForm" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2004,6 +1938,83 @@
         }
       }
     },
+    "handsFree.goAhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go ahead!"
+          }
+        }
+      }
+    },
+    "handsFree.off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\" instead of tapping."
+          }
+        }
+      }
+    },
+    "handsFree.on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening for \"Hey Erlen\". The screen stays on."
+          }
+        }
+      }
+    },
+    "handsFree.paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not listening right now. Tap the flask to start again."
+          }
+        }
+      }
+    },
+    "handsFree.reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\" to answer"
+          }
+        }
+      }
+    },
+    "handsFree.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hands-free"
+          }
+        }
+      }
+    },
+    "handsFree.waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say \"Hey Erlen\"!"
+          }
+        }
+      }
+    },
     "idle.example" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2054,7 +2065,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This flask believes in you!"
+            "value" : "This flask believes in you!!!"
           }
         }
       }
@@ -2077,6 +2088,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bring the tubes. The math is handled!"
+          }
+        }
+      }
+    },
+    "idle.title.4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gloves on... here goes!"
+          }
+        }
+      }
+    },
+    "idle.title.5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fifteen or FIFTY?! Erlen will check."
+          }
+        }
+      }
+    },
+    "idle.title.6" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who took the good pipette?!"
+          }
+        }
+      }
+    },
+    "idle.title.7" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today it works the FIRST TIME?!?!"
+          }
+        }
+      }
+    },
+    "idle.title.8" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hands... but SO much enthusiasm!"
           }
         }
       }
@@ -2285,7 +2351,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is what I think you meant."
+            "value" : "Is that what you meant?"
           }
         }
       }
@@ -2560,7 +2626,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The session log isn't built yet."
+            "value" : "The last entry is in the Notebook tab."
           }
         }
       }
@@ -2582,7 +2648,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notes can't be saved yet. Write this one down."
+            "value" : "That note couldn't be saved. Write this one down."
           }
         }
       }
@@ -2593,7 +2659,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Protocols aren't built yet. Nothing was started."
+            "value" : "Protocols don't work by voice yet. Try the Protocols tab."
           }
         }
       }
@@ -2626,7 +2692,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timers aren't built yet. Nothing was started."
+            "value" : "That timer didn't work. Nothing was started."
           }
         }
       }
@@ -2835,7 +2901,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your phone has great ears!"
+            "value" : "Your phone has GREAT ears!"
           }
         }
       }
@@ -3045,94 +3111,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concentration by well"
-          }
-        }
-      }
-    },
-    "settings.about" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
-          }
-        }
-      }
-    },
-    "settings.about.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A research and teaching tool. Not for clinical or diagnostic use, or for dosing people or animals. Check every number before it goes in a tube."
-          }
-        }
-      }
-    },
-    "settings.look" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page"
-          }
-        }
-      }
-    },
-    "settings.look.dark" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chalkboard"
-          }
-        }
-      }
-    },
-    "settings.look.light" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notebook"
-          }
-        }
-      }
-    },
-    "settings.look.system" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Match phone"
-          }
-        }
-      }
-    },
-    "settings.privacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speech stays on this phone. The app never goes online."
-          }
-        }
-      }
-    },
-    "settings.voice" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice"
           }
         }
       }
@@ -4738,7 +4716,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They sound like a robot with a cold. Better ones are a free download from Apple."
+            "value" : "They sound like a robot with a cold... Better ones are a free download from Apple."
           }
         }
       }
@@ -4771,7 +4749,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get a nicer voice!"
+            "value" : "Get a nicer voice!!!"
           }
         }
       }
@@ -4860,83 +4838,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ is %2$@. Under %3$@ is hard to pipette."
-          }
-        }
-      }
-    },
-    "handsFree.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hands-free"
-          }
-        }
-      }
-    },
-    "handsFree.on" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listening for \"Hey Erlen\". The screen stays on."
-          }
-        }
-      }
-    },
-    "handsFree.off" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\" instead of tapping."
-          }
-        }
-      }
-    },
-    "handsFree.waiting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\"!"
-          }
-        }
-      }
-    },
-    "handsFree.reply" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Say \"Hey Erlen\" to answer"
-          }
-        }
-      }
-    },
-    "handsFree.goAhead" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go ahead!"
-          }
-        }
-      }
-    },
-    "handsFree.paused" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not listening right now. Tap the flask to start again."
           }
         }
       }

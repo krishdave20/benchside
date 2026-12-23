@@ -22,6 +22,8 @@ import Observation
     /// Another screen is using the sound, such as the voice previews. Separate from mute, so that
     /// closing that screen cannot undo what the person chose.
     var isHeld = false
+    /// The app is in the background, or on a tab without the read-back.
+    @ObservationIgnored var isAway = false
     /// When the calculation goes ahead by itself. The screen draws this as a shrinking line.
     private(set) var window: ClosedRange<Date>?
     var showsPermissionIntro = false
@@ -31,6 +33,8 @@ import Observation
     @ObservationIgnored let phrases: [String]
     /// Nil on phones without Apple's language model. The rules then work alone.
     @ObservationIgnored let interpreter: (any Interpreting)?
+    /// Does what is asked for that is not a calculation. Nil if it can't, and the app says so.
+    @ObservationIgnored var carryOut: (@MainActor (Intent) -> Conversation.Reply?)?
     @ObservationIgnored let wait: @MainActor (Wait) async -> Void
     /// True when a timed window would be unfair, such as with VoiceOver on.
     @ObservationIgnored private let alwaysNeedsYes: @MainActor () -> Bool
@@ -119,6 +123,11 @@ import Observation
 
     /// The app went to the background. Nothing may happen that the person cannot see.
     func leaveScreen() {
+        isAway = true
+        closeMicrophone()
+    }
+
+    func closeMicrophone() {
         stopEverything()
         conversation.requireYes()
     }
@@ -180,6 +189,7 @@ import Observation
 
     /// Reads the phase aloud, then waits for whatever it needs.
     func present(turnsLeft: Int) async {
+        if case .ready(let intent) = conversation.phase { conversation.finish(carryOut?(intent)) }
         if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
         if !isSilent, let line = spokenText.line(for: conversation.phase) {
             activity = .speaking
@@ -197,7 +207,7 @@ import Observation
             } else {
                 await takeTurn(canGoAhead: true, turnsLeft: turnsLeft)
             }
-        case .proposed, .asking:
+        case .proposed, .asking, .suggested, .askingTime, .askingNote:
             if !isSilent, turnsLeft > 0 { await takeTurn(canGoAhead: false, turnsLeft: turnsLeft) }
         default: break
         }
@@ -265,7 +275,7 @@ import Observation
         do {
             for try await transcript in stream {
                 guard !Task.isCancelled else { return .nothing }
-                if transcript.isFinal, let pick = conversation.parser.pick(from: transcript.readings), !pick.text.isEmpty {
+                if transcript.isFinal, let pick = pick(from: transcript), !pick.text.isEmpty {
                     text = pick.text
                     isContested = pick.isContested
                     conversation.requireYes()
@@ -288,6 +298,12 @@ import Observation
         }
         if !text.isEmpty { return .words(text) }
         return windowPassed ? .windowPassed : .nothing
+    }
+
+    /// A note keeps the likeliest words. The parser would look for a request in them.
+    private func pick(from transcript: Transcript) -> IntentParser.Pick? {
+        if conversation.isTakingNote { return .init(text: transcript.text, isContested: false) }
+        return conversation.parser.pick(from: transcript.readings)
     }
 
     func finishListening() {

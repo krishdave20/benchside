@@ -9,6 +9,7 @@ extension VoiceFlow {
     func setHandsFree(_ isOn: Bool) {
         guard isOn != isHandsFree else { return }
         isHandsFree = isOn
+        if isOn { isAway = false }
         if !isOn {
             // Only the waiting stops. An exchange that is under way finishes by itself.
             if activity == .waiting { stopEverything() }
@@ -21,6 +22,7 @@ extension VoiceFlow {
 
     /// The Bench screen is in front again. `isOn` is what the person chose last time.
     func returnToScreen(handsFree isOn: Bool) {
+        isAway = false
         guard isOn, !listener.hasToAskPermission, activity == .still else { return }
         isHandsFree = true
         resumeWaiting()
@@ -32,19 +34,19 @@ extension VoiceFlow {
     func setMuted(_ isOn: Bool) {
         guard isOn != isMuted else { return }
         isMuted = isOn
-        if isOn { leaveScreen() } else { resumeWaiting() }
+        if isOn { closeMicrophone() } else { resumeWaiting() }
     }
 
     /// For a screen that plays its own sound. Nothing starts waiting until it lets go.
     func setHeld(_ isOn: Bool) {
         guard isOn != isHeld else { return }
         isHeld = isOn
-        if isOn { leaveScreen() } else { resumeWaiting() }
+        if isOn { closeMicrophone() } else { resumeWaiting() }
     }
 
     /// Waits for the name again if it should be doing that and is not. Safe to call at any time.
     func resumeWaiting() {
-        guard isHandsFree, !isMuted, !isHeld, !listener.hasToAskPermission, activity == .still else { return }
+        guard isHandsFree, !isMuted, !isHeld, !isAway, !listener.hasToAskPermission, activity == .still else { return }
         startWaiting()
     }
 
@@ -88,6 +90,7 @@ extension VoiceFlow {
     /// What is heard without the name stays in this function. It is never shown, kept or logged.
     private func listenForName() async -> Call {
         var command: String?
+        isContested = false
         activity = .waiting
         let stream = listener.listen(for: WakeName.phrases + phrases, isHandsFree: true)
         // The recognizer has a time limit, so it is stopped and started again before that.
@@ -107,12 +110,14 @@ extension VoiceFlow {
                 let commands = transcript.readings.compactMap {
                     WakeName.command(in: $0, wasHeard: transcript.hasName)
                 }
-                if let pick = conversation.parser.pick(from: commands), pick.text != command {
-                    let words = pick.text
+                if let pick = conversation.parser.pick(from: commands) {
+                    // Also when the words are the same, because other guesses may have joined them.
                     isContested = pick.isContested
-                    command = words
-                    activity = .listening(words)
-                    startTimer(.silence) { $0.finishListening() }
+                    if pick.text != command {
+                        command = pick.text
+                        activity = .listening(pick.text)
+                        startTimer(.silence) { $0.finishListening() }
+                    }
                 }
                 if transcript.isFinal { break }
             }

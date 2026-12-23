@@ -5,6 +5,7 @@ import SwiftUI
 struct CalculatorShelf: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            BenchTools().padding(.bottom, 10)
             Text(Copy.text("calc.bench.title"))
                 .font(Look.title(.title2))
                 .accessibilityAddTraits(.isHeader)
@@ -20,6 +21,7 @@ struct CalculatorShelf: View {
 
 enum CalculatorPage: Hashable {
     case all
+    case group(Calculator.Group)
     case one(Calculator)
 }
 
@@ -28,9 +30,11 @@ extension View {
         navigationDestination(for: CalculatorPage.self) { page in
             switch page {
             case .all: CalculatorList()
+            case .group(let group): CalculatorGroupPage(group: group)
             case .one(let calculator): CalculatorView(calculator: calculator, lexicon: lexicon)
             }
         }
+        .benchToolPages(lexicon: lexicon)
     }
 }
 

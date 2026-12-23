@@ -8,6 +8,7 @@ struct CalculatorView: View {
     @State private var form: CalculatorForm
     @State private var waitingLine = Int.random(in: 1...3)
     @FocusState private var focus: Field?
+    @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let last: CalculatorForm.Entries?
@@ -26,9 +27,10 @@ struct CalculatorView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(form.lines) { line in
                         FormLineView(line: line, form: $form, lexicon: lexicon, focus: $focus)
+                        if line.field == form.calculator.stockField { BottleOffer(form: $form, lexicon: lexicon) }
                     }
                     if form.isEmpty, let last {
-                        Button(Copy.text("calc.refill")) { form.refill(from: last) }.buttonStyle(InkButtonStyle())
+                        Button(Copy.text("calc.refill")) { form.refill(from: last, bottles: shelf.items) }.buttonStyle(InkButtonStyle())
                     }
                 }
                 .sketchCard()
@@ -40,6 +42,7 @@ struct CalculatorView: View {
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .animation(reduceMotion ? nil : .snappy, value: form.lines.count)
+        .animation(reduceMotion ? nil : .bouncy, value: form.bottle)
         .navigationTitle(Copy.text("calc.name.\(form.calculator.rawValue)"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -50,7 +53,7 @@ struct CalculatorView: View {
         }
         // The number pad covers the answer, so while it is up the answer also sits above it.
         .safeAreaInset(edge: .bottom) {
-            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome)) }
+            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle) }
         }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
         .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
@@ -90,7 +93,7 @@ struct CalculatorView: View {
             .sketchCard()
     }
 
-    private var reagent: String? { form.calculator == .antibiotic ? form.entries.choice : nil }
+    private var reagent: String? { form.calculator == .antibiotic ? form.entries.choice : form.bottle?.name }
 
     private func name(_ field: Field) -> String {
         form.lines.first { $0.field == field }?.label.map { Copy.text($0) } ?? text.name(field)
@@ -151,10 +154,7 @@ private struct FormLineView: View {
             .monospacedDigit()
             .keyboardType(isWhole ? .numberPad : .decimalPad)
             .focused(focus, equals: line.field)
-            .frame(minHeight: 52)
-            .padding(.horizontal, 14)
-            .background { SketchBox(corner: 14).fill(focus.wrappedValue == line.field ? Look.highlighter.opacity(0.35) : .clear) }
-            .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: focus.wrappedValue == line.field ? Look.line : 1.5) }
+            .inkField(isFocused: focus.wrappedValue == line.field)
             .accessibilityLabel(name)
             .accessibilityHint(line.usual.map { $0.isEmpty ? Copy.text("calc.optional") : Copy.text("calc.usual.label", $0) } ?? "")
     }
@@ -208,23 +208,5 @@ private struct FormLineView: View {
 
     private func title(_ option: String) -> String {
         option == Calculator.otherReagent ? Copy.text("calc.other") : option
-    }
-}
-
-private struct MenuLabel: View {
-    let text: String
-    var fills = false
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Text(text).font(Look.number(.headline)).lineLimit(fills ? 2 : 1)
-            if fills { Spacer(minLength: 0) }
-            Image(systemName: "chevron.up.chevron.down").font(.caption.bold()).foregroundStyle(Look.accent)
-        }
-        .padding(.horizontal, 12)
-        .frame(minWidth: 92, maxWidth: fills ? .infinity : nil, minHeight: 52)
-        .foregroundStyle(Look.ink)
-        .overlay { SketchBox(corner: 14).stroke(Look.ink, lineWidth: 1.5) }
-        .contentShape(Rectangle())
     }
 }

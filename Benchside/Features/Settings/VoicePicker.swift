@@ -13,35 +13,29 @@ struct VoicePicker: View {
     }
 
     var body: some View {
-        List {
+        SettingsScroll(title: "settings.voice") {
             if voices.options.isEmpty {
-                Text(Copy.text("voice.none")).listRowBackground(Look.card)
+                Text(Copy.text("voice.none")).sketchCard()
             } else {
                 if voices.hasOnlyBasicVoices { basicOnly }
-                Section {
-                    row(title: Copy.text("voice.best"), detail: voices.options.first?.name ?? "", id: nil)
-                    ForEach(voices.options) { voice in
-                        row(title: voice.name, detail: detail(voice), id: voice.id)
-                    }
+                // The first row has no voice of its own: it means the best one there is.
+                InkSheet(items: [Choice(voice: nil)] + voices.options.map { Choice(voice: $0) }) { row($0.voice) }
+                if !voices.hasOnlyBasicVoices {
+                    SettingsSection(title: "voice.more") { Text(Copy.text("voice.steps")).sketchCard() }
                 }
-                .listRowBackground(Look.card)
-            }
-            if !voices.hasOnlyBasicVoices {
-                Section(Copy.text("voice.more")) { Text(Copy.text("voice.steps")) }
-                    .listRowBackground(Look.card)
             }
         }
-        .foregroundStyle(Look.ink)
-        .scrollContentBackground(.hidden)
-        .background { PageBackground() }
-        .navigationTitle(Copy.text("settings.voice"))
-        .navigationBarTitleDisplayMode(.inline)
         .task { await voices.refresh() }
         .onDisappear { stop() }
     }
 
+    private struct Choice: Identifiable {
+        let voice: VoiceOption?
+        var id: String { voice?.id ?? "" }
+    }
+
     private var basicOnly: some View {
-        Section {
+        VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 14) {
                 Labware(kind: .tube, mood: .unsure).frame(height: 76)
                 VStack(alignment: .leading, spacing: 6) {
@@ -51,28 +45,21 @@ struct VoicePicker: View {
             }
             Text(Copy.text("voice.steps"))
         }
-        .listRowBackground(Look.card)
+        .sketchCard()
     }
 
-    private func row(title: String, detail: String, id: String?) -> some View {
-        Button {
-            voices.chosenID = id
+    private func row(_ voice: VoiceOption?) -> some View {
+        ChoiceRow(isChosen: voices.chosenID == voice?.id) {
+            voices.chosenID = voice?.id
             play()
         } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).fontWeight(.semibold)
-                    Text(detail).font(.subheadline).foregroundStyle(Look.faintInk)
-                }
-                Spacer()
-                if voices.chosenID == id {
-                    Image(systemName: "checkmark").fontWeight(.bold).foregroundStyle(Look.accent)
-                }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(voice?.name ?? Copy.text("voice.best")).fontWeight(.semibold)
+                Text(voice.map(detail) ?? voices.options.first?.name ?? "")
+                    .font(.subheadline)
+                    .foregroundStyle(Look.faintInk)
             }
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(voices.chosenID == id ? .isSelected : [])
     }
 
     private func detail(_ voice: VoiceOption) -> String {

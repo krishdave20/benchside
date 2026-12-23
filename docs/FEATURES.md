@@ -52,6 +52,110 @@ How to keep it that way:
 - **Before adding anything visible,** say what it joins or replaces. If a screen has more than about
   six choices, group or cut.
 
+## One list of locations (asked for by the user, 23 December 2026)
+
+Anything that can be stored has an optional location: stocks first, then tubes, plates, freezer
+boxes, kits and thaw counts. The person makes a location once and picks the same one everywhere.
+
+- One saved list and one picker for the whole app. Things keep the location's id, not a copy of its
+  name, so a rename shows everywhere. A location can be inside another, such as a box in a freezer.
+- A new one can be added from the picker. A name that is nearly the same offers the existing one.
+- Deleting a location never deletes what is in it.
+- Locations are managed in Settings, My lab.
+- Built for touch: the list, the picker, and a page for each location that shows what is in it. My
+  stocks uses them. Deleting an empty location offers Undo. Deleting one with something in it asks
+  first, and can move the things somewhere else.
+- `LocationBook` in Core holds the list. A new kind of thing joins by having a `location` (`Stored`)
+  and by being named in `BenchsideApp`.
+- The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
+
+## Date made and initials (asked for by the user, 23 December 2026)
+
+Each bottle in My stocks has the date it was made and the maker's initials, like a real label.
+This is for stocks only.
+
+- The date fills in as today and can be changed. It is a calendar day, never in the future.
+- The initials fill in from the person's name and can be changed for each bottle. The name is optional
+  and stays on the phone.
+- Bottles saved before this have neither, and the app never guesses them.
+- The date helps tell two bottles apart. The app does not say when something has expired.
+- Built: `CalendarDay`, `Profile` and `ProfileKeeper` in Core. Until Settings can show the name, the
+  first initials typed on a bottle are remembered for the next one.
+
+## More AI, never for calculations (asked for by the user, 23 December 2026)
+
+Apple's on-device model does more than reword commands. It leads whenever words are the hard part:
+
+- Talking: free questions, follow-ups, and replies in Erlen's own voice that don't repeat.
+- Context: it is told about the session, timers, last result and last topic, and picks which of the
+  app's actions fits.
+- Writing: tidy a brain dump, sum up a session, suggest a title, search the Notebook by meaning.
+
+The calculators do every sum. Amounts, times and units come from them, from saved data or from what
+the person said, and code checks that before anything is shown, spoken or saved. General answers
+about lab work are marked as such and give no amounts. Common commands still skip the model, so they
+stay quick, and everything still works on a phone without it. It stays on the phone: no servers, no
+Private Cloud Compute.
+
+## Change or remove anything (asked for by the user, 23 December 2026)
+
+Whatever a person makes in Erlen, they can edit and delete: notes, entries, sessions, stocks,
+locations, tubes, plates, protocols and steps. By swipe, from a visible menu, and by voice.
+
+- One small thing goes at once, with an Undo for a few seconds.
+- Something that holds other things asks first and says what goes with it or what stays.
+
+## Animations like the website's (asked for by the user, 23 December 2026)
+
+Lines that draw themselves, liquid that sloshes, labware that hops and lands, a swipe of highlighter.
+Short and playful, never blocking a tap or moving behind numbers, off with Reduce Motion.
+
+The look stays inked by hand: thick outlines, flat fill, serif titles, roomy rows on one sheet. No
+glows, soft shadows or glass.
+
+## A calmer Bench screen (asked for by the user, 23 December 2026)
+
+The user found the home screen cluttered. Each side has one main thing and at most six things to
+press, not counting the tab bar. Calculators, My stocks, and tubes and plates share one Tools page.
+
+## Everything works by voice too (asked for by the user, 23 December 2026)
+
+Whatever can be made, found, changed or finished by touch can also be done by saying it. Touch
+stays complete on its own, so voice is never the only way.
+
+- **Make things:** "Add a bottle of kan, 50 mg per mL, in the door of the 4 degree fridge." "New
+  location, box A in freezer 2." "Start a rack of 12 tubes." "New protocol called miniprep."
+- **Find things:** "Where's my kan?" "What's in box A?" "Which wells are left?"
+- **Use things:** "Dilute my kan to 50 micrograms per mL in 250 mL." "Next step." "Start a session."
+- **Change things:** "Move the kan to freezer 2." "Rename box A to primers." "Scratch that."
+
+Rules:
+
+- Before anything is saved, Erlen shows and says what it heard, and waits for a yes. A plain note
+  or a timer can go ahead with an undo.
+- If something is missing, it asks for that one thing. Optional things, such as a location, are not
+  asked for. It never fills in a concentration, amount or unit that nobody said.
+- If two things match, it asks which one. It never picks between two bottles.
+- Deleting always needs a yes, and the read-back says what will be deleted.
+- It uses the names the person gave their own bottles, locations and protocols.
+- What it made by voice opens in the same form as by touch, to check or finish by hand.
+
+### Talk outside the lab: brain dump (asked for by the user, 23 December 2026)
+
+Erlen can be spoken to anywhere, not only in a session. Out of the lab the person can ramble for
+minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
+
+- One tap starts it, and it keeps going through pauses until the person says or taps done.
+- The exact words are always saved as a note first. They are saved as they come, so a call or a
+  crash loses little.
+- Then Erlen offers to sort it: to-dos, things for plan my day, questions for my PI, ideas, and
+  plain notes. The person keeps, changes or drops each one. Nothing is filed without a yes.
+- Sorting uses Apple's on-device model. On a phone without it, the note is saved and can be tagged by
+  hand. A sorted item keeps the person's meaning and adds no numbers or facts.
+- "Let me ramble" and "brain dump" start it by voice. Commands inside a brain dump are not carried
+  out. They become suggestions.
+- It lives in the Notebook with the other notes. The sound is not kept.
+
 ## Next: a lab buddy, not a command line (asked for by the user, 22 December 2026)
 
 This comes before anything else on the list. Voice is a shortcut for when your hands are
@@ -59,7 +163,7 @@ full. It is never the only way to do something.
 
 1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
    digest and a master mix still need forms, because they take a sequence or a list.
-   Protocols need a library, an editor and a screen to follow.
+   Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** On iOS 26 and later, two of Apple's on-device models listen
    together, and the parser picks the guess that makes sense. Two good guesses that disagree
    always need a yes. A custom language model (`SFCustomLanguageModelData`) was tried and got
@@ -103,8 +207,17 @@ full. It is never the only way to do something.
 The user approved all of these. Phase 0 unless marked. Build the first three first, in order.
 
 1. **My stocks.** Save your own bottles once: name, concentration, and an optional note such as
-   where it is kept. Calculators and voice then use your stock, and always show which one they
+   which prep it was. Calculators and voice then use your stock, and always show which one they
    used. With two bottles of the same thing, ask. Never guess a concentration.
+   - Built for touch: a shelf on the Bench tab to add, change and delete bottles, kept on the
+     phone only. Dilution, serial dilution and antibiotic calculators offer them. The person
+     always picks, even from one. The bottle is named next to the field, over the number pad and
+     in the result. Typing over the number, or choosing another antibiotic, lets go of it.
+     With no bottles saved, the calculators show nothing about them.
+   - The antibiotic calculator matches names through the lexicon, so "Kan" is kanamycin. Only the
+     whole name counts. A bottle in X or molar units is refused there, with the reason.
+   - Not yet: voice. `StockLookup` in Core is ready for it. Enzyme units and ng/µL are not
+     offered, because no calculator takes them as a stock.
 2. **"Did I already add that?"** Tap each tube or well as you fill it. Big targets for gloves,
    undo, and your place is kept if the phone locks or the app closes. This is the plate place
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
@@ -148,6 +261,36 @@ The home screen has two sides, and starting a bench session moves between them.
 - Ending one shows a short recap and any loose ends: timers still running, unfinished tubes.
 - A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
   does not end a session by itself, and timers keep running after one ends.
+
+Built so far (23 December 2026):
+
+- **The record.** `Session` and `LogEntry` in Core. A session holds calculations, notes, timers,
+  protocol steps and single readings. Values stay typed with their unit and get a label, so search
+  can match "annealing temperature" to 58 °C. A correction keeps what the entry said before. Every
+  change is saved at once, and a session that was cut off is still running when the app opens again.
+- **Start and end.** Ending shows how long it took, what was done and which timers are still going.
+  After six quiet hours with no timer running, the Bench tab asks if you are still there. It offers
+  to end the session at the time of the last entry. Six hours is this app's own choice.
+- **Two sides of the Bench tab.** Out of the lab: Erlen, one button to start a session, and Tools.
+  In a session: the time so far, running timers, and three large buttons for Timer, Note and Tools.
+  One bar at the bottom of both has the microphone, typing and hands-free.
+- **Tools.** The calculators used last, then the rest in groups.
+- **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
+  for a question to ask, the end of the day, and words that were spoken. A note needs no session.
+- A calculation can name the saved bottle it used, for the compare screen later.
+- **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
+  entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
+  entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
+  entry about a timer leaves the timer running, and the entry is not written down again. Notes can
+  be edited, which keeps what they said before, and a session can have a name.
+
+Not yet:
+
+- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
+  have to call `SessionLog.add`.
+- Notes and timers by voice, photos and tubes in the record
+- Search, sharing and adding a note to a past session, on screen
+- Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
 
@@ -209,6 +352,30 @@ choice has a good default, so nobody has to open it.
 
 Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
 stays easy to read.
+
+Built so far (23 December 2026):
+
+- **First page.** Erlen stands on his bench under a speech bubble, as on the website. A poke gets
+  the website's next reply, with its face and move. Under him are what he wears (plain, goggles,
+  party hat) and four liquids. Then My lab (My name, My stocks), and Erlen (About Erlen, Look and
+  fun, Voice, Features, What's new). The foot of the page has the app's name, a link to the website,
+  a privacy line, one joke, and the version and build.
+- **My name.** A name and initials, both optional. The initials come from the name until others are
+  typed.
+- **The website link** opens in the browser. The app itself still never goes online. The address is
+  in `AppFacts.swift` only.
+- **Look and fun.** Page color, paper (grid, lined, dots), and three switches: jokes, extra
+  excitement and little movements.
+- **Little movements.** Hops, wobbles and sloshing, on at first. Off keeps the drawings still, the
+  same as Reduce Motion, which always wins. Anything playful asks `staysStill` in `Features/Look`.
+- **Jokes.** One switch on that page, on at first. Off swaps every friendly line for a plain one,
+  kept in `Plain.xcstrings` under the same name. A test fails if a line that cheers has no plain one.
+- **About Erlen.** The name, the parents, what he is good and bad at, privacy, and what the app is for.
+- **Features and What's new.** Only what works. No extra is built yet, so there are no switches.
+
+Not yet: lab coat, the flask's own name, accent color, app icon,
+choosing the tools on each home screen, sounds and haptics, how chatty Erlen is, fields, usual units
+and values.
 
 ## Second batch from the user, 22 December 2026
 
@@ -388,6 +555,43 @@ methods draft and the recap.
 - "Repeat the last calculation for twenty mils"
 
 ## Timers and protocols (stage 5)
+
+Built so far:
+
+- **The library.** Search looks in names, notes and steps. Favorites come first. One "Add a
+  protocol" button leads to paste, type or open a file, or writing it step by step. Rename,
+  duplicate, delete and favorite are in one menu, the same on the list and on the page.
+- **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
+  Markdown heading becomes the name, later headings and lines under a list item become notes. The
+  line itself is kept word for word.
+- **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
+  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+- **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
+  an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
+  seconds. One save is one new version. rpm and × g are never turned
+  into each other.
+- **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  "Something went wrong" saves a note, with or without starting the step again. A step marked done
+  by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
+  closes, and a protocol has one run under way at a time.
+- **Changes during a run.** Steps still to do can be changed, moved and added. They belong to that run
+  only. The last page offers to save them to the protocol or as a new one.
+- **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
+  During a bench session, each settled step and note goes into the session too.
+- **The starter shelf.** Protocols that come with the app, for the person's fields, above their own.
+  Opening one makes their own copy, with its source on the page. The copy can be edited, deleted and
+  put back as it was when opened. Starters can be hidden, one or all, and brought back from "Add a
+  protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
+  the content comes from the user, with sources.
+
+Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+was done.
+
+The plan:
 
 - Follow-along mode for any saved protocol. It reads each step aloud, starts that step's
   timer if it has one, and waits for "next".

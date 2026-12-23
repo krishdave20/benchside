@@ -1,0 +1,53 @@
+import SwiftUI
+
+/// One session from start to end.
+struct SessionView: View {
+    let id: Session.ID
+    @State private var toDelete: Session?
+    @State private var isNaming = false
+    @State private var name = ""
+    @Environment(SessionLog.self) private var log
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let text = SessionText()
+
+    var body: some View {
+        List {
+            if let session = log[id] {
+                SessionCounts(session: session).onSheet()
+                SheetTitle("session.timeline")
+                if session.entries.isEmpty {
+                    Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
+                }
+                ForEach(Array(session.entries.enumerated()), id: \.element.id) { index, entry in
+                    EntryRow(entry: entry).onSheet(row: index, of: session.entries.count)
+                }
+            }
+        }
+        .animation(reduceMotion ? nil : .snappy, value: log[id]?.entries.count)
+        .notebookList()
+        .navigationTitle(log[id].map { $0.title ?? text.moment($0.startedAt) } ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { if let session = log[id] { menu(session) } }
+        .askToDelete($toDelete) { dismiss() }
+        .alert(Copy.text("session.name"), isPresented: $isNaming) {
+            TextField(Copy.text("session.name.hint"), text: $name)
+            Button(Copy.text("note.save")) { log.renameSession(id, to: name) }
+            Button(Copy.text("entry.cancel"), role: .cancel) {}
+        }
+    }
+
+    private func menu(_ session: Session) -> some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Menu {
+                Button {
+                    name = session.title ?? ""
+                    isNaming = true
+                } label: { Label(Copy.text("session.name"), systemImage: "character.cursor.ibeam") }
+                Button(role: .destructive) { toDelete = session } label: {
+                    Label(Copy.text("session.delete"), systemImage: "trash")
+                }
+            } label: { Label(Copy.text("entry.more"), systemImage: "ellipsis.circle") }
+        }
+    }
+}
