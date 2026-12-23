@@ -33,6 +33,7 @@ struct BenchsideApp: View {
     @State private var live = LiveTimerBoard(port: LivePort.make())
     @State private var reminders: ReminderBook
     @State private var shelf = StarterShelf.bundled()
+    @State private var materials: MaterialDesk?
     private let lexicon: LabLexicon?
 
     init() {
@@ -121,9 +122,13 @@ struct BenchsideApp: View {
         flow?.quiet = { speaking?.quiet() }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
+            let materials = MaterialDesk(desk: desk, library: protocols, shelf: stocks, book: locations, lab: lab, lexicon: lexicon)
+            _materials = State(initialValue: materials)
+            let gettingOut = MaterialHandler(materials)
+            gettingOut.onScreen = { [weak guide] in guide?.onScreen }
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
             flow?.things = ThingDesk([
-                helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling, guide,
+                helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), filling, gettingOut, guide,
             ])
         }
         Self.useSerifTitles()
@@ -164,6 +169,7 @@ struct BenchsideApp: View {
                     .environment(reminders)
                     .keepsReminders(reminders)
                     .environment(shelf)
+                    .environment(materials)
                     .environment(board)
                     // After a restore the app is in front already, and the alerts are still the old ones.
                     .task { board.refresh() }

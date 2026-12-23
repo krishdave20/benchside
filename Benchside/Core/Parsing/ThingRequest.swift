@@ -15,6 +15,8 @@ struct ThingRequest: Hashable, Sendable {
     enum Kind: String, Hashable, Sendable, CaseIterable {
         case stock, location, tubes, plate, freezerBox, session, savedProtocol, note
         case kit, lowItem, recipe
+        /// What a protocol lists, next to what is saved.
+        case materials
     }
 
     let action: Action

@@ -21,7 +21,6 @@ struct QuickAddView: View {
     @State private var isNaming = false
     @State private var newName = ""
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
-    @Environment(StarterShelf.self) private var shelf
     @FocusState private var isTyping: Bool
 
     var body: some View {
@@ -42,16 +41,6 @@ struct QuickAddView: View {
                     if source.isBlank {
                         Button { isNaming = true } label: {
                             Text(Copy.text("protocol.add.blank")).underline().frame(maxWidth: .infinity, minHeight: 44)
-                        }
-                        if !shelf.starters.isEmpty {
-                            NavigationLink {
-                                StarterFields {
-                                    saved($0)
-                                    dismiss()
-                                }
-                            } label: {
-                                Text(Copy.text("protocol.starters")).underline().frame(maxWidth: .infinity, minHeight: 44)
-                            }
                         }
                     }
                 }

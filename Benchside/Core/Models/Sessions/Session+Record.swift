@@ -22,9 +22,22 @@ extension Session {
         }
     }
 
-    /// Each saved bottle that a calculation used, as it was named that day.
+    /// What was picked for the runs in this session. The last step of each run knows best, because a
+    /// pick can be changed on the way.
+    var runBottles: [UsedBottle] { runs.flatMap(runBottles) }
+
+    func runBottles(of run: ProtocolRun.ID) -> [UsedBottle] {
+        entries.reduce([]) { found, entry in
+            if case .step(let event) = entry.content, event.run == run { event.bottles ?? [] } else { found }
+        }
+    }
+
+    /// Each saved bottle that a calculation or a run used, as it was named that day.
     var bottlesUsed: [LoggedCalculation.Bottle] {
-        entries.reduce(into: []) { bottles, entry in
+        let picked = runBottles.reduce(into: [LoggedCalculation.Bottle]()) { bottles, used in
+            if !bottles.contains(where: { $0.id == used.bottle }) { bottles.append(.init(id: used.bottle, name: used.name)) }
+        }
+        return entries.reduce(into: picked) { bottles, entry in
             guard case .calculation(let made) = entry.content, let bottle = made.bottle,
                 !bottles.contains(where: { $0.id == bottle.id }) else { return }
             bottles.append(bottle)

@@ -41,20 +41,27 @@ extension IntentParser {
     func pick(fromEach hearings: [[String]], names: [String] = [], canRepair: Bool = false) -> Pick? {
         let heard = hearings.filter { !$0.isEmpty }
         guard var pick = agreed(heard, names: names, canRepair: canRepair) else { return nil }
-        if pick.isContested, canRepair { pick.rival = rival(of: pick.text, in: heard, Set(names.flatMap { plain($0) })) }
+        if pick.isContested, canRepair { pick.rival = rival(of: pick.text, in: heard, names) }
         return pick
     }
 
     /// What one of the recognizers makes of it alone, if that means something else. Its best guess
     /// counts for more than an unlikely one that happens to make sense.
-    private func rival(of text: String, in heard: [[String]], _ own: Set<Substring>) -> String? {
+    private func rival(of text: String, in heard: [[String]], _ names: [String]) -> String? {
+        let own = Set(names.flatMap { plain($0) })
         let meaning = meaning(of: text)
         let texts = heard.compactMap { list in pick(from: list).map { likelier(than: $0, in: list, own).text } } + heard.map { $0[0] }
-        let found = texts.flatMap { [$0, GuessRepairs.repaired($0)].compactMap(\.self) }
+        let found = texts.flatMap { [$0] + variants(of: $0, names) }
             .map { (text: $0, parsed: parse($0)) }
             .filter { rank($0.parsed) > 0 && !soundsOff($0.parsed.intent, own) && self.meaning(of: $0.text) != meaning }
-        guard let best = found.map({ rank($0.parsed) }).max() else { return nil }
-        return found.first { rank($0.parsed) == best }?.text
+        if let best = found.map({ rank($0.parsed) }).max() { return found.first { rank($0.parsed) == best }?.text }
+        // Something further down a list that makes just as much sense, such as another number.
+        let rank = rank(parse(text))
+        let other = heard.joined().first {
+            let parsed = parse($0)
+            return self.rank(parsed) == rank && rank > 0 && !isSame(parsed.intent, parse(text).intent)
+        }
+        return other ?? (rank > 0 ? otherNumber(text) : nil)
     }
 
     private func agreed(_ heard: [[String]], names: [String], canRepair: Bool) -> Pick? {
@@ -66,7 +73,7 @@ extension IntentParser {
         let own = Set(names.flatMap { plain($0) })
         let pick = likelier(than: first, in: guesses, own)
         let firsts = heard.map { $0[0] }
-        if canRepair, let better = repaired(pick, firsts, own) ?? command(pick, firsts) {
+        if canRepair, let better = repaired(pick, firsts, own, names) ?? command(pick, firsts) {
             return Pick(text: better, isContested: true)
         }
         guard !pick.isContested, !soundsOff(parse(pick.text).intent, own) else { return Pick(text: pick.text, isContested: true) }
@@ -97,17 +104,27 @@ extension IntentParser {
     }
 
     /// The best repair of what either of them likely heard, if that makes more sense.
-    private func repaired(_ pick: Pick, _ firsts: [String], _ own: Set<Substring>) -> String? {
+    private func repaired(_ pick: Pick, _ firsts: [String], _ own: Set<Substring>, _ names: [String]) -> String? {
         let parsed = parse(pick.text)
         if case .command = parsed.intent { return nil }
         let isFree = freeWords(parsed.intent) != nil
         let least = soundsOff(parsed.intent, own) ? 0 : rank(parsed)
-        let repairs = ([pick.text] + firsts).compactMap { text in
-            GuessRepairs.repaired(text).map { (text: $0, parsed: parse($0)) }
-        }.filter { !soundsOff($0.parsed.intent, own) }
+        let repairs = ([pick.text] + firsts).flatMap { variants(of: $0, names) }.map { (text: $0, parsed: parse($0)) }
+            .filter { !soundsOff($0.parsed.intent, own) }
         guard let best = repairs.max(by: { rank($0.parsed) < rank($1.parsed) }) else { return nil }
         let better = rank(best.parsed)
-        return better > least || isFree && better == least ? best.text : nil
+        if better > least || isFree && better == least { return best.text }
+        // It made sense before, but it named nothing there is.
+        var texts = [pick.text]
+        if least == 0 { texts += firsts }
+        if case .calculate(let request) = parsed.intent, request.reagent == nil { texts += firsts }
+        return texts.flatMap { soundRepairs($0, names: names) }.first { rank(parse($0)) >= max(least, 1) }
+    }
+
+    /// What a guess may have been, by habit and by sound.
+    private func variants(of text: String, _ names: [String]) -> [String] {
+        let repaired = GuessRepairs.repaired(text)
+        return [repaired].compactMap(\.self) + soundRepairs(repaired ?? text, names: names)
     }
 
     /// "Read me the staff" from one and "read me the step" from the other. Never a yes or a no.

@@ -24,11 +24,21 @@ import Testing
         #expect(try JSONDecoder().decode(SavedProtocol.self, from: JSONEncoder().encode(item)) == item)
     }
 
+    @Test func olderStepsAndNumbersHaveNoBottles() throws {
+        let step = #"{"run":"6E1B0C52-0000-4000-8000-000000000004","protocolName":"Example","step":{"id":"6E1B0C52-0000-4000-8000-000000000005","step":\#(Self.step),"outcome":{"done":{"at":800000300}},"isRepeat":false}}"#
+        #expect(try JSONDecoder().decode(StepEvent.self, from: Data(step.utf8)).bottles == nil)
+        let last = #"{"run":"6E1B0C52-0000-4000-8000-000000000004","startedAt":800000000,"calculations":[],"timers":[]}"#
+        let old = try JSONDecoder().decode(LastTime.self, from: Data(last.utf8))
+        #expect(old.bottles == nil && old.isEmpty)
+    }
+
     @Test func aRunUnderWayGoesOn() throws {
         var item = try JSONDecoder().decode(FollowedRun.self, from: Data(Self.run.utf8))
         #expect(item.run.current?.step.name == "Step B")
         #expect(item.run.notes(on: item.run.steps[0].id) == ["Tube cracked"])
         #expect(item.timers.count == 1)
+        // Added later. An old run has no bottles, and none are made up for it.
+        #expect(item.bottles == nil)
         try item.run.next(at: ProtocolFixtures.at(600))
         #expect(item.run.tally == .init(done: 2, skipped: 0, notReached: 0))
     }

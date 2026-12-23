@@ -68,7 +68,11 @@ enum BackupFixtures {
         case .topics: return try saved(Topic(name: name, protocols: [UUID()]))
         case .locations: return try saved(Location(id: place, name: name, kind: .box, grid: GridShape(rows: 9, columns: 9)))
         case .protocols: return try saved(SavedProtocol(bench: ProtocolFixtures.saved([name]), isFavorite: true))
-        case .runs: return try saved(FollowedRun(run: ProtocolFixtures.run([name])))
+        case .runs:
+            var run = FollowedRun(run: try ProtocolFixtures.run([name]))
+            let bottle = Stock(name: name, concentration: try LabelConcentration(10, .fold), note: "lot 14", expires: try WeekFixtures.day(2027, 1, 9))
+            run.bottles = [UsedBottle(bottle, for: Material(name: name), at: ProtocolFixtures.start)]
+            return try saved(run)
         case .noteMarks:
             var mark = NoteMark(id: UUID())
             mark.answer = name

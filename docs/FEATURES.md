@@ -69,6 +69,29 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
   and by being named in `BenchsideApp`.
 - The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
+### Materials and My stocks (23 December 2026)
+
+A protocol's materials are joined to the person's own bottles, so nobody has to look twice.
+
+- A material that clearly matches a saved bottle shows its strength and where it is, in one quiet
+  line. An expiry date that has passed or is near and the running low list are added, and nothing
+  else. A tap opens the bottle. If several fit, it says how many. If none do, the row stays as it was.
+- A doubtful match is no match. "Tris" fits neither Tris base nor Tris-HCl, 10X is not 1X, and mg/mL is
+  never compared with mM. A stronger bottle that could be diluted is not offered either.
+- "Get it all out" is a list to tick, by freezer, fridge or shelf, then box by box. The first step of a
+  run has the same list. The app does not know the room, so places come in the order of the list of
+  places. What is not in My stocks comes last, and can go on the running low list.
+- The bottle that was ticked or picked goes into the record of the run, with its label as it was that
+  day: name, strength, note, date made and expiry date. A bottle has no field for a lot, so a lot
+  number belongs in its note. "Repeat this run" shows last time's bottles and picks none.
+- An expiry date that has passed is stated. It never blocks anything, and the app does not say whether
+  a reagent is still good.
+- After a run, one question asks if any of its bottles is running low. It can be put away, and it is
+  off when suggestions are off.
+- By voice: "do I have everything for the miniprep", "what do I need to get out" and "where's the
+  ethanol for this". The answers come from saved data only.
+- Nothing is ever subtracted from a bottle.
+
 ### Boxes with spots (asked for by the user, 23 December 2026)
 
 - A location can say what it is: room, fridge, freezer, shelf or drawer, rack, box, plate, or
@@ -291,10 +314,15 @@ full. It is never the only way to do something.
      on screen. If several things have that name, he lists them and gives no number. "Now do that
      for 50 mL" repeats the last calculation, unless another reagent is named. Not yet:
      interrupting him while he talks, and reminders that repeat.
-   - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
-     tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out
-     right at once or after one yes, and 1 of 320 was wrong without a question. Not tested on real
-     voices yet.
+   - Two recognizers listen. What only one of them understood is asked about. On 36 phrases nobody
+     tuned on, three clear synthetic voices came out right at once, after one yes or after picking
+     one of two in 89 of 108 quiet clips and 77 of 108 noisy ones. Two robotic voices managed 45 and
+     33 of 72. None of the 360 was wrong without a question. Not tested on real voices yet.
+   - "How well Erlen hears me" on the voice page has forty lines to read aloud, once somewhere quiet and
+     once near equipment. Each can be read again or skipped, and it can be stopped at any time. It
+     counts what was right the first time, right after one question, missed, and wrong without asking.
+     No sound is recorded. The words that were heard stay on the phone, are never in a backup, can be
+     deleted with one button and go with the account. It measures only. Nothing learns from it yet.
    - Test it next to a running hood and centrifuge. Measure misses, false starts and battery
      use before calling it done. The tap target stays.
 6. **Animate everything, when polishing.** Screens, cards, numbers, buttons and labware all
@@ -1015,8 +1043,8 @@ Built so far:
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
   During a bench session, each settled step and note goes into the session too.
 - **Ready-made protocols.** 84 in all eight fields, converted from the user's guide of common protocols
-  by field. They are never on the Protocols page: "Add a protocol", then "Ready-made protocols", then a
-  field. Opening one makes the person's own copy, with its source on the page. The copy can be edited,
+  by field. One button on the Protocols page opens the list, with the person's fields first and a
+  search. Opening one makes the person's own copy, with its source on the page. The copy can be edited,
   deleted and put back as it was when opened. Each names its
   source. The user or someone who has run the protocol reviews it before a release.
 

@@ -29,7 +29,8 @@ struct TimerRequest: Equatable {
 /// The voice code asks which timer is meant, the same way as for bottles.
 extension BenchHelper: ThingHandler {
     var kinds: Set<ThingRequest.Kind> { [] }
-    var names: [String] { [] }
+    /// Listened for, and what a name that was misheard is compared with.
+    var names: [String] { board.timers.runs.compactMap(\.name) }
 
     private enum Target {
         case one(TimerRun)

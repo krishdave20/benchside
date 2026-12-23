@@ -16,6 +16,8 @@ import Observation
     private let now: () -> Date
     /// Whether a step's timer starts when the step opens.
     private let startsTimers: () -> Bool
+    /// By protocol: what was got out before its next run. Kept only until the app closes.
+    var prepared: [UUID: Prepared] = [:]
 
     init(
         runs: (any ItemStoring<FollowedRun>)?, library: ItemKeeper<SavedProtocol>, timers: any TimerStarting,
@@ -52,7 +54,7 @@ import Observation
     /// Returns the run already under way if there is one, so a second tap cannot lose the place.
     func start(_ item: SavedProtocol) throws -> UUID {
         if let open = underWay(of: item.id) { return open.id }
-        let followed = FollowedRun(run: try ProtocolRun(of: item.bench, at: now()))
+        let followed = FollowedRun(run: try ProtocolRun(of: item.bench, at: now())).with(prepared.removeValue(forKey: item.id))
         runs.put(followed)
         opened(followed.id)
         return followed.id
@@ -108,7 +110,7 @@ import Observation
         } else {
             try ProtocolRun(repeating: item.run, at: now())
         }
-        runs.put(FollowedRun(run: run, last: again.last))
+        runs.put(FollowedRun(run: run, last: again.last).with(prepared.removeValue(forKey: run.protocolID)))
         opened(run.id)
         return run.id
     }
@@ -152,6 +154,15 @@ import Observation
             var all = item.gotReady ?? []
             if isReady { all.insert(ready) } else { all.remove(ready) }
             item.gotReady = all
+        }
+    }
+
+    /// The bottle taken for a material of this run. Nil takes it off the record again.
+    func use(_ bottle: UsedBottle?, for material: Material.ID, in id: UUID) {
+        try? change(id) { item, _ in
+            var all = item.bottles ?? []
+            all.set(bottle, for: material)
+            item.bottles = all.isEmpty ? nil : all
         }
     }
 
@@ -219,7 +230,7 @@ import Observation
         runs.put(new)
         let settled = Set(old.run.steps.filter(\.isSettled).map(\.id))
         for step in new.run.steps where step.isSettled && !settled.contains(step.id) {
-            log.add(.step(StepEvent(run: id, protocolName: new.name, step: step, protocolID: new.run.protocolID)))
+            log.add(.step(StepEvent(run: id, protocolName: new.name, step: step, protocolID: new.run.protocolID, bottles: new.bottles)))
         }
     }
 }

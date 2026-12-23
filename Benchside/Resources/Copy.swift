@@ -14,7 +14,7 @@ enum Copy {
     /// The files with the app's words. A new file has to join this list, or its words are not found.
     static let tables = [
         "Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account",
-        "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools", "Fun", "Paste",
+        "MyWeek", "Reference", "Planning", "Calendars", "Steps", "Backup", "Bench", "Tools", "Fun", "Paste", "Materials",
     ]
 
     /// Nil if the files have no such entry.
