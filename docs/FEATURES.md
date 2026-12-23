@@ -346,11 +346,13 @@ stays easy to read.
 
 Built so far (23 December 2026):
 
-- **First page.** Erlen stands on his bench under a speech bubble, as on the website. A poke gets
-  the website's next reply, with its face and move. Under him are what he wears (plain, goggles,
-  party hat) and four liquids. Then My lab (My name, My stocks), and Erlen (About Erlen, Look and
-  fun, Voice, Features, What's new). The foot of the page has the app's name, a link to the website,
-  a privacy line, one joke, and the version and build.
+- **First page.** Erlen stands on his bench under a speech bubble. A poke gets the website's next
+  reply, with its face and move. Under the bench is a shelf with goggles, a party hat and four
+  droppers. Drag the goggles or the hat onto him, or off him again. Hold a dropper over his neck and
+  the color swirls in, with a joke for each liquid. Drag him sideways and the liquid sloshes. A tap
+  does the same as a drag. VoiceOver finds every object by name, with its color in words. The scene
+  is `MeetErlen`, so other pages can show it too. Below it are My lab, Erlen, and the foot of the
+  page: the app's name, a link to the website, a privacy line, one joke, and the version and build.
 - **My name.** A name and initials, both optional. The initials come from the name until others are
   typed.
 - **The website link** opens in the browser. The app itself still never goes online. The address is

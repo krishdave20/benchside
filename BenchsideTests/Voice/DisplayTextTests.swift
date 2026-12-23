@@ -159,7 +159,8 @@ import Testing
             // "where was I" is something the person says, not the app.
             guard !key.hasPrefix("command.") else { continue }
             let words = " " + text.lowercased().split { !$0.isLetter && $0 != "'" && $0 != "-" }.joined(separator: " ") + " "
-            for word in banned { #expect(!words.contains(" \(word) "), "\(key): \(text)") }
+            // The app never says "I". Erlen does, in his own bubble.
+            for word in banned where !(word == "i" && key.hasPrefix("meet.")) { #expect(!words.contains(" \(word) "), "\(key): \(text)") }
         }
     }
 }
