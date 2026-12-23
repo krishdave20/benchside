@@ -278,7 +278,16 @@ Then:
   what the person was working on. Go through them in the meeting, and write down the answers.
 - **Around it.** Brain dump, Monday catch-up and the methods draft.
 
-They share one "My week" page and one "My day" button, so the app stays uncluttered.
+Each part is where people look for it (decided by the user, 23 December 2026). There is no page that
+holds them all.
+
+- **Notebook, Lab meeting:** the next meeting, the questions for the PI, then the other meetings.
+- **Notebook, Notes:** to-dos and the brain dump, above the notes.
+- **A session that has ended:** a button to write it up.
+- **Notebook, Sessions:** the catch-up card, only after a few days away.
+- **Bench tab, out of the lab:** "Coming up", with the next meeting, open questions and open to-dos.
+  Each row shows only if there is something in it, and without rows there is no sheet.
+- **In a session:** the note button, then one tap for a question or a to-do.
 
 ## Erlen speaks up (asked for by the user, 23 December 2026)
 
@@ -419,13 +428,17 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- **Dividers.** Tabs along the top of the Notebook: Sessions, My week and My stocks. My stocks is the same page
-  and the same bottles as in Tools. More dividers can join once they have something to show.
+- **Dividers.** Tabs along the top of the Notebook: Sessions, Notes, Lab meeting and My stocks. My stocks is
+  the same page and the same bottles as in Tools. With large text the tabs scroll sideways.
 - **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
   deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
   a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
   person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
-- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session or note is ever deleted by it.
+- **Notes in topics.** A note is in its session's topic, and moves with it. The person can pick another
+  topic for one note, or Loose pages, and filing never changes that. A topic's page lists each of its
+  notes once, under its sessions. Notes sort by Recent, Topics or Kind, and the tag filter works in all
+  three. A note with several tags has one kind: the first of question, to-do, idea, end of day, dump.
 - Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
   from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
 - **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has

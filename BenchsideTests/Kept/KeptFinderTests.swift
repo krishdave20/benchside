@@ -112,7 +112,7 @@ struct KeptFinderTests {
         var all = finder
         (all.sessions, all.notes, all.topics) = ([session], [note], TopicList([topic]))
         #expect(all.search("kan") == [.note(note), .stock(kan)])
-        #expect(all.search("KIN") == [.topic(topic), .session(session)])
+        #expect(all.search("KIN") == [.topic(topic), .session(session), .note(note)])
         #expect(all.search("cafe anneal") == [.session(session)])
         #expect(all.search("box") == [.location(box)])
         #expect(all.search("load") == [.stock(dye)])

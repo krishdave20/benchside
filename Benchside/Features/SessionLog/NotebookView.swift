@@ -3,20 +3,21 @@ import SwiftUI
 
 /// What the Notebook is divided into. A new part gets a case here, a color and a name.
 enum NotebookDivider: String, CaseIterable, Identifiable {
-    case sessions, week, stocks
+    case sessions, notes, meetings, stocks
 
     var id: Self { self }
 
     var color: Color {
         switch self {
         case .sessions: Look.liquid
-        case .week: Look.blush
+        case .notes: Look.leaf
+        case .meetings: Look.blush
         case .stocks: Look.agar
         }
     }
 }
 
-/// The Notebook tab: the sessions, the bottles, and one search through all of it.
+/// The Notebook tab: a page for each divider, and one search through all of it.
 struct NotebookView: View {
     let lexicon: LabLexicon
     @State private var divider = NotebookDivider.sessions
@@ -44,7 +45,8 @@ struct NotebookView: View {
     @ViewBuilder private var page: some View {
         switch divider {
         case .sessions: SessionsPage()
-        case .week: MyWeekView()
+        case .notes: NotesView()
+        case .meetings: MeetingsView()
         // The same page as in Tools, with the same bottles.
         case .stocks: StocksView(lexicon: lexicon)
         }
@@ -65,40 +67,50 @@ private struct Searchable: ViewModifier {
     }
 }
 
-/// Dividers standing up from the page. The chosen one is part of the page below it.
+/// Dividers standing up from the page. The chosen one is part of the page below it. With large text
+/// they go past the edge and scroll, so no name is ever cut short.
 private struct DividerTabs: View {
     @Binding var chosen: NotebookDivider
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 4) {
-            ForEach(NotebookDivider.allCases) { divider in
-                let isChosen = divider == chosen
-                Button { chosen = divider } label: {
-                    Text(Copy.text("divider.\(divider.rawValue)"))
-                        .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: isChosen ? 50 : 44)
-                        .background { DividerTab().fill(isChosen ? Look.card : divider.color.opacity(0.55)) }
-                        .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
-                        .overlay(alignment: .top) {
-                            // A strip of its color stays on the chosen one, too.
-                            if isChosen { Capsule().fill(divider.color).frame(height: 5).padding(.horizontal, 14).padding(.top, 7) }
-                        }
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(isChosen ? .isSelected : [])
+        ScrollViewReader { scroll in
+            ScrollView(.horizontal) {
+                HStack(alignment: .bottom, spacing: 2) { ForEach(NotebookDivider.allCases, content: tab) }
+                    .padding(.horizontal, 10)
+                    .padding(.top, 8)
             }
-            Spacer(minLength: 0)
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .onChange(of: chosen) { _, new in
+                withAnimation(reduceMotion ? nil : .snappy) { scroll.scrollTo(new, anchor: .center) }
+            }
         }
         .foregroundStyle(Look.ink)
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
-        .background(alignment: .bottom) { Look.ink.frame(height: Look.line).offset(y: Look.line / 2) }
+        .background(alignment: .bottom) { Look.ink.frame(height: Look.line) }
         .background(Look.page)
         .sensoryFeedback(.selection, trigger: chosen)
+    }
+
+    private func tab(_ divider: NotebookDivider) -> some View {
+        let isChosen = divider == chosen
+        return Button { chosen = divider } label: {
+            Text(Copy.text("divider.\(divider.rawValue)"))
+                .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
+                .fixedSize()
+                .padding(.horizontal, 9)
+                .frame(minHeight: isChosen ? 50 : 44)
+                .background { DividerTab().fill(isChosen ? Look.card : divider.color.opacity(0.55)) }
+                .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
+                .overlay(alignment: .top) {
+                    // A strip of its color stays on the chosen one, too.
+                    if isChosen { Capsule().fill(divider.color).frame(height: 5).padding(.horizontal, 14).padding(.top, 7) }
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
+        .id(divider)
     }
 }
 

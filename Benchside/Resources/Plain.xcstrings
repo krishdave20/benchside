@@ -1090,17 +1090,6 @@
         }
       }
     },
-    "week.empty.methods.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sessions yet"
-          }
-        }
-      }
-    },
     "week.empty.pi.title": {
       "extractionState": "manual",
       "localizations": {

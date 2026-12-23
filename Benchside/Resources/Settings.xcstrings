@@ -1068,6 +1068,28 @@
         }
       }
     },
+    "news.filing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A place for every note"
+          }
+        }
+      }
+    },
+    "news.filing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes can go in topics, and sort by topic or kind. The Notebook has pages for Sessions, Notes, Lab meeting and My stocks. The Bench tab shows what is coming up."
+          }
+        }
+      }
+    },
     "news.hearing": {
       "extractionState": "manual",
       "localizations": {
@@ -1195,7 +1217,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My week is new in the Notebook tab. Turn your notes into talking points, practice them, and keep a list of questions for your PI. There is room for a brain dump too."
+            "value": "New in the Notebook tab. Turn your notes into talking points, practice them, and list questions for your PI. There is room for a brain dump too."
           }
         }
       }
