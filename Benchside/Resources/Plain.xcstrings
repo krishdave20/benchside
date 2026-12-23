@@ -617,6 +617,39 @@
         }
       }
     },
+    "mix.done.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
+    "mix.done.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
+    "mix.done.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
     "news.settings.body": {
       "extractionState": "manual",
       "localizations": {
@@ -668,6 +701,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech stays on this phone"
+          }
+        }
+      }
+    },
+    "pipette.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pipettes yet."
           }
         }
       }
@@ -1057,6 +1101,72 @@
         }
       }
     },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the flask looks all over the app."
+          }
+        }
+      }
+    },
+    "welcome.hello.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen is a bench companion. It keeps time, does dilutions and writes down notes."
+          }
+        }
+      }
+    },
+    "welcome.hello.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is Erlen"
+          }
+        }
+      }
+    },
+    "welcome.tour.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few things to start with."
+          }
+        }
+      }
+    },
+    "welcome.tour.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Erlen can do"
+          }
+        }
+      }
+    },
+    "welcome.voice.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers are read back in this voice. The rest are in Settings."
+          }
+        }
+      }
+    },
     "wrap.done.line.1": {
       "extractionState": "manual",
       "localizations": {
@@ -1119,72 +1229,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The record is in the Notebook tab."
-          }
-        }
-      }
-    },
-    "welcome.hello.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is Erlen"
-          }
-        }
-      }
-    },
-    "welcome.hello.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erlen is a bench companion. It keeps time, does dilutions and writes down notes."
-          }
-        }
-      }
-    },
-    "welcome.tour.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What Erlen can do"
-          }
-        }
-      }
-    },
-    "welcome.tour.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A few things to start with."
-          }
-        }
-      }
-    },
-    "welcome.voice.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Numbers are read back in this voice. The rest are in Settings."
-          }
-        }
-      }
-    },
-    "welcome.dress.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is how the flask looks all over the app."
           }
         }
       }

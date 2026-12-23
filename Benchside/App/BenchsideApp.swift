@@ -12,6 +12,9 @@ struct BenchsideApp: App {
     @State private var week: MyWeek
     @State private var stocks: ItemKeeper<Stock>
     @State private var locations: LocationBook
+    @State private var pipettes: ItemKeeper<Pipette>
+    @State private var tubes: ItemKeeper<Tube>
+    @State private var mixes: ItemKeeper<MixSheet>
     @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
@@ -44,6 +47,12 @@ struct BenchsideApp: App {
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
         let stocks = ItemKeeper(store: stockStore)
         _stocks = State(initialValue: stocks)
+        let pipetteStore = (try? ItemFile.pipettes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Pipette>(container: $0) }
+        _pipettes = State(initialValue: ItemKeeper(store: pipetteStore))
+        let tubeStore = (try? ItemFile.tubes.container(inMemory: Self.isForScreenshots)).map { ItemStore<Tube>(container: $0) }
+        _tubes = State(initialValue: ItemKeeper(store: tubeStore))
+        let mixStore = (try? ItemFile.mixes.container(inMemory: Self.isForScreenshots)).map { ItemStore<MixSheet>(container: $0) }
+        _mixes = State(initialValue: ItemKeeper(store: mixStore))
         let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
         // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
         _locations = State(initialValue: LocationBook(keeper: ItemKeeper(store: places), holders: [stocks]))
@@ -67,6 +76,9 @@ struct BenchsideApp: App {
                     // between having to pass them on.
                     .environment(stocks)
                     .environment(locations)
+                    .environment(pipettes)
+                    .environment(tubes)
+                    .environment(mixes)
                     .environment(profile)
                     .environment(voices)
                     .environment(log)
