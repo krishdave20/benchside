@@ -99,12 +99,12 @@ extension PictureScreen {
     static let keeping: [PictureScreen] = [
         PictureScreen(name: "backup") { world in
             world.defaults.set(Date.now.addingTimeInterval(-3 * 24 * 3600).timeIntervalSinceReferenceDate, forKey: "backup.lastSaved")
-            return Pushed { BackupPage() }.environment(world.door)
+            return Pushed { BackupPage() }
         },
-        PictureScreen(name: "backup-never", filling: .empty) { world in Pushed { BackupPage() }.environment(world.door) },
-        PictureScreen(name: "backup-restore") { world in
+        PictureScreen(name: "backup-never", filling: .empty) { _ in Pushed { BackupPage() } },
+        PictureScreen(name: "backup-restore") { _ in
             let (file, here) = try (PictureData.backup("Example"), Backup(app: BackupFixtures.version, made: .now))
-            return RestoreSheet(backup: file, comparison: BackupComparison(file, here: here)).environment(world.door)
+            return RestoreSheet(backup: file, comparison: BackupComparison(file, here: here))
         },
         PictureScreen(name: "calendars-off") { _ in Pushed { CalendarsPage() } },
         PictureScreen(name: "calendars", wait: .seconds(1)) { world in

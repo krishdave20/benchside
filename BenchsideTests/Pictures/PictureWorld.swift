@@ -137,14 +137,13 @@ import SwiftUI
         lab.recipes.put(Recipe(name: "Example mix B", volume: Volume(1, .milliliters), parts: []))
     }
 
-    /// Opened only by the pages that need it. Its folder is never made, because nothing is restored.
-    var door: LabDoor {
+    /// One for all pictures. Its folder is never made, because nothing is backed up or restored.
+    private static let door: LabDoor = {
         let folder = FileManager.default.temporaryDirectory.appending(path: "picture-backup")
         return LabDoor(
             restorer: BackupRestorer(
-                stores: BackupStores(folder: folder, defaults: defaults), folder: folder.appending(path: "Before restore"),
-                version: BackupFixtures.version))
-    }
+                stores: BackupStores(folder: folder), folder: folder.appending(path: "Before restore"), version: BackupFixtures.version))
+    }()
 
     /// One that runs, one that is paused and one that is done.
     func startTimers() throws {
@@ -170,6 +169,7 @@ import SwiftUI
                 .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
                 .environment(shelf).environment(board).environment(lab).environment(calendar).environment(guide)
                 .environment(thaw).environment(flow).environment(plates).environment(undo)
+                .environment(Self.door)
                 .tint(Look.accent)
                 // Every drawing is in its place at once, so two runs give the same picture.
                 .environment(\.littleMovements, false)
