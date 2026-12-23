@@ -4,6 +4,7 @@ import SwiftUI
 struct PastRunsView: View {
     let protocolID: UUID
     @Environment(ProtocolDesk.self) private var desk
+    @Environment(SessionLog.self) private var log
     @Environment(\.dismiss) private var dismiss
     @State private var offer: UndoOffer?
 
@@ -30,8 +31,7 @@ struct PastRunsView: View {
 
     private func deleteButton(_ item: FollowedRun) -> some View {
         Button(role: .destructive) {
-            desk.remove(item.id)
-            offer = UndoOffer(words: Copy.text("past.deleted")) { desk.restore(item) }
+            offer = desk.delete(item, isInSession: !desk.outside(log).contains { $0.id == item.id })
         } label: { Label(Copy.text("past.delete"), systemImage: "trash") }
     }
 }
@@ -51,11 +51,12 @@ private struct PastRunRow: View {
     }
 }
 
-/// One finished run: what was done, when, and what was written down.
+/// One run: what was done, when, and what was written down. The Notebook opens it for one still under way too.
 struct PastRunPage: View {
     let id: UUID
     @Environment(ProtocolDesk.self) private var desk
     @State private var again: RunLink?
+    @State private var following: RunLink?
     private let text = RunText()
 
     var body: some View {
@@ -81,11 +82,13 @@ struct PastRunPage: View {
             ForEach(text.tally(item.run.tally), id: \.self) { Text($0) }
         }
         .monospacedDigit()
-        Button { again = RunLink(id: item.id) } label: {
-            Label(Copy.text("past.again"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+        Button { if item.run.isEnded { again = RunLink(id: item.id) } else { following = RunLink(id: item.id) } } label: {
+            Label(Copy.text(item.run.isEnded ? "past.again" : "protocol.run.resume"), systemImage: item.run.isEnded ? "arrow.clockwise" : "play.fill")
+                .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle(isProminent: true))
-        if !desk.comparable(to: item).isEmpty {
+        .fullScreenCover(item: $following) { FollowView(id: $0.id) }
+        if item.run.isEnded, !desk.comparable(to: item).isEmpty {
             NavigationLink { CompareView(id: item.id) } label: {
                 Label(Copy.text("compare.open"), systemImage: "arrow.left.arrow.right").frame(maxWidth: .infinity)
             }
@@ -95,8 +98,14 @@ struct PastRunPage: View {
         ForEach(item.run.steps) { step in
             VStack(alignment: .leading, spacing: 8) {
                 StepCard(step: step.step, number: item.run.number(of: step))
-                Label(text.outcome(step.outcome) ?? Copy.text("past.notReached"), systemImage: text.symbol(step.outcome))
-                    .font(.subheadline).foregroundStyle(Look.faintInk)
+                if step.isSettled || item.run.isEnded {
+                    Label(text.outcome(step.outcome) ?? Copy.text("past.notReached"), systemImage: text.symbol(step.outcome))
+                        .font(.subheadline).foregroundStyle(Look.faintInk)
+                }
+                if let timer = item.timers[step.id], let program = step.step.timer,
+                    let words = SessionText().detail(.timer(TimerEvent(timer: timer, name: nil, kind: .started(program)))) {
+                    Label(words, systemImage: "timer").font(.subheadline).foregroundStyle(Look.faintInk)
+                }
                 if step.planned == nil { Text(Copy.text("past.added")).font(.subheadline).foregroundStyle(Look.faintInk) }
                 if let planned = step.planned, planned != step.step { DifferenceRow(difference: .changed(from: planned, to: step.step)) }
                 notes(item.run.notes(on: step.id))

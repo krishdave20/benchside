@@ -21,10 +21,33 @@ struct SessionText {
         Copy.text("\(key).\(count == 1 ? "one" : "other")", String(count))
     }
 
-    /// "2 sessions, 5 notes". Without notes it says only the sessions, even if there are none.
-    func contents(_ sessions: Int, notes: Int) -> String {
-        [sessions > 0 || notes == 0 ? count("topic.sessions", sessions) : nil, notes > 0 ? count("topic.notes", notes) : nil]
-            .compactMap(\.self).joined(separator: ", ")
+    /// "2 sessions, 1 run, 5 notes". With nothing else it says only the sessions, even if there are none.
+    func contents(_ sessions: Int, runs: Int = 0, notes: Int) -> String {
+        [
+            sessions > 0 || runs + notes == 0 ? count("topic.sessions", sessions) : nil,
+            runs > 0 ? count("topic.runs", runs) : nil, notes > 0 ? count("topic.notes", notes) : nil,
+        ].compactMap(\.self).joined(separator: ", ")
+    }
+
+    /// What a session without a name was about: its protocols, or else what was worked out, measured,
+    /// timed or written down in it, in that order. Nil if it does not say.
+    func done(in session: Session) -> String? {
+        func names(_ name: (LogEntry.Content) -> String?) -> [String] {
+            session.entries.reduce(into: []) { names, entry in
+                if let name = name(entry.content), !names.contains(name) { names.append(name) }
+            }
+        }
+        let kinds: [() -> [String]] = [
+            { session.protocolsRun.map(\.name) },
+            { names { if case .calculation = $0 { title($0) } else { nil } } },
+            { names { if case .reading = $0 { title($0) } else { nil } } },
+            { names { if case .timer(let event) = $0, event.name != nil { title($0) } else { nil } } },
+            // A brain dump is private, and too long to be a name.
+            { names { if case .note(let note) = $0, !note.tags.contains(.dump) { note.text } else { nil } }.prefix(1).map(\.self) },
+        ]
+        guard let found = kinds.lazy.map({ $0() }).first(where: { !$0.isEmpty }) else { return nil }
+        let few = found.prefix(2).joined(separator: ", ")
+        return found.count > 2 ? Copy.text("session.done.more", few, String(found.count - 2)) : few
     }
 
     /// The time, with the day in front if it was not today.

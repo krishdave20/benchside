@@ -452,6 +452,17 @@
         }
       }
     },
+    "notebook.found.meeting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab meetings"
+          }
+        }
+      }
+    },
     "notebook.found.note": {
       "extractionState": "manual",
       "localizations": {
@@ -463,6 +474,17 @@
         }
       }
     },
+    "notebook.found.plate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plates and tubes"
+          }
+        }
+      }
+    },
     "notebook.found.recipe": {
       "extractionState": "manual",
       "localizations": {
@@ -470,6 +492,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recipes"
+          }
+        }
+      }
+    },
+    "notebook.found.run": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol runs"
+          }
+        }
+      }
+    },
+    "notebook.found.savedProtocol": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocols"
           }
         }
       }
@@ -513,7 +557,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No protocol steps in your sessions yet."
+            "value": "No protocol steps written down yet."
           }
         }
       }
@@ -822,6 +866,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete this session?"
+          }
+        }
+      }
+    },
+    "session.done.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@ more"
           }
         }
       }
@@ -1240,6 +1295,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "There is already a topic with this name."
+          }
+        }
+      }
+    },
+    "topic.runs.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 run"
+          }
+        }
+      }
+    },
+    "topic.runs.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ runs"
           }
         }
       }

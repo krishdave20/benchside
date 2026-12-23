@@ -1386,6 +1386,28 @@
           }
         }
       }
+    },
+    "held.run": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. %2$@: %3$@"
+          }
+        }
+      }
+    },
+    "held.run.end": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. %2$@."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

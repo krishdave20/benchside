@@ -133,16 +133,16 @@ import Observation
     func reopenLast(_ id: UUID) throws { try change(id) { try $0.run.reopenLast(at: $1) } }
     func finish(_ id: UUID) throws { try change(id) { try $0.run.end(at: $1) } }
 
-    /// Kept with the run, and in the running session if there is one.
+    /// Kept with the run, and in the Notebook: in the running session, or with the loose notes.
     func note(_ id: UUID, _ text: String) throws {
         try change(id) { try $0.run.note(text, at: $1) }
-        log.add(.note(Note(text.trimmed)))
+        log.addNote(text)
     }
 
     /// How it went, kept with the run like any other note.
     func noteOnRun(_ id: UUID, _ text: String) throws {
         try change(id) { try $0.run.noteOnRun(text, at: $1) }
-        log.add(.note(Note(text.trimmed)))
+        log.addNote(text)
     }
 
     /// Ticks something off for this run, or takes the tick away. `ready` is a `ReadyAhead.id` or a

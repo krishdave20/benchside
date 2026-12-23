@@ -6,6 +6,7 @@ enum NotebookPage: Hashable {
     case topic(Topic.ID)
     case loose
     case ran(ProtocolShelf.ID)
+    case run(ProtocolRun.ID)
 }
 
 extension View {
@@ -16,6 +17,7 @@ extension View {
             case .topic(let id): TopicPage(id: id)
             case .loose: LoosePages()
             case .ran(let id): ProtocolSessions(id: id)
+            case .run(let id): PastRunPage(id: id)
             case .calculation(let made):
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {

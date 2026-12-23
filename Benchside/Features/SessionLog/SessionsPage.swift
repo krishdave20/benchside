@@ -10,60 +10,65 @@ struct SessionsPage: View {
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
+    @Environment(ProtocolDesk.self) private var desk
+    @State private var offer: UndoOffer?
     private let text = SessionText()
 
     var body: some View {
+        let runs = desk.outside(log)
+        let hasPast = !log.past.isEmpty || !runs.isEmpty
         List {
             LogNotice().onPage()
             // Only after a few days away.
             CatchUpCard().onPage()
-            if log.all.isEmpty {
+            if log.all.isEmpty, runs.isEmpty {
                 EmptyPage(title: "notebook.empty.title", labware: .plate) {
                     Button(Copy.text("home.start")) { log.start() }.buttonStyle(InkButtonStyle(isProminent: true))
                 }
             } else {
-                if !log.past.isEmpty {
+                if hasPast {
                     QuietMenu("notebook.order", value: $order, choices: Order.allCases) {
                         Copy.text("notebook.order.\($0.rawValue)")
                     }
                     .onPage(.first)
                 }
-                // With no past session there is no switch, so the page must not depend on it.
-                switch log.past.isEmpty ? .recent : order {
-                case .recent: recent
-                case .topics: byTopic
-                case .protocols: byProtocol
+                // With nothing in the past there is no switch, so the page must not depend on it.
+                switch hasPast ? order : .recent {
+                case .recent: recent(runs, hasPast: hasPast)
+                case .topics: byTopic(runs)
+                case .protocols: byProtocol(runs)
                 }
             }
         }
         .inkList(drawsPaper: false)
+        .offersUndo($offer)
         .sheet(item: $editing) { TopicEditor(draft: $0) }
     }
 
     // MARK: Recent
 
-    @ViewBuilder private var recent: some View {
+    @ViewBuilder private func recent(_ runs: [FollowedRun], hasPast: Bool) -> some View {
         if let session = log.current {
-            SheetTitle("notebook.now", isFirst: log.past.isEmpty)
+            SheetTitle("notebook.now", isFirst: !hasPast)
             SessionRow(session: session).onSheet()
         }
-        ForEach(months, id: \.name) { month in
+        ForEach(months(runs), id: \.name) { month in
             SheetTitle(words: month.name)
-            SessionRows(sessions: month.sessions)
+            RecordRows(pages: month.pages, offer: $offer)
         }
     }
 
-    /// Newest first, like the sessions in them.
-    private var months: [(name: String, sessions: [Session])] {
-        log.past.reduce(into: []) { months, session in
-            let name = session.startedAt.formatted(.dateTime.month(.wide).year())
-            if months.last?.name == name { months[months.count - 1].sessions.append(session) } else { months.append((name, [session])) }
+    /// Newest first, like the pages in them.
+    private func months(_ runs: [FollowedRun]) -> [(name: String, pages: [RecordPage])] {
+        RecordPage.all(log.past, runs).reduce(into: []) { months, page in
+            let name = page.startedAt.formatted(.dateTime.month(.wide).year())
+            if months.last?.name == name { months[months.count - 1].pages.append(page) } else { months.append((name, [page])) }
         }
     }
 
     // MARK: Topics
 
-    @ViewBuilder private var byTopic: some View {
+    @ViewBuilder private func byTopic(_ runs: [FollowedRun]) -> some View {
         let outline = topics.list.outline
         let loose = topics.loose.count
         let notes = topics.noteCounts
@@ -79,9 +84,9 @@ struct SessionsPage: View {
             .accessibilityLabel("\(topics.list.label(topic.id) ?? topic.name), \(contents)")
             .onSheet(row: index, of: outline.count)
         }
-        if loose > 0 || notes[nil] != nil {
+        if loose > 0 || !runs.isEmpty || notes[nil] != nil {
             NavigationLink(value: NotebookPage.loose) {
-                NotebookLine(name: Copy.text("topic.loose"), symbol: "doc", detail: text.contents(loose, notes: notes[nil] ?? 0))
+                NotebookLine(name: Copy.text("topic.loose"), symbol: "doc", detail: text.contents(loose, runs: runs.count, notes: notes[nil] ?? 0))
             }
             .onSheet()
         }
@@ -94,13 +99,14 @@ struct SessionsPage: View {
 
     // MARK: Protocols
 
-    @ViewBuilder private var byProtocol: some View {
-        let shelves = ProtocolShelf.all(from: log.all)
+    @ViewBuilder private func byProtocol(_ runs: [FollowedRun]) -> some View {
+        let shelves = ProtocolShelf.all(from: log.all, runs: runs)
         if shelves.isEmpty { Text(Copy.text("notebook.noProtocols")).foregroundStyle(Look.faintInk).onPage() }
         ForEach(Array(shelves.enumerated()), id: \.element.id) { index, shelf in
+            let sessions = shelf.sessions.count
             NavigationLink(value: NotebookPage.ran(shelf.id)) {
                 NotebookLine(
-                    name: shelf.title(in: library), symbol: "list.clipboard", detail: text.contents(shelf.sessions.count, notes: 0))
+                    name: shelf.title(in: library), symbol: "list.clipboard", detail: text.contents(sessions, runs: shelf.pages.count - sessions, notes: 0))
             }
             .onSheet(row: index, of: shelves.count)
         }
@@ -133,10 +139,11 @@ struct SessionRow: View {
     private let text = SessionText()
 
     var body: some View {
+        let name = session.title ?? text.done(in: session)
         NavigationLink(value: NotebookPage.session(session.id)) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(session.title ?? text.moment(session.startedAt)).font(.system(.headline, design: .serif))
-                if session.title != nil { Text(text.moment(session.startedAt)).font(.subheadline) }
+                Text(name ?? text.moment(session.startedAt)).font(.system(.headline, design: .serif)).lineLimit(3)
+                if name != nil { Text(text.moment(session.startedAt)).font(.subheadline) }
                 Text(counts(spoken: false))
                     .font(.subheadline)
                     .monospacedDigit()

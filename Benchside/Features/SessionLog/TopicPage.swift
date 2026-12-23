@@ -63,37 +63,44 @@ struct TopicPage: View {
     }
 }
 
-/// Sessions and notes in no topic.
+/// Sessions and notes in no topic, and protocols followed without a session.
 struct LoosePages: View {
+    @State private var offer: UndoOffer?
     @Environment(TopicBook.self) private var topics
+    @Environment(SessionLog.self) private var log
+    @Environment(ProtocolDesk.self) private var desk
 
     var body: some View {
-        let sessions = topics.loose
+        let pages = RecordPage.all(topics.loose, desk.outside(log))
         let notes = topics.notes(in: nil)
         List {
-            if !sessions.isEmpty, !notes.isEmpty { SheetTitle("topic.sessions") }
-            SessionRows(sessions: sessions)
+            if !pages.isEmpty, !notes.isEmpty { SheetTitle("topic.sessions") }
+            RecordRows(pages: pages, offer: $offer)
             if !notes.isEmpty { SheetTitle("home.notes") }
             NoteRows(notes: notes)
-            if sessions.isEmpty, notes.isEmpty {
+            if pages.isEmpty, notes.isEmpty {
                 Text(Copy.text("topic.nothing")).foregroundStyle(Look.faintInk).onPage()
             }
         }
         .notebookList()
+        .offersUndo($offer)
         .navigationTitle(Copy.text("topic.loose"))
     }
 }
 
-/// The sessions that ran one protocol.
+/// The sessions that ran one protocol, and the runs of it without a session.
 struct ProtocolSessions: View {
     let id: ProtocolShelf.ID
+    @State private var offer: UndoOffer?
+    @Environment(ProtocolDesk.self) private var desk
     @Environment(SessionLog.self) private var log
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
 
     var body: some View {
-        let shelf = ProtocolShelf.all(from: log.all).first { $0.id == id }
-        List { SessionRows(sessions: shelf?.sessions ?? []) }
+        let shelf = ProtocolShelf.all(from: log.all, runs: desk.outside(log)).first { $0.id == id }
+        List { RecordRows(pages: shelf?.pages ?? [], offer: $offer) }
             .notebookList()
+            .offersUndo($offer)
             .navigationTitle(shelf?.title(in: library) ?? "")
     }
 }

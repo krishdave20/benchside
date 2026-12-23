@@ -11,12 +11,15 @@ struct EntryRow: View {
     @State private var isEditing = false
     @State private var isFiling = false
     @Environment(SessionLog.self) private var log
+    @Environment(ProtocolDesk.self) private var desk: ProtocolDesk?
     private let text = SessionText()
 
     var body: some View {
         HStack(spacing: 8) {
             if case .calculation(let made) = entry.content {
                 NavigationLink(value: NotebookPage.calculation(made)) { label }
+            } else if case .step(let event) = entry.content, desk?[event.run] != nil {
+                NavigationLink(value: NotebookPage.run(event.run)) { label }
             } else {
                 label
             }
