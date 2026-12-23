@@ -1218,6 +1218,13 @@ rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md
 - iOS limits how long a Live Activity can run. Check the current limit in Apple's
   documentation and handle longer runs, such as overnight cultures, with notifications.
 - Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
+- Built, and not seen on a phone yet. One display for all timers, with the three most pressing. Each
+  has a countdown, the time it ends and total cycles. Named steps, such as staggered samples, are
+  listed with their clock times, so the list stays true while the app is suspended.
+- Apple ends a Live Activity after eight hours. A timer that ends later than that is left out until
+  the app is opened within eight hours of its end. Its alert is not affected. Opening the app also
+  renews a display that would run out too early.
+- Swiping the display away keeps it away until another timer starts.
 
 ## Fitting in with a lab's own system
 

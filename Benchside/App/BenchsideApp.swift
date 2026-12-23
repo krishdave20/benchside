@@ -30,6 +30,7 @@ struct BenchsideApp: View {
     @State private var dayBook: DayBook
     @State private var leaving: LeavingBook
     @State private var thaw: ThawBook
+    @State private var live = LiveTimerBoard(port: LivePort.make())
     /// Made once, because it reads every bundled file.
     @State private var shelf = StarterShelf(
         Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
@@ -145,6 +146,7 @@ struct BenchsideApp: View {
                     .environment(leaving)
                     .environment(thaw)
                     .keepsThawReminder(thaw)
+                    .showsTimersOutside(live, board: board)
                     .environment(shelf)
                     .environment(board)
                     // After a restore the app is in front already, and the alerts are still the old ones.
