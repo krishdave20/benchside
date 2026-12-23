@@ -64,6 +64,8 @@ import Observation
         if stamped.remove(session) == nil { stamped.insert(session) }
     }
 
+    func forgetStamps() { stamped = [] }
+
     func dropTip() { tips += 1 }
     func emptyTips() { tips = 0 }
 

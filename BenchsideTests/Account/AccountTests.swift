@@ -34,7 +34,7 @@ import Testing
         eraser = AccountEraser(
             keeper: keeper, shelf: shelf, places: LocationBook(keeper: ItemKeeper(store: locations), holders: [shelf]),
             log: log, protocols: ItemKeeper(store: protocols),
-            week: week, calendar: CalendarBook(reader: FakeCalendars(), week: week, defaults: defaults))
+            week: week, calendar: CalendarBook(reader: FakeCalendars(), week: week, defaults: defaults), defaults: defaults)
     }
 
     /// Everything in the files, as saved.
@@ -80,7 +80,8 @@ import Testing
         #expect(!reopened.offersAccount, "Nobody who deleted it is asked again.")
     }
 
-    @Test(arguments: AccountEraser.Extra.allCases) func onlyWhatWasPickedGoesToo(extra: AccountEraser.Extra) {
+    /// `EraseRuleTests` has the plans and the sheets.
+    @Test(arguments: [AccountEraser.Extra.bottles, .sessions, .protocols]) func onlyWhatWasPickedGoesToo(extra: AccountEraser.Extra) {
         let before = files
         #expect(eraser.count(extra) > 0)
         #expect(eraser.delete(alongWith: [extra]))

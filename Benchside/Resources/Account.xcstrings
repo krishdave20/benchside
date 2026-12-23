@@ -62,7 +62,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This clears your name, initials, fields, what you do most and how new you are to research from this phone. It also turns calendars off and forgets which ones you ticked."
+            "value": "This clears your name, initials, fields, what you do most and how new you are to research from this phone. It also clears the calculators you used last and the values they suggest, turns calendars off and forgets which ones you ticked."
           }
         }
       }
@@ -84,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your bottles, locations, sessions, notes and protocols stay. So do initials already written on a bottle."
+            "value": "Your bottles, locations, sessions, notes, protocols, plans and bench sheets stay. So do initials already written on a bottle."
           }
         }
       }
@@ -172,7 +172,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Protocols (%@)"
+            "value": "Protocols and their finished runs (%@)"
           }
         }
       }
@@ -183,7 +183,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Past sessions and loose notes (%@)"
+            "value": "Past sessions, loose notes and half-written ones (%@)"
           }
         }
       }
@@ -844,6 +844,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Protein work"
+          }
+        }
+      }
+    },
+    "account.extra.plans": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day plan, Before you leave list and thaw reminders (%@)"
+          }
+        }
+      }
+    },
+    "account.extra.sheets": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pipettes, tubes, master mixes, plate maps, tube labels, the count and what's typed in the calculators (%@)"
           }
         }
       }

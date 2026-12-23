@@ -225,7 +225,7 @@ import Testing
         let eraser = AccountEraser(
             keeper: ProfileKeeper(defaults: defaults), shelf: shelf,
             places: LocationBook(keeper: ItemKeeper(store: FakeItemStore<Location>()), holders: [shelf]), log: week.log,
-            protocols: ItemKeeper(store: FakeItemStore<SavedProtocol>()), week: week, calendar: book)
+            protocols: ItemKeeper(store: FakeItemStore<SavedProtocol>()), week: week, calendar: book, defaults: defaults)
         #expect(eraser.delete())
         #expect(!book.isOn && book.ticked.isEmpty)
         #expect(meetings.saved.count == 1 && meetings.saved[0].event == nil)
