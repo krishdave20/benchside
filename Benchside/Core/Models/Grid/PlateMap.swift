@@ -73,6 +73,9 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
 
     var isDone: Bool { next == nil }
 
+    /// Something is in it, and there are wells left to fill.
+    var isHalfFull: Bool { !isDone && !filled.isDisjoint(with: plan) }
+
     // MARK: Filling
 
     /// Marks a well as filled, or takes the mark away. False for a well that is not on the map.

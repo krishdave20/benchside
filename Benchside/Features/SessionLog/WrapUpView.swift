@@ -15,6 +15,7 @@ struct WrapUpView: View {
     @State private var line = Int.random(in: 1...SessionText.doneLines)
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
+    @Environment(ItemKeeper<PlateSheet>.self) private var plates: ItemKeeper<PlateSheet>?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -77,10 +78,11 @@ struct WrapUpView: View {
 
     private var looseEnds: some View {
         let ends = Session.looseEnds(timers, at: .now)
+        let started = plates?.items.map(\.map).filter(\.isHalfFull) ?? []
         return VStack(alignment: .leading, spacing: 12) {
             Text(Copy.text("wrap.loose")).font(Look.title(.title3)).accessibilityAddTraits(.isHeader)
-            if ends.isEmpty {
-                Text(Copy.text("wrap.loose.none")).foregroundStyle(Look.faintInk)
+            if ends.isEmpty, started.isEmpty {
+                Text(Copy.text("wrap.loose.nothing")).foregroundStyle(Look.faintInk)
             } else {
                 ForEach(ends, id: \.self) { end in
                     switch end {
@@ -96,7 +98,18 @@ struct WrapUpView: View {
                         .accessibilityElement(children: .combine)
                     }
                 }
-                Text(Copy.text("wrap.loose.body")).font(.callout).foregroundStyle(Look.faintInk)
+                ForEach(started) { map in
+                    Label {
+                        VStack(alignment: .leading) {
+                            Text(PlateText().title(map)).font(.headline)
+                            Text(PlateText().progress(map)).monospacedDigit()
+                        }
+                    } icon: {
+                        Image(systemName: "circle.grid.3x3.fill").foregroundStyle(Look.accent)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                if !ends.isEmpty { Text(Copy.text("wrap.loose.body")).font(.callout).foregroundStyle(Look.faintInk) }
             }
         }
         .sketchCard()

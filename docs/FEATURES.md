@@ -550,11 +550,14 @@ Built so far (23 December 2026):
   the app was closed. The choice is in Settings, Voice. Listening stops while that page is open.
 - **The screen stays on** for the whole session, also when muted. After six quiet hours with no timer
   it may go dark.
+- **Topics suggested.** A session without a saved protocol gets one quiet suggestion, always one of the
+  person's own topics. A topic whose name was written down comes first. Otherwise Apple's model picks a
+  number from the list, on phones that have it, and any other answer is dropped. Nothing is filed
+  without a tap, and brain dumps are not read.
+- **Plates and tubes.** A finished plate or rack goes into the record with what is in each well. One that
+  is half full is listed under loose ends when a session closes.
 
-Not yet:
-
-- Notes and timers by voice, photos and tubes in the record
-- Topics suggested by the on-device model
+Not yet: photos in the record. The camera comes later.
 
 ## About Erlen (asked for by the user, 22 December 2026)
 

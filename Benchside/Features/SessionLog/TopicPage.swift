@@ -102,16 +102,28 @@ struct ProtocolSessions: View {
 struct TopicLine: View {
     let session: Session
     @State private var isPicking = false
+    @State private var guess: TopicFiler.Suggestion?
     @Environment(TopicBook.self) private var topics
 
     var body: some View {
-        content.sheet(isPresented: $isPicking) { SessionTopicPicker(id: session.id) }
+        content
+            .sheet(isPresented: $isPicking) { SessionTopicPicker(id: session.id) }
+            .task(id: Basis(session: session, topics: topics.list)) {
+                guess = nil
+                guess = await topics.guess(for: session)
+            }
+    }
+
+    /// What a guess is made from. When any of it changes, the old one no longer counts.
+    private struct Basis: Equatable {
+        let session: Session
+        let topics: TopicList
     }
 
     @ViewBuilder private var content: some View {
         if let label = topics.list.label(session.topic) {
             button(label, symbol: "bookmark.fill") { isPicking = true }.accessibilityHint(Copy.text("topic.change.hint"))
-        } else if let suggestion = topics.suggestion(for: session) {
+        } else if let suggestion = topics.suggestion(for: session) ?? guess, name(suggestion) != "" {
             button(Copy.text("topic.suggest", name(suggestion)), symbol: "bookmark") { topics.accept(suggestion, for: session.id) }
         } else if session.isEnded, !session.isTopicChosen, !topics.list.all.isEmpty {
             button(Copy.text("topic.pick"), symbol: "bookmark") { isPicking = true }
