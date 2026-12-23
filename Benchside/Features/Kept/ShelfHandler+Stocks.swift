@@ -55,10 +55,9 @@ extension ShelfHandler {
         case .at(let place): stock.location = place.id
         case .ask(let plan): return plan
         }
-        if case .day(let parts)? = request.details[.madeOn] {
-            guard let day = CalendarDay(parts) else {
-                return .missing(.madeOn, question: Copy.text("kept.ask.day"))
-            }
+        // "Last week" is good enough to search by, but a label has one day.
+        if case .days? = request.details[.madeOn] { return .missing(.madeOn, question: Copy.text("kept.ask.day")) }
+        if case .day(let day)? = request.details[.madeOn] {
             guard day <= today() else {
                 return .missing(.madeOn, question: Copy.text("kept.ask.futureDay"))
             }
@@ -116,13 +115,5 @@ extension ShelfHandler {
     private func done(_ key: String, _ stock: Stock, undo: @escaping @MainActor () -> Void) -> ThingOutcome {
         outcome(
             { Copy.text(key, text.label(stock, spoken: $0)) }, undo: undo, open: { [self] in show([.stock(stock)]) })
-    }
-}
-
-extension CalendarDay {
-    /// Nil if a part is missing. "The third" without a month is not a day yet.
-    init?(_ parts: DateComponents) {
-        guard let year = parts.year, let month = parts.month, let day = parts.day else { return nil }
-        self.init(year: year, month: month, day: day)
     }
 }

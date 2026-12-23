@@ -89,7 +89,7 @@ import Testing
     @Test func aDayInTheFutureIsAskedAboutAgain() throws {
         let request = ask(.make, .stock, "amp", [
             .concentration: .concentration(try LabelConcentration(1, .molar)),
-            .madeOn: .day(DateComponents(year: 2026, month: 12, day: 24)),
+            .madeOn: .day(today.adding(1)),
         ])
         guard case .missing(.madeOn, _)? = handler.plan(request) else {
             Issue.record("It has to ask.")

@@ -265,6 +265,50 @@
         }
       }
     },
+    "kept.which": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one?"
+          }
+        }
+      }
+    },
+    "kept.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing called %@ is saved."
+          }
+        }
+      }
+    },
+    "kept.undone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken back."
+          }
+        }
+      }
+    },
+    "kept.undoNothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's nothing to take back."
+          }
+        }
+      }
+    },
     "kept.same": {
       "extractionState": "manual",
       "localizations": {

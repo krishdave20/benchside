@@ -12,7 +12,11 @@ extension ShelfHandler {
             if bottles.isEmpty, let answer = lookIn(request) { return answer }
         }
         var query = KeptQuery(kinds: request.kind == .location ? [.location] : [.stock], name: request.name)
-        if case .day(let parts)? = request.details[.madeOn], let day = CalendarDay(parts) { query.made = day...day }
+        switch request.details[.madeOn] {
+        case .day(let day)?: query.made = day...day
+        case .days(let days)?: query.made = days
+        default: break
+        }
         switch place(request) {
         case .notSaid, .nowhere: return answer(finder.things(query, in: nil), to: request)
         case .at(let place):
