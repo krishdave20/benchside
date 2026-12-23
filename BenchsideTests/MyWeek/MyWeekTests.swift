@@ -12,6 +12,7 @@ import Testing
     private let notes = FakeItemStore<LogEntry>()
     private let marks = FakeItemStore<NoteMark>()
     private let meetings = FakeItemStore<LabMeeting>()
+    private let drafts = FakeItemStore<MethodsDraft>()
     private let defaults: UserDefaults
 
     init() throws { defaults = try #require(UserDefaults(suiteName: "week.\(UUID())")) }
@@ -20,7 +21,7 @@ import Testing
         let clock = clock
         return MyWeek(
             log: SessionLog(sessions: sessions, notes: notes, now: { clock.now }), marks: marks,
-            meetings: meetings, defaults: defaults, now: { clock.now })
+            meetings: meetings, drafts: drafts, defaults: defaults, now: { clock.now })
     }
 
     @Test func aQuestionKeepsTheExactWordsAndWhatItWasAbout() throws {
@@ -128,6 +129,31 @@ import Testing
         for mentor in Mentor.common + [.name("advisor")] { #expect(Mentor(saved: mentor.saved) == mentor) }
         #expect(Mentor(saved: "name: ") == .pi)
         #expect(Mentor(saved: "something newer") == .pi)
+    }
+
+    @Test func aChangedDraftIsKeptAndGoesWithItsSession() throws {
+        let week = open()
+        week.log.start()
+        let session = try #require(week.log.end())
+        #expect(week.draft(of: session.id) == nil)
+        week.saveDraft("my own words", of: session.id)
+        #expect(open().draft(of: session.id) == "my own words")
+        week.saveDraft(nil, of: session.id)
+        #expect(drafts.saved.isEmpty)
+        week.saveDraft("my own words", of: session.id)
+        week.log.removeSession(session.id)
+        #expect(open().draft(of: session.id) == nil)
+        #expect(drafts.saved.isEmpty)
+    }
+
+    @Test func deletingTheRecordTakesEverythingAlong() throws {
+        let week = open()
+        week.answer(try #require(week.addQuestion("repeat it?")), "yes")
+        week.put(LabMeeting(day: CalendarDay(F.start)))
+        week.mentor = .name("Dr. Example")
+        #expect(week.eraseEverything())
+        #expect(marks.saved.isEmpty && meetings.saved.isEmpty)
+        #expect(open().mentor == .pi)
     }
 
     @Test func aFileThatCannotBeWrittenIsReported() throws {

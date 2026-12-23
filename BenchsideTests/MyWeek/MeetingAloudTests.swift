@@ -16,7 +16,7 @@ import Testing
         clock.now = morning
         week = MyWeek(
             log: SessionLog(sessions: FakeItemStore<Session>(), notes: FakeItemStore<LogEntry>(), now: { clock.now }),
-            marks: FakeItemStore<NoteMark>(), meetings: FakeItemStore<LabMeeting>(),
+            marks: FakeItemStore<NoteMark>(), meetings: FakeItemStore<LabMeeting>(), drafts: FakeItemStore<MethodsDraft>(),
             defaults: try #require(UserDefaults(suiteName: "aloud.\(UUID())")), now: { clock.now })
     }
 

@@ -229,7 +229,7 @@ import Testing
     init() throws {
         week = MyWeek(
             log: SessionLog(sessions: FakeItemStore<Session>(), notes: FakeItemStore<LogEntry>(), now: { ProtocolFixtures.start }),
-            marks: FakeItemStore<NoteMark>(), meetings: meetings,
+            marks: FakeItemStore<NoteMark>(), meetings: meetings, drafts: FakeItemStore<MethodsDraft>(),
             defaults: try #require(UserDefaults(suiteName: "meeting.\(UUID())")), now: { ProtocolFixtures.start })
     }
 

@@ -287,6 +287,28 @@
         }
       }
     },
+    "week.empty.methods.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run one, and this page turns it into sentences."
+          }
+        }
+      }
+    },
+    "week.empty.methods.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sessions to write up!"
+          }
+        }
+      }
+    },
     "week.empty.pi.body": {
       "extractionState": "manual",
       "localizations": {
@@ -393,6 +415,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@: no reason is written down for stopping \"%1$@\"."
+          }
+        }
+      }
+    },
+    "week.gapmark.bottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bottle not recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.end": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "end not recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "name not recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nothing was recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reason not recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.temperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "temperature not recorded"
+          }
+        }
+      }
+    },
+    "week.gapmark.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "time not recorded"
           }
         }
       }
@@ -767,6 +866,325 @@
           "stringUnit": {
             "state": "translated",
             "value": "Call them something else (now: %@)"
+          }
+        }
+      }
+    },
+    "week.methods": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write up a session"
+          }
+        }
+      }
+    },
+    "week.methods.about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only what was recorded. Anything that wasn't is in [brackets]."
+          }
+        }
+      }
+    },
+    "week.methods.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it again from the record"
+          }
+        }
+      }
+    },
+    "week.methods.bottle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bottle was %1$@."
+          }
+        }
+      }
+    },
+    "week.methods.calculation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: worked out from %2$@."
+          }
+        }
+      }
+    },
+    "week.methods.cycles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ cycles of (%2$@)"
+          }
+        }
+      }
+    },
+    "week.methods.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ was marked done."
+          }
+        }
+      }
+    },
+    "week.methods.draft": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methods draft"
+          }
+        }
+      }
+    },
+    "week.methods.estimate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estimate"
+          }
+        }
+      }
+    },
+    "week.methods.followed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The protocol %1$@ was followed."
+          }
+        }
+      }
+    },
+    "week.methods.hold": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "with no set time"
+          }
+        }
+      }
+    },
+    "week.methods.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep mine"
+          }
+        }
+      }
+    },
+    "week.methods.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noted: %1$@."
+          }
+        }
+      }
+    },
+    "week.methods.reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %1$@ was recorded as %2$@."
+          }
+        }
+      }
+    },
+    "week.methods.reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reason was %1$@."
+          }
+        }
+      }
+    },
+    "week.methods.result": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The result was %1$@."
+          }
+        }
+      }
+    },
+    "week.methods.rewritten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written again."
+          }
+        }
+      }
+    },
+    "week.methods.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was set to %1$@."
+          }
+        }
+      }
+    },
+    "week.methods.skipped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ was skipped."
+          }
+        }
+      }
+    },
+    "week.methods.smooth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth the wording"
+          }
+        }
+      }
+    },
+    "week.methods.smooth.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No safe change found. The draft stays as it is."
+          }
+        }
+      }
+    },
+    "week.methods.smoothed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smoother wording"
+          }
+        }
+      }
+    },
+    "week.methods.smoothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smoothing"
+          }
+        }
+      }
+    },
+    "week.methods.span": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session started on %1$@ and ended on %2$@."
+          }
+        }
+      }
+    },
+    "week.methods.stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ was stopped part way."
+          }
+        }
+      }
+    },
+    "week.methods.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A timer for %1$@ was set to %2$@."
+          }
+        }
+      }
+    },
+    "week.methods.timer.end": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer for %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "week.methods.timer.stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer for %1$@ was stopped early."
+          }
+        }
+      }
+    },
+    "week.methods.use": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this"
           }
         }
       }
@@ -1162,7 +1580,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What I was trying to find out"
+            "value": "The question behind it"
           }
         }
       }
@@ -1173,7 +1591,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What I did"
+            "value": "What was done"
           }
         }
       }
@@ -1184,7 +1602,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What I need from %@"
+            "value": "Needed from %@"
           }
         }
       }
@@ -1206,7 +1624,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What I saw"
+            "value": "What was seen"
           }
         }
       }

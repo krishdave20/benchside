@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Questions for the PI, meetings and to-dos. Nothing in here is ever sent to anyone.
+/// Questions for the PI, meetings, to-dos and drafts. Nothing in here is ever sent to anyone.
 ///
 /// The notes stay in `SessionLog`. This adds what a note cannot say itself, such as an answer.
 @MainActor @Observable final class MyWeek {
@@ -9,6 +9,7 @@ import Observation
     private let marks: ItemKeeper<NoteMark>
     /// Used by `MyWeek+Meetings.swift`.
     let meetingKeeper: ItemKeeper<LabMeeting>
+    private let drafts: ItemKeeper<MethodsDraft>
     @ObservationIgnored let now: () -> Date
     @ObservationIgnored private let defaults: UserDefaults
     private static let mentorKey = "week.mentor"
@@ -17,11 +18,12 @@ import Observation
     /// Pass nil for a file that could not be opened. It still works, and says it can't save.
     init(
         log: SessionLog, marks: (any ItemStoring<NoteMark>)?, meetings: (any ItemStoring<LabMeeting>)?,
-        defaults: UserDefaults = .standard, now: @escaping () -> Date = { .now }
+        drafts: (any ItemStoring<MethodsDraft>)?, defaults: UserDefaults = .standard, now: @escaping () -> Date = { .now }
     ) {
         self.log = log
         self.marks = ItemKeeper(store: marks)
         meetingKeeper = ItemKeeper(store: meetings)
+        self.drafts = ItemKeeper(store: drafts)
         self.defaults = defaults
         self.now = now
         mentor = Mentor(saved: defaults.string(forKey: Self.mentorKey))
@@ -52,7 +54,10 @@ import Observation
     /// The running one too.
     var sessions: [Session] { log.past + [log.current].compactMap(\.self) }
 
-    var isNotSaved: Bool { log.isNotSaved || marks.notice == .notSaved || meetingKeeper.notice == .notSaved }
+    var isNotSaved: Bool {
+        log.isNotSaved || marks.notice == .notSaved || meetingKeeper.notice == .notSaved
+            || drafts.notice == .notSaved
+    }
 
     // MARK: Questions
 
@@ -137,21 +142,34 @@ import Observation
         if new.isEmpty { marks.remove(id) } else { marks.put(new) }
     }
 
+    // MARK: Methods drafts
+
+    /// The words somebody changed. Nil if the draft is still as the record wrote it.
+    func draft(of session: Session.ID) -> String? { drafts[session]?.text }
+
+    func saveDraft(_ text: String?, of session: Session.ID) {
+        guard text != drafts[session]?.text else { return }
+        if let text { drafts.put(MethodsDraft(id: session, text: text)) } else { drafts.remove(session) }
+    }
+
     // MARK: Cleaning up
 
     /// For someone who deletes their notes along with their account. False if a file refused.
     func eraseEverything() -> Bool {
         for mark in marks.items { marks.remove(mark.id) }
         for meeting in meetingKeeper.items { meetingKeeper.remove(meeting.id) }
+        for draft in drafts.items { drafts.remove(draft.id) }
         mentor = .pi
-        return marks.notice != .notSaved && meetingKeeper.notice != .notSaved
+        return marks.notice != .notSaved && meetingKeeper.notice != .notSaved && drafts.notice != .notSaved
     }
 
-    /// An answer goes for good at the next launch after its question was deleted. Until then Undo can
+    /// An answer goes for good at the next launch after its question was deleted, and a methods draft
+    /// after its session was. Until then Undo can
     /// still bring both back. Does nothing if any page could not be read, since its answer is not a leftover.
     private func dropLeftovers() {
         guard !log.isNotSaved, log.unreadable == 0 else { return }
         for mark in marks.items where log.entry(mark.id) == nil { marks.remove(mark.id) }
+        for draft in drafts.items where log[draft.id] == nil { drafts.remove(draft.id) }
     }
 
     private var questions: [PIQuestion] {
