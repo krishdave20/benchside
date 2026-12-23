@@ -80,7 +80,8 @@ import Testing
         #expect(lab.kits.items[0].setup.map(\.text) == ["Ethanol added", "Opened"])
         let answer = try #require(readBack(ask)).words
         #expect(answer.contains("Opened") && answer.contains("22") && !answer.contains("Ethanol"))
-        let ethanol = try #require(readBack(try #require(request("when was ethanol added to the miniprep kit")))).words
+        let asked = try #require(request("when was ethanol added to the miniprep kit"))
+        let ethanol = try #require(readBack(asked)).words
         #expect(ethanol.contains("20") && !ethanol.contains("Opened"))
     }
 

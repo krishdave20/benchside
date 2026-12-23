@@ -74,7 +74,8 @@ import Testing
     private func run() throws -> UUID {
         var content = ProtocolFixtures.content(["Step A", "Step B", "Step C"])
         content.name = "Miniprep"
-        return try desk.start(try #require(library[try library.add(content)]))
+        let id = try library.add(content)
+        return try desk.start(try #require(library[id]))
     }
 
     private func filled(_ id: UUID) -> [String] { plates[id]?.map.filled.map(\.name).sorted() ?? [] }
