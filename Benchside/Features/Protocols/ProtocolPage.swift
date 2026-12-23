@@ -10,7 +10,6 @@ struct ProtocolPage: View {
     @State private var action: ProtocolActions.Request?
     @State private var isEditing = false
     @State private var again: RunLink?
-    @State private var offer: UndoOffer?
     private let text = ProtocolText()
 
     var body: some View {
@@ -35,7 +34,6 @@ struct ProtocolPage: View {
                     }
                     .buttonStyle(InkButtonStyle(isProminent: true))
                 }
-                if let link = item.guide { GuideLinkCard(item: item, link: link, offer: $offer) }
                 if let origin = item.origin { OriginCard(item: item, origin: origin) }
                 ForEach(Array(item.content.steps.enumerated()), id: \.element.id) { index, step in
                     StepCard(step: step, number: index + 1).sketchCard()
@@ -55,7 +53,6 @@ struct ProtocolPage: View {
         }
         .sheet(isPresented: $isEditing) { ProtocolEditor(id: item.id, content: item.content) }
         .startsAgain($again)
-        .offersUndo($offer)
         .modifier(ProtocolActions(item: item, request: $action) { path = [] })
     }
 

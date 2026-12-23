@@ -136,13 +136,6 @@ extension PictureScreen {
             Pushed { ProtocolPage(id: world.example.id, path: .constant([])) { _ in } }
         },
         PictureScreen(name: "protocol-add") { _ in QuickAddView { _ in } },
-        PictureScreen(name: "protocol-guide") { _ in GuideView { _ in } },
-        PictureScreen(name: "protocol-guide-row") { world in
-            GuideView(GuidePlace(entry: world.shelf.guide["Acid-base titration"])) { _ in }
-        },
-        PictureScreen(name: "protocol-guide-add") { world in
-            QuickAddView(entry: world.shelf.guide["Acid-base titration"]) { _ in }
-        },
         PictureScreen(name: "protocol-check") { _ in
             NavigationStack { StepCheckView(draft: ProtocolDraft(PictureData.pasted), name: "Example to check") { _ in } }
         },

@@ -54,7 +54,7 @@ enum EraseRule: Hashable {
             // Which timers are on the Lock Screen. Running timers stay too, and it holds no names.
             "timers.outside",
             "extras.on", "extras.hidden", "extras.asked", "extras.tips", "extras.friends", "extras.bingo",
-            "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder", "starters.hidden", "guide.hidden",
+            "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder", "starters.hidden",
             "protocol.timer.startsWithStep",
         ],
     ]

@@ -8,8 +8,6 @@ struct SavedProtocol: Identifiable, Hashable, Codable, Sendable {
     /// Set if this began as a starter. Optional, so protocols saved before there were starters
     /// still read.
     var origin: Origin?
-    /// Set if this is the person's version of something in the guide. Optional for the same reason.
-    var guide: GuideLink?
 
     /// The starter as it was when this copy was made. It is kept whole, so the original can be
     /// restored even if a later version of the app changes or drops the starter.

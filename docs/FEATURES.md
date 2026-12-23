@@ -1015,16 +1015,6 @@ Built so far:
   put back as it was when opened. Starters can be hidden, one or all, and brought back from "Add a
   protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
   the content comes from the user, with sources.
-- **Common protocols.** A list of 83 protocols by field, supplied by the user, with a purpose and a usual
-  source for each. It has no steps, times or amounts, and says that the sources are not checked. The
-  person's fields are folded up in one card under their own protocols, and "See all fields" has the
-  rest, with a search. A row opens a small page. "Add your lab's version" opens "Add a protocol" with
-  the name, field and source filled in. The link is saved on the protocol (`SavedProtocol.guide`), so
-  deleting it frees the row. A protocol with the same name is offered as a link and never linked by
-  itself. The card can be hidden, and brought back from "Add a protocol". "Do I have a protocol for
-  a western blot?" answers from the person's own first, then says that it is in the list without a
-  version. The rows are in `Resources/Guide/protocol-guide.json`. A name is what links point to, so it
-  stays the same once it has shipped.
 
 Not built yet: voice for protocols and
 changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it

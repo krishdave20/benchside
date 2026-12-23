@@ -1508,28 +1508,6 @@
         }
       }
     },
-    "news.guide": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A guide to common protocols"
-          }
-        }
-      }
-    },
-    "news.guide.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The usual protocols in your fields, what each one is for and where it usually comes from. Add your lab's version and it opens from there."
-          }
-        }
-      }
-    },
     "news.hearing": {
       "extractionState": "manual",
       "localizations": {

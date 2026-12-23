@@ -132,7 +132,6 @@ enum BackupFixtures {
         all["voice.speaksUp.settled"] = .list([name])
         all["jokesOff"] = .flag(true)
         all["starters.hidden"] = .list([name, "other"])
-        all["guide.hidden"] = .flag(true)
         all["week.catchUp.putAway"] = .date(ProtocolFixtures.at(0.123456))
         return all
     }
