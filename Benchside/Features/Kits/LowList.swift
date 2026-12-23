@@ -12,8 +12,8 @@ struct LowList {
     /// In the order they were added.
     var names: String { items.map(\.name).joined(separator: ", ") }
 
-    /// To send to whoever orders. Only names, one to a line.
-    var note: String { ([Copy.text("low.title")] + items.map { "- \($0.name)" }).joined(separator: "\n") }
+    /// To send to whoever orders. One to a line, with its note.
+    var note: String { ([Copy.text("low.title")] + items.map { "- \($0.name)" + ($0.note.map { note in " (\(note))" } ?? "") }).joined(separator: "\n") }
 }
 
 extension LabThings {

@@ -58,6 +58,8 @@ struct KitRow: View {
                     Text(StockText().day(setup.day)).font(.subheadline).monospacedDigit().foregroundStyle(Look.faintInk)
                 }
             }
+            if let contents = kit.contents { Text(contents.joined(separator: ", ")).font(.subheadline).lineLimit(3) }
+            if let note = kit.note { Text(note).font(.subheadline).foregroundStyle(Look.faintInk).lineLimit(3) }
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -72,7 +74,7 @@ struct KitEditor: View {
     @State var draft: KitDraft
     var deleted: (UndoOffer) -> Void = { _ in }
 
-    private enum Entry { case name, line }
+    private enum Entry { case name, line, contents, note }
 
     @Environment(LabThings.self) private var lab
     @Environment(\.dismiss) private var dismiss
@@ -85,6 +87,11 @@ struct KitEditor: View {
                 VStack(alignment: .leading, spacing: 18) {
                     field("kit.name", .name, $draft.name, hint: "kit.name.example").sketchCard()
                     setup.sketchCard()
+                    VStack(alignment: .leading, spacing: 18) {
+                        field("kit.contents", .contents, $draft.contents, hint: "kit.contents.example", axis: .vertical)
+                        field("kit.note.title", .note, $draft.note, hint: "", axis: .vertical)
+                    }
+                    .sketchCard()
                     VStack(alignment: .leading, spacing: 6) {
                         Text(Copy.text("expiry.title")).font(.headline).accessibilityHidden(true)
                         DayField(day: $draft.expires, key: "expiry.title", isOnTape: false)
@@ -99,6 +106,12 @@ struct KitEditor: View {
                     }
                     Button(action: save) { Text(Copy.text("kit.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
+                    if draft.isNew, draft.name.isBlank {
+                        PasteLink(job: .kits(lab)) { offer in
+                            if let offer { deleted(offer) }
+                            dismiss()
+                        }
+                    }
                     if let saved = lab.kits[draft.id] {
                         Button {
                             deleted(lab.delete(saved))
@@ -165,10 +178,10 @@ struct KitEditor: View {
             displayedComponents: .date)
     }
 
-    private func field(_ key: String, _ entry: Entry, _ typed: Binding<String>, hint: String) -> some View {
+    private func field(_ key: String, _ entry: Entry, _ typed: Binding<String>, hint: String, axis: Axis = .horizontal) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Copy.text(key)).font(.headline).accessibilityHidden(true)
-            TextField("", text: typed, prompt: Text(Copy.text(hint)).foregroundStyle(Look.faintInk))
+            TextField("", text: typed, prompt: Text(hint.isEmpty ? "" : Copy.text(hint)).foregroundStyle(Look.faintInk), axis: axis)
                 .focused($focus, equals: entry)
                 .inkField(isFocused: focus == entry)
                 .accessibilityLabel(Copy.text(key))

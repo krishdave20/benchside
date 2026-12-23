@@ -15,7 +15,7 @@ struct ToDosView: View {
             WeekNotice()
             if open.isEmpty { WeekEmpty(name: "toDos", labware: .timer) }
             rows(open)
-            Button { writing = WordsRequest(title: Copy.text("week.toDo")) { week.addToDo($0) } } label: {
+            Button { writing = WordsRequest(title: Copy.text("week.toDo"), list: list) { week.addToDo($0) } } label: {
                 Label(Copy.text("week.toDo.add"), systemImage: "plus").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
@@ -32,6 +32,13 @@ struct ToDosView: View {
         .navigationTitle(Copy.text("week.toDos"))
         .asksForWords($writing)
         .sheet(item: $editing) { NoteSheet(editing: $0) }
+    }
+
+    private var list: PasteJob {
+        .words({ week.openToDos.compactMap { $0.note?.text } }) { lines in
+            for line in lines { week.addToDo(line) }
+            return nil
+        }
     }
 
     private func rows(_ entries: [LogEntry]) -> some View {

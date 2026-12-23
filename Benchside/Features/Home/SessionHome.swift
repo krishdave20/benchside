@@ -30,6 +30,7 @@ struct SessionHome: View {
                 }
             }
             if !board.timers.runs.isEmpty { timers }
+            PlanDoor()
             if half != nil || !runs.isEmpty { WhereWasI(runs: runs, half: half) }
             VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }

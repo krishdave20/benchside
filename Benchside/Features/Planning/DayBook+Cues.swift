@@ -33,8 +33,7 @@ extension DayBook {
 
     private func wayIn(_ session: Session) -> DayCue? {
         let rows = rows
-        let isToday = Calendar.current.isDate(plan.startsAt, inSameDayAs: session.startedAt)
-        let planned = isToday ? rows.filter { $0.state == .waiting }.map(\.name) : []
+        let planned = rows.filter { $0.state == .waiting }.map(\.name)
         // Begun before the session, whether or not it is in the plan.
         let open = desk.underWay.filter { $0.run.startedAt < session.startedAt }.map(\.name)
         guard !planned.isEmpty || !open.isEmpty else { return nil }

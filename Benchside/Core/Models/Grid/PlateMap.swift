@@ -107,6 +107,14 @@ struct PlateMap: Identifiable, Codable, Equatable, Sendable {
         return new
     }
 
+    /// One name as it is, also with a comma in it. Nil if it is blank.
+    mutating func addSample(_ name: String) -> Sample.ID? {
+        guard let name = name.nilIfBlank else { return nil }
+        let new = Sample(name: name)
+        samples.append(new)
+        return new.id
+    }
+
     mutating func rename(_ sample: Sample.ID, to name: String) {
         guard let name = name.nilIfBlank, let index = samples.firstIndex(where: { $0.id == sample }) else { return }
         samples[index].name = name

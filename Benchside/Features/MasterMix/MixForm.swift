@@ -22,6 +22,7 @@ struct MixForm: View {
             ForEach($sheet.reagents) { reagent($0) }
             Button(action: add) { Label(Copy.text("mix.add"), systemImage: "plus").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
+            if sheet.reagents.allSatisfy(\.isBlank) { PasteLink(job: list) { offer = $0 } }
             amounts.sketchCard()
             problem
             Button {
@@ -54,6 +55,15 @@ struct MixForm: View {
         let new = MixSheet.Reagent()
         sheet.reagents.append(new)
         focus = .name(new.id)
+    }
+
+    private var list: PasteJob {
+        let sheet = $sheet
+        return .parts(.mix, names: { sheet.wrappedValue.reagents.map(\.name).filter { !$0.isBlank } }) { parts in
+            let before = sheet.wrappedValue.reagents
+            sheet.wrappedValue.reagents = before.filter { !$0.isBlank } + parts.compactMap { MixSheet.Reagent(pasted: $0.name, $0.number, $0.unit) }
+            return { sheet.wrappedValue.reagents = before }
+        }
     }
 
     private func remove(_ reagent: MixSheet.Reagent) {

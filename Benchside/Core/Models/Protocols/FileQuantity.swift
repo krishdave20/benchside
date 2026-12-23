@@ -18,7 +18,7 @@ enum FileQuantity {
     }
 
     /// Other ways to type a unit that can only mean one thing.
-    private static let spellings = [
+    static let spellings = [
         "l": "L", "ml": "mL", "ul": "µL", "uL": "µL", "µl": "µL", "nl": "nL",
         "ug": "µg", "umol": "µmol", "uM": "µM", "x g": "× g",
     ]

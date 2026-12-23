@@ -9,6 +9,9 @@ struct StockEditor: View {
     /// Gets the way back if the bottle is deleted here, for the screen underneath to show.
     var deleted: (UndoOffer) -> Void = { _ in }
 
+    /// Shows the way to paste a whole list, from the places where any number of bottles can be added.
+    var takesLists = false
+
     enum Entry { case name, number, initials, note }
 
     @Environment(ItemKeeper<Stock>.self) private var shelf
@@ -34,6 +37,12 @@ struct StockEditor: View {
                     }
                     Button(action: save) { Text(Copy.text("stock.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
+                    if takesLists, draft.id == nil, draft.name.isBlank, draft.number.isBlank {
+                        PasteLink(job: .stocks(shelf, book: book, box: draft.place.location)) { offer in
+                            if let offer { deleted(offer) }
+                            dismiss()
+                        }
+                    }
                     if let bottle = draft.id.flatMap({ shelf[$0] }) {
                         ThawCard(bottle: bottle)
                         LowButton(name: bottle.name)

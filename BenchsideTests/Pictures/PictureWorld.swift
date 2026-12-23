@@ -109,6 +109,8 @@ import SwiftUI
         guide = StepGuide(desk: desk, library: protocols, board: board)
         thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
         reminders = ReminderBook(alerts: NoAlerts(), defaults: defaults)
+        dayBook.sources = DaySources(week: week, calendar: calendar, reminders: reminders, board: board, defaults: defaults)
+        dayBook.sources.thaws = { [thaw] in thaw.list }
         shelf = StarterShelf.bundled()
         voices = VoiceCatalog(defaults: defaults)
         // A listener that never opens the microphone, and a speaker that says nothing.

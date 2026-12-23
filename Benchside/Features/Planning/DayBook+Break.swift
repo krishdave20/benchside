@@ -17,7 +17,7 @@ extension DayBook {
         case .underWay:
             guard let current = row.steps.first else { return nil }
             let inHand = BenchBreak.Reason.step(current.name, of: row.name)
-            if plan.timing(current).isHandsOn { return .init(reason: inHand, moment: .now) }
+            if timing(current, in: row.id).isHandsOn { return .init(reason: inHand, moment: .now) }
             guard let timer = row.timer else { return .init(reason: inHand, moment: .unknown) }
             // After the last step there is nothing to name, so the timer speaks for itself.
             guard row.steps.count > 1 else { return nil }

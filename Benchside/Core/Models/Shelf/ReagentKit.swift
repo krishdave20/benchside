@@ -15,6 +15,10 @@ struct ReagentKit: Identifiable, Codable, Hashable, Sendable {
     var setup: [Setup] = []
     /// The expiry date on the box, if the person typed it in. Kits saved before have none.
     var expires: CalendarDay?
+    // Kits saved before these two existed have neither.
+    /// What is in the box, one thing each, in the person's own words.
+    var contents: [String]?
+    var note: String?
 
     func adding(_ text: String, on day: CalendarDay) -> ReagentKit {
         var kit = self

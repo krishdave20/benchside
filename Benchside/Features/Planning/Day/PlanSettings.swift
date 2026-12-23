@@ -6,7 +6,7 @@ struct PlanSettings: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            DatePicker(Copy.text("plan.start"), selection: start, in: Calendar.current.startOfDay(for: .now)...)
+            DatePicker(Copy.text("plan.start"), selection: start, displayedComponents: .hourAndMinute)
             Toggle(Copy.text("plan.lunch"), isOn: hasLunch)
             if let lunch = book.plan.lunch {
                 DatePicker(Copy.text("plan.lunch.at"), selection: lunchTime(lunch), displayedComponents: .hourAndMinute)
@@ -22,7 +22,7 @@ struct PlanSettings: View {
             Toggle(Copy.text("plan.leave"), isOn: leaves)
             if let leave = book.plan.leave {
                 DatePicker(
-                    Copy.text("plan.leave.at"), selection: clock(leave) { new in book.change { $0.leave = new } },
+                    Copy.text("plan.leave.at"), selection: clock(leave) { new in book.replan { $0.leave = new } },
                     displayedComponents: .hourAndMinute)
             }
         }
@@ -33,21 +33,23 @@ struct PlanSettings: View {
     private var leaves: Binding<Bool> {
         Binding { book.plan.leave != nil } set: { isOn in
             let day = book.day(at: .now)
-            let parts = Calendar.current.dateComponents([.hour], from: day.date(day.plan.end))
-            book.change { $0.leave = isOn ? min(23, (parts.hour ?? 0) + 1) * 60 : nil }
+            // Whatever crosses midnight says nothing about when to go home.
+            let end = min(day.date(day.plan.end), book.nextDay.addingTimeInterval(-3600))
+            let hour = Calendar.current.component(.hour, from: end)
+            book.replan { $0.leave = isOn ? min(23, hour + 1) * 60 : nil }
         }
     }
 
-    private var start: Binding<Date> { Binding { book.plan.startsAt } set: { new in book.change { $0.startsAt = new } } }
+    private var start: Binding<Date> { Binding { book.plan.startsAt } set: { new in book.replan { $0.startsAt = new } } }
 
     private var hasLunch: Binding<Bool> {
         Binding { book.plan.lunch != nil } set: { isOn in
-            book.change { $0.lunch = isOn ? DayPlan(startsAt: .now).lunch : nil }
+            book.replan { $0.lunch = isOn ? DayPlan(startsAt: .now).lunch : nil }
         }
     }
 
     private func lunchTime(_ lunch: DayPlan.Lunch) -> Binding<Date> {
-        clock(lunch.start) { new in book.change { $0.lunch?.start = new } }
+        clock(lunch.start) { new in book.replan { $0.lunch?.start = new } }
     }
 
     /// A time of day kept as minutes after midnight, for a picker that wants a date.
@@ -62,6 +64,6 @@ struct PlanSettings: View {
     }
 
     private func length(_ lunch: DayPlan.Lunch) -> Binding<Int> {
-        Binding { lunch.minutes } set: { new in book.change { $0.lunch?.minutes = new } }
+        Binding { lunch.minutes } set: { new in book.replan { $0.lunch?.minutes = new } }
     }
 }

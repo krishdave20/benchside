@@ -153,6 +153,10 @@ struct PlateSetup: View {
                 .buttonStyle(InkButtonStyle())
                 .disabled(newSamples.isBlank)
                 .opacity(newSamples.isBlank ? 0.5 : 1)
+            if sheet.map.samples.isEmpty, newSamples.isBlank {
+                let map = $sheet.map
+                PasteLink(job: .samples({ map.wrappedValue }) { map.wrappedValue = $0 }) { offer = $0 }
+            }
             ForEach(Array(sheet.map.samples.enumerated()), id: \.element.id) { index, sample in row(index + 1, sample) }
             if !sheet.map.samples.isEmpty {
                 Stepper(value: $copies, in: 1...24) { Text(Copy.text("plate.copies", String(copies))).monospacedDigit() }.frame(minHeight: 44)

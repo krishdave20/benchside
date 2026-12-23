@@ -4,6 +4,8 @@ import SwiftUI
 struct LocationEditor: View {
     @State var draft: LocationDraft
     var saved: (Location) -> Void = { _ in }
+    /// Gets the undo after a whole list was pasted. Without it there is no way to paste one.
+    var pasted: ((UndoOffer?) -> Void)?
 
     @Environment(LocationBook.self) private var book
     @Environment(\.dismiss) private var dismiss
@@ -44,6 +46,12 @@ struct LocationEditor: View {
                     }
                     Button(action: save) { Text(Copy.text("place.save")).frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle(isProminent: true))
+                    if let pasted, draft.isNew, draft.name.isBlank {
+                        PasteLink(job: .locations(book)) { offer in
+                            pasted(offer)
+                            dismiss()
+                        }
+                    }
                 }
                 .padding(20)
             }
