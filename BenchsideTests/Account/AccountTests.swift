@@ -12,6 +12,8 @@ import Testing
     private let sessions = FakeItemStore<Session>()
     private let notes = FakeItemStore<LogEntry>()
     private let protocols = FakeItemStore<SavedProtocol>()
+    private let marks = FakeItemStore<NoteMark>()
+    private let meetings = FakeItemStore<LabMeeting>()
     private let log: SessionLog
     private let eraser: AccountEraser
 
@@ -30,7 +32,8 @@ import Testing
         let shelf = ItemKeeper(store: stocks)
         eraser = AccountEraser(
             keeper: keeper, shelf: shelf, places: LocationBook(keeper: ItemKeeper(store: locations), holders: [shelf]),
-            log: log, protocols: ItemKeeper(store: protocols))
+            log: log, protocols: ItemKeeper(store: protocols),
+            week: MyWeek(log: log, marks: marks, meetings: meetings, drafts: FakeItemStore<MethodsDraft>(), defaults: defaults))
     }
 
     /// Everything in the files, as saved.
@@ -56,11 +59,14 @@ import Testing
         keeper.profile.name = "Ada Test"
         let before = files
         #expect(keeper.offersAccount)
-        keeper.turnDownAccount()
+        var draft = keeper.profile
+        draft.fields = [.chemistry]
+        keeper.turnDownAccount(keeping: draft)
         #expect(files == before)
         let reopened = ProfileKeeper(defaults: defaults)
         #expect(!reopened.offersAccount && !reopened.profile.isAccount)
         #expect(reopened.profile.name == "Ada Test", "A name typed in Settings stays.")
+        #expect(reopened.profile.fields == [.chemistry], "So does what was picked before the skip.")
     }
 
     @Test func deletingTheAccountClearsOnlyTheProfile() {
@@ -111,6 +117,12 @@ import Testing
         }
         #expect(opens())
         #expect(!opens(false) && !opens(timers: 1) && !opens(session: true) && !opens(protocols: 1))
+    }
+
+    @Test func aNameIsKeptAsTyped() {
+        #expect(ProfileLine.saved("Ada ") == "Ada ")
+        #expect(ProfileLine.saved("  ") == nil)
+        #expect(ProfileLine.saved("") == nil)
     }
 
     @Test func aChosenVoiceIsAlwaysInTheShortList() {

@@ -18,7 +18,7 @@ import Testing
         #expect(again == session)
     }
 
-    private static let saved = #"""
+    static let saved = #"""
         {"confirmedAt":800000500,"endedAt":800000600,"entries":[{"at":800000120,"content":{"note":{"_0":{"tags":["question"],
         "text":"anneal at 58"}}},"earlier":[{"content":{"note":{"_0":{"tags":[],"text":"anneal at 85"}}},
         "correctedAt":800000150}],"id":"00000000-0000-0000-0000-000000000002"},{"at":800000180,"content":{"calculation":{"_0":{"bottle":{"id":"00000000-0000-0000-0000-000000000006",

@@ -6,8 +6,14 @@ enum SettingsPage: String, Identifiable {
 
     var id: Self { self }
 
-    /// Locations has its name from its own page.
-    var title: String { Copy.text(self == .locations ? "place.title" : "settings.\(rawValue)") }
+    /// Two of them have their name from their own page.
+    func title(for profile: Profile) -> String {
+        switch self {
+        case .me: AccountText().row(profile)
+        case .locations: Copy.text("place.title")
+        default: Copy.text("settings.\(rawValue)")
+        }
+    }
 
     var symbol: String {
         switch self {
@@ -28,6 +34,7 @@ struct SettingsView: View {
     let lexicon: LabLexicon
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
+    @Environment(ProfileKeeper.self) private var keeper
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -52,7 +59,7 @@ struct SettingsView: View {
             .buttonStyle(PressStyle())
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
-                case .me: MyNamePage()
+                case .me: AccountPage()
                 case .locations: LocationsView()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
@@ -75,7 +82,7 @@ struct SettingsView: View {
     private func rows(_ pages: [SettingsPage]) -> some View { RuledRows(items: pages) { link($0) } }
 
     private func link(_ page: SettingsPage) -> some View {
-        NavigationLink(value: page) { InkRow(title: page.title, symbol: page.symbol, inset: 4) }
+        NavigationLink(value: page) { InkRow(title: page.title(for: keeper.profile), symbol: page.symbol, inset: 4) }
     }
 }
 
@@ -123,7 +130,8 @@ struct SettingsFooter: View {
             }
             Text(Copy.text("settings.privacy"))
             if Jokes.shared.isOn { Text(Copy.text("settings.foot.\(line)")).font(.system(.footnote, design: .serif).italic()) }
-            Text(Copy.text("about.version", AppFacts.version)).monospacedDigit()
+            Text(Copy.text("release.footer", AppFacts.version ?? "", Copy.text("release.\(Release.current.stage.rawValue)"), AppFacts.build ?? ""))
+                .monospacedDigit()
         }
         .font(.footnote)
         .foregroundStyle(Look.faintInk)

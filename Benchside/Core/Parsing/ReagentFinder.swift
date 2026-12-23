@@ -14,13 +14,14 @@ struct ReagentFinder: Sendable {
     let lexicon: LabLexicon
 
     /// Common words a recognizer writes for short reagent names. Only used inside a
-    /// calculation that names no other reagent, and always at low confidence.
+    /// calculation that names no other reagent, and always read back for a yes.
     private static let mishearings = [
-        "can": "kanamycin", "con": "kanamycin", "cannes": "kanamycin", "ham": "ampicillin", "lamp": "ampicillin",
-        "tat": "tetracycline", "ted": "tetracycline", "calm": "chloramphenicol", "camp": "chloramphenicol",
-        "speck": "spectinomycin", "card": "carbenicillin", "crab": "carbenicillin", "jen": "gentamicin",
-        "jent": "gentamicin",
-    ]
+        "can": "kanamycin", "con": "kanamycin", "cannes": "kanamycin", "gone": "kanamycin", "gun": "kanamycin",
+        "ham": "ampicillin", "lamp": "ampicillin", "tat": "tetracycline", "ted": "tetracycline",
+        "calm": "chloramphenicol", "camp": "chloramphenicol", "speck": "spectinomycin", "card": "carbenicillin",
+        "crab": "carbenicillin", "carbon": "carbenicillin", "jen": "gentamicin", "jent": "gentamicin",
+        "tree": "Tris", "trees": "Tris", "tries": "Tris", "truce": "Tris", "trace": "Tris", "agoros": "agarose",
+    ].merging(Scanner.runTogether.map { ($0, "ampicillin") }) { first, _ in first }
     /// General words that are in the lexicon but never the thing being dissolved.
     private static let general: Set = ["primer", "plasmid"]
 
@@ -34,8 +35,8 @@ struct ReagentFinder: Sendable {
 
     func find(in elements: [Element]) -> Match? {
         let matches = elements.indices.compactMap { match(elements, at: $0) }
-        // "In LB" names what the reagent goes into.
-        return matches.first { $0.term.category != .medium } ?? matches.first ?? mishearing(elements)
+        // "In LB" names what the reagent goes into, so "how much can for 250 mL of LB" is about kan.
+        return matches.first { $0.term.category != .medium } ?? mishearing(elements) ?? matches.first
     }
 
     func match(_ elements: [Element], at start: Int) -> Match? {
@@ -63,6 +64,30 @@ struct ReagentFinder: Sendable {
                 let term = lexicon.terms(matching: meant).first
             else { continue }
             return Match(term: term, form: nil, elements: index..<index + 1, heard: element.text)
+        }
+        return soundalike(elements)
+    }
+
+    /// "How much hundred x car for 30 mils": a word where a drug name belongs, one letter away
+    /// from exactly one of them.
+    private func soundalike(_ elements: [Element]) -> Match? {
+        let names = lexicon.terms.filter { $0.category == .antibiotic }.flatMap { term in
+            ([term.canonical] + term.spokenVariants).map { (term, Array($0.lowercased())) }
+        }
+        for index in elements.indices.dropFirst().dropLast() where elements[index].isWord {
+            let isAfterStrength = elements[index - 1].measurement?.candidates.contains {
+                if case .foldConcentration = $0 { true } else { false }
+            } ?? false
+            guard isAfterStrength || elements[index - 1].text == "much", ["for", "in"].contains(elements[index + 1].text)
+            else { continue }
+            let word = Array(elements[index].text)
+            guard word.count >= 3 else { continue }
+            let near = names.filter { $0.1.first == word.first && SoundsLike.distance($0.1, word) == 1 }
+            // A lost ending is likelier than a swapped letter, so "car" is "carb" before "cam".
+            let cutShort = near.filter { $0.1.starts(with: word) }
+            let close = (cutShort.isEmpty ? near : cutShort).map(\.0)
+            guard let term = close.first, close.allSatisfy({ $0 == term }) else { continue }
+            return Match(term: term, form: nil, elements: index..<index + 1, heard: elements[index].text)
         }
         return nil
     }

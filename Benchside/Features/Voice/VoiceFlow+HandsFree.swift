@@ -9,6 +9,7 @@ extension VoiceFlow {
     func setHandsFree(_ isOn: Bool) {
         guard isOn != isHandsFree else { return }
         isHandsFree = isOn
+        if isOn { isAway = false }
         if !isOn {
             // Only the waiting stops. An exchange that is under way finishes by itself.
             if activity == .waiting { stopEverything() }
@@ -21,8 +22,31 @@ extension VoiceFlow {
 
     /// The Bench screen is in front again. `isOn` is what the person chose last time.
     func returnToScreen(handsFree isOn: Bool) {
+        isAway = false
         guard isOn, !listener.hasToAskPermission, activity == .still else { return }
         isHandsFree = true
+        resumeWaiting()
+    }
+
+    /// The one-tap mute. The microphone closes at once, even in the middle of an exchange. What
+    /// was on screen stays there and needs a yes. Tapping the target still works, because that is
+    /// a clear request to listen.
+    func setMuted(_ isOn: Bool) {
+        guard isOn != isMuted else { return }
+        isMuted = isOn
+        if isOn { closeMicrophone() } else { resumeWaiting() }
+    }
+
+    /// For a screen that plays its own sound. Nothing starts waiting until it lets go.
+    func setHeld(_ isOn: Bool) {
+        guard isOn != isHeld else { return }
+        isHeld = isOn
+        if isOn { closeMicrophone() } else { resumeWaiting() }
+    }
+
+    /// Waits for the name again if it should be doing that and is not. Safe to call at any time.
+    func resumeWaiting() {
+        guard isHandsFree, !isMuted, !isHeld, !isAway, !listener.hasToAskPermission, activity == .still else { return }
         startWaiting()
     }
 
@@ -41,7 +65,7 @@ extension VoiceFlow {
         // These two are about the last attempt, and waiting is a new one.
         if problem == .stopped || problem == .noSpeech { problem = nil }
         var failures = 0
-        while isHandsFree, problem == nil, !Task.isCancelled {
+        while isHandsFree, !isMuted, !isHeld, problem == nil, !Task.isCancelled {
             // Whatever is still on screen was left there. Only a yes may finish it.
             conversation.requireYes()
             switch await listenForName() {
@@ -66,6 +90,7 @@ extension VoiceFlow {
     /// What is heard without the name stays in this function. It is never shown, kept or logged.
     private func listenForName() async -> Call {
         var command: String?
+        isContested = false
         activity = .waiting
         let stream = listener.listen(for: WakeName.phrases + phrases, isHandsFree: true)
         // The recognizer has a time limit, so it is stopped and started again before that.
@@ -82,10 +107,17 @@ extension VoiceFlow {
             for try await transcript in stream {
                 guard !Task.isCancelled else { return .nobody }
                 // Later guesses can lose the name again. The last one that had it stands.
-                if let words = WakeName.command(in: transcript.text), words != command {
-                    command = words
-                    activity = .listening(words)
-                    startTimer(.silence) { $0.finishListening() }
+                let commands = transcript.readings.compactMap {
+                    WakeName.command(in: $0, wasHeard: transcript.hasName)
+                }
+                if let pick = conversation.parser.pick(from: commands) {
+                    // Also when the words are the same, because other guesses may have joined them.
+                    isContested = pick.isContested
+                    if pick.text != command {
+                        command = pick.text
+                        activity = .listening(pick.text)
+                        startTimer(.silence) { $0.finishListening() }
+                    }
                 }
                 if transcript.isFinal { break }
             }
@@ -105,8 +137,8 @@ extension VoiceFlow {
             guard !Task.isCancelled else { return }
             return await takeTurn(canGoAhead: false, turnsLeft: Self.mostTurnsPerTap)
         }
-        activity = .preparing
-        _ = conversation.hear(command)
+        await understand(command)
+        guard !Task.isCancelled else { return }
         await present(turnsLeft: Self.mostTurnsPerTap)
     }
 }

@@ -671,6 +671,28 @@
           }
         }
       }
+    },
+    "welcome.dress.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress him up"
+          }
+        }
+      }
+    },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goggles? A party hat?! It's your bench. He'll look like this all over the app."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -353,6 +353,50 @@
         }
       }
     },
+    "look.liquid.copperSulfate.color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
+    "look.liquid.gfp.color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green"
+          }
+        }
+      }
+    },
+    "look.liquid.lbBroth.color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow"
+          }
+        }
+      }
+    },
+    "look.liquid.phenolRed.color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
+          }
+        }
+      }
+    },
     "look.loud.detail": {
       "extractionState": "manual",
       "localizations": {
@@ -375,13 +419,24 @@
         }
       }
     },
+    "meet.pick.copperSulfate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copper sulfate. Blue."
+          }
+        }
+      }
+    },
     "meet.pick.gfp": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "GFP."
+            "value": "GFP. Green."
           }
         }
       }
@@ -403,7 +458,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "LB broth."
+            "value": "LB broth. Yellow."
           }
         }
       }
@@ -436,7 +491,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phenol red."
+            "value": "Phenol red. Pink."
           }
         }
       }
@@ -541,6 +596,17 @@
       }
     },
     "meet.poke.9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still a flask."
+          }
+        }
+      }
+    },
+    "meet.poke.broth": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -925,6 +991,72 @@
         }
       }
     },
+    "week.catchUp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you stopped"
+          }
+        }
+      }
+    },
+    "week.empty.meetings.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No meetings coming up"
+          }
+        }
+      }
+    },
+    "week.empty.methods.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sessions yet"
+          }
+        }
+      }
+    },
+    "week.empty.pi.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open questions"
+          }
+        }
+      }
+    },
+    "week.empty.toDos.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add one below."
+          }
+        }
+      }
+    },
+    "week.empty.toDos.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No to-dos"
+          }
+        }
+      }
+    },
     "wrap.done.line.1": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1174,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Numbers are read back in this voice. The rest are in Settings."
+          }
+        }
+      }
+    },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the flask looks all over the app."
           }
         }
       }

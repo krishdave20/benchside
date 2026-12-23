@@ -1,5 +1,5 @@
-/// One thing Erlen says, with the face and the move that go with it. The words are the website's,
-/// and so is the order.
+/// One thing Erlen says, with the face and the move that go with it. Most of the words are the
+/// website's, and so is the order of the pokes.
 struct Reply: Equatable {
     let key: String
     var mood = Labware.Mood.happy
@@ -21,19 +21,23 @@ struct Reply: Equatable {
         Reply(key: "meet.poke.10", mood: .thinking),
     ]
 
-    /// After the last one it starts over.
-    static func poke(_ count: Int) -> Reply { pokes[count % pokes.count] }
+    static let itIsBroth = Reply(key: "meet.poke.broth", mood: .unsure)
+
+    /// After the last one it starts over. Full of broth, he gets a little touchy at the second poke.
+    static func poke(_ count: Int, filledWith liquid: FlaskLiquid) -> Reply {
+        guard liquid == .lbBroth else { return pokes[count % pokes.count] }
+        let touchy = pokes.prefix(1) + [itIsBroth] + pokes.dropFirst()
+        return touchy[count % touchy.count]
+    }
 
     static func wearing(_ outfit: FlaskOutfit) -> Reply {
         outfit == .none ? backToNormal : Reply(key: "meet.pick.\(outfit.rawValue)")
     }
 
-    static func filled(with liquid: FlaskLiquid) -> Reply {
-        liquid == .copperSulfate ? backToNormal : Reply(key: "meet.pick.\(liquid.rawValue)")
-    }
+    static func filled(with liquid: FlaskLiquid) -> Reply { Reply(key: "meet.pick.\(liquid.rawValue)") }
 
     /// Everything he can say in the bubble.
-    static let all = [hello, backToNormal] + pokes
+    static let all = [hello, backToNormal, itIsBroth] + pokes
         + FlaskOutfit.allCases.filter { $0 != .none }.map(wearing)
-        + FlaskLiquid.allCases.filter { $0 != .copperSulfate }.map(filled)
+        + FlaskLiquid.allCases.map(filled)
 }

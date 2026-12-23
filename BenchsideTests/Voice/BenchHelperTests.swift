@@ -131,6 +131,38 @@ import Testing
         #expect(reply == Copy.text("said.none"))
     }
 
+    /// Fifteen and fifty sound alike, and only one of them is what was said.
+    @Test func aTimeThatCouldBeAnotherNeedsAYes() async {
+        flow.setHandsFree(true)
+        await until { flow.activity == .waiting && listener.isOpen }
+        listener.hear(
+            "Hey Erlen set a timer for fifteen minutes", isFinal: true,
+            guesses: ["Hey Erlen set a timer for fifteen minutes", "Hey Erlen set a timer for fifty minutes"])
+        await until { if case .suggested = flow.conversation.phase { true } else { false } }
+        #expect(board.timers.runs.isEmpty)
+        flow.setHandsFree(false)
+        flow.confirm()
+        await until { !board.timers.runs.isEmpty }
+        #expect(lengths == [900])
+    }
+
+    @Test func rememberThisWaitsForTheNote() async {
+        await type("remember this")
+        #expect(flow.conversation.phase == .askingNote)
+        #expect(log.notes.isEmpty)
+        // It sounds like a request, and is still only a note.
+        await type("start a five minute timer")
+        #expect(board.timers.runs.isEmpty)
+        #expect(log.notes.count == 1)
+    }
+
+    @Test func aNoteCanBeCalledOff() async {
+        await type("remember this")
+        await type("cancel")
+        #expect(flow.conversation.phase == .notice(.dropped))
+        #expect(log.notes.isEmpty)
+    }
+
     @Test func aNoteIsKept() async {
         await type("note, colonies looked small")
         #expect(log.notes.count == 1)

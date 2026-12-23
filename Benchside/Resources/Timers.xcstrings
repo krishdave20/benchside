@@ -408,6 +408,17 @@
         }
       }
     },
+    "said.note.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go ahead. What goes in the note?"
+          }
+        }
+      }
+    },
     "said.note.notSaved": {
       "extractionState": "manual",
       "localizations": {

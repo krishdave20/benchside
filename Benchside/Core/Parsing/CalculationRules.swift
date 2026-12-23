@@ -12,6 +12,7 @@ struct CalculationRules: Sendable {
     private static let openings = [
         "how much", "how many", "what is", "what's", "whats", "what rpm", "what speed", "what force", "what volume",
         "what mass", "how fast", "how do i", "how would i", "work out", "figure out", "what concentration", "what rcf",
+        "what do i add", "what should i add", "what do i put", "what do i need",
     ]
 
     func parse(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {
@@ -21,7 +22,8 @@ struct CalculationRules: Sendable {
         let isPast = words.contains { ["did", "was", "were", "added", "used"].contains($0) }
         let hasCue = words.contains(where: Self.cues.contains)
             || elements.contains { if case .count(_, .colonies) = $0.kind { true } else { false } }
-        guard isAsked || hasCue, !isPast, elements.contains(where: { !$0.isWord }) else { return nil }
+        guard isAsked || hasCue, !isPast else { return nil }
+        guard elements.contains(where: { !$0.isWord }) else { return withoutNumbers(utterance, elements) }
 
         func says(_ phrase: String) -> Bool {
             " \(words.joined(separator: " ")) ".contains(" \(phrase) ")
@@ -48,6 +50,19 @@ struct CalculationRules: Sendable {
             draft = SolutionRules(finder: ReagentFinder(lexicon: lexicon)).parse(elements, words)
         }
         return draft?.finish(lexicon)
+    }
+
+    /// "How much amp?" names an antibiotic and nothing else, so everything else gets asked for.
+    /// Only for antibiotics, which are nearly always added from a stock.
+    private func withoutNumbers(_ utterance: Utterance, _ elements: [Element]) -> Utterance.Result? {
+        guard utterance.starts(with: "how much"),
+            let match = ReagentFinder(lexicon: lexicon).find(in: elements), match.term.category == .antibiotic,
+            match.heard == nil, elements.count <= match.elements.upperBound + 3
+        else { return nil }
+        var draft = CalculationDraft(.dilution, elements)
+        draft.used.formUnion(match.elements)
+        draft.request = CalculationRequest(kind: .dilution, reagent: match.term, form: match.form)
+        return draft.finish(lexicon)
     }
 
     /// "g" is grams everywhere except next to a speed, a radius or a spin.

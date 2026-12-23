@@ -43,7 +43,7 @@ Fun by default. The joke comes from real lab life, never from generic cheer.
 - Each of these lines has a plain version in `Plain.xcstrings`, for when Jokes is off.
 - With Extra excitement off, `Calm` turns the punctuation and CAPS down and keeps the joke.
 - No greetings, praise or cheerleading: "Great job", "You're all set", "Let's get started"
-- No "I" or "we" from the app. The personality is in the lines, not a mascot.
+- No "I" or "we" from the app, except in Erlen's speech bubble in Settings. The personality is in the lines, not a mascot.
 - No filler: "simply", "easily", "effortlessly", "smart", "unlock", "elevate", "journey",
   "dive in", "delve", "ensure", "comprehensive", "your all-in-one"
 - No "not just X, but Y", no lists of three for rhythm, no rhetorical questions in plain text

@@ -14,6 +14,7 @@ import Testing
     @Test @MainActor func everythingListedHasText() {
         var keys = Feature.allCases.flatMap { ["feature.\($0.rawValue)", "feature.\($0.rawValue).body"] }
         keys += News.allCases.flatMap { ["news.\($0.rawValue)", "news.\($0.rawValue).body"] }
+        keys += ReleaseStage.allCases.flatMap { ["release.\($0.rawValue)", "release.\($0.rawValue).body"] }
         keys += PageStyle.allCases.map { "look.page.\($0.rawValue)" }
         keys += PaperStyle.allCases.map { "look.paper.\($0.rawValue)" }
         keys += FlaskLiquid.allCases.flatMap { ["look.liquid.\($0.rawValue)", "look.liquid.\($0.rawValue).color"] }
@@ -34,7 +35,7 @@ import Testing
 
     /// With jokes off, nothing may cheer. A new friendly line needs a plain one too.
     @Test func everyFriendlyLineHasAPlainOne() throws {
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek"] {
             for (key, text) in try strings(table) where text.contains("!") {
                 #expect(Copy.plain(key) != nil, "\(key): \(text)")
             }
@@ -46,9 +47,9 @@ import Testing
     }
 
     @Test @MainActor func aNameIsKeptAsTyped() {
-        #expect(MyNamePage.saved("Ada ") == "Ada ")
-        #expect(MyNamePage.saved("  ") == nil)
-        #expect(MyNamePage.saved("") == nil)
+        #expect(ProfileLine.saved("Ada ") == "Ada ")
+        #expect(ProfileLine.saved("  ") == nil)
+        #expect(ProfileLine.saved("") == nil)
     }
 
     @Test func anIndoorVoiceKeepsTheJoke() {
@@ -61,7 +62,7 @@ import Testing
     /// A new shouted word has to join the list in `Calm`, or the switch would not turn it down.
     @Test func everyLoudLineCanBeTurnedDown() throws {
         let names: Set = ["DNA", "RNA", "GFP", "CFU", "NEW", "MB", "OD", "LB"]
-        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account"] {
+        for table in ["Localizable", "Timers", "Calculators", "Stocks", "Sessions", "Settings", "Notebook", "Protocols", "Locations", "Account", "MyWeek"] {
             for (key, text) in try strings(table) {
                 let calm = Calm.down(text)
                 #expect(!calm.contains("!!") && !calm.contains("?!") && !calm.contains("!?"), "\(key): \(calm)")
@@ -78,18 +79,33 @@ import Testing
 
     @Test func pokesGoRoundInTheWebsitesOrder() {
         #expect(Reply.pokes.count == 10)
-        #expect((0..<10).map(Reply.poke) == Reply.pokes)
-        #expect(Reply.poke(10) == Reply.pokes[0])
+        #expect((0..<10).map { Reply.poke($0, filledWith: .gfp) } == Reply.pokes)
+        #expect(Reply.poke(10, filledWith: .gfp) == Reply.pokes[0])
         #expect(Reply.pokes[6].move == .spin)
         #expect(Reply.pokes[8].mood == .asleep)
+    }
+
+    @Test func onlyBrothMakesHimTouchy() {
+        let lines = (0..<11).map { Reply.poke($0, filledWith: .lbBroth) }
+        #expect(lines.filter { $0 == .itIsBroth }.count == 1)
+        #expect(lines.filter { $0 != .itIsBroth } == Reply.pokes)
     }
 
     /// The bubble keeps room for `Reply.all`, so a line missing there could make the page jump.
     @Test func everyChoiceGetsAnAnswer() {
         for outfit in FlaskOutfit.allCases { #expect(Reply.all.contains(Reply.wearing(outfit)), "\(outfit)") }
         for liquid in FlaskLiquid.allCases { #expect(Reply.all.contains(Reply.filled(with: liquid)), "\(liquid)") }
-        #expect(Reply.wearing(.none) == Reply.filled(with: .copperSulfate))
         #expect(Set(Reply.all.map(\.key)).count == Reply.all.count)
+    }
+
+    /// Nobody should have to tell the liquids apart by eye.
+    @Test func everyLiquidNamesItsColor() throws {
+        let colors: [FlaskLiquid: String] = [.copperSulfate: "Blue", .phenolRed: "Pink", .gfp: "Green", .lbBroth: "Yellow"]
+        for liquid in FlaskLiquid.allCases {
+            let (key, color) = ("look.liquid.\(liquid.rawValue).color", try #require(colors[liquid]))
+            #expect(Copy.lookup(key)?.contains(color) == true)
+            #expect(Copy.plain(key)?.contains(color) == true)
+        }
     }
 
     @Test func littleMovementsAreOnUntilTurnedOff() {

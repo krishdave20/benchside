@@ -31,6 +31,7 @@ struct IntentText {
         case .assumedProtocol: Copy.text("issue.assumedProtocol")
         case .assumedCorrection: Copy.text("issue.assumedCorrection")
         case .ambiguousTime: Copy.text("issue.ambiguousTime")
+        case .reworded: Copy.text("issue.reworded")
         case .unknownWords(let words): Copy.text("issue.unknownWords", words.joined(separator: ", "))
         }
     }
@@ -63,7 +64,7 @@ struct IntentText {
             }
         case .calculate(let request):
             return calculations.title(request.kind, reagent: request.reagent?.canonical)
-        case .note(let text): return Copy.text("understood.note", text)
+        case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
         case .correct(let text): return text
         case .command(let command):
             return Copy.text("understood.command", Copy.text("command.\(command.rawValue)"))
