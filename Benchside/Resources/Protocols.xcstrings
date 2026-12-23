@@ -507,6 +507,72 @@
         }
       }
     },
+    "protocol.origin.changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This copy was changed. The source covers the original."
+          }
+        }
+      }
+    },
+    "protocol.origin.restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore the original"
+          }
+        }
+      }
+    },
+    "protocol.origin.restore.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every change in this copy is replaced. Records of past runs stay."
+          }
+        }
+      }
+    },
+    "protocol.origin.restore.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the changes"
+          }
+        }
+      }
+    },
+    "protocol.origin.restore.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore the original?"
+          }
+        }
+      }
+    },
+    "protocol.origin.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: %@"
+          }
+        }
+      }
+    },
     "protocol.others": {
       "extractionState": "manual",
       "localizations": {
@@ -1288,6 +1354,83 @@
         }
       }
     },
+    "protocol.starters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starters"
+          }
+        }
+      }
+    },
+    "protocol.starters.hide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        }
+      }
+    },
+    "protocol.starters.hideAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide all of these"
+          }
+        }
+      }
+    },
+    "protocol.starters.open.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves a copy of your own"
+          }
+        }
+      }
+    },
+    "protocol.starters.options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options for the starters"
+          }
+        }
+      }
+    },
+    "protocol.starters.row.options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options for %@"
+          }
+        }
+      }
+    },
+    "protocol.starters.showHidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back hidden starters"
+          }
+        }
+      }
+    },
     "protocol.step.add": {
       "extractionState": "manual",
       "localizations": {
@@ -1537,6 +1680,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from favorites"
+          }
+        }
+      }
+    },
+    "protocol.yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours"
           }
         }
       }

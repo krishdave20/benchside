@@ -4,6 +4,7 @@ import SwiftUI
 struct ProtocolsView: View {
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @Environment(ProtocolDesk.self) private var desk
+    @Environment(StarterShelf.self) private var shelf
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The protocols opened on top of the list. Adding an ID here opens its page.
     @State private var path: [UUID] = []
@@ -35,7 +36,9 @@ struct ProtocolsView: View {
     }
 
     /// A run under way is still listed after its protocol is deleted.
-    private var isEmpty: Bool { library.items.isEmpty && desk.underWay.isEmpty }
+    private var isEmpty: Bool { library.items.isEmpty && desk.underWay.isEmpty && starters.isEmpty }
+
+    private var starters: [Starter] { shelf.offered(beside: library.items) }
 
     private var empty: some View {
         ScrollView {
@@ -63,13 +66,15 @@ struct ProtocolsView: View {
 
     private var list: some View {
         let found = library.items.filter { $0.matches(search) }.byName
+        let offered = starters.filter { $0.content.matches(search) }
         return List {
             Group {
                 notice
                 if search.isBlank { underWay }
+                StarterRows(starters: offered) { path = [$0] }
                 section("protocol.favorites", found.filter(\.isFavorite))
-                section(found.contains(where: \.isFavorite) ? "protocol.others" : nil, found.filter { !$0.isFavorite })
-                if found.isEmpty, !search.isBlank { nothingFound }
+                section(found.contains(where: \.isFavorite) ? "protocol.others" : offered.isEmpty ? nil : "protocol.yours", found.filter { !$0.isFavorite })
+                if found.isEmpty, offered.isEmpty, !search.isBlank { nothingFound }
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
@@ -79,6 +84,7 @@ struct ProtocolsView: View {
         .scrollContentBackground(.hidden)
         .searchable(text: $search, prompt: Copy.text("protocol.search"))
         .animation(reduceMotion ? nil : .default, value: library.items)
+        .animation(reduceMotion ? nil : .default, value: shelf.hidden)
     }
 
     @ViewBuilder private var underWay: some View {

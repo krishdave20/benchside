@@ -5,13 +5,32 @@ import Foundation
 struct SavedProtocol: Identifiable, Hashable, Codable, Sendable {
     var bench: BenchProtocol
     var isFavorite = false
+    /// Set if this began as a starter. Optional, so protocols saved before there were starters
+    /// still read.
+    var origin: Origin?
+
+    /// The starter as it was when this copy was made. It is kept whole, so the original can be
+    /// restored even if a later version of the app changes or drops the starter.
+    struct Origin: Hashable, Codable, Sendable {
+        let starter: String
+        let version: Int
+        let source: String
+        let content: ProtocolContent
+    }
+
+    /// True if this began as a starter and no longer says the same.
+    var differsFromOrigin: Bool { origin.map { $0.content != content } ?? false }
 
     var id: UUID { bench.id }
     var content: ProtocolContent { bench.content }
 
+    func matches(_ search: String) -> Bool { content.matches(search) }
+}
+
+extension ProtocolContent {
     /// True if every word is somewhere in the name, the notes or the steps.
     func matches(_ search: String) -> Bool {
-        let places = [content.name, content.notes] + content.steps.flatMap { [$0.name, $0.notes] }
+        let places = [name, notes] + steps.flatMap { [$0.name, $0.notes] }
         return search.split(whereSeparator: \.isWhitespace).allSatisfy { word in
             // Ignores capitals and accents, by the rules of the phone's language.
             places.contains { $0.localizedStandardContains(word) }

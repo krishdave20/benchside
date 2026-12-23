@@ -37,6 +37,12 @@ enum ProtocolFile {
 
     /// Reads one protocol. It gets a new ID and starts at version 1. Throws `ReadError`.
     static func read(_ data: Data) throws -> BenchProtocol {
+        try BenchProtocol(content(open(data)))
+    }
+
+    /// The fields of the whole file, once it is known to be a protocol this version can read.
+    /// `extra` names fields that are allowed on top of the usual ones.
+    static func open(_ data: Data, extra: Set<String> = []) throws -> Fields {
         guard let json = try? JSONDecoder().decode(JSONValue.self, from: data) else {
             throw ReadError(problem: .notJSON)
         }
@@ -49,12 +55,15 @@ enum ProtocolFile {
         // Before anything else, since a later format may have fields this one does not.
         guard version <= formatVersion else { throw file.error("formatVersion", .newerFormat(version)) }
         guard version > 0 else { throw file.error("formatVersion", .badNumber("\(version)")) }
-        try file.allowOnly(["format", "formatVersion", "name", "notes", "materials", "steps"])
-        return try BenchProtocol(
-            ProtocolContent(
-                name: file.name("name"), notes: file.optionalText("notes") ?? "",
-                materials: file.has("materials") ? file.list("materials", each: "material").map(material) : [],
-                steps: file.list("steps", each: "step").map(step)))
+        try file.allowOnly(extra.union(["format", "formatVersion", "name", "notes", "materials", "steps"]))
+        return file
+    }
+
+    static func content(_ file: Fields) throws -> ProtocolContent {
+        try ProtocolContent(
+            name: file.name("name"), notes: file.optionalText("notes") ?? "",
+            materials: file.has("materials") ? file.list("materials", each: "material").map(material) : [],
+            steps: file.list("steps", each: "step").map(step))
     }
 
     private static func material(_ fields: Fields) throws -> Material {
