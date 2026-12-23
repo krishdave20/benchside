@@ -104,6 +104,7 @@ private actor FakeSpeech: NaturalSpeechMaking {
     @Test func theFirstVoicesOnOfferAreNotAllAlike() {
         let first = VoiceStep.shortlist(NaturalVoice.allCases.map(\.option), chosen: nil)
         #expect(Set(first.map(\.language)) == ["en-US", "en-GB"])
+        #expect(first.map(\.name) == ["Puck", "George", "Heart", "Emma"])
     }
 
     @Test func theLicensesAreInTheApp() {
