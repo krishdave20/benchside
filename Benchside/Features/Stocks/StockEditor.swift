@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The form for one bottle. The label is read back in the drawing's mood, not in words: the
-/// bottle looks happy once everything on it makes sense.
+/// The form for one bottle: a strip of tape on a flask, written on in marker. The flask fills up
+/// as the label does, and looks happy once everything on it makes sense.
 struct StockEditor: View {
     @State var draft: StockDraft
     /// Gets the bottle after it is saved, so a calculator can use it straight away.
@@ -23,10 +23,7 @@ struct StockEditor: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Labware(kind: .bottle, mood: isComplete ? .happy : .calm)
-                        .frame(height: 110)
-                        .frame(maxWidth: .infinity)
-                    fields.sketchCard()
+                    WriteOnFlask(filled: filled, isHappy: isComplete) { fields }
                     if let problem {
                         Label(text.problem(problem), systemImage: "exclamationmark.triangle.fill")
                             .font(.headline)
@@ -70,6 +67,15 @@ struct StockEditor: View {
 
     private var isComplete: Bool { (try? draft.stock(among: shelf.items)) != nil }
 
+    /// How much is written, for the liquid in the flask.
+    private var filled: Double {
+        let lines = [
+            draft.name.nilIfBlank != nil, draft.number.nilIfBlank != nil, draft.made != nil,
+            draft.initials.nilIfBlank != nil, draft.location != nil, draft.note.nilIfBlank != nil,
+        ]
+        return Double(lines.count { $0 }) / Double(lines.count)
+    }
+
     private func save() {
         do {
             let stock = try draft.stock(among: shelf.items)
@@ -88,56 +94,58 @@ struct StockEditor: View {
     // MARK: Fields
 
     private var fields: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            field("stock.name", hint: "stock.name.hint") {
-                TextField("", text: $draft.name)
-                    .autocorrectionDisabled()
-                    .submitLabel(.next)
-                    .onSubmit { focus = .number }
-                    .focused($focus, equals: .name)
-                    .inkField(isFocused: focus == .name)
-                    .accessibilityLabel(Copy.text("stock.name"))
-            }
-            field("stock.concentration") {
+        VStack(alignment: .leading, spacing: 12) {
+            line("stock.name", .name, text: $draft.name, size: 32, hint: "stock.name.example")
+                .submitLabel(.next)
+                .onSubmit { focus = .number }
+            TapeLine(title: Copy.text("stock.concentration"), isWriting: focus == .number, letters: draft.number.count) {
                 HStack(spacing: 10) {
-                    TextField("", text: $draft.number)
-                        .font(Look.number(.title3))
-                        .monospacedDigit()
+                    entry("stock.concentration", .number, text: $draft.number, size: 28, hint: "stock.concentration.example")
                         .keyboardType(.decimalPad)
-                        .focused($focus, equals: .number)
-                        .inkField(isFocused: focus == .number)
-                        .accessibilityLabel(Copy.text("stock.concentration"))
                     unit
                 }
             }
-            field("place.location") { LocationField(selection: draft.location) { draft.location = $0 } }
-            field("stock.made") { DayField(day: $draft.made, last: draft.lastDay()) }
-            field("stock.initials", hint: "stock.initials.hint") {
-                TextField("", text: $draft.initials)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
-                    .submitLabel(.next)
-                    .onSubmit { focus = .note }
-                    .focused($focus, equals: .initials)
-                    .inkField(isFocused: focus == .initials)
-                    .accessibilityLabel(Copy.text("stock.initials"))
+            // Side by side when they fit, one above the other in large type.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .bottom, spacing: 18) {
+                    made.frame(minWidth: 150)
+                    initials.frame(width: 110)
+                }
+                VStack(alignment: .leading, spacing: 12) { made; initials }
             }
-            field("stock.note", hint: "stock.note.hint") {
-                TextField("", text: $draft.note)
-                    .submitLabel(.done)
-                    .focused($focus, equals: .note)
-                    .inkField(isFocused: focus == .note)
-                    .accessibilityLabel(Copy.text("stock.note"))
+            TapeLine(title: Copy.text("place.location")) {
+                LocationField(selection: draft.location, isOnTape: true) { draft.location = $0 }
             }
+            line("stock.note", .note, text: $draft.note, size: 22, hint: "stock.note.example").submitLabel(.done)
         }
     }
 
-    private func field(_ name: String, hint: String? = nil, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(Copy.text(name)).font(.headline).accessibilityHidden(true)
-            content()
-            if let hint { Text(Copy.text(hint)).font(.footnote).foregroundStyle(Look.faintInk) }
+    private var made: some View {
+        TapeLine(title: Copy.text("stock.made")) { DayField(day: $draft.made, last: draft.lastDay()) }
+    }
+
+    private var initials: some View {
+        line("stock.initials", .initials, text: $draft.initials, size: 24, hint: "stock.initials.example")
+            .textInputAutocapitalization(.characters)
+            .submitLabel(.next)
+            .onSubmit { focus = .note }
+    }
+
+    private func line(_ name: String, _ entry: Entry, text: Binding<String>, size: CGFloat, hint: String) -> some View {
+        TapeLine(title: Copy.text(name), isWriting: focus == entry, letters: text.wrappedValue.count) {
+            self.entry(name, entry, text: text, size: size, hint: hint)
         }
+    }
+
+    private func entry(_ name: String, _ entry: Entry, text: Binding<String>, size: CGFloat, hint: String) -> some View {
+        TextField("", text: text, prompt: Text(Copy.text(hint)).foregroundStyle(Tape.print))
+            .font(Tape.marker(size))
+            .autocorrectionDisabled()
+            .focused($focus, equals: entry)
+            // Typing in a label must not turn light on the pale tape in dark mode.
+            .foregroundStyle(Tape.ink)
+            .tint(Tape.pen)
+            .accessibilityLabel(Copy.text(name))
     }
 
     private var unit: some View {
@@ -147,7 +155,14 @@ struct StockEditor: View {
                     .accessibilityLabel(Copy.text("unit.\(unit.rawValue).other"))
             }
         } label: {
-            MenuLabel(text: draft.unit.rawValue)
+            HStack(spacing: 6) {
+                Text(draft.unit.rawValue).font(Tape.marker(24))
+                Image(systemName: "chevron.up.chevron.down").font(.caption.bold()).foregroundStyle(Tape.pen)
+            }
+            .foregroundStyle(Tape.ink)
+            .fixedSize()
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .accessibilityLabel(Copy.text("calc.unit", Copy.text("stock.concentration")))
         .accessibilityValue(Copy.text("unit.\(draft.unit.rawValue).other"))
@@ -179,19 +194,22 @@ private struct DayField: View {
                     in: ...last.date().addingTimeInterval(11 * 3600), displayedComponents: .date
                 )
                 .labelsHidden()
+                .tint(Tape.pen)
+                // The tape is pale in dark mode too.
+                .environment(\.colorScheme, .light)
                 Spacer(minLength: 0)
                 Button { self.day = nil } label: {
-                    Image(systemName: "xmark").font(.headline).frame(width: 48, height: 48).contentShape(Rectangle())
+                    Image(systemName: "xmark").font(.subheadline.bold()).frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .accessibilityLabel(Copy.text("stock.made.clear"))
             }
         } else {
             Button { day = .today } label: {
-                Label(Copy.text("stock.made.add"), systemImage: "calendar")
+                Label(Copy.text("stock.made.add"), systemImage: "calendar").font(Tape.marker(20))
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }
-            .foregroundStyle(Look.accent)
+            .foregroundStyle(Tape.pen)
         }
     }
 }

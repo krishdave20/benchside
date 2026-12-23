@@ -34,6 +34,17 @@
         }
       }
     },
+    "stock.concentration.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50"
+          }
+        }
+      }
+    },
     "stock.delete": {
       "extractionState": "manual",
       "localizations": {
@@ -133,13 +144,13 @@
         }
       }
     },
-    "stock.initials.hint": {
+    "stock.initials.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Who made it"
+            "value": "You?"
           }
         }
       }
@@ -199,13 +210,13 @@
         }
       }
     },
-    "stock.name.hint": {
+    "stock.name.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Such as kanamycin or loading dye. Short names work too, such as kan."
+            "value": "Kanamycin"
           }
         }
       }
@@ -232,13 +243,13 @@
         }
       }
     },
-    "stock.note.hint": {
+    "stock.note.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anything else worth knowing. Or leave it blank."
+            "value": "Anything else?"
           }
         }
       }

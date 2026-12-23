@@ -143,6 +143,8 @@ struct LocationField: View {
     var none = "place.none"
     var pickerTitle = "place.pick.title"
     var placing: UUID?
+    /// Written in marker, without a box of its own.
+    var isOnTape = false
     let picked: (UUID?) -> Void
     @Environment(LocationBook.self) private var book
     @State private var isPicking = false
@@ -150,15 +152,16 @@ struct LocationField: View {
     var body: some View {
         let label = book.list.label(selection)
         Button { isPicking = true } label: {
-            HStack {
+            let row = HStack {
                 Text(label ?? Copy.text(none))
-                    .foregroundStyle(label == nil ? Look.faintInk : Look.ink)
+                    .font(isOnTape ? Tape.marker(22) : .body)
+                    .foregroundStyle(label == nil ? (isOnTape ? Tape.print : Look.faintInk) : (isOnTape ? Tape.ink : Look.ink))
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)
-                Image(systemName: "chevron.forward").font(.caption.bold()).foregroundStyle(Look.accent)
+                Image(systemName: "chevron.forward").font(.caption.bold()).foregroundStyle(isOnTape ? Tape.pen : Look.accent)
             }
-            .inkField()
-            .contentShape(Rectangle())
+            Group { if isOnTape { row.frame(minHeight: 44) } else { row.inkField() } }
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Copy.text(title))
