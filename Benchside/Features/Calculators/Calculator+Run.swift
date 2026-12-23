@@ -4,6 +4,15 @@ import Lexicon
 struct FormValues {
     var values: [Field: RecordedValue] = [:]
     var choice: String?
+    /// The list, for a calculator that has one.
+    var rows: [Row] = []
+
+    struct Row {
+        var name: String
+        var values: [Field: RecordedValue]
+
+        func get<Q: Quantity>(_ field: Field) throws -> Q { try FormValues(values: values).get(field) }
+    }
 
     func get<Q: Quantity>(_ field: Field) throws -> Q {
         guard let value = values[field]?.quantity as? Q else { throw CalculationError.notFinite(field) }
@@ -61,9 +70,31 @@ extension Calculator {
             return try CalculationInputs.primerResuspension(form.get(.amount), form.get(.targetConcentration)).run()
         case .dnaConcentration:
             let a280: Absorbance? = form.values[.a280] == nil ? nil : try form.get(.a280)
+            let a230: Absorbance? = form.values[.a230] == nil ? nil : try form.get(.a230)
             return try AbsorbanceConcentration.nucleicAcid(
-                molecule(form), a260: form.get(.a260), a280: a280, dilution: form.get(.dilutionFactor, or: .none),
+                molecule(form), a260: form.get(.a260), a280: a280, a230: a230, dilution: form.get(.dilutionFactor, or: .none),
                 pathLength: form.get(.pathLength, or: Length(1, .centimeters))).record
+        case .protein:
+            return try AbsorbanceConcentration.protein(
+                a280: form.get(.a280), coefficient: form.get(.extinctionCoefficient),
+                dilution: form.get(.dilutionFactor, or: .none), pathLength: form.get(.pathLength, or: Length(1, .centimeters))).record
+        case .primerTools:
+            guard case .text(let letters) = form.values[.sequence] else { throw CalculationError.emptyList(.sequence) }
+            return try PrimerReport.of(
+                DNASequence(letters),
+                totalStrands: form.values[.strandConcentration] == nil ? nil : form.get(.strandConcentration),
+                sodium: form.values[.sodium] == nil ? nil : form.get(.sodium)).record
+        case .digest:
+            return try RestrictionDigest.plan(
+                dnaMass: form.get(.dnaMass), dnaConcentration: form.get(.dnaConcentration),
+                enzymes: form.rows.map {
+                    EnzymeAddition(name: $0.name, activity: try $0.get(.enzymeActivity), stock: try $0.get(.stockConcentration))
+                },
+                buffer: form.get(.bufferConcentration), totalVolume: form.get(.totalVolume)).record
+        case .recipe:
+            return try RecipeScaler.scale(
+                form.rows.map { RecipeItem(name: $0.name, amount: try ingredient($0)) },
+                from: form.get(.recipeVolume), to: form.get(.finalVolume)).record
         case .dnaAmount:
             return try NucleicAcidAmount.moles(
                 mass: form.get(.dnaMass), length: form.get(.sequenceLength), kind: molecule(form)).record
@@ -96,6 +127,11 @@ extension Calculator {
         case .force: return try CalculationInputs.force(form.get(.speed), radius: form.get(.rotorRadius)).run()
         case .speed: return try CalculationInputs.speed(form.get(.force), radius: form.get(.rotorRadius)).run()
         }
+    }
+
+    private func ingredient(_ row: FormValues.Row) throws -> RecipeItem.Amount {
+        if case .volume(let volume) = row.values[.amount] { return .volume(volume) }
+        return .mass(try row.get(.amount))
     }
 
     private func molecule(_ form: FormValues) throws -> NucleicAcid {

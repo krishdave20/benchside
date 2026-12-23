@@ -23,12 +23,14 @@ import Observation
     let desk: ProtocolDesk
     let library: ItemKeeper<SavedProtocol>
     private let board: TimerBoard
+    private let now: () -> Date
     let words = StepWords()
 
-    init(desk: ProtocolDesk, library: ItemKeeper<SavedProtocol>, board: TimerBoard) {
+    init(desk: ProtocolDesk, library: ItemKeeper<SavedProtocol>, board: TimerBoard, now: @escaping () -> Date = { .now }) {
         self.desk = desk
         self.library = library
         self.board = board
+        self.now = now
     }
 
     func appear(_ id: UUID) { onScreen = id }
@@ -113,12 +115,16 @@ import Observation
         return words.place(run, after: Copy.text("steps.reopened"))
     }
 
-    /// Where things stand after a move. It offers the timer and never starts it.
+    /// Where things stand after a move. It offers the timer and never starts it. The desk may have, if
+    /// the person wants timers to start with their step.
     private func arrived(_ id: UUID) -> Conversation.Reply {
         guard let item = desk[id] else { return .init(Copy.text("kept.changed")) }
         guard let step = item.run.current else { return words.end }
-        let isOffered = step.step.timer != nil && !step.isSettled && timer(of: step, in: item) == nil
-        var reply = words.place(item.run, ending: isOffered ? Copy.text("steps.offerTimer") : nil)
+        let timer = timer(of: step, in: item)
+        let isOffered = step.step.timer != nil && !step.isSettled && timer == nil
+        let isRunning = timer?.phase(at: now()) == .running
+        let ending = isOffered ? "steps.offerTimer" : isRunning ? "steps.timer.running" : nil
+        var reply = words.place(item.run, ending: ending.map { Copy.text($0) })
         if isOffered { reply.offer = .command(.stepTimer) }
         return desk.isNotSaved ? .init(reply.text, spoken: reply.spoken, warning: Copy.text("protocol.notice.notSaved")) : reply
     }

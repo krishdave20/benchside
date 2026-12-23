@@ -18,6 +18,18 @@ struct CalculatorForm: Equatable {
         var choice: String?
         /// The saved bottle that the stock concentration came from.
         var bottle: Stock?
+        /// The enzymes or ingredients. Nil in what an older version saved, and without a list.
+        var rows: [Row]?
+    }
+
+    /// One enzyme or ingredient.
+    struct Row: Codable, Equatable, Identifiable {
+        let id: Int
+        var name = ""
+        var text: [String: String] = [:]
+        var units: [String: String] = [:]
+
+        var isBlank: Bool { name.isBlank && text.values.allSatisfy(\.isBlank) }
     }
 
     let calculator: Calculator
@@ -28,13 +40,14 @@ struct CalculatorForm: Equatable {
         // Units carry over, since a lab uses the same ones. Numbers do not, because an old number
         // in a new calculation is easy to miss.
         entries.units = last?.units ?? [:]
+        if hasRows { entries.rows = [Row(id: 0)] }
         if hasMolecule { entries.choice = NucleicAcid.dsDNA.rawValue }
     }
 
     private var hasMolecule: Bool { calculator == .dnaConcentration || calculator == .dnaAmount }
 
     var lines: [FormLine] { calculator.lines(picked: entries.choice) }
-    var isEmpty: Bool { entries.text.values.allSatisfy(\.isEmpty) }
+    var isEmpty: Bool { entries.text.values.allSatisfy(\.isEmpty) && rows.allSatisfy(\.isBlank) }
 
     // MARK: Filling in
 
@@ -52,6 +65,7 @@ struct CalculatorForm: Equatable {
     mutating func clear() {
         entries.text = [:]
         entries.bottle = nil
+        if hasRows { entries.rows = [Row(id: 0)] }
     }
 
     func unit(_ line: FormLine) -> UnitChoice? {
@@ -84,13 +98,26 @@ struct CalculatorForm: Equatable {
                 isMissing = isMissing || entries.choice == nil
             } else if text.isEmpty {
                 isMissing = isMissing || !line.isOptional
-            } else if let value = value(line, text, locale) {
+            } else if let value = value(line, text, locale, unit: unit(line)) {
                 form.values[line.field] = value
             } else {
                 return .unreadable(line.field)
             }
         }
-        guard !isMissing else { return .incomplete }
+        for row in filledRows {
+            var values: [Field: RecordedValue] = [:]
+            for line in calculator.rowLines {
+                let text = (row.text[line.field.rawValue] ?? "").trimmed
+                guard !text.isEmpty else {
+                    isMissing = true
+                    continue
+                }
+                guard let value = value(line, text, locale, unit: unit(line, row: row.id)) else { return .unreadable(line.field) }
+                values[line.field] = value
+            }
+            form.rows.append(.init(name: name(row), values: values))
+        }
+        guard !isMissing, !hasRows || !form.rows.isEmpty else { return .incomplete }
         do {
             return .done(namingBottle(in: try calculator.run(form, lexicon: lexicon)))
         } catch let error as CalculationError {
@@ -100,11 +127,12 @@ struct CalculatorForm: Equatable {
         }
     }
 
-    private func value(_ line: FormLine, _ text: String, _ locale: Locale) -> RecordedValue? {
+    private func value(_ line: FormLine, _ text: String, _ locale: Locale, unit: UnitChoice?) -> RecordedValue? {
         switch line.entry {
-        case .number: NumberEntry.read(text, locale: locale).flatMap { unit(line)?.value($0) }
+        case .number: NumberEntry.read(text, locale: locale).flatMap { unit?.value($0) }
         case .count: NumberEntry.count(text, locale: locale).map { .count($0) }
         case .ratio: NumberEntry.read(text, locale: locale).map { .ratio($0) }
+        case .sequence: .text(text)
         case .choice: nil
         }
     }

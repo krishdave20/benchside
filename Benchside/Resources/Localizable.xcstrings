@@ -475,6 +475,17 @@
         }
       }
     },
+    "command.quiet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "quiet"
+          }
+        }
+      }
+    },
     "command.redo" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -937,6 +948,39 @@
         }
       }
     },
+    "field.answer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer"
+          }
+        }
+      }
+    },
+    "field.balancePlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance tubes go in"
+          }
+        }
+      }
+    },
+    "field.balanceTubes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance tubes"
+          }
+        }
+      }
+    },
     "field.bufferConcentration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1014,6 +1058,17 @@
         }
       }
     },
+    "field.columns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns"
+          }
+        }
+      }
+    },
     "field.componentMass" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1065,6 +1120,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copies"
+          }
+        }
+      }
+    },
+    "field.counted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counted"
           }
         }
       }
@@ -1245,6 +1311,17 @@
         }
       }
     },
+    "field.gcContent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GC content"
+          }
+        }
+      }
+    },
     "field.growthArea" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1285,6 +1362,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Insert mass"
+          }
+        }
+      }
+    },
+    "field.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         }
       }
@@ -1509,6 +1597,28 @@
         }
       }
     },
+    "field.reverseComplement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse complement"
+          }
+        }
+      }
+    },
+    "field.rotorPlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Places in the rotor"
+          }
+        }
+      }
+    },
     "field.rotorRadius" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1516,6 +1626,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotor radius"
+          }
+        }
+      }
+    },
+    "field.rows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows"
           }
         }
       }
@@ -1883,6 +2004,39 @@
         }
       }
     },
+    "field.tubePlaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tubes go in"
+          }
+        }
+      }
+    },
+    "field.tubes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tubes"
+          }
+        }
+      }
+    },
+    "field.typedLine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typed"
+          }
+        }
+      }
+    },
     "field.vectorLength" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1989,6 +2143,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wells"
+          }
+        }
+      }
+    },
+    "field.wells" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wells"
+          }
+        }
+      }
+    },
+    "field.wellsFilled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wells filled"
           }
         }
       }
@@ -2455,6 +2631,17 @@
         }
       }
     },
+    "kind.benchMath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bench math"
+          }
+        }
+      }
+    },
     "kind.centrifuge" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2473,6 +2660,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colony count"
+          }
+        }
+      }
+    },
+    "kind.count" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count"
           }
         }
       }
@@ -2598,6 +2796,17 @@
         }
       }
     },
+    "kind.plateMap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate map"
+          }
+        }
+      }
+    },
     "kind.primerResuspension" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2609,6 +2818,17 @@
         }
       }
     },
+    "kind.primerTools" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer"
+          }
+        }
+      }
+    },
     "kind.recipe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2616,6 +2836,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipe"
+          }
+        }
+      }
+    },
+    "kind.rotorBalance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotor balance"
           }
         }
       }

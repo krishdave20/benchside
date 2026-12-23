@@ -7,7 +7,7 @@ struct VoiceStep: View {
     @Environment(VoiceCatalog.self) private var voices
 
     var body: some View {
-        Group {
+        VStack(spacing: 18) {
             if voices.options.isEmpty {
                 Text(Copy.text("voice.none")).sketchCard()
             } else {
@@ -20,6 +20,7 @@ struct VoiceStep: View {
                     }
                 }
             }
+            SpeaksUpChoice()
         }
         // The list can still be loading on a first launch.
         .task { if voices.options.isEmpty { await voices.refresh() } }

@@ -118,7 +118,7 @@ struct MethodsWriter {
     }
 
     /// "10 min", or every part of a program: "35 cycles of (anneal 58 °C 30 s)".
-    private func words(_ program: TimerProgram) -> String {
+    func words(_ program: TimerProgram) -> String {
         if let time = program.singleTime { return screen(.time(time)) }
         return program.stages.map { stage in
             let steps = stage.steps.map { step in

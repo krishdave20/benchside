@@ -1,129 +1,117 @@
 import Lexicon
 import SwiftUI
 
-/// What the Notebook is divided into. A new part gets a case here, a color and a name.
-enum NotebookDivider: String, CaseIterable, Identifiable {
-    case sessions, notes, meetings, stocks
-
-    var id: Self { self }
-
-    var color: Color {
-        switch self {
-        case .sessions: Look.liquid
-        case .notes: Look.leaf
-        case .meetings: Look.blush
-        case .stocks: Look.agar
-        }
-    }
-}
-
 /// The Notebook tab: a page for each divider, and one search through all of it.
+///
+/// The title, the paper, the add button, the search and Undo belong to the Notebook. A page is only a
+/// list. All pages that have been opened stay in place, so each keeps its scroll position.
 struct NotebookView: View {
     let lexicon: LabLexicon
     @State private var divider = NotebookDivider.sessions
+    /// A page is made the first time someone goes there.
+    @State private var opened: Set<NotebookDivider> = [.sessions]
     @State private var typed = ""
-    @Environment(SessionLog.self) private var log
-    @Environment(TopicBook.self) private var topics
-    @Environment(ItemKeeper<Stock>.self) private var shelf
-    @Environment(LocationBook.self) private var places
+    @State private var isWriting = false
+    @State private var meeting: LabMeeting?
+    @State private var bottle: StockDraft?
+    @Environment(MyWeek.self) private var week
+    @Environment(ProfileKeeper.self) private var profile
+
+    private var isSearching: Bool { !typed.isBlank }
 
     var body: some View {
         NavigationStack {
-            Group {
-                if !typed.isBlank {
-                    NotebookSearch(typed: typed, lexicon: lexicon)
-                } else {
-                    page.safeAreaInset(edge: .top, spacing: 0) { DividerTabs(chosen: $divider) }
+            VStack(spacing: 0) {
+                if !isSearching { DividerTabs(chosen: $divider) }
+                ZStack {
+                    ForEach(NotebookDivider.allCases.filter(opened.contains)) { one in
+                        let isInFront = one == divider && !isSearching
+                        page(one)
+                            .opacity(isInFront ? 1 : 0)
+                            .allowsHitTesting(isInFront)
+                            .accessibilityHidden(!isInFront)
+                    }
+                    if isSearching { NotebookSearch(typed: typed, lexicon: lexicon) }
                 }
             }
+            .undoBar()
+            .modifier(TopicUndo())
+            // One sheet of paper behind everything, up to the top of the screen.
+            .background { PageBackground() }
+            .toolbarBackground(.hidden, for: .navigationBar)
             .navigationTitle(Copy.text("tab.notebook"))
-            .modifier(Searchable(isOn: !isEmpty, typed: $typed))
+            // Neither this title nor the field moves, so the dividers stay put while a page scrolls.
+            .navigationBarTitleDisplayMode(.inline)
+            // At the top on every version. Left alone, newer ones put it at the bottom, over the Undo bar.
+            .searchable(
+                text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(Copy.text("notebook.search")))
+            .toolbar { ToolbarItem(placement: .primaryAction) { addButton } }
             .notebookPages()
         }
+        .onChange(of: divider) { _, new in opened.insert(new) }
+        .sheet(isPresented: $isWriting) { NoteSheet() }
+        .sheet(item: $meeting) { MeetingEditor(meeting: $0) }
+        .sheet(item: $bottle) { StockEditor(draft: $0, deleted: { _ in }) }
     }
 
-    @ViewBuilder private var page: some View {
+    @ViewBuilder private func page(_ divider: NotebookDivider) -> some View {
         switch divider {
         case .sessions: SessionsPage()
         case .notes: NotesView()
         case .meetings: MeetingsView()
         // The same page as in Tools, with the same bottles.
-        case .stocks: StocksView(lexicon: lexicon)
+        case .stocks: StocksView(lexicon: lexicon, isDivider: true)
         }
     }
 
-    private var isEmpty: Bool {
-        log.all.isEmpty && log.notes.isEmpty && topics.list.all.isEmpty && shelf.items.isEmpty && places.list.all.isEmpty
+    /// Always one button in the same place. What it adds goes with the page.
+    private var addButton: some View {
+        Button {
+            switch divider {
+            case .sessions, .notes: isWriting = true
+            case .meetings: meeting = LabMeeting(day: CalendarDay(week.now()))
+            case .stocks: bottle = StockDraft(initials: profile.profile.initials)
+            }
+        } label: {
+            switch divider {
+            case .sessions, .notes: Label(Copy.text("home.write"), systemImage: "square.and.pencil")
+            case .meetings: Label(Copy.text("week.meeting.new"), systemImage: "plus")
+            case .stocks: Label(Copy.text("stock.add"), systemImage: "plus")
+            }
+        }
     }
 }
 
-/// There is nothing to search in an empty Notebook, so it shows no field.
-private struct Searchable: ViewModifier {
-    let isOn: Bool
-    @Binding var typed: String
+/// "Sort by Recent", in small letters. A tap shows the other choices.
+struct QuietMenu<Value: Hashable>: View {
+    let title: String
+    @Binding var value: Value
+    let choices: [Value]
+    let name: (Value) -> String
 
-    func body(content: Content) -> some View {
-        if isOn { content.searchable(text: $typed, prompt: Text(Copy.text("notebook.search"))) } else { content }
+    init(_ key: String, value: Binding<Value>, choices: [Value], name: @escaping (Value) -> String) {
+        title = Copy.text(key)
+        _value = value
+        self.choices = choices
+        self.name = name
     }
-}
-
-/// Dividers standing up from the page. The chosen one is part of the page below it. With large text
-/// they go past the edge and scroll, so no name is ever cut short.
-private struct DividerTabs: View {
-    @Binding var chosen: NotebookDivider
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        ScrollViewReader { scroll in
-            ScrollView(.horizontal) {
-                HStack(alignment: .bottom, spacing: 2) { ForEach(NotebookDivider.allCases, content: tab) }
-                    .padding(.horizontal, 10)
-                    .padding(.top, 8)
+        Menu {
+            Picker(title, selection: $value) { ForEach(choices, id: \.self) { Text(name($0)).tag($0) } }
+        } label: {
+            HStack(spacing: 5) {
+                Text(title).foregroundStyle(Look.faintInk)
+                Text(name(value)).fontWeight(.semibold).foregroundStyle(Look.accent)
+                Image(systemName: "chevron.up.chevron.down").imageScale(.small).foregroundStyle(Look.accent)
             }
-            .scrollIndicators(.hidden)
-            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-            .onChange(of: chosen) { _, new in
-                withAnimation(reduceMotion ? nil : .snappy) { scroll.scrollTo(new, anchor: .center) }
-            }
+            .font(.subheadline)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
-        .foregroundStyle(Look.ink)
-        .background(alignment: .bottom) { Look.ink.frame(height: Look.line) }
-        .background(Look.page)
-        .sensoryFeedback(.selection, trigger: chosen)
-    }
-
-    private func tab(_ divider: NotebookDivider) -> some View {
-        let isChosen = divider == chosen
-        return Button { chosen = divider } label: {
-            Text(Copy.text("divider.\(divider.rawValue)"))
-                .font(.system(.headline, design: .serif, weight: isChosen ? .bold : .medium))
-                .fixedSize()
-                .padding(.horizontal, 9)
-                .frame(minHeight: isChosen ? 50 : 44)
-                .background { DividerTab().fill(isChosen ? Look.card : divider.color.opacity(0.55)) }
-                .overlay { DividerTab().stroke(Look.ink, style: StrokeStyle(lineWidth: Look.line, lineCap: .round)) }
-                .overlay(alignment: .top) {
-                    // A strip of its color stays on the chosen one, too.
-                    if isChosen { Capsule().fill(divider.color).frame(height: 5).padding(.horizontal, 14).padding(.top, 7) }
-                }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .id(divider)
-    }
-}
-
-/// Round at the top and open at the foot.
-private struct DividerTab: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path { path in
-            path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.minX + 3, y: rect.minY + 12))
-            path.addQuadCurve(to: CGPoint(x: rect.minX + 15, y: rect.minY), control: CGPoint(x: rect.minX + 3, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX - 15, y: rect.minY + 1))
-            path.addQuadCurve(to: CGPoint(x: rect.maxX - 3, y: rect.minY + 12), control: CGPoint(x: rect.maxX - 3, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        }
+        // In a list, a plain button would also react to a tap anywhere in the row.
+        .buttonStyle(.borderless)
+        .accessibilityLabel(title)
+        .accessibilityValue(name(value))
     }
 }

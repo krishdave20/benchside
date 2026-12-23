@@ -79,6 +79,10 @@ struct CalculatorFormTests {
         Example(
             calculator: .dnaConcentration, entries: [(.a260, "0.5", nil), (.dilutionFactor, "10", nil)],
             result: .concentration, expected: MassConcentration(250, .microgramsPerMilliliter).recorded),
+        // 0.75 × 10 / 1.5 per (mg/mL · cm)
+        Example(
+            calculator: .protein, entries: [(.a280, "0.75", nil), (.extinctionCoefficient, "1.5", nil), (.dilutionFactor, "10", nil)],
+            result: .concentration, expected: MassConcentration(5, .milligramsPerMilliliter).recorded),
         // 1000 bp weighs 607,557.9 g/mol. 607.5579 ng is 1 pmol.
         Example(
             calculator: .dnaAmount, entries: [(.dnaMass, "607.5579", "ng"), (.sequenceLength, "1", "kb")],

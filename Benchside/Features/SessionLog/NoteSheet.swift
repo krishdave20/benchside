@@ -8,6 +8,8 @@ struct NoteSheet: View {
 
     /// Nil writes a new note.
     var editing: LogEntry?
+    /// A session to add the note to, running or ended. Nil puts it in the running one.
+    var into: Session.ID?
     @AppStorage("note.draft") private var draft = ""
     @State private var edited = ""
     @State private var tags: Set<Note.Tag> = []
@@ -18,13 +20,14 @@ struct NoteSheet: View {
     @Environment(TopicBook.self) private var topics
     @Environment(\.dismiss) private var dismiss
 
-    /// A change to an old note stays out of the draft, which may hold another one.
-    private var words: Binding<String> { editing == nil ? $draft : $edited }
+    /// The draft is for the running session or no session. Anything else must not end up in it.
+    private var usesDraft: Bool { editing == nil && into == nil }
+    private var words: Binding<String> { usesDraft ? $draft : $edited }
 
-    private var isChanged: Bool { editing?.note.map { $0.text != edited || $0.tags != tags || editing?.home != home } ?? false }
+    private var isChanged: Bool { into != nil ? !edited.isBlank : editing?.note.map { $0.text != edited || $0.tags != tags || editing?.home != home } ?? false }
 
     /// A new note goes in the running session.
-    private var session: Session? { if let editing { log.session(with: editing.id) } else { log.current } }
+    private var session: Session? { if let editing { log.session(with: editing.id) } else { into.flatMap { log[$0] } ?? log.current } }
 
     private var topic: String? {
         switch home {
@@ -47,7 +50,7 @@ struct NoteSheet: View {
                 .padding(16)
                 .background { PageBackground() }
                 .foregroundStyle(Look.ink)
-                .navigationTitle(Copy.text(editing == nil ? "note.title" : "note.edit"))
+                .navigationTitle(Copy.text(editing != nil ? "note.edit" : into == nil ? "note.title" : "session.addNote"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -85,7 +88,7 @@ struct NoteSheet: View {
         if let editing {
             log.editNote(editing.id, text: edited, tags: tags)
             if editing.home != home { topics.file(note: editing.id, home) }
-        } else if log.addNote(draft, tags: tags, home: home) {
+        } else if log.writeNote(words.wrappedValue, tags: tags, in: into, home: home) != nil, usesDraft {
             draft = ""
         }
     }

@@ -30,6 +30,7 @@ enum CommandRules {
             "finish the protocol", "finish this protocol", "finish protocol", "end the protocol", "end this protocol",
             "i'm done with the protocol", "i'm done with this protocol", "the protocol is done",
         ],
+        .quiet: ["quiet", "be quiet", "not now", "stop talking", "shush", "shh", "hush", "shut up", "quiet please", "leave me alone"],
         .pause: ["pause", "pause that", "pause it", "hold on"],
         .resume: ["resume", "continue", "keep going", "carry on", "unpause", "go on"],
         .redo: ["redo", "redo this step", "redo that step", "redo the step", "redo this", "redo that", "redo step", "do that again", "do it again"],
@@ -50,6 +51,8 @@ enum CommandRules {
         phrases.flatMap { command, phrases in phrases.map { ($0, command) } }, uniquingKeysWith: { a, _ in a })
 
     static func parse(_ utterance: Utterance) -> Utterance.Result? {
+        // As it was said first: "now" is left out below, and "not now" needs it.
+        if let command = lookup[utterance.words.joined(separator: " ")] { return (.command(command), []) }
         let words = utterance.trimmed.map(\.word)
         if let command = lookup[words.joined(separator: " ")] { return (.command(command), []) }
         // "Next next" may be one shout and its echo, or two steps. Skipping a step by

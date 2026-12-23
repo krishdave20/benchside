@@ -89,6 +89,17 @@
         }
       }
     },
+    "calc.group.line.cloning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut here, paste there, hope a LOT!"
+          }
+        }
+      }
+    },
     "calc.group.line.cultures": {
       "extractionState": "manual",
       "localizations": {

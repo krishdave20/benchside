@@ -14,6 +14,7 @@ struct VoicePicker: View {
 
     var body: some View {
         SettingsScroll(title: "settings.voice") {
+            SpeaksUpChoice()
             if voices.options.isEmpty {
                 Text(Copy.text("voice.none")).sketchCard()
             } else {

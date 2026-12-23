@@ -50,6 +50,7 @@ enum ItemFile: String, CaseIterable {
     case kits = "Kits"
     case low = "RunningLow"
     case recipes = "Recipes"
+    case plates = "Plates"
 
     /// `cloudKitDatabase: .none` keeps SwiftData from ever syncing, whatever the project allows.
     /// Tests name a folder of their own, to stay out of the app's real files.

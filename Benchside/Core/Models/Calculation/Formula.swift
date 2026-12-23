@@ -25,6 +25,7 @@ enum Formula {
     static let hemocytometer = "cells/mL = count / squares × dilution / volume per square"
     static let colonyCount = "CFU/mL = colonies × dilution / volume plated"
     static let transformation = "CFU/µg = colonies / DNA (µg) / fraction plated"
+    static let rotorBalance = "the pulls of all tubes add up to zero"
     static let seeding = "suspension = cells/cm² × area / cells/mL"
     static let split = "suspension moved = suspension / ratio"
     static let nucleicAcidAbsorbance = "concentration = A260 × factor × dilution / path (cm)"
@@ -32,6 +33,7 @@ enum Formula {
     static let nucleicAcidAmount = "moles = mass / (length × mass per base + ends)"
     static let ligation = "insert = vector mass × insert length / vector length × ratio"
     static let digest = "DNA = mass / concentration, buffer = total / X, enzyme = U / (U/µL)"
+    static let gcContent = "GC = 100 × (G + C) / length"
     static let meltingTemperature = "Tm = 1000 ΔH / (ΔS + 0.368 (n − 1) ln[Na⁺] + R ln(CT/4)) − 273.15"
     static let selfComplementaryMelting = "Tm = 1000 ΔH / (ΔS + 0.368 (n − 1) ln[Na⁺] + R ln CT) − 273.15"
 }
