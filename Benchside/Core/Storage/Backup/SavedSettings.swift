@@ -10,7 +10,7 @@ enum SavedSettings {
         "profile", "account.offered",
         // Words somebody typed
         "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan", "thaw.list",
-        "labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces",
+        "labels.name", "labels.first", "labels.last", "labels.done", "tally", "rotorPlaces", "staggerGap",
         // How the app looks and talks
         "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
         "accentChoice", "hapticsOff", "littleSounds", "flaskName", "usualUnits",

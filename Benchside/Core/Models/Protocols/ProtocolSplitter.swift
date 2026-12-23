@@ -15,6 +15,8 @@ struct ProtocolSplitter {
     /// The lettered lists that are open, outermost first.
     private var letters: [(series: String, position: Int)] = []
     private var isNumbered = false
+    /// Most of it is in capitals, so capitals say nothing about a line.
+    private var isShouted = false
 
     static func split(_ text: String) -> ProtocolSplitter {
         let lines = WrappedLines.joinPaste(text).components(separatedBy: .newlines).filter { line in
@@ -23,6 +25,8 @@ struct ProtocolSplitter {
         }
         var splitter = ProtocolSplitter()
         splitter.isNumbered = lines.count { if case .number = ListMarker(plain($0))?.kind { true } else { false } } >= 2
+        let words = lines.map(plain).filter { !$0.isEmpty }
+        splitter.isShouted = words.count { ListMarker($0) == nil && ProtocolHeading($0)?.isOnlyLoud == true } * 2 > words.count
         let title = splitter.takeTitle(lines)
         let rest = title.map { Array(lines[($0 + 1)...]) } ?? lines
         if let list = materials(in: rest) {
@@ -81,7 +85,7 @@ struct ProtocolSplitter {
             add(words, follows: bullet)
             itemIndent = indent
         case nil:
-            if let heading = ProtocolHeading(text), !isUnder, after.contains(where: { !$0.isBlank }) || heading.isMarkdown {
+            if let heading = ProtocolHeading(text), !isUnder, !(isShouted && heading.isOnlyLoud), after.contains(where: { !$0.isBlank }) || heading.isMarkdown {
                 return open(heading)
             }
             guard !isUnder else { return note(words) }

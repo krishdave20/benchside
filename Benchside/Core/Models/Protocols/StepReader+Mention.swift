@@ -112,7 +112,7 @@ extension StepReader {
             // Only this part of the sentence. "Invert 10 times, then wait 5 min" is clear.
             let clause = before.split(separator: /[,;]\s|\.\s/, omittingEmptySubsequences: false).last ?? before
             return clause.contains(/\b(?:twice|thrice|times)\b|\d\s*[x×]\s*$|\d[x×]\s+(?:for|with|in)\b/.ignoresCase())
-                || after.contains(/^\s*[(,]?\s*(?:\/|[x×*]\s*\d|(?:each|per|every|twice|thrice|or|to\s+\d)\b|\d+\s*(?:x|×|times)|\w+\s+times\b|repeat)/.ignoresCase())
+                || after.contains(/^\s*[(,]?\s*(?:\/|[x×*]\s*\d|(?:each|per|every|twice|thrice|or|to\s+\d)\b|\d+\s*(?:x|×|times)(?!\s*g\b)|\w+\s+times\b|repeat)/.ignoresCase())
         }
     }
 }

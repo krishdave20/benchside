@@ -21,7 +21,7 @@ import Foundation
         book.cues(
             session: log.current, last: log.past.first, timers: board.timers, leaving: leaving.list, leads: .saved(), at: now()
         ).map {
-            SpokenUpdate(id: $0.id, topic: topic($0.kind), due: $0.due, expires: $0.expires, text: words($0.kind))
+            SpokenUpdate(id: $0.id, topic: topic($0.kind), due: $0.due, expires: $0.expires, text: words($0.kind), openText: openWords($0.kind))
         }
     }
 
@@ -43,6 +43,12 @@ import Foundation
 
     private func topic(_ kind: DayCue.Kind) -> SpokenUpdate.Topic {
         if case .headingOut = kind { .reminder } else { .plan }
+    }
+
+    /// The list is the person's own, so a room only hears that there is one.
+    private func openWords(_ kind: DayCue.Kind) -> String? {
+        guard case .headingOut(let ends, let items) = kind, !items.isEmpty else { return nil }
+        return [ends.isEmpty ? nil : words(.headingOut(ends, [])), Copy.text("say.leaving.open")].compactMap(\.self).joined(separator: " ")
     }
 
     private func words(_ kind: DayCue.Kind) -> String {
