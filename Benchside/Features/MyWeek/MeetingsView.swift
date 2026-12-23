@@ -24,6 +24,7 @@ struct MeetingsView: View {
             }
             .buttonStyle(InkButtonStyle(isProminent: coming.isEmpty))
             .onPage()
+            NavigationLink { RecapView() } label: { WeekRow(title: Copy.text("recap.title"), symbol: "doc.text") }.onSheet()
             HStack {
                 Text(Copy.text("week.pi.title", MyWeekText(mentor: week.mentor).mentorName))
                     .font(Look.title(.title2))

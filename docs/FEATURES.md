@@ -608,6 +608,9 @@ Writing it up:
 
 - **Methods draft.** A session as plain sentences, using only what was recorded, with gaps marked.
 - **Lab meeting recap.** The week's sessions, photos and notes on one page.
+  - Built: the last 7, 14 or 30 days, with gaps in the notes listed under a heading of their own. Lines
+    can be left out. No model is used, because every line is already a fact or the person's own words.
+    Photos are still to come.
 
 ### Smarter with use (approved by the user, 22 December 2026)
 
