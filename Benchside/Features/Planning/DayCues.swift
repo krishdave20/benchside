@@ -48,7 +48,7 @@ import Foundation
     /// The list is the person's own, so a room only hears that there is one.
     private func openWords(_ kind: DayCue.Kind) -> String? {
         guard case .headingOut(let ends, let items) = kind, !items.isEmpty else { return nil }
-        return [ends.isEmpty ? nil : words(.headingOut(ends, [])), Copy.text("say.leaving.open")].compactMap(\.self).joined(separator: " ")
+        return [ends.isEmpty ? nil : words(.headingOut(ends, list: [])), Copy.text("say.leaving.open")].compactMap(\.self).joined(separator: " ")
     }
 
     private func words(_ kind: DayCue.Kind) -> String {
