@@ -271,8 +271,9 @@ full. It is never the only way to do something.
      Apple's on-device language model rewords it as one plain command, and the app checks that
      no number, unit or reagent was added, changed or dropped. A reworded request always waits
      for a yes, and the model never does the math.
-   - A command heard this way always waits for a yes before it is recorded, since it could
-     have come from someone else in the room.
+   - Someone else in the room may have said it. So a calculation, a question for the PI or a brain
+     dump heard this way waits for a yes. A clear timer or note goes ahead at once, because it is
+     shown, spoken and can be undone. One that could have been something else is asked about first.
    - Built so far: calculations, timers, notes, protocol steps and bottles, on the Bench page and on
      every tab during a session. "No, fifteen" after a timer changes that timer and "scratch that"
      takes the last timer or note back. A long step is read in parts, with "go on" for the next.

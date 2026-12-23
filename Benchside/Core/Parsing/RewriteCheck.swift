@@ -17,7 +17,7 @@ extension IntentParser {
         // "Yes", "next" and corrections act on what is already there, so they are never guessed.
         // Things people saved have names the model has never seen. An empty note has no words to check.
         case .command, .correct, .startProtocol, .startTimer, .thing, .unrecognized, .note(""), .jot, .readQuestions, .lookUp: return nil
-        case .note, .startNamedTimer, .calculate, .timeLeft, .stopTimer, .remind, .repeatCalculation: break
+        case .note, .startNamedTimer, .calculate, .timeLeft, .stopTimer, .pauseTimer, .resumeTimer, .remind, .repeatCalculation: break
         }
         let scanner = Scanner(units: UnitReader(lexicon: lexicon))
         let said = scanner.elements(Utterance(transcript).trimmed)
@@ -58,7 +58,8 @@ extension IntentParser {
     private func wordsMatch(_ intent: Intent, _ said: [Element]) -> Bool {
         let written: String? =
             switch intent {
-            case .startNamedTimer(let name, _), .timeLeft(let name), .stopTimer(let name): name
+            case .startNamedTimer(let name, _), .timeLeft(let name), .stopTimer(let name),
+                .pauseTimer(let name), .resumeTimer(let name): name
             case .remind(let reminder): reminder.text
             case .note(let text): text
             default: nil

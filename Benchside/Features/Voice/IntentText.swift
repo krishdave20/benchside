@@ -80,6 +80,10 @@ struct IntentText {
             return name.map { Copy.text("understood.timeLeft", $0) } ?? Copy.text("understood.timeLeft.any")
         case .stopTimer(let name):
             return name.map { Copy.text("understood.stop", $0) } ?? Copy.text("understood.stop.any")
+        case .pauseTimer(let name):
+            return name.map { Copy.text("understood.pause", $0) } ?? Copy.text("understood.pause.any")
+        case .resumeTimer(let name):
+            return name.map { Copy.text("understood.resume", $0) } ?? Copy.text("understood.resume.any")
         case .thing(let request): return request.name ?? ""
         case .remind(let reminder):
             let parts = [Optional(reminder.text), reminder.when.map(when)].compactMap(\.self)

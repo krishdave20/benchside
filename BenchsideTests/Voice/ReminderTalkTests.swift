@@ -122,6 +122,18 @@ import Testing
         #expect(book.list.items.isEmpty && reply?.text == Copy.text("kept.changed"))
     }
 
+    /// It has a question for the PI in it, but it also has a time, so it has to ring.
+    @Test func askingThePIAtATimeIsAReminder() async throws {
+        await type("remind me to ask my PI about the gel at 3 pm")
+        let three = try #require(date(10, 15))
+        #expect(try #require(readBack).contains("ask my PI about the gel") && book.list.items.isEmpty)
+        await type("yes")
+        #expect(book.list.items.map(\.words) == ["ask my PI about the gel"] && book.list.items.map(\.at) == [three])
+        #expect(phone.pending.map(\.at) == [three])
+        await type("no, three")
+        #expect(book.list.items.map(\.at) == [three])
+    }
+
     @Test func inTwentyMinutesIsStillATimer() async {
         await type("remind me to check the gel in twenty minutes")
         #expect(board.timers.runs.map(\.name) == ["check the gel"] && book.list.items.isEmpty)

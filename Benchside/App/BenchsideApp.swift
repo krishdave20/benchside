@@ -119,7 +119,7 @@ struct BenchsideApp: View {
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
-            flow?.things = ThingDesk([spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
+            flow?.things = ThingDesk([helper, spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
         }
         Self.useSerifTitles()
     }

@@ -98,6 +98,8 @@ struct Summary {
         case .startProtocol(let name): intent = "startProtocol"; values["name"] = name
         case .timeLeft(let name): intent = "timeLeft"; values["name"] = name
         case .stopTimer(let name): intent = "stopTimer"; values["name"] = name
+        case .pauseTimer(let name): intent = "pauseTimer"; values["name"] = name
+        case .resumeTimer(let name): intent = "resumeTimer"; values["name"] = name
         case .repeatCalculation(let volume):
             intent = "repeatCalculation"
             values["volume"] = "\(number(volume.value(in: .milliliters))) mL"
