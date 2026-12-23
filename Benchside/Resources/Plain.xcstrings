@@ -551,6 +551,39 @@
         }
       }
     },
+    "mix.done.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
+    "mix.done.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
+    "mix.done.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every reagent is in."
+          }
+        }
+      }
+    },
     "news.settings.body": {
       "extractionState": "manual",
       "localizations": {

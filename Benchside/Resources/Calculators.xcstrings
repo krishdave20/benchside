@@ -628,6 +628,347 @@
         }
       }
     },
+    "mix.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a reagent"
+          }
+        }
+      }
+    },
+    "mix.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same mix, new tube"
+          }
+        }
+      }
+    },
+    "mix.again.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticks cleared"
+          }
+        }
+      }
+    },
+    "mix.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the amounts"
+          }
+        }
+      }
+    },
+    "mix.changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ went in before the amount changed. Check the tube."
+          }
+        }
+      }
+    },
+    "mix.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear everything"
+          }
+        }
+      }
+    },
+    "mix.clear.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mix cleared"
+          }
+        }
+      }
+    },
+    "mix.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ in"
+          }
+        }
+      }
+    },
+    "mix.done.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's everybody in the tube!"
+          }
+        }
+      }
+    },
+    "mix.done.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All in. Not one tick missing!"
+          }
+        }
+      }
+    },
+    "mix.done.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The primer DID go in. There's a tick to prove it..."
+          }
+        }
+      }
+    },
+    "mix.extra.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Covers what stays behind in the tube and the tips. Type 0 for none."
+          }
+        }
+      }
+    },
+    "mix.extra.microliters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "µL"
+          }
+        }
+      }
+    },
+    "mix.extra.percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "percent"
+          }
+        }
+      }
+    },
+    "mix.extra.reactions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reactions"
+          }
+        }
+      }
+    },
+    "mix.in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In"
+          }
+        }
+      }
+    },
+    "mix.incomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each reagent needs a name and a volume. Then the number of reactions, and the extra."
+          }
+        }
+      }
+    },
+    "mix.list": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Into the tube"
+          }
+        }
+      }
+    },
+    "mix.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start again or clear"
+          }
+        }
+      }
+    },
+    "mix.notSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mix or its ticks may not be saved. Mark the tube on paper too."
+          }
+        }
+      }
+    },
+    "mix.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What goes in one reaction"
+          }
+        }
+      }
+    },
+    "mix.perTube": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Differs per tube, so keep it out of the mix"
+          }
+        }
+      }
+    },
+    "mix.reagent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reagent"
+          }
+        }
+      }
+    },
+    "mix.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        }
+      }
+    },
+    "mix.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the list"
+          }
+        }
+      }
+    },
+    "mix.stray": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is off the list, but %2$@ already went in."
+          }
+        }
+      }
+    },
+    "mix.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master mix"
+          }
+        }
+      }
+    },
+    "mix.tube": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then into each tube"
+          }
+        }
+      }
+    },
+    "mix.volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume per reaction"
+          }
+        }
+      }
+    },
+    "mix.volume.of": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, volume per reaction in microliters"
+          }
+        }
+      }
+    },
+    "mix.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in yet"
+          }
+        }
+      }
+    },
     "pipette.add": {
       "extractionState": "manual",
       "localizations": {

@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools, pipettes
+    case tools, pipettes, masterMix
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -14,11 +14,10 @@ struct ToolsView: View {
         let recent = Array(RecentCalculators.read(saved).prefix(2))
         ScrollView {
             VStack(alignment: .leading, spacing: 34) {
-                InkSheet(items: BenchTool.allCases) { tool in
-                    NavigationLink(value: tool) {
-                        InkRow(title: Copy.text("tool.\(tool.rawValue)")) {
-                            Labware(kind: tool.labware, isStill: true).frame(height: 46)
-                        }
+                InkSheet(items: ToolRow.all) { row in
+                    switch row {
+                    case .tool(let tool): NavigationLink(value: tool) { label("tool.\(tool.rawValue)", tool.labware) }
+                    case .masterMix: NavigationLink(value: HomePage.masterMix) { label("mix.title", .tube) }
                     }
                 }
                 if !recent.isEmpty { section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) } }
@@ -38,10 +37,29 @@ struct ToolsView: View {
         .navigationTitle(Copy.text("home.tools"))
     }
 
+    private func label(_ key: String, _ labware: Labware.Kind) -> some View {
+        InkRow(title: Copy.text(key)) { Labware(kind: labware, isStill: true).frame(height: 46) }
+    }
+
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
             content()
+        }
+    }
+}
+
+/// The first sheet on the page. The master mix is no `BenchTool`, because those are listed in
+/// Settings too.
+private enum ToolRow: Identifiable {
+    case tool(BenchTool), masterMix
+
+    static let all = BenchTool.allCases.map(ToolRow.tool) + [.masterMix]
+
+    var id: String {
+        switch self {
+        case .tool(let tool): tool.id
+        case .masterMix: "masterMix"
         }
     }
 }
@@ -103,6 +121,7 @@ extension View {
             switch page {
             case .tools: ToolsView()
             case .pipettes: PipettesView()
+            case .masterMix: MasterMixView()
             }
         }
         .navigationDestination(for: CalculatorPage.self) { page in

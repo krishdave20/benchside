@@ -20,7 +20,7 @@ struct PipetteHint: View {
             }
             .font(.system(.subheadline, design: .rounded, weight: .semibold))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Copy.text("pipette.hint", label, words(fitting)))
+            .accessibilityLabel(Copy.text("pipette.hint", label, text.names(for: item, in: kit) ?? ""))
         }
     }
 
@@ -29,10 +29,6 @@ struct PipetteHint: View {
             if index > 0 { Text(Copy.text("pipette.or")).foregroundStyle(Look.faintInk) }
             PipetteTag(color: pipette.color, words: text.label(pipette, among: kit.pipettes))
         }
-    }
-
-    private func words(_ fitting: [Pipette]) -> String {
-        fitting.map { text.label($0, among: kit.pipettes, spoken: true) }.joined(separator: ", \(Copy.text("pipette.or")) ")
     }
 }
 

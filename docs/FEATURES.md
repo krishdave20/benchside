@@ -161,8 +161,8 @@ minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
 This comes before anything else on the list. Voice is a shortcut for when your hands are
 full. It is never the only way to do something.
 
-1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
-   digest and a master mix still need forms, because they take a sequence or a list.
+1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting and
+   a digest still need forms, because they take a sequence or a list.
    Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
    with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
@@ -222,6 +222,8 @@ Then:
   pipetting. It shares its grid with number 2.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
+  - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
+    changes after it went in loses its tick and says how much is already in the tube.
 - **Snap the label.** Photograph a tube or bottle and read its name and concentration on the
   phone. It fills in the form, and the person checks it before it is used.
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It

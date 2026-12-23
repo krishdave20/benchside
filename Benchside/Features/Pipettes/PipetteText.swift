@@ -32,5 +32,11 @@ struct PipetteText {
         [pipette.name, range(pipette, spoken: spoken), pipette.color.map(color)].compactMap(\.self).joined(separator: ", ")
     }
 
+    /// Each pipette that takes the volume, as VoiceOver says it. Nil if there is none.
+    func names(for item: RecordedItem, in kit: BenchKit) -> String? {
+        let names = kit.pipettes(for: item).map { label($0, among: kit.pipettes, spoken: true) }
+        return names.isEmpty ? nil : names.joined(separator: ", \(Copy.text("pipette.or")) ")
+    }
+
     func problem(_ problem: PipetteDraft.Problem) -> String { Copy.text("pipette.problem.\(problem.rawValue)") }
 }
