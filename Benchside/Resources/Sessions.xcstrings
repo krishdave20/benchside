@@ -243,6 +243,50 @@
         }
       }
     },
+    "glove.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "glove.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags and topic"
+          }
+        }
+      }
+    },
+    "glove.saves": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It goes into your session when you close it."
+          }
+        }
+      }
+    },
+    "glove.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scratchpad"
+          }
+        }
+      }
+    },
     "home.clear": {
       "extractionState": "manual",
       "localizations": {

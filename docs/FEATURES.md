@@ -746,6 +746,8 @@ protocols exist.
 At the bench:
 
 - **Glove notes.** One giant scratchpad that opens at once and saves to the session.
+  - Built: the Note button during a session opens it. Closing it saves it. Tags and topics are one
+    tap away, on the usual note page.
 - **Tube labels.** *(built, in My stocks)* "Miniprep, 1 to 12" makes a short numbered list to copy onto the caps.
 - **Shared equipment card.** "Centrifuge done at 2:40, mine's the blue rotor", to show or share.
 - **Leaving the bench.** "Getting coffee" says how long you have before something needs you.
