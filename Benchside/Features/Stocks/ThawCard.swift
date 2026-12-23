@@ -18,7 +18,7 @@ struct ThawCard: View {
                     .font(.subheadline.weight(.semibold))
             }
             Button { shelf.put(bottle.thawed(on: .today)) } label: {
-                Label(Copy.text("thaw.add"), systemImage: "snowflake").frame(maxWidth: .infinity)
+                Label(Copy.text("thaw.count.add"), systemImage: "snowflake").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
             .sensoryFeedback(.success, trigger: bottle.thawCount) { $1 > $0 }
@@ -59,7 +59,7 @@ struct ThawCard: View {
                 HStack {
                     Text(StockText().day(day)).monospacedDigit()
                     Spacer(minLength: 8)
-                    remove(label: Copy.text("thaw.remove", StockText().day(day, spoken: true))) {
+                    remove(label: Copy.text("thaw.count.remove", StockText().day(day, spoken: true))) {
                         shelf.put(bottle.withoutThaw(on: day))
                     }
                 }
