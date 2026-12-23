@@ -83,15 +83,21 @@ struct PageBackground: View {
     }
 }
 
+extension EnvironmentValues {
+    /// True during a bench session. Buttons are then larger, for gloves.
+    @Entry var atBench = false
+}
+
 /// A hand-drawn outline button.
 struct InkButtonStyle: ButtonStyle {
     var isProminent = false
+    @Environment(\.atBench) private var atBench
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.headline, design: .rounded, weight: .bold))
+            .font(.system(atBench ? .title3 : .headline, design: .rounded, weight: .bold))
             .padding(.horizontal, 18)
-            .frame(minHeight: 48)
+            .frame(minHeight: atBench ? 64 : 48)
             .foregroundStyle(isProminent ? Look.onAccent : Look.ink)
             .background(isProminent ? Look.accent : Look.card, in: SketchBox(corner: 16))
             .overlay { SketchBox(corner: 16).stroke(Look.ink, lineWidth: Look.line) }
