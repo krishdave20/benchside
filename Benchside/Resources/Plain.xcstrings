@@ -1045,6 +1045,17 @@
           }
         }
       }
+    },
+    "welcome.dress.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the flask looks all over the app."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
