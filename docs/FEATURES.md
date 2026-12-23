@@ -125,6 +125,29 @@ still version.
 It has an "Erlen's parents" bit, about the person who made it. The user asked for no name, so keep
 it playful and anonymous, such as "raised by a scientist who kept losing count of their tubes".
 
+## Get to know Erlen (asked for by the user, 22 December 2026)
+
+The first launch is a short chat with the flask, not a form. Erlen says hello, asks one thing at a
+time and reacts to each answer. About a minute, by tapping or typing.
+
+1. "Hi, I'm Erlen! What should I call you?" First name or nickname.
+2. "What kind of science do you do?" The fields below, as many as fit.
+3. "What do you do most?" Such as PCR, cloning, cell culture or making buffers. This decides which
+   calculators and protocols come first.
+4. "How chatty should I be?" Quiet, friendly or full of jokes, with a sample line for each.
+5. "Pick my color!" The flask changes as you tap.
+
+It ends on the home screen, already set up, with the flask using the person's name.
+
+- Every question can be skipped, and so can the whole chat. Skipping it all gives good defaults, and
+  Erlen never asks again. "Get to know Erlen" stays in Settings to do or change later.
+- It does not list features, sell extras or ask for permissions. The microphone is asked about the
+  first time it is needed.
+- Answers stay on the phone. The name is used now and then, such as in a hello or when a long run
+  ends. It is never in warnings, numbers or an export unless the person adds it.
+- This replaces the separate field question in stage 7. The new to research question joins it when
+  that mode is built.
+
 ## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
 
 Settings gets the notebook look, and the flask reacts to each change as a live preview. Every
