@@ -19,6 +19,10 @@ struct WellGrid<Cell: View>: View {
     private static var edge: CGFloat { 22 }
 
     var body: some View {
+        HugHeight(needed: needed) { grid }
+    }
+
+    private var grid: some View {
         GeometryReader { box in
             let size = cellSize(in: box.size)
             let gap = size > 44 ? 8.0 : 3
@@ -70,6 +74,13 @@ struct WellGrid<Cell: View>: View {
         Task { withAnimation(staysStill ? nil : .smooth) { scroll.scrollTo(focus, anchor: .center) } }
     }
 
+    /// How tall all of it is at this width.
+    private func needed(_ width: CGFloat) -> CGFloat {
+        let size = cellSize(in: CGSize(width: width, height: .infinity))
+        let gap = size > 44 ? 8.0 : 3
+        return Self.margin * 2 + Self.edge + CGFloat(shape.rows) * (size + gap)
+    }
+
     private func cellSize(in box: CGSize) -> CGFloat {
         func share(_ length: CGFloat, _ count: Int, _ gap: CGFloat) -> CGFloat {
             (length - Self.margin * 2 - Self.edge - gap * CGFloat(count)) / CGFloat(count)
@@ -78,6 +89,22 @@ struct WellGrid<Cell: View>: View {
         let roomy = fitting(8)
         if roomy >= 44 { return min(roomy, 96) }
         return isWhole ? max(min(fitting(3), 44), 8) : max(min(smallest, 96), 44)
+    }
+}
+
+/// As tall as its content needs at the width there is, and never taller than the room there is. A grid
+/// then has no empty card above and below it.
+private struct HugHeight: Layout {
+    let needed: (CGFloat) -> CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let size = proposal.replacingUnspecifiedDimensions(by: CGSize(width: 320, height: CGFloat.infinity))
+        let width = size.width.isFinite ? size.width : 320
+        return CGSize(width: width, height: max(0, min(size.height, needed(width))))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews { subview.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size)) }
     }
 }
 

@@ -48,6 +48,7 @@ struct PlacePicker: View {
                     .padding(16)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text(here?.grid == nil ? "place.pick.title" : "place.step.spot"))

@@ -41,10 +41,10 @@ struct PrepCard: View {
                     }
                 }
             }
-            ForEach(prep.untimed) { need in
+            ForEach(untimed, id: \.first?.id) { needs in
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(when(need)).font(.headline).foregroundStyle(Look.accent)
-                    line(need, at: nil)
+                    if let first = needs.first { Text(when(first)).font(.headline).foregroundStyle(Look.accent) }
+                    ForEach(needs) { line($0, at: nil) }
                 }
             }
             ForEach(prep.rivals, id: \.self) { ProblemLabel(text: rivalry($0)) }
@@ -62,6 +62,17 @@ struct PrepCard: View {
         let isNow = day.date(item.at).timeIntervalSince(day.start) < 60 && day.start <= .now
         let words = isNow ? Copy.text("prep.now") : Copy.text(item.need.moved == nil ? "prep.by" : "prep.at", clock(item.at))
         return Text(words).font(Look.number(.headline)).monospacedDigit().foregroundStyle(Look.accent)
+    }
+
+    /// Things for the same moment go under one heading, in the order they came.
+    private var untimed: [[PrepPlanner.Need]] {
+        prep.untimed.reduce(into: []) { groups, need in
+            if let same = groups.firstIndex(where: { $0.first.map(when) == when(need) }) {
+                groups[same].append(need)
+            } else {
+                groups.append([need])
+            }
+        }
     }
 
     private func when(_ need: PrepPlanner.Need) -> String {

@@ -21,7 +21,7 @@ struct PlatesPage: View {
                     .frame(maxWidth: .infinity)
                 }
                 Text(Copy.text("plate.new")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
-                KeyGrid(narrowest: 100) {
+                KeyGrid(narrowest: 130) {
                     ForEach(PlateFormat.allCases, id: \.self) { format in
                         size(Copy.text("plate.size.wells", String(format.rawValue)), format.shape)
                     }

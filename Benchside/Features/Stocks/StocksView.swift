@@ -55,6 +55,7 @@ struct StocksView: View {
             Button { showsLocations = true } label: { quiet("place.title") }.buttonStyle(.borderless)
             Menu { ShelfPageButtons(page: $page) } label: { quiet("stock.more") }.buttonStyle(.borderless)
         }
+        .frame(maxWidth: .infinity, alignment: shelf.items.isEmpty ? .center : .leading)
         .onPage(.first)
     }
 
