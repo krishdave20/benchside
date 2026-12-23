@@ -58,6 +58,10 @@ struct ProtocolText {
         { $0 == 1 ? Copy.text("protocol.copy.first", name) : Copy.text("protocol.copy.more", name, String($0)) }
     }
 
+    func emptyPages(_ pages: [Int]) -> String {
+        Copy.text("protocol.file.emptyPages.\(pages.count == 1 ? "one" : "other")", pages.map(String.init).joined(separator: ", "))
+    }
+
     func notice(_ notice: ItemKeeper<SavedProtocol>.Notice) -> String {
         switch notice {
         case .notSaved: Copy.text("protocol.notice.notSaved")

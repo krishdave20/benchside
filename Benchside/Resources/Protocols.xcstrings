@@ -364,13 +364,79 @@
         }
       }
     },
+    "protocol.file.emptyPages.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %@ had no text to read. If it is a picture with steps in it, add those by hand."
+          }
+        }
+      }
+    },
+    "protocol.file.emptyPages.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages %@ had no text to read. If they are pictures with steps in them, add those by hand."
+          }
+        }
+      }
+    },
+    "protocol.file.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF needs a password. Open it in its own app and copy the steps."
+          }
+        }
+      }
+    },
     "protocol.file.notText": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That file isn't plain text or Markdown. Open it in its own app and copy the steps."
+            "value": "That file isn't a PDF or plain text. Open it in its own app and copy the steps."
+          }
+        }
+      }
+    },
+    "protocol.file.pdfTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF is over 25 MB. Copy the steps and paste them."
+          }
+        }
+      }
+    },
+    "protocol.file.pictures": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF is a picture of the text, such as a scan, so there is nothing to read. Type the steps, or paste them from another copy."
+          }
+        }
+      }
+    },
+    "protocol.file.reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the file"
           }
         }
       }
@@ -381,7 +447,18 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That file is over 1 MB. Paste the part with the steps."
+            "value": "That file has more than 1 MB of text. Paste the part with the steps."
+          }
+        }
+      }
+    },
+    "protocol.file.tooManyPages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That PDF has more than 100 pages. Copy the pages with the steps and paste them."
           }
         }
       }
@@ -393,6 +470,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "That file could not be opened. Try copying the text."
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It opens when this screen is closed. Nothing here is lost."
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "protocol.file.waiting.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is waiting"
+          }
+        }
+      }
+    },
+    "protocol.file.word": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word files can't be read here. Save it as a PDF, or copy the steps and paste them."
           }
         }
       }
@@ -623,7 +744,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paste, type or open a file, one step per line. Numbers, bullets and Markdown headings are fine."
+            "value": "Paste, type or open a file. PDF, text, Markdown and RTF all work. Numbers, bullets and headings are fine."
           }
         }
       }

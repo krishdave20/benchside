@@ -576,6 +576,11 @@ Built so far:
 - **Quick add.** One step per line. Numbers, bullets and check boxes come off the front, the first
   Markdown heading becomes the name, later headings and lines under a list item become notes. The
   line itself is kept word for word.
+- **Files.** PDFs that contain real text, plain text, Markdown and RTF, from the file picker or the
+  share sheet. Lines that a page broke in the middle of a sentence are joined, and nothing is left
+  out. A PDF can have 25 MB and 100 pages, and pages without text are named on the check screen. A
+  scan and a Word file get a message that says what to do. A file that arrives while another sheet
+  is open waits until that one is closed.
 - **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
   speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is

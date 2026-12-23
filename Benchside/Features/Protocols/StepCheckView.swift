@@ -4,6 +4,8 @@ import SwiftUI
 struct StepCheckView: View {
     @State var draft: ProtocolDraft
     @State var name: String
+    /// Pages of a PDF that had nothing to read, so nothing goes missing without a word.
+    var emptyPages: [Int] = []
     let saved: (UUID) -> Void
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @State private var removed: RemovedStep<DraftStep>?
@@ -22,6 +24,7 @@ struct StepCheckView: View {
                         .inkField(isFocused: isNaming)
                         .id("name")
                     Text(Copy.text("protocol.check.hint")).font(.subheadline).foregroundStyle(Look.faintInk)
+                    if !emptyPages.isEmpty { ProblemLabel(text: text.emptyPages(emptyPages)) }
                     if draft.unclearSteps > 0 {
                         ProblemLabel(text: text.counted("protocol.check.unclear", draft.unclearSteps))
                     }
