@@ -882,6 +882,17 @@
         }
       }
     },
+    "field.answer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer"
+          }
+        }
+      }
+    },
     "field.balancePlaces" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1916,6 +1927,17 @@
         }
       }
     },
+    "field.typedLine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typed"
+          }
+        }
+      }
+    },
     "field.vectorLength" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2506,6 +2528,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agarose gel"
+          }
+        }
+      }
+    },
+    "kind.benchMath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bench math"
           }
         }
       }

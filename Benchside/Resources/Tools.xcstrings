@@ -1,6 +1,325 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "math.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %@"
+          }
+        }
+      }
+    },
+    "math.example": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 x 1.5 mL + 10%"
+          }
+        }
+      }
+    },
+    "math.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sum"
+          }
+        }
+      }
+    },
+    "math.piece.%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "percent"
+          }
+        }
+      }
+    },
+    "math.piece.(": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open parenthesis"
+          }
+        }
+      }
+    },
+    "math.piece.)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close parenthesis"
+          }
+        }
+      }
+    },
+    "math.piece.+": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plus"
+          }
+        }
+      }
+    },
+    "math.piece.mL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "milliliters"
+          }
+        }
+      }
+    },
+    "math.piece.mg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "milligrams"
+          }
+        }
+      }
+    },
+    "math.piece.µL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microliters"
+          }
+        }
+      }
+    },
+    "math.piece.µg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "micrograms"
+          }
+        }
+      }
+    },
+    "math.piece.×": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "times"
+          }
+        }
+      }
+    },
+    "math.piece.÷": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "divided by"
+          }
+        }
+      }
+    },
+    "math.piece.−": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minus"
+          }
+        }
+      }
+    },
+    "math.problem.badNumber": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not a clear number. Leave out thousands separators."
+          }
+        }
+      }
+    },
+    "math.problem.belowZero": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That comes out below zero."
+          }
+        }
+      }
+    },
+    "math.problem.differentKinds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@ don't go together, so they can't be added or subtracted."
+          }
+        }
+      }
+    },
+    "math.problem.dividedByZero": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That divides by zero."
+          }
+        }
+      }
+    },
+    "math.problem.incomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The line stops halfway."
+          }
+        }
+      }
+    },
+    "math.problem.noSuchUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The units don't make one the app knows."
+          }
+        }
+      }
+    },
+    "math.problem.percentOfNothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A percent needs something before it. Try 10% of 5 mL."
+          }
+        }
+      }
+    },
+    "math.problem.tooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That number is too large."
+          }
+        }
+      }
+    },
+    "math.problem.unexpected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is out of place there."
+          }
+        }
+      }
+    },
+    "math.problem.unknownUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not a unit the app knows. Capitals count: mM is not mm."
+          }
+        }
+      }
+    },
+    "math.read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read as"
+          }
+        }
+      }
+    },
+    "math.share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The percent is of everything before it."
+          }
+        }
+      }
+    },
+    "math.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bench math"
+          }
+        }
+      }
+    },
+    "math.waiting.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a sum with its units. The answer gets one too."
+          }
+        }
+      }
+    },
+    "math.waiting.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The back of a glove box has had a long career. Type it here."
+          }
+        }
+      }
+    },
     "plate.again": {
       "extractionState": "manual",
       "localizations": {

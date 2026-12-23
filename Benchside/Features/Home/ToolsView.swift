@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum HomePage: Hashable {
-    case tools, plan, pipettes, masterMix, plates, rotor
+    case tools, plan, pipettes, masterMix, plates, rotor, benchMath
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -24,9 +24,13 @@ struct ToolsView: View {
                 }
                 if !recent.isEmpty { section(Copy.text("tools.recent")) { CalculatorRows(calculators: recent) } }
                 section(Copy.text("calc.title")) {
-                    InkSheet(items: Calculator.Group.allCases) { group in
-                        NavigationLink(value: CalculatorPage.group(group)) {
-                            InkRow(title: Copy.text("calc.group.\(group.rawValue)"), symbol: group.symbol)
+                    InkSheet(items: CalculatorRow.all) { row in
+                        switch row {
+                        case .line: NavigationLink(value: HomePage.benchMath) { InkRow(title: Copy.text("math.title"), symbol: "equal") }
+                        case .group(let group):
+                            NavigationLink(value: CalculatorPage.group(group)) {
+                                InkRow(title: Copy.text("calc.group.\(group.rawValue)"), symbol: group.symbol)
+                            }
                         }
                     }
                 }
@@ -70,6 +74,21 @@ private enum AtBench: String, CaseIterable, Identifiable {
         case .plate: .plate
         case .mix: .tube
         case .rotor: .timer
+        }
+    }
+}
+
+/// The line for any sum, and then the groups.
+private enum CalculatorRow: Identifiable {
+    case line
+    case group(Calculator.Group)
+
+    static let all = [line] + Calculator.Group.allCases.map { .group($0) }
+
+    var id: String {
+        switch self {
+        case .line: "line"
+        case .group(let group): group.rawValue
         }
     }
 }
@@ -135,6 +154,7 @@ extension View {
             case .masterMix: MasterMixView()
             case .plates: PlatesPage()
             case .rotor: RotorView()
+            case .benchMath: BenchMathView()
             }
         }
         .navigationDestination(for: CalculatorPage.self) { page in
