@@ -539,6 +539,8 @@ In a bench session:
 Out of the lab:
 
 - **Notebook page.** A session as a clean PDF for a lab notebook, with every number as recorded.
+  - Built: opened from an ended session and shown before it is shared. Results keep six digits, not
+    the four on screen. Brain dumps are left out, and the page says how many.
 - **Gel detective.** Two gel photos side by side with your notes on each. It does not interpret
   the bands.
 - **Freezer map.** Draw your boxes, tap a spot, find that tube. Personal, not a team inventory.

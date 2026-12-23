@@ -4,6 +4,8 @@ import SwiftUI
 struct EntryRow: View {
     let entry: LogEntry
     var showsDay = false
+    /// On the page of a session. An entry from a later day shows its day.
+    var sessionStart: Date?
     /// The topic a note is in, on pages where that isn't clear.
     var topic: String?
     @State private var isEditing = false
@@ -68,7 +70,7 @@ struct EntryRow: View {
     }
 
     private var time: String {
-        let time = showsDay ? text.moment(entry.at) : entry.at.formatted(date: .omitted, time: .shortened)
+        let time = showsDay ? text.moment(entry.at) : text.moment(entry.at, now: sessionStart ?? entry.at)
         return entry.earlier.isEmpty ? time : Copy.text("entry.changed", time)
     }
 }

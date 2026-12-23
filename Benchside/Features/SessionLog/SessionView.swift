@@ -6,6 +6,8 @@ struct SessionView: View {
     @State private var toDelete: Session?
     @State private var isNaming = false
     @State private var isFiling = false
+    @State private var isWriting = false
+    @State private var isSharing = false
     @State private var name = ""
     @State private var again: RunLink?
     @Environment(SessionLog.self) private var log
@@ -24,7 +26,14 @@ struct SessionView: View {
                     NavigationLink { MethodsView(id: id) } label: {
                         WeekRow(title: Copy.text("week.methods"), symbol: "doc.text")
                     }
-                    .onSheet()
+                    .onSheet(row: 0, of: 2)
+                    Button { isSharing = true } label: {
+                        WeekRow(title: Copy.text("paper.open"), symbol: "doc.richtext")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                        .buttonStyle(.plain)
+                        .onSheet(row: 1, of: 2)
                 }
                 AgainRows(runs: desk.finished(in: session)) { again = RunLink(id: $0) }
                 SheetTitle("session.timeline")
@@ -32,8 +41,13 @@ struct SessionView: View {
                     Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
                 }
                 ForEach(Array(session.entries.enumerated()), id: \.element.id) { index, entry in
-                    EntryRow(entry: entry).onSheet(row: index, of: session.entries.count)
+                    EntryRow(entry: entry, sessionStart: session.startedAt).onSheet(row: index, of: session.entries.count)
                 }
+                Button { isWriting = true } label: {
+                    Label(Copy.text("session.addNote"), systemImage: "square.and.pencil").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle())
+                .onPage()
                 BottlesUsed(session: session)
             }
         }
@@ -44,6 +58,8 @@ struct SessionView: View {
         .toolbar { if let session = log[id] { menu(session) } }
         .askToDelete($toDelete) { dismiss() }
         .sheet(isPresented: $isFiling) { SessionTopicPicker(id: id) }
+        .sheet(isPresented: $isWriting) { NoteSheet(into: id) }
+        .sheet(isPresented: $isSharing) { SessionPaperView(id: id) }
         .startsAgain($again)
         .alert(Copy.text("session.name"), isPresented: $isNaming) {
             TextField(Copy.text("session.name.hint"), text: $name)
