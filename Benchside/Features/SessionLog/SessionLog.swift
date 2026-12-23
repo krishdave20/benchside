@@ -62,17 +62,18 @@ import Observation
     }
 
     /// A note always has somewhere to go. False only if it is blank.
-    @discardableResult func addNote(_ text: String, tags: Set<Note.Tag> = []) -> Bool {
-        writeNote(text, tags: tags) != nil
+    @discardableResult func addNote(_ text: String, tags: Set<Note.Tag> = [], home: NoteHome = .asSession) -> Bool {
+        writeNote(text, tags: tags, home: home) != nil
     }
 
     /// Puts a note in a session, running or ended, and says which entry it became. Without a session
     /// it goes in the running one, or on its own. Nil only if it is blank.
     @discardableResult func writeNote(
-        _ text: String, tags: Set<Note.Tag> = [], in session: Session.ID? = nil
+        _ text: String, tags: Set<Note.Tag> = [], in session: Session.ID? = nil, home: NoteHome = .asSession
     ) -> LogEntry.ID? {
         guard let text = text.nilIfBlank else { return nil }
-        let entry = LogEntry(.note(Note(text, tags: tags)), at: now())
+        var entry = LogEntry(.note(Note(text, tags: tags)), at: now())
+        entry.file(home)
         if var home = session.flatMap({ sessions[$0] }) ?? current, (try? home.add(entry)) != nil {
             sessions.put(home)
         } else {
@@ -171,6 +172,18 @@ import Observation
         let old = session
         session.file(in: topic, isChosen: isChosen)
         if session != old { sessions.put(session) }
+    }
+
+    /// Use `TopicBook` here too.
+    func file(note id: LogEntry.ID, _ home: NoteHome) {
+        if var note = looseNotes[id] {
+            guard note.home != home else { return }
+            note.file(home)
+            looseNotes.put(note)
+        } else if var session = session(with: id), session[id]?.home != home {
+            session.file(id, home)
+            sessions.put(session)
+        }
     }
 
     /// Nil for a note written outside a session.

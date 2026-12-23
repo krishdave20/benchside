@@ -221,6 +221,17 @@
         }
       }
     },
+    "notebook.order.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        }
+      }
+    },
     "notebook.order.protocols": {
       "extractionState": "manual",
       "localizations": {
@@ -272,6 +283,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing for \"%@\"."
+          }
+        }
+      }
+    },
+    "notes.kind.calculation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculations"
+          }
+        }
+      }
+    },
+    "notes.kind.plain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other notes"
           }
         }
       }
@@ -386,6 +419,17 @@
         }
       }
     },
+    "topic.asSession": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With its session (%@)"
+          }
+        }
+      }
+    },
     "topic.change.hint": {
       "extractionState": "manual",
       "localizations": {
@@ -414,7 +458,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ deleted. Its sessions are safe in Loose pages."
+            "value": "%@ deleted. Everything in it is safe in Loose pages."
           }
         }
       }
@@ -524,7 +568,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Its sessions move to the topic you pick, and this one goes away. You can undo it."
+            "value": "Everything in it moves to the topic you pick, and this one goes away. You can undo it."
           }
         }
       }
@@ -580,6 +624,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "New topic in this one"
+          }
+        }
+      }
+    },
+    "topic.notes.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 note"
+          }
+        }
+      }
+    },
+    "topic.notes.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ notes"
           }
         }
       }

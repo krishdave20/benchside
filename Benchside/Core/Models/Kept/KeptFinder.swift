@@ -66,7 +66,10 @@ struct KeptFinder: Sendable {
             }.map(KeptThing.session)
         }
         if query.kinds.contains(.note) {
-            found += notes.filter { isThen($0.at) && fits([$0.note?.text].compactMap(\.self)) }.map(KeptThing.note)
+            let filing = NoteFiling(sessions: sessions, topics: topics)
+            found += notes.filter { note in
+                isThen(note.at) && fits([note.note?.text, topics.label(filing.topic(of: note))].compactMap(\.self))
+            }.map(KeptThing.note)
         }
         return found
     }

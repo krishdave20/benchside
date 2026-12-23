@@ -11,14 +11,27 @@ struct NoteSheet: View {
     @AppStorage("note.draft") private var draft = ""
     @State private var edited = ""
     @State private var tags: Set<Note.Tag> = []
+    @State private var home = NoteHome.asSession
+    @State private var isFiling = false
     @FocusState private var isFocused: Bool
     @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
     @Environment(\.dismiss) private var dismiss
 
     /// A change to an old note stays out of the draft, which may hold another one.
     private var words: Binding<String> { editing == nil ? $draft : $edited }
 
-    private var isChanged: Bool { editing?.note.map { $0.text != edited || $0.tags != tags } ?? false }
+    private var isChanged: Bool { editing?.note.map { $0.text != edited || $0.tags != tags || editing?.home != home } ?? false }
+
+    /// A new note goes in the running session.
+    private var session: Session? { if let editing { log.session(with: editing.id) } else { log.current } }
+
+    private var topic: String? {
+        switch home {
+        case .asSession: topics.list.label(session?.topic)
+        case .chosen(let id): topics.list.label(id) ?? Copy.text("topic.loose")
+        }
+    }
 
     var body: some View {
         let text = words.wrappedValue
@@ -43,6 +56,7 @@ struct NoteSheet: View {
                 }
                 .safeAreaInset(edge: .bottom) {
                     VStack(spacing: 12) {
+                        topicButton
                         tagButtons
                         Button {
                             save()
@@ -62,7 +76,7 @@ struct NoteSheet: View {
         // A swipe must not throw away a change. Close still does.
         .interactiveDismissDisabled(isChanged)
         .onAppear {
-            if let note = editing?.note { (edited, tags) = (note.text, note.tags) }
+            if let note = editing?.note { (edited, tags, home) = (note.text, note.tags, editing?.home ?? .asSession) }
             isFocused = true
         }
     }
@@ -70,9 +84,24 @@ struct NoteSheet: View {
     private func save() {
         if let editing {
             log.editNote(editing.id, text: edited, tags: tags)
-        } else if log.addNote(draft, tags: tags) {
+            if editing.home != home { topics.file(note: editing.id, home) }
+        } else if log.addNote(draft, tags: tags, home: home) {
             draft = ""
         }
+    }
+
+    private var topicButton: some View {
+        Button { isFiling = true } label: {
+            Label(topic ?? Copy.text("topic.pick"), systemImage: topic == nil ? "bookmark" : "bookmark.fill")
+                .font(.headline)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Look.accent)
+        .accessibilityHint(topic == nil ? "" : Copy.text("topic.change.hint"))
+        .sheet(isPresented: $isFiling) { TopicPicker(home: home, session: session) { home = $0 } }
     }
 
     private var tagButtons: some View {

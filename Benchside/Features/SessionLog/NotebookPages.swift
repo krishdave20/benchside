@@ -87,6 +87,26 @@ struct EmptyPage<Action: View>: View {
     }
 }
 
+/// A row that opens a page of the Notebook.
+struct NotebookLine: View {
+    let name: String
+    let symbol: String
+    var detail: String?
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.system(.title3, design: .rounded, weight: .semibold))
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(Look.faintInk) }
+            }
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(Look.accent)
+        }
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A heading between two sheets.
 struct SheetTitle: View {
     private let words: String

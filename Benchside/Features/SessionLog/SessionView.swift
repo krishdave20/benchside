@@ -37,7 +37,7 @@ struct SessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if let session = log[id] { menu(session) } }
         .askToDelete($toDelete) { dismiss() }
-        .sheet(isPresented: $isFiling) { TopicPicker(session: id) }
+        .sheet(isPresented: $isFiling) { SessionTopicPicker(id: id) }
         .startsAgain($again)
         .alert(Copy.text("session.name"), isPresented: $isNaming) {
             TextField(Copy.text("session.name.hint"), text: $name)

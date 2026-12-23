@@ -103,6 +103,12 @@ struct Session: Identifiable, Hashable, Codable, Sendable {
         topicChosen = isChosen ? true : nil
     }
 
+    /// Files one note apart from the rest, or back with them.
+    mutating func file(_ note: LogEntry.ID, _ home: NoteHome) {
+        guard let index = entries.firstIndex(where: { $0.id == note && $0.isNote }) else { return }
+        entries[index].file(home)
+    }
+
     mutating func end(at date: Date) throws {
         guard !isEnded else { throw Problem.ended }
         endedAt = max(date, startedAt)

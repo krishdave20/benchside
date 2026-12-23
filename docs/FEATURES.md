@@ -369,7 +369,11 @@ Built so far (23 December 2026):
   deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
   a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
   person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
-- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session or note is ever deleted by it.
+- **Notes in topics.** A note is in its session's topic, and moves with it. The person can pick another
+  topic for one note, or Loose pages, and filing never changes that. A topic's page lists each of its
+  notes once, under its sessions. Notes sort by Recent, Topics or Kind, and the tag filter works in all
+  three. A note with several tags has one kind: the first of question, to-do, idea, end of day, dump.
 - Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
   from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
 - **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
