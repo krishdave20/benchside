@@ -38,6 +38,7 @@ struct IntentParser: Sendable {
     private func route(_ utterance: Utterance) -> Utterance.Result? {
         guard !utterance.tokens.isEmpty else { return nil }
         if let command = CommandRules.parse(utterance) { return command }
+        if let jot = JotRules.parse(utterance) { return jot }
         if let note = NoteRules.note(utterance) { return note }
         if let correction = NoteRules.correction(utterance, lexicon) { return correction }
         if let reminder = ReminderRules(scanner: scanner).parse(utterance) { return reminder }

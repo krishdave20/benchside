@@ -134,7 +134,7 @@ extension IntentParser {
     private func meaning(of text: String) -> Meaning {
         let intent = parse(text).intent
         switch intent {
-        case .note(let words): return .words(plain(words))
+        case .note(let words), .jot(_, let words): return .words(plain(words))
         case .unrecognized: return .words(plain(text))
         default: return .request(intent)
         }

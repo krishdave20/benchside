@@ -10,6 +10,10 @@ enum Intent: Hashable, Sendable {
     /// The words after "note" or "remember that", exactly as the recognizer wrote them. Empty if
     /// only the opening was said, as in "remember this", so the note is still to come.
     case note(String)
+    /// A question for the PI or a brain dump, word for word. Empty like a note.
+    case jot(Jot, String)
+    /// "What do I need to ask my PI?"
+    case readQuestions
     /// The words after "no, make that". The app applies them to the last entry.
     case correct(String)
     case command(RunCommand)
@@ -25,6 +29,11 @@ enum Intent: Hashable, Sendable {
     case repeatCalculation(volume: Volume)
     /// Nothing matched. Holds the original text.
     case unrecognized(String)
+}
+
+/// Words that are saved as they are, for later.
+enum Jot: String, Hashable, Sendable, CaseIterable {
+    case question, dump
 }
 
 /// Short commands. They match whole phrases only, so "next time" never moves a protocol on.

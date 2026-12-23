@@ -84,7 +84,7 @@ struct BenchsideApp: View {
         _locations = State(initialValue: locations)
         let profile = ProfileKeeper()
         _profile = State(initialValue: profile)
-        let helper = BenchHelper(board: board, log: log)
+        let helper = BenchHelper(board: board, log: log, week: week)
         flow?.carryOut = { helper.carryOut($0) }
         flow?.takeBackLast = { helper.takeBack }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
