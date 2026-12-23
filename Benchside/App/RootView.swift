@@ -20,6 +20,7 @@ struct RootView: View {
     /// The first page of the Bench tab, which has its own microphone and read-back.
     @State private var isBenchInFront = false
     @State private var showsReply = false
+    @State private var isTalking = false
     @AppStorage(SessionEar.Wish.key) private var wish = SessionEar.Wish.unasked
     @State private var undo = UndoDesk()
     @Environment(SessionLog.self) private var log
@@ -63,7 +64,7 @@ struct RootView: View {
         .followsCalendars()
         .task { await flow.resumeAfterInterruptions() }
         .modifier(SpeakingUpHere(speaking: speaking, cues: cues))
-        .modifier(ListeningEverywhere(flow: flow, board: board, isBenchInFront: isBenchInFront, showsReply: $showsReply))
+        .modifier(ListeningEverywhere(flow: flow, board: board, isBenchInFront: isBenchInFront, showsReply: $showsReply, isTalking: $isTalking))
         // Timers go into the session's record from here, whichever screen they were started on.
         .onChange(of: board.timers) { old, new in log.follow(new, from: old) }
         .task(id: board.timers) { await followTimers() }
@@ -80,13 +81,14 @@ struct RootView: View {
 
     /// Not over the steps of a protocol, which have a bar of their own.
     private var showsStrip: Bool {
-        log.isInSession && wish == .yes && flow.isHandsFree && !isBenchInFront && flow.front != .steps
+        guard !isBenchInFront, flow.front != .steps else { return false }
+        return isTalking || log.isInSession && wish == .yes && flow.isHandsFree
     }
 
     /// Below the page instead of over it, so it never covers the last row.
     private func withStrip(_ page: some View) -> some View {
         VStack(spacing: 0) {
-            page
+            page.environment(\.talk, showsStrip ? nil : { talk() })
             if showsStrip {
                 ListeningStrip(flow: flow, showsReply: showsReply) {
                     showsReply = false
@@ -94,6 +96,14 @@ struct RootView: View {
                 }
             }
         }
+    }
+
+    /// The read-back has to be on screen before the microphone opens.
+    private func talk() {
+        showsReply = false
+        isTalking = true
+        flow.enter(.bench, handsFree: false)
+        flow.tapTarget()
     }
 
     private var openedRun: Binding<RunLink?> {

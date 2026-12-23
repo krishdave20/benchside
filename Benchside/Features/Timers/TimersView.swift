@@ -39,6 +39,7 @@ struct TimersView: View {
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
             .navigationTitle(Copy.text("tab.timers"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { TalkButton() } }
             .sheet(isPresented: $isSettingTime, onDismiss: { (staggering, afterPicker) = (afterPicker, nil) }) {
                 TimePicker(isStaggering: samples > 1) { start($0) }
             }

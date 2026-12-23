@@ -12,7 +12,7 @@ import Testing
     let session = UUID()
 
     init() throws {
-        let name = "SessionEarTests"
+        let name = "SessionEarTests.\(UUID().uuidString)"
         defaults = try #require(UserDefaults(suiteName: name))
         defaults.removePersistentDomain(forName: name)
     }

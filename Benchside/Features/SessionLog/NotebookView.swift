@@ -56,6 +56,7 @@ struct NotebookView: View {
                 ToolbarItem(placement: .principal) {
                     Text(Copy.text("tab.notebook")).font(Look.title(.headline)).foregroundStyle(Look.ink).accessibilityAddTraits(.isHeader)
                 }
+                ToolbarItem(placement: .topBarLeading) { TalkButton() }
                 ToolbarItem(placement: .primaryAction) { addButton }
             }
             .notebookPages()

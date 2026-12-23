@@ -474,6 +474,17 @@
         }
       }
     },
+    "said.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say \"go on\" for the rest."
+          }
+        }
+      }
+    },
     "said.noEnd": {
       "extractionState": "manual",
       "localizations": {
@@ -1031,6 +1042,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ saved timers couldn't be read. Check the bench for them."
+          }
+        }
+      }
+    },
+    "said.reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's with the timers."
           }
         }
       }

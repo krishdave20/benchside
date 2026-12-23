@@ -7,6 +7,8 @@ struct ListeningEverywhere: ViewModifier {
     let board: TimerBoard
     let isBenchInFront: Bool
     @Binding var showsReply: Bool
+    /// Someone tapped the microphone on another tab.
+    @Binding var isTalking: Bool
     @AppStorage(SessionEar.Wish.key) private var wish = SessionEar.Wish.unasked
     /// The mute has to be back before anything listens.
     @State private var isReady = false
@@ -21,7 +23,7 @@ struct ListeningEverywhere: ViewModifier {
         content
             // `ListeningHere` opens the microphone when its view appears and closes it when that goes.
             .background {
-                if isReady, isBenchInFront || (log.isInSession && wish == .yes) {
+                if isReady, isBenchInFront || isTalking || (log.isInSession && wish == .yes) {
                     Color.clear.modifier(ListeningHere(flow: flow, place: .bench)).accessibilityHidden(true)
                 }
             }
@@ -45,7 +47,21 @@ struct ListeningEverywhere: ViewModifier {
             .onChange(of: flow.conversation.phase) { _, phase in showsReply = !isBenchInFront && phase != .idle }
             .onChange(of: flow.problem) { _, problem in if problem != nil { showsReply = !isBenchInFront } }
             .onChange(of: isBenchInFront) { _, isInFront in if isInFront { showsReply = false } }
+            // The microphone was opened for one exchange, so it closes with it.
+            // It needs a moment to open, and until then it looks the same as closed.
+            .task(id: isDoneTalking) {
+                guard isDoneTalking else { return }
+                try? await Task.sleep(for: .seconds(0.7))
+                if !Task.isCancelled { isTalking = false }
+            }
             .task(id: awakeKey) { await keepAwake() }
+    }
+
+    private var isDoneTalking: Bool {
+        guard isTalking else { return false }
+        if isBenchInFront { return true }
+        return (flow.activity == .still || flow.activity == .waiting) && !showsReply && !flow.showsPermissionIntro
+            && !flow.conversation.phase.needsAnswer
     }
 
     private var isForPictures: Bool {

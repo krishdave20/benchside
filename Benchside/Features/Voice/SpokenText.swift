@@ -35,7 +35,7 @@ struct SpokenText {
             if proposal.wasUnclear { return Copy.text("confirm.unclear") }
             return "\(proposal.spoken) \(Copy.text("confirm.yesOrNo"))"
         case .ready, .thing(.plan), .thing(.act): return nil
-        case .done(let reply): return reply.spoken
+        case .done(let reply): return reply.rest.isEmpty ? reply.spoken : "\(reply.spoken) \(Copy.text("said.more"))"
         case .refused(_, let error): return calculations.error(error)
         case .notAvailable(let intent): return "\(intents.understood(intent)). \(intents.notBuilt(intent))"
         case .notice(let notice): return text(notice)

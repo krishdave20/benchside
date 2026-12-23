@@ -19,7 +19,25 @@ struct StepWords {
     func whole(_ step: ProtocolStep, in item: ProtocolRun) -> Conversation.Reply {
         let facts = protocols.facts(step)
         func line(_ facts: [String]) -> String { join([run.place(item), step.name] + facts + [step.notes]) }
-        return .init(line(facts.map(\.screen)), spoken: line(facts.map(\.spoken)))
+        let parts = Self.parts(line(facts.map(\.spoken)))
+        var reply = Conversation.Reply(line(facts.map(\.screen)), spoken: parts.first)
+        reply.rest = Array(parts.dropFirst())
+        return reply
+    }
+
+    /// A long step in parts, so nobody has to remember all of it at once. Only the pauses are ours:
+    /// put together again, the parts are the step word for word.
+    static func parts(_ text: String, longest: Int = 160) -> [String] {
+        var parts: [String] = []
+        text.enumerateSubstrings(in: text.startIndex..., options: .bySentences) { _, _, range, _ in
+            let sentence = String(text[range])
+            if let last = parts.last, last.count + sentence.count <= longest {
+                parts[parts.count - 1] += sentence
+            } else {
+                parts.append(sentence)
+            }
+        }
+        return parts.isEmpty ? [text] : parts
     }
 
     func next(_ step: ProtocolStep?) -> Conversation.Reply {
