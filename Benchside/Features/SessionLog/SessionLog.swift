@@ -36,7 +36,7 @@ import Observation
     /// The running one too. Newest first.
     var all: [Session] { sessions.items.sorted { $0.startedAt > $1.startedAt } }
 
-    /// Every note, in a session or not, newest first.
+    /// Every note, in a session or not, newest first. Calculations kept outside a session are here too.
     var notes: [LogEntry] {
         (looseNotes.items + sessions.items.flatMap { $0.entries.filter(\.isNote) }).sorted { $0.at > $1.at }
     }
@@ -79,6 +79,16 @@ import Observation
             looseNotes.put(entry)
         }
         return entry.id
+    }
+
+    /// A calculation somebody asked to keep. Outside a session it goes with the loose notes.
+    @discardableResult func keep(_ calculation: LoggedCalculation) -> Bool {
+        let content = LogEntry.Content.calculation(calculation)
+        if add(content) { return true }
+        // A number that cannot be written down would stop every later note from being saved too.
+        guard content.values.allSatisfy(\.value.isFinite) else { return false }
+        looseNotes.put(LogEntry(content, at: now()))
+        return true
     }
 
     // MARK: Changing and deleting

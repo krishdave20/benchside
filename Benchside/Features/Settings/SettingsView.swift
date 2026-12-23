@@ -44,6 +44,10 @@ struct SettingsView: View {
                     RuledRows(items: LabRow.all) { row in
                         switch row {
                         case .page(let page): link(page)
+                        case .pipettes:
+                            NavigationLink(value: HomePage.pipettes) {
+                                InkRow(title: Copy.text("pipette.title"), symbol: "eyedropper", inset: 4)
+                            }
                         case .tool(let tool):
                             NavigationLink(value: tool) {
                                 InkRow(title: Copy.text("tool.\(tool.rawValue)"), inset: 4) {
@@ -88,14 +92,15 @@ struct SettingsView: View {
 
 /// My lab opens both kinds of page from one sheet.
 private enum LabRow: Identifiable {
-    case page(SettingsPage), tool(BenchTool)
+    case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) } + [.page(.locations)]
+    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) } + [.page(.locations), .pipettes]
 
     var id: String {
         switch self {
         case .page(let page): page.rawValue
         case .tool(let tool): tool.id
+        case .pipettes: "pipettes"
         }
     }
 }

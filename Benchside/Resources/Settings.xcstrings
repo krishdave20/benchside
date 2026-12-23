@@ -1068,6 +1068,28 @@
         }
       }
     },
+    "news.pipettes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own pipettes"
+          }
+        }
+      }
+    },
+    "news.pipettes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add them in Settings with their colors, and each answer names the ones that fit. Calculations also go in the Notebook now, and Tools has a master mix with boxes to tick."
+          }
+        }
+      }
+    },
     "news.planning": {
       "extractionState": "manual",
       "localizations": {
