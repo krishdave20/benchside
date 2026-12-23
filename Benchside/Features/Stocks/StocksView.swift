@@ -84,9 +84,10 @@ struct BottleRow: View {
 
 extension [Stock] {
     /// By name, so two of the same sit next to each other, and then by strength on the label.
+    /// Capitals do not count, or "kan" would come before "Kan" whatever their strengths.
     var onShelf: [Stock] {
         sorted { a, b in
-            switch a.name.localizedStandardCompare(b.name) {
+            switch a.name.lowercased().localizedStandardCompare(b.name.lowercased()) {
             case .orderedAscending: true
             case .orderedDescending: false
             case .orderedSame: StockText().detail(a).localizedStandardCompare(StockText().detail(b)) == .orderedAscending
