@@ -34,7 +34,12 @@ import Testing
     }
 
     private var reply: String? {
-        if case .done(let reply) = flow.conversation.phase { reply.text } else { nil }
+        // A number and its unit are joined by a space that never breaks across lines.
+        if case .done(let reply) = flow.conversation.phase {
+            reply.text.replacingOccurrences(of: "\u{00A0}", with: " ")
+        } else {
+            nil
+        }
     }
 
     private var lengths: [Double?] { board.timers.runs.map { $0.program.stages[0].steps[0].duration?.value(in: .seconds) } }
