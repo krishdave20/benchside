@@ -56,14 +56,14 @@ struct StocksView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
-            .tint(Look.accent)
+            .foregroundStyle(Look.accent)
             Menu { ShelfPageButtons(page: $page) } label: {
                 Label(Copy.text("stock.more"), systemImage: "tray.full")
                     .font(.subheadline.weight(.semibold))
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
             }
-            .tint(Look.accent)
+            .foregroundStyle(Look.accent)
         }
         .onPage(.first)
     }
