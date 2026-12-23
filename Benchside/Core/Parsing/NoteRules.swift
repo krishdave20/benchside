@@ -3,12 +3,20 @@ import Lexicon
 /// Notes and corrections. Both keep the words that follow exactly as they were written.
 enum NoteRules {
     /// Longer openings come first, so that "note that" is not read as "note" plus "that".
+    /// "Log" needs "this", "that" or "a note" after it, because of "log phase" and "log in".
     private static let openings = [
         "make a note that", "make a note of", "make a note to", "make a note", "take a note that",
-        "take a note", "add a note that", "add a note", "write down that", "write down",
-        "write that down", "record that", "note to self", "note down that", "note down", "note that", "note",
+        "take a note", "add a note that", "add a note", "write a note that", "write a note",
+        "log a note that", "log a note", "record a note that", "record a note",
+        "write down that", "write this down", "write that down", "write down",
+        "jot down that", "jot this down", "jot that down", "jot down",
+        "note to self that", "note to self", "note down that", "note this down", "note that down", "note down",
+        "remember this", "remember that", "remember to", "remember",
+        "log this", "log that", "record this", "record that", "note this", "note that", "note",
     ]
 
+    /// An empty note means that only the opening was said, as in "remember this". The note
+    /// itself is still to come.
     static func note(_ utterance: Utterance) -> Utterance.Result? {
         // In "note, that took too long" the comma shows that "that" belongs to the note.
         let opening = openings.first { opening in
@@ -16,9 +24,27 @@ enum NoteRules {
             return utterance.starts(with: opening) && !utterance.tokens[1..<length].contains(where: \.followsBreak)
         }
         guard let opening else { return nil }
-        let text = utterance.text(from: opening.split(separator: " ").count)
-        return (text.isEmpty ? .unrecognized(utterance.transcript) : .note(text), [])
+        let length = opening.split(separator: " ").count
+        // One word on its own is too little to go on. "Note" can be a misheard "no".
+        if length == 1, utterance.tokens.count == 1 { return (.unrecognized(utterance.transcript), []) }
+        // "Take a note please" is still only an opening.
+        if length > 1, utterance.trimmed.count <= length { return (.note(""), []) }
+        let start = keepsLastWord(opening, before: utterance.tokens[length]) ? length - 1 : length
+        return (.note(utterance.text(from: start)), [])
     }
+
+    /// In "remember this gel ran hot" and "note that was the last tube", the last word of the
+    /// opening is part of the note. In "remember this: the gel ran hot" it is not.
+    private static func keepsLastWord(_ opening: String, before next: Token) -> Bool {
+        if next.followsBreak { return false }
+        if opening.hasSuffix(" this") { return !sentenceStarts.contains(next.word) }
+        return opening.hasSuffix(" that") && verbs.contains(next.word)
+    }
+
+    private static let sentenceStarts: Set = [
+        "the", "a", "an", "i", "i'm", "i've", "we", "we're", "we've", "my", "our", "it", "it's", "there", "there's",
+    ]
+    private static let verbs: Set = ["is", "isn't", "was", "wasn't", "has", "had", "will", "won't"]
 
     private static let corrections = [
         "make that", "make it", "i meant", "i mean", "change that to", "change it to",

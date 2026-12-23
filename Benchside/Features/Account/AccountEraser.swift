@@ -14,6 +14,7 @@ import Foundation
     let places: LocationBook
     let log: SessionLog
     let protocols: ItemKeeper<SavedProtocol>
+    var topics: TopicBook?
 
     /// How many things that would delete, so the question can say it.
     func count(_ extra: Extra) -> Int {
@@ -39,7 +40,9 @@ import Foundation
             for note in notes { log.remove(note.id) }
             // Or the Notebook would offer to put the last one back.
             log.removed.map { log.forgetRemoved($0.id) }
-            isDone = isDone && !log.isNotSaved
+            for topic in topics?.list.all ?? [] { topics?.remove(topic.id) }
+            topics?.offer = nil
+            isDone = isDone && !log.isNotSaved && topics?.keeper.notice != .notSaved
         }
         if extras.contains(.protocols) {
             for item in protocols.items { protocols.remove(item.id) }

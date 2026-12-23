@@ -430,17 +430,6 @@
         }
       }
     },
-    "notebook.empty.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start a bench session and it turns up here."
-          }
-        }
-      }
-    },
     "notebook.empty.title": {
       "extractionState": "manual",
       "localizations": {

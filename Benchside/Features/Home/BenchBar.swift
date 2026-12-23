@@ -88,7 +88,7 @@ extension VoiceFlow {
 
     fileprivate var isAsked: Bool {
         switch conversation.phase {
-        case .proposed, .asking, .suggested, .askingTime: true
+        case .proposed, .asking, .suggested, .askingTime, .askingNote: true
         default: false
         }
     }

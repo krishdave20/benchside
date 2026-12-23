@@ -179,11 +179,13 @@ full. It is never the only way to do something.
 1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
    digest and a master mix still need forms, because they take a sequence or a list.
    Protocols have a library, an editor and a screen to follow.
-2. **Hear lab words correctly.** Give Apple's on-device recognizer a custom language model
-   with our phrases and pronunciations (`SFCustomLanguageModelData`, iOS 17 and later). Show
-   the exact words heard, so they can be fixed by tapping. Measure it on recordings made at a
-   bench before and after. Training our own network is not planned: it needs far more
-   recorded speech than we have.
+2. **Hear lab words correctly.** On iOS 26 and later, two of Apple's on-device models listen
+   together, and the parser picks the guess that makes sense. Two good guesses that disagree
+   always need a yes. A custom language model (`SFCustomLanguageModelData`) was tried and got
+   the same 46 of 72 test clips right as a plain word list, so it is not used. Show the exact
+   words heard, so they can be fixed by tapping. Measure it on recordings made at a
+   bench before and after. Training our own recognizer is not planned: it needs far more
+   recorded speech than we have. A small network for the name alone is built.
 3. **Understand ordinary sentences.** Where Apple's on-device model is available, let it turn
    a sentence into one of our commands. The user suggested iOS 27 and later. Rules for it:
    - It never does math and never supplies a value. Every number and unit has to appear in
@@ -199,6 +201,13 @@ full. It is never the only way to do something.
    - Off until the user turns it on. It listens only while the app is open, and the screen
      shows that it is listening.
    - Recognition stays on the phone, and nothing heard before the wake word is kept.
+   - A small network trained on the sound of "Hey Erlen" helps when the recognizer writes the
+     name wrong. It only counts together with a greeting in the transcript until it has been
+     tested on real voices. See `Tools/WakeWord`.
+   - After the name, casual wording works too. The rules read a request first. If they can't,
+     Apple's on-device language model rewords it as one plain command, and the app checks that
+     no number, unit or reagent was added, changed or dropped. A reworded request always waits
+     for a yes, and the model never does the math.
    - A command heard this way always waits for a yes before it is recorded, since it could
      have come from someone else in the room.
    - Built so far: calculations on the Bench screen. Not yet: timers and protocol steps by
@@ -230,6 +239,16 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
+   - Built (23 December 2026). One button on the out-of-lab side of the Bench tab. `DayPlanner` in
+     Core places the steps with plain rules and no AI. A protocol that has not begun is moved as a
+     whole, so its waits are never longer than written. One under way stays put. If two need hands
+     at once, the later one waits and the plan says by how long.
+   - A time written in the protocol counts as waiting, and a step without one as hands-on, until the
+     person says otherwise. A protocol with a missing time stays off the timeline and is named. The
+     answers are kept for next time and do not change the protocol.
+   - The times are worked out again every minute, so a late start moves the rest. Starting an item
+     opens it in follow-along. Starting its timers is still a tap there.
+   - Not yet: machines that are free or taken, passive time overnight, and "fits in the gap".
 
 Then:
 
@@ -296,6 +315,24 @@ and one place decides whether to say them. Everything said also shows on screen.
 - **Heading out:** ending a session gives anything still running, then the person's own list.
 - **On the way to the PI:** the open questions, read out before the meeting if they ask for it.
 
+- **Get ready** (added by the user): "Step 6 needs the heat block at 42 °C." He looks ahead for ice,
+  preheating, chilling and thawing, using only what the protocol says, and warns early enough by a
+  lead time the person sets.
+
+## Ask Erlen anything, privately (asked for by the user, 23 December 2026)
+
+Random questions at the bench: "What's the formula for table salt?" "What does EDTA stand for?"
+Everything is answered on the phone, so no question ever leaves it.
+
+- **Facts he can look up** come from a reference list that ships in the app: names, formulas and molar
+  masses, each with its source. It works with no signal.
+- **A formula someone gives him** is added up by code from standard atomic weights.
+- **Their own things** come first: their bottles, protocols and notes.
+- **Explaining** ("why is it called a Northern blot?") uses Apple's on-device model where the phone has
+  it. The answer is marked as Erlen's own words, and it gives no amounts, formulas or safety advice.
+- If he doesn't know, he says so and offers to keep the question for later. He never guesses.
+- An online lookup would send the question to someone else's server. It is not planned.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
@@ -339,7 +376,20 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- A calculation can name the saved bottle it used, for the compare screen later.
+- **Dividers.** Tabs along the top of the Notebook: Sessions and My stocks. My stocks is the same page
+  and the same bottles as in Tools. More dividers can join once they have something to show.
+- **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
+  deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
+  a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
+  person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
+  from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
+- **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
+  to begin a word in the text. A result is the saved item, never a copy.
+- A calculation can name the saved bottle it used. The session then lists the bottle, matched by its
+  saved id only. Deleting the bottle leaves the session as it was. The other direction,
+  `SessionsUsing`, is built but not on the bottle's page yet.
 - **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
   entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
   entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
@@ -351,7 +401,8 @@ Not yet:
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
 - Notes and timers by voice, photos and tubes in the record
-- Search, sharing and adding a note to a past session, on screen
+- Sharing, and adding a note to a past session, on screen
+- Topics suggested by the on-device model
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)
@@ -489,6 +540,12 @@ protocols exist.
    copied as printed, and anything unclear is marked and asked about.
 3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
    what is different. It shows what it copied before starting.
+   - Built (23 December 2026), from a protocol's page and from a past session that has steps of a
+     finished run. The steps come as they were in the end, with changes made on the way. If the saved
+     protocol is different now, each difference is listed and the person picks which steps to use.
+   - Calculations and separate timers come along to look at and to start. They are not written into
+     the new record, because nobody has worked them out again. A session without a protocol cannot
+     be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
 

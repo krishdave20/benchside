@@ -2345,6 +2345,17 @@
         }
       }
     },
+    "issue.reworded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is that what you meant?"
+          }
+        }
+      }
+    },
     "issue.unknownWords" : {
       "extractionState" : "manual",
       "localizations" : {

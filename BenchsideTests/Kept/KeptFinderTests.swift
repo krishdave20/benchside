@@ -100,4 +100,28 @@ struct KeptFinderTests {
         #expect(finder.bottles(named: "loading dye") == [dye])
         #expect(StockFinder(stocks: finder.stocks, lexicon: finder.lexicon).bottles(of: "loading dye") == .none)
     }
+
+    @Test func oneSearchLooksThroughEverything() throws {
+        let topic = Topic(name: "Kinase work")
+        var session = Session(startedAt: Date(timeIntervalSinceReferenceDate: 0))
+        session.rename("Café day")
+        session.file(in: topic.id, isChosen: true)
+        try session.add(LogEntry(.reading(LoggedValue("annealing temperature", .count(58))), at: session.startedAt))
+        let note = LogEntry(.note(Note("Kan plates look odd")), at: session.startedAt)
+        try session.add(note)
+        var all = finder
+        (all.sessions, all.notes, all.topics) = ([session], [note], TopicList([topic]))
+        #expect(all.search("kan") == [.note(note), .stock(kan)])
+        #expect(all.search("KIN") == [.topic(topic), .session(session)])
+        #expect(all.search("cafe anneal") == [.session(session)])
+        #expect(all.search("box") == [.location(box)])
+        #expect(all.search("load") == [.stock(dye)])
+        // In the middle of a word is not a match.
+        #expect(all.search("nase").isEmpty)
+        #expect(all.search(" - ").isEmpty)
+        // Only bottles and locations are ever in a location.
+        #expect(all.find(KeptQuery(location: "box a")) == .found([.stock(kan)]))
+        let day = CalendarDay(session.startedAt)
+        #expect(all.find(KeptQuery(made: day...day)) == .found([.session(session), .note(note)]))
+    }
 }

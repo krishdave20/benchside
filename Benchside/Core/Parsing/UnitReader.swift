@@ -94,6 +94,10 @@ struct UnitReader: Sendable {
         "likes": ("µL", [.volume(.microliters), .mass(.micrograms)]),
         "bikes": ("µL", [.volume(.microliters), .mass(.micrograms)]),
         "mice": ("µL", [.volume(.microliters), .mass(.micrograms)]),
+        "mower": ("M", [.molar(.molar)]), "dollar": ("M", [.molar(.molar)]),
+        "micro miller": ("µM", [.molar(.micromolar)]), "micro mower": ("µM", [.molar(.micromolar)]),
+        "milli miller": ("mM", [.molar(.millimolar)]), "milli mower": ("mM", [.molar(.millimolar)]),
+        "centimetric": ("cm", [.length(.centimeters)]),
     ]
 
     static func time(_ token: Token) -> TimeSpan.Unit? { times[token.word] }
@@ -117,9 +121,12 @@ struct UnitReader: Sendable {
         guard token.word != "cent" else { return nil }
         let single = Self.symbols[token.text] ?? Self.times[token.word].map { [.time($0)] } ?? meanings(of: token.text)
         if !single.isEmpty { return Reading(meanings: single, end: start + 1) }
-        return Self.mishearings[token.word].map {
-            Reading(meanings: $0.meanings, end: start + 1, meant: $0.meant)
+        for length in [2, 1] where start + length <= tokens.count {
+            let phrase = tokens[start..<start + length].map(\.word).joined(separator: " ")
+            guard let heard = Self.mishearings[phrase] else { continue }
+            return Reading(meanings: heard.meanings, end: start + length, meant: heard.meant)
         }
+        return nil
     }
 
     private func meanings(of phrase: String) -> [UnitMeaning] {

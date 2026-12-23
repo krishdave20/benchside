@@ -14,11 +14,12 @@ struct FollowView: View {
     private let text = RunText()
 
     private enum Sheet: Identifiable {
-        case trouble, steps, change(StepForm, RunStep.ID)
+        case trouble, steps, last, change(StepForm, RunStep.ID)
         var id: String {
             switch self {
             case .trouble: "trouble"
             case .steps: "steps"
+            case .last: "last"
             case .change(_, let step): step.uuidString
             }
         }
@@ -40,6 +41,12 @@ struct FollowView: View {
                             Label(Copy.text("protocol.run.trouble"), systemImage: "exclamationmark.bubble").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(InkButtonStyle())
+                        if let last = item.last, !last.isEmpty {
+                            Button { sheet = .last } label: {
+                                Label(Copy.text("again.numbers"), systemImage: "clock.arrow.circlepath").frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(InkButtonStyle())
+                        }
                         if let next = item.run.upNext {
                             Text(Copy.text("protocol.run.upNext", next.step.name)).foregroundStyle(Look.faintInk)
                         }
@@ -69,6 +76,7 @@ struct FollowView: View {
             switch sheet {
             case .trouble: TroubleSheet(id: id)
             case .steps: RunStepsView(id: id)
+            case .last: if let last = item.last { LastTimeSheet(last: last) }
             case .change(let form, let step):
                 StepEditor(form: form, isNew: false) { new in act { try desk.changeStep(id, step, to: new) } }
             }
