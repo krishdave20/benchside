@@ -28,6 +28,7 @@ struct ReferencePage: View {
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .navigationTitle(Copy.text("reference.title"))
+        .navigationBarTitleDisplayMode(.inline)
         .onChange(of: words) { (picked, isKept) = (nil, false) }
         .task {
             guard book == nil else { return }

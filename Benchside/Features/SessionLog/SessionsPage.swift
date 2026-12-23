@@ -120,7 +120,7 @@ struct SessionRows: View {
 
     var body: some View {
         ForEach(Array(sessions.enumerated()), id: \.element.id) { index, session in
-            SessionRow(session: session).onSheet(row: index, of: sessions.count)
+            SessionRow(session: session).onSheet(row: index, of: sessions.count, hasIcon: false)
         }
     }
 }
@@ -143,7 +143,7 @@ struct SessionRow: View {
                     .foregroundStyle(Look.faintInk)
                     .accessibilityLabel(counts(spoken: true))
                 if let topic = topics.list.label(session.topic) {
-                    Label(topic, systemImage: "bookmark.fill").font(.subheadline).foregroundStyle(Look.faintInk)
+                    Label(topic, systemImage: "bookmark.fill").labelStyle(.tight).font(.subheadline).foregroundStyle(Look.faintInk)
                 }
             }
             .padding(.vertical, 4)

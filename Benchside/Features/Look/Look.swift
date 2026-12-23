@@ -41,21 +41,24 @@ private extension UIColor {
 /// A box somebody drew by hand: the sides bow a little and no two corners match.
 struct SketchBox: Shape {
     var corner: CGFloat = 20
+    /// For a sheet that is drawn row by row, where bowed sides would not meet.
+    var hasStraightSides = false
 
     func path(in rect: CGRect) -> Path {
         let c = min(corner, rect.width / 2, rect.height / 2)
         let bow = min(2, rect.height / 40)
+        let lean = hasStraightSides ? 0 : bow
         let (l, r, t, b) = (rect.minX, rect.maxX, rect.minY, rect.maxY)
         var path = Path()
         path.move(to: CGPoint(x: l + c, y: t + bow))
         path.addQuadCurve(to: CGPoint(x: r - c * 0.8, y: t), control: CGPoint(x: rect.midX, y: t - bow))
         path.addQuadCurve(to: CGPoint(x: r, y: t + c), control: CGPoint(x: r, y: t))
-        path.addQuadCurve(to: CGPoint(x: r - bow, y: b - c * 0.8), control: CGPoint(x: r + bow, y: rect.midY))
-        path.addQuadCurve(to: CGPoint(x: r - c, y: b), control: CGPoint(x: r - bow, y: b))
+        path.addQuadCurve(to: CGPoint(x: r - lean, y: b - c * 0.8), control: CGPoint(x: r + lean, y: rect.midY))
+        path.addQuadCurve(to: CGPoint(x: r - c, y: b), control: CGPoint(x: r - lean, y: b))
         path.addQuadCurve(to: CGPoint(x: l + c * 0.8, y: b - bow), control: CGPoint(x: rect.midX, y: b + bow))
         path.addQuadCurve(to: CGPoint(x: l, y: b - c), control: CGPoint(x: l, y: b))
-        path.addQuadCurve(to: CGPoint(x: l + bow, y: t + c * 0.8), control: CGPoint(x: l - bow, y: rect.midY))
-        path.addQuadCurve(to: CGPoint(x: l + c, y: t + bow), control: CGPoint(x: l + bow, y: t + bow))
+        path.addQuadCurve(to: CGPoint(x: l + lean, y: t + c * 0.8), control: CGPoint(x: l - lean, y: rect.midY))
+        path.addQuadCurve(to: CGPoint(x: l + c, y: t + bow), control: CGPoint(x: l + lean, y: t + bow))
         path.closeSubpath()
         return path
     }
