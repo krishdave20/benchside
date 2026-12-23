@@ -88,7 +88,6 @@ struct NoteSheet: View {
             tags.formSymmetricDifference([tag])
         } label: {
             Label(Copy.text("note.tag.\(tag.rawValue)"), systemImage: isOn ? "checkmark.circle.fill" : "circle")
-                .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle())

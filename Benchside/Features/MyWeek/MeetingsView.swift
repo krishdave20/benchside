@@ -106,6 +106,7 @@ struct MeetingEditor: View {
         let isOn = meeting.kind == kind
         return Button { meeting.kind = kind } label: {
             Label(Copy.text("week.meeting.kind.\(kind.rawValue)"), systemImage: isOn ? "checkmark.circle.fill" : "circle")
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(InkButtonStyle())

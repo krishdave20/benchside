@@ -52,7 +52,7 @@ struct CalculatorGrid: View {
                     HStack(spacing: 10) {
                         Image(systemName: calculator.symbol)
                             .foregroundStyle(Look.accent)
-                            .frame(width: 26)
+                            .iconColumn(26)
                             .accessibilityHidden(true)
                         Text(Copy.text("calc.name.\(calculator.rawValue)"))
                             .font(.system(.subheadline, design: .rounded, weight: .bold))

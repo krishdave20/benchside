@@ -111,7 +111,10 @@ struct InkButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(atBench ? .title3 : .headline, design: .rounded, weight: .bold))
+            // For words that need a second line: they stay clear of the outline, and in the middle.
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 18)
+            .padding(.vertical, 8)
             .frame(minHeight: atBench ? 64 : 48)
             .foregroundStyle(isProminent ? Look.onAccent : Look.ink)
             .background(isProminent ? Look.accent : Look.card, in: SketchBox(corner: 16))
