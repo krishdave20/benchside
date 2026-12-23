@@ -27,7 +27,7 @@ struct PhaseView: View {
     /// A read-back has to stay in view while the app listens for a "no".
     private func showsHeard(_ heard: String) -> Bool {
         switch flow.conversation.phase {
-        case .proposed, .asking: false
+        case .proposed, .asking, .suggested, .askingTime: false
         default: true
         }
     }
@@ -49,6 +49,14 @@ struct PhaseView: View {
             // The reason comes first. The inputs below it carry the calculation's name.
             message(intents.calculations.error(error))
             known(request)
+        case .suggested(let suggestion):
+            message(intents.understood(suggestion.intent))
+            issueList(suggestion.issues)
+        case .askingTime(let name, _):
+            message(spoken.line(for: flow.conversation.phase) ?? "", detail: name.map { TimerText().name($0) })
+            Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
+        case .ready: EmptyView()
+        case .done(let reply): message(reply.text)
         case .notAvailable(let intent):
             message(intents.understood(intent), detail: intents.notBuilt(intent))
         case .notice(let notice):
