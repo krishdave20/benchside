@@ -958,6 +958,28 @@
         }
       }
     },
+    "news.hearing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better at listening"
+          }
+        }
+      }
+    },
+    "news.hearing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen catches more lab words and more ways of asking. When it could have been another number, he checks with you first."
+          }
+        }
+      }
+    },
     "news.label": {
       "extractionState": "manual",
       "localizations": {
