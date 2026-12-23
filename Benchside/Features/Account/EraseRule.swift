@@ -33,6 +33,8 @@ enum EraseRule: Hashable {
             "profile", "calendars.on", "calendars.ticked", "calendars.leftOut",
             // Learned from what they did.
             "habits", "recentCalculators",
+            // They agreed to listening on every tab. The next person is asked first.
+            "sessionEar",
         ],
         .with(.sessions): [
             "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "week.catchUp.putAway", "extras.stamped",
@@ -47,6 +49,8 @@ enum EraseRule: Hashable {
             "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
             "accentChoice", "hapticsOff", "littleSounds", "flaskName", "usualUnits", "staggerGap", "habitsOff",
             "voice.chosen", "voice.handsFree", "voice.speaksUp", "voice.speaksUp.settled", "shakeToTell", "handsFreeFromSession",
+            // Deleting an account must not open a muted microphone.
+            "sessionMuted",
             "extras.on", "extras.hidden", "extras.asked", "extras.tips", "extras.friends", "extras.bingo",
             "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder", "starters.hidden",
             "protocol.timer.startsWithStep",

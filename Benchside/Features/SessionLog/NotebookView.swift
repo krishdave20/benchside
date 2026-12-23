@@ -99,10 +99,14 @@ struct QuietMenu<Value: Hashable>: View {
     let title: String
     @Binding var value: Value
     let choices: [Value]
+    /// For a long name, such as a date with a time.
+    let canBreak: Bool
     let name: (Value) -> String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(_ key: String, value: Binding<Value>, choices: [Value], name: @escaping (Value) -> String) {
+    init(_ key: String, value: Binding<Value>, choices: [Value], canBreak: Bool = false, name: @escaping (Value) -> String) {
         title = Copy.text(key)
+        self.canBreak = canBreak
         _value = value
         self.choices = choices
         self.name = name
@@ -119,6 +123,8 @@ struct QuietMenu<Value: Hashable>: View {
             }
             .font(.subheadline)
             .multilineTextAlignment(.leading)
+            // A menu can offer its words a little less room than they asked for, which would break them in two.
+            .fixedSize(horizontal: !canBreak && !typeSize.isAccessibilitySize, vertical: false)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
