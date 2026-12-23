@@ -82,6 +82,8 @@ struct PlateFilling: View {
                     Labware(kind: .plate, mood: .happy).frame(width: 72, height: 72)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(Copy.text("plate.done.\(line)")).font(Look.title(.headline))
+                            // The plate gives up the room, or the line would be cut off.
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(PlateText().progress(sheet.map)).font(.subheadline).monospacedDigit()
                     }
                 }
