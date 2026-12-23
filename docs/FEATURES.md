@@ -521,6 +521,9 @@ protocols exist.
      be repeated yet. Calculations made by touch are not in the record, so they are not copied.
 4. **Before you leave.** A quick check of your own list, such as gel box off, cells back in, samples
    in the freezer. Offered when a bench session ends.
+   - Built for touch: the list starts empty and holds only what the person writes. It shows up at
+     the end of a session, and is changed there or in Plan my day. An empty list asks once whether
+     to make one. The ticks are not recorded.
 
 At the bench:
 

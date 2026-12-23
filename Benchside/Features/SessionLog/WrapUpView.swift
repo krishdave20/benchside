@@ -36,6 +36,7 @@ struct WrapUpView: View {
                 case .ended(let session):
                     goodbye(session)
                     looseEnds
+                    LeavingCard()
                 }
             }
             .padding(20)
