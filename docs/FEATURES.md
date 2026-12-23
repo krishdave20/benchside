@@ -258,6 +258,29 @@ It is Never until the person picks another. Onboarding asks once, on the step wh
 - Never still answers when spoken to, and timers still ring.
 - Numbers and names come from saved data. Nothing is said about how an experiment is going.
 
+### More of it, in protocols and everywhere (asked for by the user, 23 December 2026)
+
+All of this follows the one setting above. Each part of the app gives its lines as `SpokenUpdate`s,
+and one place decides whether to say them. Everything said also shows on screen.
+
+**Protocols**
+- **Before you start:** offers to read out what the protocol lists, one thing at a time, and waits
+  for "got it". Says how long the timed steps add up to, and how many steps have no time.
+- **Heads up:** what the next step needs, a little before the timer ends. "Two minutes left. Next
+  one says ice."
+- **Read it as I go:** a long step in parts, one for each "go on". "Say that again" repeats one part.
+- **Last time you wrote:** the person's own note from an earlier run of this step, in their words.
+- **Still there?** Once, if a timer ended and nobody has come back to it. Never a second time.
+- **How it went:** at the end, offers to take a note about it, and files it with the run.
+
+**Everywhere**
+- **On my way in:** starting a session gives what is on for today and what was left open.
+- **While I was gone:** coming back to the bench gives what finished and what is waiting.
+- **Two at once:** two timers that will end close together are pointed out early.
+- **Bottles:** "That's the last of the kan" is noted, and shown the next time it is looked up.
+- **Heading out:** ending a session gives anything still running, then the person's own list.
+- **On the way to the PI:** the open questions, read out before the meeting if they ask for it.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.
