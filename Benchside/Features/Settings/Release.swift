@@ -12,7 +12,7 @@ enum ReleaseStage: String, CaseIterable, Hashable, Sendable {
     case main
 }
 
-/// A version number, such as 0.5.1. Compared by number, so 0.10 comes after 0.9.
+/// A version number, such as 0.1.7. Compared by number, so 0.10 comes after 0.9.
 struct VersionNumber: Hashable, Comparable, Sendable, CustomStringConvertible {
     let parts: [Int]
 
@@ -43,13 +43,13 @@ struct Release: Identifiable, Hashable, Sendable {
     var id: String { version }
 
     static let all = [
-        Release(version: "0.7", stage: .alpha, date: "2026-12-23", news: [.planning]),
-        Release(version: "0.6", stage: .alpha, date: "2026-12-23", news: [.hearing]),
-        Release(version: "0.5.1", stage: .alpha, date: "2026-12-23", news: [.versions]),
-        Release(version: "0.5", stage: .alpha, date: "2026-12-23", news: [.dressing, .account]),
-        Release(version: "0.4", stage: .alpha, date: "2026-12-23", news: [.label, .settings]),
-        Release(version: "0.3", stage: .alpha, date: "2026-12-23", news: [.protocols, .locations, .deleting]),
-        Release(version: "0.2", stage: .alpha, date: "2026-12-23", news: [.sessions, .stocks]),
+        Release(version: "0.1.7", stage: .alpha, date: "2026-12-23", news: [.planning]),
+        Release(version: "0.1.6", stage: .alpha, date: "2026-12-23", news: [.hearing]),
+        Release(version: "0.1.5", stage: .alpha, date: "2026-12-23", news: [.versions]),
+        Release(version: "0.1.4", stage: .alpha, date: "2026-12-23", news: [.dressing, .account]),
+        Release(version: "0.1.3", stage: .alpha, date: "2026-12-23", news: [.label, .settings]),
+        Release(version: "0.1.2", stage: .alpha, date: "2026-12-23", news: [.protocols, .locations, .deleting]),
+        Release(version: "0.1.1", stage: .alpha, date: "2026-12-23", news: [.sessions, .stocks]),
         Release(version: "0.1", stage: .alpha, date: "2026-12-22", news: [.voice]),
     ]
 
