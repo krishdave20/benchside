@@ -63,4 +63,31 @@ import Testing
         #expect(try form { $0.speed = "500"; $0.speedUnit = .rpm }.step(locale: us).speed == .rpm(RotationalSpeed(500, .rpm)))
         #expect(try form { $0.speed = "500" }.step(locale: us).speed == .force(CentrifugalForce(500, .timesGravity)))
     }
+
+    // MARK: Several timers
+
+    @Test func moreTimersCanBeAddedAndTakenOut() throws {
+        let (one, two) = (StepWait(time: TimeSpan(1, .minutes)), StepWait(time: TimeSpan(5, .minutes), count: 3))
+        var form = form { $0.time = "1" }
+        #expect(form.waits == nil)
+        form.add(two, locale: us)
+        #expect(form.waits == [one, two])
+        #expect(try form.step(locale: us).timer?.waits == [one, two])
+        form.set([one], locale: us)
+        #expect(form.program == nil && form.time == "1" && form.timeUnit == .minutes)
+        form.set([], locale: us)
+        #expect(try form.step(locale: us).timer == nil)
+    }
+
+    @Test func oneTimerComesBackTheSame() {
+        for wait in [StepWait(time: TimeSpan(90, .seconds)), StepWait(time: TimeSpan(2, .hours), count: 3)] {
+            #expect(WaitForm(wait, locale: us).wait(locale: us) == wait)
+        }
+        var form = WaitForm()
+        #expect(form.wait(locale: us) == nil)
+        for text in ["0", "-1", "1:30", "five"] {
+            form.time = text
+            #expect(form.wait(locale: us) == nil)
+        }
+    }
 }

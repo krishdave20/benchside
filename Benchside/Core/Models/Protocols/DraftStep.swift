@@ -17,6 +17,17 @@ enum Reading<Value: Hashable & Sendable>: Hashable, Sendable {
     }
 }
 
+/// One timer of a step, or a question about one.
+struct TimerSlot: Identifiable, Hashable, Sendable {
+    let id: UUID
+    var reading: Reading<StepWait>
+
+    init(_ reading: Reading<StepWait>) {
+        id = UUID()
+        self.reading = reading
+    }
+}
+
 /// One line of pasted text, before it is a step. The name keeps the whole line as written, so
 /// a number that was not read is still there to see.
 struct DraftStep: Identifiable, Hashable, Sendable {
@@ -25,7 +36,8 @@ struct DraftStep: Identifiable, Hashable, Sendable {
     var notes = ""
     /// The number this had in the original, such as "3" or "3b", if it had one.
     var label: String?
-    var time = Reading<TimeSpan>.none
+    /// The step's timers, in the order they are started.
+    var timers: [TimerSlot] = []
     var temperature = Reading<Temperature>.none
     var speed = Reading<SpinSpeed>.none
 
@@ -33,19 +45,33 @@ struct DraftStep: Identifiable, Hashable, Sendable {
     init(_ text: String, follows marker: Character? = nil) {
         id = UUID()
         name = text
-        time = StepReader.time(in: text)
+        timers = StepReader.waits(in: text).map(TimerSlot.init)
         temperature = StepReader.temperature(in: text, follows: marker)
         speed = StepReader.speed(in: text)
     }
 
-    var isUnclear: Bool { time.isUnclear || temperature.isUnclear || speed.isUnclear }
+    var isUnclear: Bool { timers.contains(where: \.reading.isUnclear) || temperature.isUnclear || speed.isUnclear }
+
+    /// Times in the lines under the step. They are offered and never set by themselves, since a note
+    /// may be about something else.
+    var notedWaits: [StepWait] {
+        let options = notes.split(separator: "\n").flatMap { StepReader.waits(in: String($0)) }.flatMap { reading in
+            switch reading {
+            case .none: [StepWait]()
+            case .read(let wait): [wait]
+            case .unclear(let waits): waits
+            }
+        }
+        let used = timers.compactMap(\.reading.value)
+        return options.reduce(into: []) { if !$0.contains($1), !used.contains($1), $0.count < 4 { $0.append($1) } }
+    }
 
     /// True if any number was found, clear or not.
-    var hasNumbers: Bool { time != .none || temperature != .none || speed != .none }
+    var hasNumbers: Bool { !timers.isEmpty || temperature != .none || speed != .none }
 
     var step: ProtocolStep {
         ProtocolStep(
-            id: id, name: name.trimmed, notes: notes, timer: time.value.map { .single($0) },
+            id: id, name: name.trimmed, notes: notes, timer: .waits(timers.compactMap(\.reading.value)),
             temperature: temperature.value, speed: speed.value)
     }
 }

@@ -586,9 +586,13 @@ Built so far:
   scan and a Word file get a message that says what to do. A file that arrives while another sheet
   is open waits until that one is closed.
 - **Check the steps.** Every way of adding a protocol ends on this screen. A time, temperature or
-  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 x 5 min",
+  speed is filled in only if it can be read one way. "5-10 min", "every 5 min", "3 times for 5 min",
   "overnight", "5 m" and "at 37" are marked, with what they might mean to pick from, and nothing is
-  saved until each is settled. Volumes and concentrations are not read, only shown in the text.
+  saved until each is settled. A line can have several timers: "spin 1 min, then wait 5 min" has two,
+  and "3 x 5 min" is one time done three times. Each is asked about on its own. The top of the
+  screen says how many steps have a timer. One tap opens a timer to change it, removes it, or adds
+  one. A time in a note is offered and never set by itself. Several timers in a step are saved as a
+  timer program with a hold between them, so the next one waits for a tap. Volumes and concentrations are not read, only shown in the text.
 - **The editor.** Steps can be added, changed, dragged, moved from a menu and deleted, with notes and
   an optional time, temperature and speed. A deleted step goes at once and can be undone for a few
   seconds. One save is one new version. rpm and × g are never turned
@@ -609,7 +613,7 @@ Built so far:
   the content comes from the user, with sources.
 
 Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
-changing a timer that has several parts. If a step is reopened, a session keeps the line that said it
+changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 
 The plan:

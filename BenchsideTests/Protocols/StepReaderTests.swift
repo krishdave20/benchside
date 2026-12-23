@@ -16,23 +16,23 @@ import Testing
         ("Leave 5 min to settle", 5), ("Add 5 mL of 5 M solution, wait 7 min", 7),
     ] as [(String, Double)])
     func clearTimes(text: String, expected: Double) {
-        #expect(StepReader.time(in: text) == .read(TimeSpan(expected, .minutes)))
+        #expect(StepReader.waits(in: text) == [.read(StepWait(time: TimeSpan(expected, .minutes)))])
     }
 
     @Test(arguments: [
         ("Wait 5-10 min", [5.0, 10]), ("Wait 5 to 10 min", [5, 10]), ("Wait 5–10 min", [5, 10]), ("Wait 5 ± 1 min", [5]),
         ("Mix every 5 min", [5]), ("Use within 5 min", [5]), ("Wait at least 5 min", [5]), ("Wait <5 min", [5]),
-        ("Wash 3 x 5 min", [5]), ("Wash 3x for 5 min", [5]), ("Wash 3 times for 5 min", [5]), ("Wash 5 min x 3", [5]),
-        ("Wash 5 min, three times", [5]), ("Wash 5 min each", [5]), ("Wash 5 min (3x)", [5]),
-        ("Mix 5 min, rest 10 min", [5, 10]), ("Mix 5 min, rest 5 min", [5]), ("Wait 5 min or until clear", [5]),
+        ("Wash 5 min each", [5]), ("Wait 5 min or 10 min", [5, 10]), ("Wait 5 min to 10 min", [5, 10]), ("Wait 5 min or until clear", [5]),
         ("Wait 1,5 min", [1.5]), ("Wait 1,000 min", [1000, 1]), ("Wait 5 m", [5]), ("Wait 5'", [5]),
         ("Every 1 h 30 min, mix", [90]), ("Wait 5 min or overnight", [5]),
         ("Wait 1/2 min", []), ("Wait 1 000 min", []), ("Wait overnight", []), ("Leave O/N", []), ("Wait a few minutes", []),
         ("Wait five minutes", []), ("Wait half an hour", []), ("Wait for 10", []), ("Wait for 10, then mix", []),
-        ("Wait for 1:30", []), ("Wait 0 min", []),
+        ("Wait for 1:30", []), ("Wait 0 min", []), ("Wait overnight (o/n)", []), ("Mix | Time (min): 5", [5]),
+        ("Mix | Time (min): 5-10", []), ("Mix | Hold (h): 2", [120]), ("After the 5 min, mix", [5]), ("Wait 5 min. Repeat twice", [5]),
+        ("Mix 5 min in total", [5]), ("20 cycles, 5 min", [5]),
     ] as [(String, [Double])])
     func unclearTimes(text: String, options: [Double]) {
-        #expect(StepReader.time(in: text) == .unclear(options.map { TimeSpan($0, .minutes) }))
+        #expect(StepReader.waits(in: text) == [.unclear(options.map { StepWait(time: TimeSpan($0, .minutes)) })])
     }
 
     @Test(arguments: [
@@ -40,7 +40,7 @@ import Testing
         "Take the second tube", "Label for 96 wells", "Dilute 1:30", "Take 5 mg", "Add 5 h2o tubes", "",
     ])
     func noTime(text: String) {
-        #expect(StepReader.time(in: text) == .none)
+        #expect(StepReader.waits(in: text).isEmpty)
     }
 
     @Test(arguments: [
@@ -105,6 +105,38 @@ import Testing
     /// A spin's bare number is a speed, so it is asked about once.
     @Test func aBareNumberIsAskedAboutOnce() {
         #expect(StepReader.temperature(in: "Spin at 13000 for 5 min") == .none)
-        #expect(StepReader.time(in: "Spin at 13000 for 5 min") == .read(TimeSpan(5, .minutes)))
+        #expect(StepReader.waits(in: "Spin at 13000 for 5 min") == [.read(StepWait(time: TimeSpan(5, .minutes)))])
+    }
+
+    // MARK: Several times
+
+    private static func wait(_ minutes: Double, _ count: Int = 1) -> StepWait { StepWait(time: TimeSpan(minutes, .minutes), count: count) }
+
+    @Test(arguments: [
+        ("Spin 1 min, then incubate 5 min", [wait(1), wait(5)]), ("Mix 5 min, rest 5 min", [wait(5), wait(5)]),
+        ("Mix 5 min. Rest 1 h 30 min and tap for 30 s", [wait(5), wait(90), wait(0.5)]), ("Mix | 5 min | 10 min", [wait(5), wait(10)]),
+        ("Rest 5 min, then repeat step 3", [wait(5)]),
+        ("Wash 3 x 5 min", [wait(5, 3)]), ("Wash 3x5 min", [wait(5, 3)]), ("Wash 5 min x 3", [wait(5, 3)]), ("Wash 5 min (3x)", [wait(5, 3)]),
+        ("Wash 5 min, three times", [wait(5, 3)]), ("Wash 5 min twice", [wait(5, 2)]), ("3 washes of 5 min", [wait(5, 3)]),
+        ("Wash 3 times, 5 min each", [wait(5, 3)]), ("Mix 1 min, then wash 3 x 5 min", [wait(1), wait(5, 3)]),
+        ("Rest 5 min, 3 x 2 mL to the tube", [wait(5)]),
+    ] as [(String, [StepWait])])
+    func severalTimesAreSeveralTimers(text: String, expected: [StepWait]) {
+        #expect(StepReader.waits(in: text) == expected.map { .read($0) })
+    }
+
+    @Test(arguments: [
+        ("Spin 1 min, then wait 5 to 10 min", [.read(wait(1)), .unclear([wait(5), wait(10)])]),
+        ("Spin 1 min, then leave overnight", [.read(wait(1)), .unclear([])]),
+        ("Wash 3 x 5-10 min", [.unclear([wait(5, 3), wait(10, 3)])]), ("Wash 2-3 x 5 min", [.unclear([wait(5, 2), wait(5, 3)])]),
+        ("Wash 3x for 5 min", [.unclear([wait(5, 3), wait(5)])]), ("Wash 3 times for 5 min", [.unclear([wait(5, 3), wait(5)])]),
+        ("Mix 1 min, rest 5 min, 3 times", [.unclear([wait(1, 3), wait(1)]), .unclear([wait(5, 3), wait(5)])]),
+        ("3 x (1 min on, 2 min off)", [.unclear([wait(1)]), .unclear([wait(2)])]),
+        ("Mix 1 min, rest 5 min. Repeat.", [.unclear([wait(1)]), .unclear([wait(5)])]),
+        ("Mix 5 min rest 10 min", [.unclear([wait(5)]), .unclear([wait(10)])]),
+        ("Wash 3 x 5 min (15 min total)", [.read(wait(5, 3)), .unclear([wait(15)])]),
+    ] as [(String, [Reading<StepWait>])])
+    func eachUnclearTimeIsAskedAboutOnItsOwn(text: String, expected: [Reading<StepWait>]) {
+        #expect(StepReader.waits(in: text) == expected)
     }
 }

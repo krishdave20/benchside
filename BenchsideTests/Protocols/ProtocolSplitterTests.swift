@@ -12,7 +12,7 @@ import Testing
         #expect(
             names("1. Tap the tube until it\nlooks even, then wait for\n5 min.\n2. Label the tubes\n   and the rack\n3. Mix")
                 == ["Tap the tube until it looks even, then wait for 5 min.", "Label the tubes and the rack", "Mix"])
-        #expect(ProtocolDraft("1. Leave it alone for\n5 min\n2. Mix").steps[0].time == .read(TimeSpan(5, .minutes)))
+        #expect(ProtocolDraft("1. Leave it alone for\n5 min\n2. Mix").steps[0].step.timer == ProtocolFixtures.minutes(5))
     }
 
     @Test func letteredStepsAreSteps() {
@@ -119,7 +119,7 @@ import Testing
 
     private static let hard = [
         withMaterials,
-        "# Example\n## Materials\n* tubes\n1.5 mL rack\n## Steps\nStep 1: Mix\nStep 2: Wait for\n5 min\n## Notes\nKeep it\n## End",
+        "# Example\n## Materials\n* tubes\n1.5 mL rack\n## Steps\nStep 1: Mix\nStep 2: StepWait for\n5 min\n## Notes\nKeep it\n## End",
         "1. One:\n a. Two\n b. Three\n    more\n\n\tdeep\n2.\nFour\n3) Five\n- Six\n   - Seven\n(a) Eight\n1.1 Nine\n37. Ten",
         "Tube\tTime\n1\tone\n2\ttwo\nloose\ttab\n|a|b|\n|-|-|\n|c||\n\nMaterials\n\nlast:",
         "Reagents\n\nReagents\nx\n\nReagents:\ny",

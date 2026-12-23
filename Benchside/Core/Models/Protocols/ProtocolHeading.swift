@@ -18,7 +18,7 @@ struct ProtocolHeading: Hashable {
         let isLoud = line.count(where: \.isLetter) >= 5 && line == line.uppercased() && line.split(separator: " ").count > 1
         guard isKnown || isPart || isLoud || line.hasSuffix(":") else { return nil }
         // "Day 1: wait 5 min" is something to do.
-        guard StepReader.time(in: line) == .none, StepReader.temperature(in: line) == .none, StepReader.speed(in: line) == .none
+        guard StepReader.waits(in: line).isEmpty, StepReader.temperature(in: line) == .none, StepReader.speed(in: line) == .none
         else { return nil }
         self.init(text: line, isMarkdown: false)
     }

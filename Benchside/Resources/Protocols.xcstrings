@@ -73,7 +73,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compare the numbers with the original. A number in the text only sets a timer, temperature or speed if it shows up under the step."
+            "value": "Compare the numbers with the original. A number in the text only sets a timer, temperature or speed if it shows up under the step. Tap a timer to change it."
           }
         }
       }
@@ -206,6 +206,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "The time isn't clear."
+          }
+        }
+      }
+    },
+    "protocol.check.timed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ with a timer"
+          }
+        }
+      }
+    },
+    "protocol.check.timed.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No step has a timer"
           }
         }
       }
@@ -1734,7 +1756,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This timer has several parts. It can be removed here, but not changed yet."
+            "value": "This is a program with several parts. It can be removed here, but not changed yet."
           }
         }
       }
@@ -1867,6 +1889,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from favorites"
+          }
+        }
+      }
+    },
+    "protocol.wait.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.another": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add another timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the timer"
+          }
+        }
+      }
+    },
+    "protocol.wait.change.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the time to change it"
+          }
+        }
+      }
+    },
+    "protocol.wait.count.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each one waits for a tap before it starts."
+          }
+        }
+      }
+    },
+    "protocol.wait.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ time"
+          }
+        }
+      }
+    },
+    "protocol.wait.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ times"
+          }
+        }
+      }
+    },
+    "protocol.wait.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer, %@"
+          }
+        }
+      }
+    },
+    "protocol.wait.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer. Add one"
+          }
+        }
+      }
+    },
+    "protocol.wait.noted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, from the note"
+          }
+        }
+      }
+    },
+    "protocol.wait.own": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the time"
+          }
+        }
+      }
+    },
+    "protocol.wait.problem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That time can't be read. Use a number above zero."
+          }
+        }
+      }
+    },
+    "protocol.wait.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the timer, %@"
+          }
+        }
+      }
+    },
+    "protocol.wait.then": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", then "
+          }
+        }
+      }
+    },
+    "protocol.wait.times": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@"
+          }
+        }
+      }
+    },
+    "protocol.wait.times.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ times %2$@"
           }
         }
       }

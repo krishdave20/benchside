@@ -1,45 +1,12 @@
 import Foundation
 
-/// Finds a time, a temperature and a centrifuge speed in one line of a protocol.
+/// Finds the times, the temperature and the centrifuge speed in one line of a protocol.
 ///
-/// The rule is to never guess. A number counts as read only if there is one of its kind in the
-/// line and nothing near it changes what it means, such as "every 5 min" or "5-10 min".
+/// The rule is to never guess. A number counts as read only if nothing near it changes what
+/// it means, such as "every 5 min" or "5-10 min". A line has one temperature and one speed, and can
+/// have several times.
 /// Everything else is marked unclear, with the likely meanings to pick from.
 enum StepReader {
-    static func time(in text: String) -> Reading<TimeSpan> {
-        var found: [Mention<TimeSpan>] = []
-        // A digit may follow the unit only if it starts the next part, as in "1h30min".
-        let pattern = /(?<n>\d+(?:[.,]\d+)*|[.,]\d+)\s*-?(?<u>[A-Za-z]+)(?![A-Za-z]|\d+(?!\d*\s*[ms]))/
-        for match in text.matches(of: pattern) {
-            guard let unit = timeUnit(match.u) else { continue }
-            let place = Place(text, match.range)
-            var mention = Mention(range: match.range, number: Number(match.n)) { TimeSpan($0, unit) }
-            // "1 h 30 min" is one time, if nothing but a space or "and" is between the parts.
-            if let last = found.last, last.options.count == 1, let whole = last.options.first,
-                let part = mention.clear, part.baseValue < last.unitScale,
-                text[last.range.upperBound..<match.range.lowerBound].wholeMatch(of: /\s*(?:and\s+)?/) != nil {
-                found[found.count - 1].extend(to: match.range, with: whole + part, unitScale: unit.scale)
-                if place.isRepeated { found[found.count - 1].isDoubtful = true }
-                continue
-            }
-            mention.unitScale = unit.scale
-            mention.check(place) { TimeSpan($0, unit) }
-            found.append(mention)
-        }
-        // Lowercase m could be minutes or meters. Capital M is molar.
-        let bare = text.matches(of: /(\d+(?:\.\d+)?)\s*(?:m|['′])(?![A-Za-z0-9'′\-])/).filter { match in
-            // 5' and 3' are also the ends of DNA.
-            text[match.range.upperBound...].firstMatch(of: /^\s*(?:end|UTR|cap|phos|over|to\b)/) == nil
-                && text[..<match.range.lowerBound].last.map { $0 == "-" || $0.isLetter } != true
-        }
-        let maybe = bare.compactMap { Double($0.1).map { TimeSpan($0, .minutes) } }
-        let isVague = !bare.isEmpty
-            || rest(of: text, without: found.map(\.range)).contains(
-                /\b(?:overnight|o\/n|minutes?|mins|hours?|hrs?|seconds|secs|days)\b|\bfor\s+\d+(?:[.,:]\d+)*\s*(?:$|[,;)]|\.(?:\s|$))/
-                    .ignoresCase())
-        return settle(found, extra: maybe, isVague: isVague, repeatsMatter: true) { $0.baseValue > 0 }
-    }
-
     static func temperature(in text: String, follows marker: Character? = nil) -> Reading<Temperature> {
         var found: [Mention<Temperature>] = []
         var isVague = false
@@ -58,7 +25,7 @@ enum StepReader {
             found.append(mention)
         }
         isVague = isVague || (!isSpin(text) && hasBareNumber(text, without: found.map(\.range)))
-        return settle(found, isVague: isVague, repeatsMatter: false, isPossible: \.isPossible)
+        return settle(found, isVague: isVague, isPossible: \.isPossible)
     }
 
     static func speed(in text: String) -> Reading<SpinSpeed> {
@@ -80,13 +47,13 @@ enum StepReader {
             found.append(mention)
         }
         let isVague = isSpin(text) && hasBareNumber(text, without: found.map(\.range))
-        return settle(found, isVague: isVague, repeatsMatter: false, isPossible: \.isPossible)
+        return settle(found, isVague: isVague, isPossible: \.isPossible)
     }
 
     // MARK: Parts
 
     /// One letter only counts in lowercase: 16S is ribosomal RNA, not 16 seconds.
-    private static func timeUnit(_ word: Substring) -> TimeSpan.Unit? {
+    static func timeUnit(_ word: Substring) -> TimeSpan.Unit? {
         switch word {
         case "s": return .seconds
         case "h": return .hours
@@ -152,17 +119,15 @@ enum StepReader {
     }
 
     private static func settle<Value>(
-        _ found: [Mention<Value>], extra: [Value] = [], isVague: Bool, repeatsMatter: Bool,
-        isPossible: (Value) -> Bool
+        _ found: [Mention<Value>], isVague: Bool, isPossible: (Value) -> Bool
     ) -> Reading<Value> {
         var options: [Value] = []
-        for value in found.flatMap(\.options) + extra where isPossible(value) && !options.contains(value) {
+        for value in found.flatMap(\.options) where isPossible(value) && !options.contains(value) {
             options.append(value)
         }
         guard isVague || !found.isEmpty else { return .none }
-        // The same temperature twice is one temperature. The same time twice is two waits.
-        let isOne = options.count == 1 && (found.count == 1 || !repeatsMatter)
-        if isOne, !isVague, let value = options.first, !found.contains(where: \.isDoubtful) { return .read(value) }
+        // The same temperature twice is one temperature.
+        if options.count == 1, !isVague, let value = options.first, !found.contains(where: \.isDoubtful) { return .read(value) }
         return .unclear(options)
     }
 }
