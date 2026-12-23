@@ -21,6 +21,7 @@ struct BenchsideApp: App {
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
     @State private var inbox = ProtocolInbox()
+    @State private var guide: StepGuide
     @State private var dayBook: DayBook
     @State private var leaving = LeavingBook()
     @State private var thaw: ThawBook
@@ -73,9 +74,6 @@ struct BenchsideApp: App {
         _profile = State(initialValue: profile)
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
-        if let lexicon {
-            flow?.things = ThingDesk([ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)])
-        }
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
@@ -86,6 +84,14 @@ struct BenchsideApp: App {
         dayBook.calendar = { calendar.planMeetings }
         _dayBook = State(initialValue: dayBook)
         _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
+        let guide = StepGuide(desk: desk, library: protocols, board: board)
+        _guide = State(initialValue: guide)
+        flow?.guide = guide
+        flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
+        if let lexicon {
+            let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
+            flow?.things = ThingDesk([shelf, guide])
+        }
         Self.useSerifTitles()
     }
 
@@ -107,6 +113,8 @@ struct BenchsideApp: App {
                     .environment(week)
                     .environment(calendar)
                     .environment(protocols)
+                    .environment(guide)
+                    .environment(flow)
                     .environment(desk)
                     .environment(inbox)
                     .environment(dayBook)

@@ -1,14 +1,35 @@
 /// Run commands. Only a whole phrase counts, and it is a single dictionary lookup.
 enum CommandRules {
     private static let phrases: [RunCommand: [String]] = [
-        .next: ["next", "next step", "next one", "go to the next step", "move on", "go to next"],
+        .next: ["next", "next step", "next one", "go to the next step", "move on", "go to next", "done with this step", "i'm done with this step", "i finished this step", "this step is done"],
         .back: ["back", "go back", "previous", "previous step", "go back a step", "go back one step", "back up", "back one"],
         .repeatStep: [
-            "repeat", "repeat that", "repeat it", "repeat this", "repeat step", "repeat that step",
-            "repeat this step", "repeat the step", "say that again", "say it again", "say again",
+            "repeat", "repeat that", "repeat it", "repeat this", "say that again", "say it again", "say again",
             "read that again", "one more time",
         ],
         .skip: ["skip", "skip this", "skip that", "skip it", "skip step", "skip this step", "skip that step", "skip this one", "skip the step"],
+        .reopen: [
+            "i didn't do that", "i didn't do that step", "i didn't do that one", "i haven't done that", "i haven't done that yet",
+            "go back i didn't do that", "go back i didn't do that step", "go back i haven't done that", "wait i didn't do that",
+            "undo that step", "mark that as not done",
+        ],
+        .readStep: [
+            "read me the step", "read the step", "read this step", "read me this step", "read it to me", "read it out",
+            "read the step again", "repeat step", "repeat that step", "repeat this step", "repeat the step", "what's this step",
+            "what is this step", "what do i do", "what do i do here", "what does this step say",
+        ],
+        .stepTime: [
+            "how long is this step", "how long is the step", "how long does this step take", "how long is this one",
+            "how long does this take", "how long for this step",
+        ],
+        .stepTimer: [
+            "start the timer", "start timer", "start this timer", "start its timer", "start the step timer",
+            "start the timer for this step", "start a timer for this step", "start the timer please",
+        ],
+        .finishRun: [
+            "finish the protocol", "finish this protocol", "finish protocol", "end the protocol", "end this protocol",
+            "i'm done with the protocol", "i'm done with this protocol", "the protocol is done",
+        ],
         .pause: ["pause", "pause that", "pause it", "hold on"],
         .resume: ["resume", "continue", "keep going", "carry on", "unpause", "go on"],
         .redo: ["redo", "redo this step", "redo that step", "redo the step", "redo this", "redo that", "redo step", "do that again", "do it again"],

@@ -184,9 +184,8 @@ import Testing
     // MARK: Not built
 
     @Test(arguments: [
-        "start my miniprep", "next step", "count",
-        "master mix for ten reactions",
-    ])
+        "count",
+        "master mix for ten reactions"])
     func unbuiltFeaturesSaySo(phrase: String) throws {
         guard case .notAvailable = after(phrase).phase else { throw Unexpected(phase: after(phrase).phase) }
     }

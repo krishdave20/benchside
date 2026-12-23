@@ -6,19 +6,21 @@ extension VoiceFlow {
     func doWhatWasAsked() {
         while true {
             switch conversation.phase {
-            case .ready(.command(.undo)): conversation.finish(takeBack())
-            case .ready(let intent):
-                undo = nil
-                conversation.finish(carryOut?(intent))
+            case .ready(.command(.undo)): takeBack()
+            case .ready(let intent): carryOut(intent)
             case .thing(.plan(let request)): conversation.take(things?.plan(request), for: request)
             case .thing(.act(let request)):
                 undo = nil
                 conversation.finishThing(act(on: request))
-            case .answered:
+            case .answered(let answer):
                 // "Scratch that" is about the last thing that happened, and a sum has no undo.
                 undo = nil
+                if toldAnswer != answer { didAnswer?(answer) }
+                toldAnswer = answer
                 return
-            default: return
+            default:
+                toldAnswer = nil
+                return
             }
         }
     }
@@ -26,7 +28,12 @@ extension VoiceFlow {
     private func act(on request: ThingRequest) -> Conversation.Reply {
         do {
             guard let outcome = try things?.carryOut(request) else { return .init(Copy.text("kept.changed")) }
-            undo = outcome.undo
+            if let takeBack = outcome.undo {
+                undo = {
+                    takeBack()
+                    return Conversation.Reply(Copy.text("kept.undone"))
+                }
+            }
             if request.action == .open { outcome.open?() }
             return .init(outcome.message, spoken: outcome.spoken)
         } catch {
@@ -34,11 +41,29 @@ extension VoiceFlow {
         }
     }
 
-    private func takeBack() -> Conversation.Reply? {
-        guard let undo else { return nil }
-        self.undo = nil
-        undo()
-        return .init(Copy.text("kept.undone"))
+    private func carryOut(_ intent: Intent) {
+        switch guide?.carryOut(intent, isAgreed: conversation.isAgreed) {
+        case .said(let reply, let takeBack):
+            undo = takeBack
+            conversation.finish(reply)
+        case .ask(let command): conversation.askFirst(command)
+        case .open(let request): conversation.phase = .thing(.plan(request))
+        case nil:
+            undo = nil
+            conversation.finish(carryOut?(intent))
+        }
+    }
+
+    private func takeBack() {
+        if let undo {
+            self.undo = nil
+            conversation.finish(undo())
+        } else if case .ask(let command) = guide?.undo() {
+            // The step may have been marked by a tap long ago, so this asks.
+            conversation.askFirst(command)
+        } else {
+            conversation.finish(nil)
+        }
     }
 
     /// One of the buttons under "which one?".
