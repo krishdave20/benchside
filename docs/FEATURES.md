@@ -39,7 +39,7 @@ the few tools below. None gets its own tab, home screen button or settings page 
 | **Timers** | Timers | Stagger my samples, leaving the bench, clash warning, handoff and shared equipment cards |
 | **Protocols** | Library, follow along, one "Add a protocol" button | Scan, paste, open a file, record someone (shadow mode), same as last time, explain this step, swap |
 | **Notebook** | Notes, past sessions, compare, share | Voice notes, glove notes, brain dump, ask-my-PI, ask your notebook, Monday catch-up, what changed, change one thing, gel detective, album, contamination trail, methods draft, recap, PDF |
-| **Settings** | You, My lab, Erlen, Features, What's new | You: the account and the backup. My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, about |
+| **Settings** | You, My lab, Erlen, Features, What's new | You: the account and the backup. My lab: stocks, pipettes, kits, thaw counts, freezer map, what can I make. Erlen: look, voice, fun, tell Erlen, about |
 
 How to keep it that way:
 
@@ -175,6 +175,20 @@ with three dots, and a long press on a protocol or a bottle in its list.
 - A pin only keeps an ID. A new name shows at once, and a deleted thing takes its pin along. If the
   deletion is undone, the pin is back too.
 - Not yet: pinning by voice.
+
+## Shake to tell Erlen (asked for by the user, 23 December 2026)
+
+Shaking the phone opens a small sheet: undo the last thing, write a note, or say what went wrong.
+
+- Undo is there while a bar with Undo shows on the screen below. The bar waits while the sheet is open.
+- The report is the person's words, plus the version of Erlen and of iOS. The page shows all of it.
+  Nothing is sent. The person shares it or copies it.
+- It stays shut while a sheet, a question or a warning is in front, while a page has something typed
+  on it, and while Erlen listens or waits for an answer. A calculator with numbers in it counts as
+  typed on, so there the way in is Settings.
+- Settings, Erlen, Tell Erlen has the same rows by touch, and the switch. It also follows Shake to Undo
+  in the phone's Accessibility settings.
+- Every new bar with Undo should use `offersUndo`, which tells `UndoDesk` about it.
 
 ## Everything works by voice too (asked for by the user, 23 December 2026)
 

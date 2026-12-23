@@ -9,10 +9,10 @@ enum SavedSettings {
         // The person
         "profile", "account.offered",
         // Words somebody typed
-        "note.draft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan",
+        "note.draft", "reportDraft", "week.dump.draft", "week.mentor", "leaving.list", "day.plan",
         // How the app looks and talks
         "page.style", "paperStyle", "flaskLiquid", "flaskOutfit", "littleMovements", "jokesOff", "jokesQuiet",
-        "voice.chosen", "voice.handsFree",
+        "voice.chosen", "voice.handsFree", "shakeToTell",
         // What was picked last, hidden or turned down
         "recentCalculators", "benchPins", "place.lastSize", "stock.order", "starters.hidden", "leaving.declined",
         "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession",

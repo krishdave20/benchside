@@ -2,7 +2,7 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, backup, locations, steps, look, voice, about, features, news
+    case me, backup, locations, steps, look, voice, tell, about, features, news
 
     var id: Self { self }
 
@@ -23,6 +23,7 @@ enum SettingsPage: String, Identifiable {
         case .steps: "list.clipboard"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
+        case .tell: "bubble.left.and.text.bubble.right"
         case .about: "flask"
         case .features: "list.bullet"
         case .news: "newspaper"
@@ -60,7 +61,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .features, .news]) }
+                SettingsSection(title: "settings.erlen") { rows([.about, .look, .voice, .tell, .features, .news]) }
                 SettingsFooter()
             }
             .buttonStyle(PressStyle())
@@ -72,6 +73,7 @@ struct SettingsView: View {
                 case .steps: StepsPage()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
+                case .tell: TellPage()
                 case .about: AboutErlen()
                 case .features: FeaturesPage(open: open)
                 case .news: NewsPage()
