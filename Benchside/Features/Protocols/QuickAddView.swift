@@ -11,6 +11,7 @@ struct QuickAddView: View {
     @State private var source = ""
     @State private var fileName: String?
     @State private var draft: ProtocolDraft?
+    @State private var shared: ProtocolContent?
     @State private var problem: String?
     @State private var emptyPages: [Int] = []
     @State private var isReading = false
@@ -71,6 +72,12 @@ struct QuickAddView: View {
             }
             .navigationDestination(item: $draft) { draft in
                 StepCheckView(draft: draft, name: draft.name ?? fileName ?? "", emptyPages: emptyPages) {
+                    saved($0)
+                    dismiss()
+                }
+            }
+            .navigationDestination(item: $shared) { content in
+                SharedCheckView(content: content) {
                     saved($0)
                     dismiss()
                 }
@@ -148,12 +155,14 @@ struct QuickAddView: View {
     /// With nothing typed yet there is nothing to mix it with, so the steps come up at once.
     private func add(_ arrival: ProtocolInbox.Arrival) {
         switch arrival.content {
+        case .success(let opened) where opened.shared != nil: shared = opened.shared
         case .success(let opened):
             let isAlone = source.isBlank
             if isAlone { (fileName, emptyPages) = (arrival.name, []) }
             emptyPages += opened.emptyPages
             add(opened.text)
             if isAlone { check() }
+        case .failure(.protocolFile(let error)): show(text: ProtocolFileText().words(error))
         case .failure(let problem): show(words(problem))
         }
     }
@@ -168,6 +177,8 @@ struct QuickAddView: View {
         case .tooManyPages: "protocol.file.tooManyPages"
         case .locked: "protocol.file.locked"
         case .noTextInPDF: "protocol.file.pictures"
+        // It has words of its own, with the place in them.
+        case .protocolFile: "share.bad"
         }
     }
 
@@ -184,11 +195,13 @@ struct QuickAddView: View {
         if read.steps.isEmpty { show("protocol.paste.empty") } else { draft = read }
     }
 
-    private func show(_ key: String) {
+    private func show(_ key: String) { show(text: Copy.text(key)) }
+
+    private func show(text: String) {
         // After the change to `source` has been seen, which clears the last problem.
         Task { @MainActor in
-            problem = Copy.text(key)
-            AccessibilityNotification.Announcement(Copy.text(key)).post()
+            problem = text
+            AccessibilityNotification.Announcement(text).post()
         }
     }
 }

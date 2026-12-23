@@ -86,6 +86,15 @@ import Observation
         runs.items.filter { $0.run.isEnded && $0.run.protocolID == protocolID }.max { $0.run.startedAt < $1.run.startedAt }
     }
 
+    /// Newest first.
+    func finished(of protocolID: UUID) -> [FollowedRun] {
+        runs.items.filter { $0.run.isEnded && $0.run.protocolID == protocolID }.sorted { $0.run.startedAt > $1.run.startedAt }
+    }
+
+    /// The steps already in the Notebook stay there.
+    func remove(_ id: UUID) { runs.remove(id) }
+    func restore(_ item: FollowedRun) { runs.put(item) }
+
     /// The finished runs that a session has steps of.
     func finished(in session: Session) -> [FollowedRun] { session.runs.compactMap { runs[$0] }.filter(\.run.isEnded) }
 

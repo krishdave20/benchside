@@ -107,6 +107,11 @@ import Observation
 
     func pastLeaving(_ day: Day) -> Int? { plan.pastLeaving(from: day.start, to: day.date(day.plan.end)) }
 
+    /// How long a step took before, in minutes. Nil until there are a few finished runs to go by.
+    func usualTime(_ step: ProtocolStep, in protocolID: UUID) -> ClosedRange<Int>? {
+        UsualTime.minutes(for: step, in: desk.finished(of: protocolID).map(\.run))
+    }
+
     /// Protocols that can be picked: the ones with steps.
     var choices: [SavedProtocol] { library.items.filter { !$0.content.steps.isEmpty }.byName }
 

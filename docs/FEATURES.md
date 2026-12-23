@@ -316,8 +316,9 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
      After a step with no time it says to do it when that step starts. Each can be moved or dropped.
      One piece of equipment wanted at two temperatures at once is pointed out.
    - A time to leave by, if they set one. The plan says how far it runs past it.
-   - Not yet: machines that are free or taken, passive time overnight, and offering the person's
-     usual time for a step that has none.
+   - After three finished runs, a step with no time shows how long it took before, from one tap to
+     the next, and offers the longest. It is never filled in unasked.
+   - Not yet: machines that are free or taken, and passive time overnight.
 
 Then:
 
@@ -831,6 +832,8 @@ Saving thinking:
   missing. Recipes that ship with the app need a cited source.
 - **Protocol swap.** Send a protocol file by AirDrop or the share sheet, with no account. The other
   person looks it over before saving it. Notes and past runs are not included.
+  - Built: "Send a copy" in a protocol's menu. The steps, the materials and the notes that are part of
+    the protocol go. Notes written during a run, past runs and the star stay.
 
 Extras, just for fun:
 
@@ -971,7 +974,7 @@ Built so far:
   protocol". With no starter files, or no field chosen, the shelf is not there. No starters ship yet:
   the content comes from the user, with sources.
 
-Not built yet: voice for protocols, a screen for past runs, sending and opening protocol files, and
+Not built yet: voice for protocols and
 changing a program with temperatures or cycles. If a step is reopened, a session keeps the line that said it
 was done.
 

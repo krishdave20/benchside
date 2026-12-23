@@ -397,6 +397,138 @@
         }
       }
     },
+    "past.added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added during this run"
+          }
+        }
+      }
+    },
+    "past.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do it this way again"
+          }
+        }
+      }
+    },
+    "past.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 finished run"
+          }
+        }
+      }
+    },
+    "past.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ finished runs"
+          }
+        }
+      }
+    },
+    "past.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete run"
+          }
+        }
+      }
+    },
+    "past.deleted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run deleted. Its Notebook entries stay."
+          }
+        }
+      }
+    },
+    "past.ended": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended %@"
+          }
+        }
+      }
+    },
+    "past.hasNotes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has notes"
+          }
+        }
+      }
+    },
+    "past.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap one to see each step, with its times and notes."
+          }
+        }
+      }
+    },
+    "past.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No finished runs."
+          }
+        }
+      }
+    },
+    "past.notReached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not reached"
+          }
+        }
+      }
+    },
+    "past.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past runs"
+          }
+        }
+      }
+    },
     "plan.leave": {
       "extractionState": "manual",
       "localizations": {
@@ -426,6 +558,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Runs %@ past when you want to leave."
+          }
+        }
+      }
+    },
+    "plan.usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you %1$@ to %2$@ minutes before."
+          }
+        }
+      }
+    },
+    "plan.usual.same.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you about 1 minute before."
+          }
+        }
+      }
+    },
+    "plan.usual.same.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This took you about %@ minutes before."
+          }
+        }
+      }
+    },
+    "plan.usual.use": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@ min"
           }
         }
       }
@@ -822,6 +998,248 @@
           "stringUnit": {
             "state": "translated",
             "value": "On for today: %@."
+          }
+        }
+      }
+    },
+    "share.bad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This protocol file has a problem, so nothing was added."
+          }
+        }
+      }
+    },
+    "share.bad.blank": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is empty."
+          }
+        }
+      }
+    },
+    "share.bad.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the wrong kind of value."
+          }
+        }
+      }
+    },
+    "share.bad.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is missing."
+          }
+        }
+      }
+    },
+    "share.bad.newer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is from a newer version of Erlen. Update the app to open it."
+          }
+        }
+      }
+    },
+    "share.bad.noUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" has no unit."
+          }
+        }
+      }
+    },
+    "share.bad.notJSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's damaged."
+          }
+        }
+      }
+    },
+    "share.bad.notPositive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This has to be more than zero."
+          }
+        }
+      }
+    },
+    "share.bad.number": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" isn't a number that works here."
+          }
+        }
+      }
+    },
+    "share.bad.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It isn't an Erlen protocol."
+          }
+        }
+      }
+    },
+    "share.bad.place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "share.bad.timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This timer can't run."
+          }
+        }
+      }
+    },
+    "share.bad.tooCold": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's below absolute zero."
+          }
+        }
+      }
+    },
+    "share.bad.twice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" is there twice."
+          }
+        }
+      }
+    },
+    "share.bad.unclearUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The unit \"%@\" isn't clear."
+          }
+        }
+      }
+    },
+    "share.bad.unknownField": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlen doesn't know this field."
+          }
+        }
+      }
+    },
+    "share.bad.value": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" isn't one of the choices."
+          }
+        }
+      }
+    },
+    "share.bad.wrongUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The unit \"%@\" doesn't belong here."
+          }
+        }
+      }
+    },
+    "share.check.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone else wrote this. Check every number before you use it."
+          }
+        }
+      }
+    },
+    "share.check.noSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has no steps yet."
+          }
+        }
+      }
+    },
+    "share.check.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look it over"
+          }
+        }
+      }
+    },
+    "share.protocol": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a copy"
           }
         }
       }
