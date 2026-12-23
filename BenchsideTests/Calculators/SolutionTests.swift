@@ -106,6 +106,9 @@ import Testing
 
     @Test func refusesOverAHundredPercentLiquid() {
         #expect(throws: CalculationError.overOneHundredPercent) {
+            try AgaroseGel.mass(percent: .init(401.5, .percent), volume: .init(60, .milliliters))
+        }
+        #expect(throws: CalculationError.overOneHundredPercent) {
             try PercentSolution.liquidVolume(for: PercentVolumeVolume(101, .percent), volume: Volume(1, .liters))
         }
     }

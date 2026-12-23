@@ -50,6 +50,14 @@ enum NumberReader {
         var number: NumberReading
         if case .number(let value) = tokens[start].kind {
             number = NumberReading(value: value, end: start + 1)
+            // "1 .2" is most likely 1.2, but "2 .5 mL tubes" is two numbers, so it is read back.
+            // After a zero there is nothing else it could be.
+            if start + 1 < tokens.count, value >= 0, tokens[start].text.allSatisfy(\.isNumber),
+                case .number(let decimals) = tokens[start + 1].kind, tokens[start + 1].text.hasPrefix("."),
+                !tokens[start + 1].followsBreak
+            {
+                number = NumberReading(value: value + decimals, end: start + 2, isColloquial: value != 0)
+            }
         } else if ["a", "an"].contains(word(start)), let scale = scales[word(start + 1)], word(start + 1) != "k" {
             number = NumberReading(value: scale, end: start + 2)
         } else if word(start) == "point" {
