@@ -16,7 +16,7 @@ struct MeetingsView: View {
             if coming.isEmpty {
                 WeekEmpty(name: "meetings", labware: .flask)
             } else {
-                WeekTitle(Copy.text("week.meetings.next"))
+                SheetTitle("week.meetings.next", isFirst: true)
                 rows(Array(coming.prefix(1)))
             }
             Button { draft = LabMeeting(day: CalendarDay(week.now())) } label: {
@@ -34,7 +34,7 @@ struct MeetingsView: View {
                     .buttonStyle(.borderless)
                     .frame(minWidth: 44, minHeight: 44)
             }
-            .onPage()
+            .onPage(.title)
             if week.openQuestions.isEmpty {
                 Text(Copy.text("week.pi.none")).foregroundStyle(Look.faintInk).onPage()
             }
@@ -48,8 +48,7 @@ struct MeetingsView: View {
                 rows(past)
             }
         }
-        .inkList()
-        .undoBar()
+        .inkList(drawsPaper: false)
         .offersUndo($offer)
         .modifier(QuestionSheets(shown: $asking))
         .sheet(item: $draft) { MeetingEditor(meeting: $0) }

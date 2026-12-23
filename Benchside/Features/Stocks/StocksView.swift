@@ -4,6 +4,8 @@ import SwiftUI
 /// The shelf of saved bottles. A tap on one opens it for changes, and a swipe deletes it.
 struct StocksView: View {
     let lexicon: LabLexicon
+    /// The Notebook brings its own title and paper. From Tools this is a page of its own.
+    var isDivider = false
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(ProfileKeeper.self) private var profile
     @Environment(LocationBook.self) private var book
@@ -18,83 +20,89 @@ struct StocksView: View {
 
     var body: some View {
         List {
-            if let notice = shelf.notice {
-                Text(StockText().notice(notice)).font(.callout).listRowBackground(Look.card)
-            }
+            if let notice = shelf.notice { Text(StockText().notice(notice)).font(.callout).onPage() }
             if shelf.items.isEmpty { empty } else { bottles }
             Button { editing = StockDraft(initials: profile.profile.initials) } label: {
                 Label(Copy.text("stock.add"), systemImage: "plus").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle(isProminent: true))
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets())
+            .onPage()
+            if !shelf.items.isEmpty {
+                Text(Copy.text("stock.shelf.line.\(line)")).font(.subheadline).foregroundStyle(Look.faintInk).onPage()
+            }
         }
-        .scrollContentBackground(.hidden)
-        .background { PageBackground() }
-        .foregroundStyle(Look.ink)
-        .navigationTitle(Copy.text("tool.stocks"))
+        .inkList(drawsPaper: !isDivider)
+        .modifier(OwnTitle(words: isDivider ? nil : Copy.text("tool.stocks")))
         .animation(reduceMotion ? nil : .snappy, value: shelf.items)
         .animation(reduceMotion ? nil : .snappy, value: order)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { more } }
         .navigationDestination(isPresented: $showsLocations) { LocationsView() }
         .offersUndo($offer)
         .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
         .sheet(item: $looking) { WhereIsIt(name: $0.name, place: $0.place) }
     }
 
-    private var more: some View {
-        Menu {
-            Picker(Copy.text("stock.order"), selection: $order) {
-                ForEach(ShelfOrder.allCases, id: \.self) { Text(Copy.text("stock.order.\($0.rawValue)")).tag($0) }
+    /// The order, and the way to the locations.
+    private var tools: some View {
+        Wrap(spacing: 20, lineSpacing: 0) {
+            if !shelf.items.isEmpty {
+                QuietMenu("stock.order", value: $order, choices: ShelfOrder.allCases) { Copy.text("stock.order.\($0.rawValue)") }
             }
-            Button(Copy.text("place.title"), systemImage: "mappin.and.ellipse") { showsLocations = true }
-        } label: {
-            Image(systemName: "ellipsis.circle").frame(minWidth: 44, minHeight: 44)
+            Button { showsLocations = true } label: {
+                Label(Copy.text("place.title"), systemImage: "mappin.and.ellipse")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .tint(Look.accent)
         }
-        .accessibilityLabel(Copy.text("stock.page.more"))
+        .onPage(.first)
     }
 
-    private var empty: some View {
+    @ViewBuilder private var empty: some View {
         VStack(spacing: 14) {
-            Labware(kind: .bottle).frame(height: 170)
+            Labware(kind: .bottle).frame(height: 150)
             Text(Copy.text("stock.empty.title")).font(Look.title(.title2)).accessibilityAddTraits(.isHeader)
             Text(Copy.text("stock.empty.body")).foregroundStyle(Look.faintInk)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 20)
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
+        .onPage()
+        tools
     }
 
-    private var bottles: some View {
-        Section {
-            ForEach(shelf.items.onShelf(by: order)) { stock in
-                Button { editing = StockDraft(stock) } label: {
-                    BottleRow(stock: stock, twins: lexicon.twins(of: stock, in: shelf.items)).padding(.vertical, 8)
-                }
-                .buttonStyle(.plain)
-                .accessibilityHint(Copy.text("stock.edit.hint"))
-                .swipeActions {
-                    Button(role: .destructive) { offer = shelf.delete(stock) } label: {
-                        Label(Copy.text("stock.delete"), systemImage: "trash")
-                    }
-                }
-                .swipeActions(edge: .leading) {
-                    if book.list.spot(of: stock.place) != nil {
-                        Button { looking = stock } label: { Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse") }
-                            .tint(Look.accent)
-                    }
+    @ViewBuilder private var bottles: some View {
+        let shown = shelf.items.onShelf(by: order)
+        tools
+        ForEach(Array(shown.enumerated()), id: \.element.id) { index, stock in
+            Button { editing = StockDraft(stock) } label: {
+                BottleRow(stock: stock, twins: lexicon.twins(of: stock, in: shelf.items))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Copy.text("stock.edit.hint"))
+            .swipeActions {
+                Button(role: .destructive) { offer = shelf.delete(stock) } label: {
+                    Label(Copy.text("stock.delete"), systemImage: "trash")
                 }
             }
-        } header: {
-            Text(Copy.text("stock.shelf.line.\(line)"))
-                .font(.subheadline)
-                .foregroundStyle(Look.faintInk)
-                .textCase(nil)
+            .swipeActions(edge: .leading) {
+                if book.list.spot(of: stock.place) != nil {
+                    Button { looking = stock } label: { Label(Copy.text("place.where"), systemImage: "mappin.and.ellipse") }
+                        .tint(Look.accent)
+                }
+            }
+            .onSheet(row: index, of: shown.count)
         }
-        .listRowBackground(Look.card)
+    }
+}
+
+/// A title only if there is one to set. Even an empty title would replace the one further out.
+private struct OwnTitle: ViewModifier {
+    let words: String?
+
+    func body(content: Content) -> some View {
+        if let words { content.navigationTitle(words) } else { content }
     }
 }
 

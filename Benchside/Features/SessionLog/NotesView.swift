@@ -5,9 +5,8 @@ import SwiftUI
 struct NotesView: View {
     enum Order: String, CaseIterable { case recent, topics, kind }
 
-    @State private var isWriting = false
     @State private var tag: Note.Tag?
-    @State private var order = Order.recent
+    @AppStorage("notesOrder") private var order = Order.recent
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
     @Environment(MyWeek.self) private var week
@@ -30,17 +29,15 @@ struct NotesView: View {
             if log.notes.isEmpty {
                 EmptyPage(title: "notes.empty.title", detail: "notes.empty.body", labware: .clipboard) {}
             } else {
-                Picker(Copy.text("notebook.order"), selection: $order) {
-                    ForEach(Order.allCases, id: \.self) { Text(Copy.text("notebook.order.\($0.rawValue)")).tag($0) }
+                Wrap(spacing: 20, lineSpacing: 0) {
+                    QuietMenu("notebook.order", value: $order, choices: Order.allCases) {
+                        Copy.text("notebook.order.\($0.rawValue)")
+                    }
+                    QuietMenu("notes.show", value: $tag, choices: [nil] + Note.Tag.allCases.map(Optional.some)) { tag in
+                        Copy.text(tag.map { "note.tag.\($0.rawValue)" } ?? "notes.all")
+                    }
                 }
-                .pickerStyle(.segmented)
                 .onPage()
-                Picker(Copy.text("notes.show"), selection: $tag) {
-                    Text(Copy.text("notes.all")).tag(Note.Tag?.none)
-                    ForEach(Note.Tag.allCases, id: \.self) { Text(Copy.text("note.tag.\($0.rawValue)")).tag(Optional($0)) }
-                }
-                .tint(Look.accent)
-                .onSheet()
                 if shown.isEmpty { Text(Copy.text("notes.none")).foregroundStyle(Look.faintInk).onPage() }
                 switch order {
                 case .recent: NoteRows(notes: shown, showsTopic: true)
@@ -49,13 +46,7 @@ struct NotesView: View {
                 }
             }
         }
-        .notebookList()
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button { isWriting = true } label: { Label(Copy.text("home.write"), systemImage: "square.and.pencil") }
-            }
-        }
-        .sheet(isPresented: $isWriting) { NoteSheet() }
+        .inkList(drawsPaper: false)
     }
 
     @ViewBuilder private func byTopic(_ shown: [LogEntry]) -> some View {

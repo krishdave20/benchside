@@ -375,17 +375,6 @@
         }
       }
     },
-    "stock.page.more": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sorting and locations"
-          }
-        }
-      }
-    },
     "stock.pick.title": {
       "extractionState": "manual",
       "localizations": {
