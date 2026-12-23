@@ -36,3 +36,22 @@ extension TimerProgram {
         return waits
     }
 }
+
+extension TimerRun {
+    /// Which wait of a step is under way, counted from 1. Nil if there is only one, for other programs,
+    /// and once all are done.
+    func waitPlace(at date: Date) -> (number: Int, count: Int)? {
+        let count = (program.waits ?? []).reduce(0) { $0 + $1.count }
+        let index = position(at: date, in: places).index
+        guard count > 1, places.indices.contains(index) else { return nil }
+        // While it holds, the wait before the hold is the one that just ended.
+        return (index / 2 + 1, count)
+    }
+
+    /// While it holds: the timed part that starts when someone moves on.
+    func nextWait(at date: Date) -> StepWait? {
+        guard phase(at: date) == .holding else { return nil }
+        let index = position(at: date, in: places).index + 1
+        return places.indices.contains(index) ? places[index].step.duration.map { StepWait(time: $0) } : nil
+    }
+}

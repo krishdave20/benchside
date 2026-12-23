@@ -2773,6 +2773,50 @@
         }
       }
     },
+    "protocol.timer.auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start timers with the step"
+          }
+        }
+      }
+    },
+    "protocol.timer.auto.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A step's timer starts when you open the step."
+          }
+        }
+      }
+    },
+    "protocol.timer.last": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That was the last step."
+          }
+        }
+      }
+    },
+    "protocol.timer.place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer %1$@ of %2$@"
+          }
+        }
+      }
+    },
     "protocol.undo": {
       "extractionState": "manual",
       "localizations": {

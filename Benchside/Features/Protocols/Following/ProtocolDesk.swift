@@ -14,16 +14,20 @@ import Observation
     private let timers: any TimerStarting
     private let log: SessionLog
     private let now: () -> Date
+    /// Whether a step's timer starts when the step opens.
+    private let startsTimers: () -> Bool
 
     init(
         runs: (any ItemStoring<FollowedRun>)?, library: ItemKeeper<SavedProtocol>, timers: any TimerStarting,
-        log: SessionLog, now: @escaping () -> Date = { .now }
+        log: SessionLog, now: @escaping () -> Date = { .now },
+        startsTimers: @escaping () -> Bool = { StepTimers.startWithStep }
     ) {
         self.runs = ItemKeeper(store: runs)
         self.library = library
         self.timers = timers
         self.log = log
         self.now = now
+        self.startsTimers = startsTimers
     }
 
     // MARK: Looking
@@ -50,6 +54,7 @@ import Observation
         if let open = underWay(of: item.id) { return open.id }
         let followed = FollowedRun(run: try ProtocolRun(of: item.bench, at: now()))
         runs.put(followed)
+        opened(followed.id)
         return followed.id
     }
 
@@ -95,6 +100,7 @@ import Observation
             try ProtocolRun(repeating: item.run, at: now())
         }
         runs.put(FollowedRun(run: run, last: again.last))
+        opened(run.id)
         return run.id
     }
 
@@ -102,10 +108,19 @@ import Observation
 
     // MARK: Moving through the steps
 
-    func next(_ id: UUID) throws { try change(id) { try $0.run.next(at: $1) } }
+    func next(_ id: UUID) throws {
+        try change(id) { try $0.run.next(at: $1) }
+        opened(id)
+    }
     func back(_ id: UUID) throws { try change(id) { item, _ in try item.run.back() } }
-    func skip(_ id: UUID, reason: String? = nil) throws { try change(id) { try $0.run.skip(reason: reason, at: $1) } }
-    func redo(_ id: UUID, reason: String? = nil) throws { try change(id) { try $0.run.redo(reason: reason, at: $1) } }
+    func skip(_ id: UUID, reason: String? = nil) throws {
+        try change(id) { try $0.run.skip(reason: reason, at: $1) }
+        opened(id)
+    }
+    func redo(_ id: UUID, reason: String? = nil) throws {
+        try change(id) { try $0.run.redo(reason: reason, at: $1) }
+        opened(id)
+    }
     func reopenLast(_ id: UUID) throws { try change(id) { try $0.run.reopenLast(at: $1) } }
     func finish(_ id: UUID) throws { try change(id) { try $0.run.end(at: $1) } }
 
@@ -120,6 +135,13 @@ import Observation
         guard let step = runs[id]?.run.current, !step.isSettled, let program = step.step.timer else { return }
         let timer = try timers.start(name: step.step.name, program: program)
         try change(id) { item, _ in item.timers[step.id] = timer }
+    }
+
+    /// After a move to another step. Going back, or coming back to the app, never starts anything, and
+    /// neither does a step that had a timer already. A timer that fails to start must not undo the move.
+    private func opened(_ id: UUID) {
+        guard startsTimers(), let item = runs[id], let step = item.run.current, item.timers[step.id] == nil else { return }
+        try? startTimer(id)
     }
 
     // MARK: Changing the steps to come

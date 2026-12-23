@@ -678,7 +678,9 @@ Built so far:
   seconds. One save is one new version. rpm and × g are never turned
   into each other.
 - **Following by touch.** One step at a time in large type, with next, back, skip and do it again.
-  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done.
+  A step's timer is a normal timer, started by a tap, and it keeps going after the step is done. It is
+  the largest thing on the page. When it ends the page says what comes next and waits for a tap. A
+  setting, off at first, starts the timer when its step opens.
   "Something went wrong" saves a note, with or without starting the step again. A step marked done
   by mistake can be reopened. Every tap is saved, so the place is kept if the phone locks or the app
   closes, and a protocol has one run under way at a time.

@@ -33,9 +33,15 @@ import Testing
         var run = try TimerRun(program: program, start: ProtocolFixtures.start)
         #expect(run.phase(at: ProtocolFixtures.at(30)) == .running)
         #expect(run.phase(at: ProtocolFixtures.at(3600)) == .holding)
+        #expect(run.nextWait(at: ProtocolFixtures.at(30)) == nil)
+        #expect(run.nextWait(at: ProtocolFixtures.at(3600)) == wait(5))
+        #expect(run.waitPlace(at: ProtocolFixtures.at(3600))?.number == 1)
         run.skip(at: ProtocolFixtures.at(3600))
+        #expect(run.waitPlace(at: ProtocolFixtures.at(3600))?.number == 2)
+        #expect(run.waitPlace(at: ProtocolFixtures.at(3600))?.count == 2)
         #expect(run.timeLeftInStep(at: ProtocolFixtures.at(3600)) == TimeSpan(5, .minutes))
         #expect(run.phase(at: ProtocolFixtures.at(3901)) == .finished)
+        #expect(run.waitPlace(at: ProtocolFixtures.at(3901)) == nil)
     }
 
     @Test func aFileKeepsTheWaits() throws {

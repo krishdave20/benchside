@@ -41,14 +41,9 @@ struct StepPage: View {
     }
 
     @ViewBuilder private var timer: some View {
-        if let id = item.timers[step.id], let run = board.timers[id] {
-            // Redraws once a second. The board keeps dates, so nothing has to count.
-            TimelineView(.periodic(from: .now, by: 1)) { TimerCard(run: run, date: $0.date, board: board) }
-        } else if step.step.timer != nil, !step.isSettled {
-            Button(action: start) {
-                Label(Copy.text("protocol.run.timer"), systemImage: "timer").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(InkButtonStyle())
+        let run = item.timers[step.id].flatMap { board.timers[$0] }
+        if let program = run?.program ?? step.step.timer {
+            StepTimer(program: program, run: run, isSettled: step.isSettled, next: item.run.upNext?.step.name, start: start)
         }
     }
 }
