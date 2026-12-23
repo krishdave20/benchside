@@ -41,6 +41,13 @@ struct GuessRepairsTests {
         #expect(parser.pick(fromEach: [[said], [said]], canRepair: true) == .init(text: said, isContested: false))
     }
 
+    /// Only a word that sounds like agarose becomes agarose.
+    @Test(arguments: ["how much acrylamide for a 10% gel 10 mils", "how much polyacrylamide for a 12% gel 10 mils"])
+    func anotherGelIsNotAgarose(said: String) {
+        let pick = parser.pick(fromEach: [[said], [said]], canRepair: true)
+        #expect(pick?.text.contains("agarose") == false && pick?.rival?.contains("agarose") != true)
+    }
+
     /// While a question waits, "no" has to stay "no".
     @Test func nothingIsRepairedWhileAQuestionWaits() {
         let said = "no the gel ran hot today"
