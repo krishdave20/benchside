@@ -16,15 +16,15 @@ enum Chattiness: String, CaseIterable, Identifiable {
 
     /// The same line said three ways, whatever is chosen now. That is why it does not ask `Copy.text`.
     var sample: String {
-        let line = Copy.lookup(Self.sampleKey) ?? ""
+        let line = Copy.lookup(Self.sampleLine) ?? ""
         return switch self {
-        case .quiet: Copy.plain(Self.sampleKey) ?? line
+        case .quiet: Copy.plain(Self.sampleLine) ?? line
         case .friendly: Calm.down(line)
         case .full: line
         }
     }
 
-    static let sampleKey = "meet.chat.sample"
+    static let sampleLine = "meet.chat.sample"
 }
 
 /// Three choices, each with a line to show what it does.

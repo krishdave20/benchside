@@ -8,15 +8,15 @@ import Observation
     /// After a restore, so that what this one still has in memory is not saved over it.
     static func readAgain() { shared = Extras() }
 
-    private var bundles: Set<ExtraBundle> { didSet { save(bundles.map(\.rawValue), "extras.on") } }
+    private var bundles: Set<ExtraBundle> { didSet { save(bundles.map(\.rawValue), forKey: "extras.on") } }
     /// Single things turned off inside a bundle that is on.
-    private var hidden: Set<FunExtra> { didSet { save(hidden.map(\.rawValue), "extras.hidden") } }
+    private var hidden: Set<FunExtra> { didSet { save(hidden.map(\.rawValue), forKey: "extras.hidden") } }
     /// "Get to know Erlen" brings extras up once in the life of the app.
     private(set) var wasAsked: Bool { didSet { defaults.set(wasAsked, forKey: "extras.asked") } }
 
-    private(set) var stamped: Set<Session.ID> { didSet { save(stamped.map(\.uuidString), "extras.stamped") } }
+    private(set) var stamped: Set<Session.ID> { didSet { save(stamped.map(\.uuidString), forKey: "extras.stamped") } }
     private(set) var tips: Int { didSet { defaults.set(tips, forKey: "extras.tips") } }
-    private(set) var friends: Set<LabwareFriend> { didSet { save(friends.map(\.rawValue), "extras.friends") } }
+    private(set) var friends: Set<LabwareFriend> { didSet { save(friends.map(\.rawValue), forKey: "extras.friends") } }
     var bingo: BingoCard { didSet { defaults.set(try? JSONEncoder().encode(bingo), forKey: "extras.bingo") } }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -36,7 +36,7 @@ import Observation
         bingo = card.flatMap { $0.isUsable ? $0 : nil } ?? BingoCard(using: &random)
     }
 
-    private func save(_ names: [String], _ key: String) { defaults.set(names.sorted(), forKey: key) }
+    private func save(_ names: [String], forKey key: String) { defaults.set(names.sorted(), forKey: key) }
 
     // MARK: Switches
 
