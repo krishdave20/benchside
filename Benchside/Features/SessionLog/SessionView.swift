@@ -5,8 +5,10 @@ struct SessionView: View {
     let id: Session.ID
     @State private var toDelete: Session?
     @State private var isNaming = false
+    @State private var isFiling = false
     @State private var name = ""
     @Environment(SessionLog.self) private var log
+    @Environment(TopicBook.self) private var topics
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let text = SessionText()
@@ -15,6 +17,7 @@ struct SessionView: View {
         List {
             if let session = log[id] {
                 SessionCounts(session: session).onSheet()
+                if hasTopicLine(session) { TopicLine(session: session).onSheet() }
                 SheetTitle("session.timeline")
                 if session.entries.isEmpty {
                     Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
@@ -22,6 +25,7 @@ struct SessionView: View {
                 ForEach(Array(session.entries.enumerated()), id: \.element.id) { index, entry in
                     EntryRow(entry: entry).onSheet(row: index, of: session.entries.count)
                 }
+                BottlesUsed(session: session)
             }
         }
         .animation(reduceMotion ? nil : .snappy, value: log[id]?.entries.count)
@@ -30,11 +34,18 @@ struct SessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if let session = log[id] { menu(session) } }
         .askToDelete($toDelete) { dismiss() }
+        .sheet(isPresented: $isFiling) { TopicPicker(session: id) }
         .alert(Copy.text("session.name"), isPresented: $isNaming) {
             TextField(Copy.text("session.name.hint"), text: $name)
             Button(Copy.text("note.save")) { log.renameSession(id, to: name) }
             Button(Copy.text("entry.cancel"), role: .cancel) {}
         }
+    }
+
+    /// An empty row would still draw its sheet.
+    private func hasTopicLine(_ session: Session) -> Bool {
+        topics.list[session.topic] != nil || topics.suggestion(for: session) != nil
+            || (session.isEnded && !session.isTopicChosen && !topics.list.all.isEmpty)
     }
 
     private func menu(_ session: Session) -> some ToolbarContent {
@@ -44,6 +55,7 @@ struct SessionView: View {
                     name = session.title ?? ""
                     isNaming = true
                 } label: { Label(Copy.text("session.name"), systemImage: "character.cursor.ibeam") }
+                Button { isFiling = true } label: { Label(Copy.text("topic.file"), systemImage: "bookmark") }
                 Button(role: .destructive) { toDelete = session } label: {
                     Label(Copy.text("session.delete"), systemImage: "trash")
                 }

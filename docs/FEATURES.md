@@ -268,7 +268,20 @@ Built so far (23 December 2026):
 - **Tools.** The calculators used last, then the rest in groups.
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
-- A calculation can name the saved bottle it used, for the compare screen later.
+- **Dividers.** Tabs along the top of the Notebook: Sessions and My stocks. My stocks is the same page
+  and the same bottles as in Tools. More dividers can join once they have something to show.
+- **Topics.** A session sits in one topic or in Loose pages. A topic can hold smaller topics, and no
+  deeper. When a session ends, the saved protocol it ran decides: its topic if it has one, or else
+  a new topic with the protocol's name. Protocols from two topics only get a suggestion. A topic the
+  person chose is never changed. After someone deletes a topic, it doesn't come back by itself.
+- Topics can be made, renamed, moved, merged and deleted, with Undo. No session is ever deleted by it.
+- Sessions can be sorted by Recent (with months), Topics or Protocols. Months and protocols are read
+  from the record. A step keeps its protocol's saved id. Steps from before that have only the name.
+- **One search** for topics, sessions, notes, bottles and locations: `KeptFinder`. Each typed word has
+  to begin a word in the text. A result is the saved item, never a copy.
+- A calculation can name the saved bottle it used. The session then lists the bottle, matched by its
+  saved id only. Deleting the bottle leaves the session as it was. The other direction,
+  `SessionsUsing`, is built but not on the bottle's page yet.
 - **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
   entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
   entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
@@ -280,7 +293,8 @@ Not yet:
 - Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
   have to call `SessionLog.add`.
 - Notes and timers by voice, photos and tubes in the record
-- Search, sharing and adding a note to a past session, on screen
+- Sharing, and adding a note to a past session, on screen
+- Topics suggested by the on-device model
 - Listening on every tab, and keeping the screen awake for the whole session
 
 ## About Erlen (asked for by the user, 22 December 2026)

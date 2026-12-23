@@ -6,6 +6,10 @@ struct KeptFinder: Sendable {
     let stocks: [Stock]
     let places: LocationList
     let lexicon: LabLexicon
+    /// Newest first, like the notes.
+    var sessions: [Session] = []
+    var notes: [LogEntry] = []
+    var topics = TopicList()
 
     func find(_ query: KeptQuery) -> KeptAnswer {
         guard let words = query.location else { return .found(things(query, in: nil)) }
@@ -31,6 +35,38 @@ struct KeptFinder: Sendable {
             var some = query.name.map(places.matching) ?? places.outline.map(\.location)
             if let location { some = some.filter { $0.id != location && places.contains($0.id, in: location) } }
             found += some.map(KeptThing.location)
+        }
+        return found + record(query, in: location)
+    }
+
+    /// Everything that fits what is typed so far, one kind after the other. The last word may be
+    /// half finished.
+    func search(_ typed: String) -> [KeptThing] {
+        let words = Words(typed)
+        guard !words.isEmpty else { return [] }
+        let same = Set(bottles(named: typed).map(\.id))
+        let bottles = stocks.filter { same.contains($0.id) || words.fit([$0.name, $0.note].compactMap(\.self)) }
+        return record(KeptQuery(name: typed), in: nil) + sorted(bottles).map(KeptThing.stock)
+            + places.outline.map(\.location).filter { words.fit([$0.name]) }.map(KeptThing.location)
+    }
+
+    /// Topics, sessions and notes.
+    private func record(_ query: KeptQuery, in location: UUID?) -> [KeptThing] {
+        guard location == nil else { return [] }
+        let words = query.name.map(Words.init)
+        func fits(_ texts: @autoclosure () -> [String]) -> Bool { words.map { !$0.isEmpty && $0.fit(texts()) } ?? true }
+        func isThen(_ date: Date) -> Bool { query.made.map { $0.contains(CalendarDay(date)) } ?? true }
+        var found: [KeptThing] = []
+        if query.kinds.contains(.topic), query.made == nil {
+            found += topics.outline.filter { fits([$0.name]) }.map(KeptThing.topic)
+        }
+        if query.kinds.contains(.session) {
+            found += sessions.filter { session in
+                isThen(session.startedAt) && fits(session.searchTexts + [topics.label(session.topic)].compactMap(\.self))
+            }.map(KeptThing.session)
+        }
+        if query.kinds.contains(.note) {
+            found += notes.filter { isThen($0.at) && fits([$0.note?.text].compactMap(\.self)) }.map(KeptThing.note)
         }
         return found
     }
@@ -60,5 +96,25 @@ struct KeptFinder: Sendable {
             }
             return a.name.lowercased().localizedStandardCompare(b.name.lowercased()) == .orderedAscending
         }
+    }
+}
+
+/// Words to look for. Each has to begin some word of the text, so "mini" finds "Miniprep" and "amp"
+/// does not find "sample". Capitals and accents make no difference.
+private struct Words {
+    private let words: [String]
+
+    init(_ text: String) { words = Self.split(text) }
+
+    var isEmpty: Bool { words.isEmpty }
+
+    func fit(_ texts: [String]) -> Bool {
+        let there = texts.flatMap(Self.split)
+        return words.allSatisfy { word in there.contains { $0.hasPrefix(word) } }
+    }
+
+    private static func split(_ text: String) -> [String] {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+            .split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
 }

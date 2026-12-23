@@ -120,7 +120,7 @@ import Observation
         runs.put(new)
         let settled = Set(old.run.steps.filter(\.isSettled).map(\.id))
         for step in new.run.steps where step.isSettled && !settled.contains(step.id) {
-            log.add(.step(StepEvent(run: id, protocolName: new.name, step: step)))
+            log.add(.step(StepEvent(run: id, protocolName: new.name, step: step, protocolID: new.run.protocolID)))
         }
     }
 }

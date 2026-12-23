@@ -29,7 +29,7 @@ struct RootView: View {
             ProtocolsView()
                 .tabItem { Label(Copy.text("tab.protocols"), systemImage: "list.clipboard.fill") }
                 .tag(AppTab.protocols)
-            NotebookView()
+            NotebookView(lexicon: lexicon)
                 .tabItem { Label(Copy.text("tab.notebook"), systemImage: "book.closed.fill") }
                 .tag(AppTab.notebook)
             SettingsView(voices: voices, lexicon: lexicon) { tab = $0 }
