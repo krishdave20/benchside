@@ -103,7 +103,25 @@ The home screen has two sides, and starting a bench session moves between them.
 A fun page in Settings. The flask is front and center and does something silly when tapped, with
 a few surprises for people who keep tapping. It says how Erlen got its name from the Erlenmeyer
 flask, that what you say stays on your phone, and which version this is. Reduce Motion gets a
-still version. Any line about who made it is the user's to write.
+still version.
+
+It has an "Erlen's parents" bit, about the person who made it. The user asked for no name, so keep
+it playful and anonymous, such as "raised by a scientist who kept losing count of their tubes".
+
+## Make it yours, and a fun Settings (asked for by the user, 22 December 2026)
+
+Settings gets the notebook look, and the flask reacts to each change as a live preview. Every
+choice has a good default, so nobody has to open it.
+
+- **Your flask:** liquid color, outfit (goggles, lab coat, party hat) and its own name. The wake
+  name stays "Hey Erlen", because other names have not been tested with the recognizer.
+- **Your notebook:** paper style (grid, lined, dots, chalkboard), accent color and app icon.
+- **Your home screens:** choose and reorder the tools on each side of a bench session.
+- **Your Erlen:** voice, how chatty it is, jokes (off, some, lots), sounds and haptics.
+- **Your lab:** fields, stocks, usual units and usual values.
+
+Warnings, numbers and the listening sign look the same whatever is chosen, and every color pair
+stays easy to read.
 
 ## More calculators (stage 2)
 
