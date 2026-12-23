@@ -38,4 +38,34 @@ struct ProfileTests {
         keeper.remember(initials: "BZ")
         #expect(keeper.profile.initials == "AT")
     }
+
+    // MARK: Older and newer profiles
+
+    @Test func aProfileFromBeforeAccountsStillLoads() throws {
+        let old = Data(#"{"name":"Ada Test","typedInitials":"AX"}"#.utf8)
+        let profile = try JSONDecoder().decode(Profile.self, from: old)
+        #expect(profile == Profile(name: "Ada Test", typedInitials: "AX"))
+        #expect(profile.fields.isEmpty && profile.experience == nil && !profile.isAccount)
+        #expect(try JSONDecoder().decode(Profile.self, from: Data("{}".utf8)) == Profile())
+    }
+
+    @Test func aFieldThisVersionDoesNotKnowIsLeftOut() throws {
+        let new = Data(#"{"name":"Ada","fields":["chemistry","alchemy"],"experience":"wizard","isAccount":true}"#.utf8)
+        #expect(try JSONDecoder().decode(Profile.self, from: new) == Profile(name: "Ada", fields: [.chemistry], isAccount: true))
+    }
+
+    @Test func everythingIsSaved() throws {
+        let full = Profile(
+            name: "Ada Test", typedInitials: "AX", fields: [.plantBiology, .teachingLab], experience: .justStarted, isAccount: true)
+        #expect(try JSONDecoder().decode(Profile.self, from: JSONEncoder().encode(full)) == full)
+    }
+
+    /// The bundled protocol files and saved profiles hold these words.
+    @Test func theSavedWordsNeverChange() {
+        #expect(LabField.allCases.map(\.rawValue) == [
+            "microbiology", "cellCulture", "molecularBiology", "proteinBiochemistry", "chemistry", "microscopyHistology",
+            "plantBiology", "teachingLab",
+        ])
+        #expect(ResearchExperience.allCases.map(\.rawValue) == ["justStarted", "someExperience", "experienced"])
+    }
 }
