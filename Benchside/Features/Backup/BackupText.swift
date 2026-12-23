@@ -44,6 +44,10 @@ extension ItemFile {
         case .pipettes: Self.reads(Pipette.self, data)
         case .tubes: Self.reads(Tube.self, data)
         case .mixes: Self.reads(MixSheet.self, data)
+        case .kits: Self.reads(ReagentKit.self, data)
+        case .low: Self.reads(LowItem.self, data)
+        case .recipes: Self.reads(Recipe.self, data)
+        case .plates: Self.reads(PlateSheet.self, data)
         }
     }
 

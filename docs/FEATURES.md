@@ -94,6 +94,9 @@ and puts such a file back.
   checksum. The rest is JSON.
 - It holds everything in `ItemFile`, the timers, the profile, settings and drafts. Saved things are
   copied as the exact text in their files, also the ones this version can't read.
+- Calendars stay with the phone: the switch, the ticks and the events left out of the plan. The iPhone
+  names those for itself. A lab meeting keeps the link to its event, because the calendar's server
+  gives that a name that is the same everywhere.
 - A restore checks the whole file first and shows what is in it next to what is on the phone. It
   offers to save a backup, then asks. A damaged file, a file from a newer Erlen or any other file
   changes nothing.

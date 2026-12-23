@@ -4,7 +4,7 @@ import Foundation
 struct Tally: Codable, Hashable, Sendable {
     /// How many taps lie between two long buzzes. This app's own choice.
     static let buzzEvery = 10
-    static let savedAs = "tally"
+    static let savedKey = "tally"
 
     private(set) var count = 0
     var name = ""

@@ -32,6 +32,8 @@ struct ThawSheet: View {
                 .buttonStyle(InkButtonStyle())
         } else if thaw.notice == .refused {
             ProblemLabel(text: Copy.text("thaw.refused"))
+        } else if thaw.notice == .notAsked {
+            ProblemLabel(text: Copy.text("thaw.notAsked"))
         } else {
             Text(ThawReminderText().status(thaw)).foregroundStyle(Look.faintInk)
         }
