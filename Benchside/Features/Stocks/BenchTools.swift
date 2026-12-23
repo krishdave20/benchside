@@ -3,12 +3,13 @@ import SwiftUI
 
 /// Things to use at the bench that are not calculators. They sit above the calculators.
 enum BenchTool: String, CaseIterable, Identifiable, Hashable {
-    case stocks
+    case stocks, reference
     var id: String { rawValue }
 
     var labware: Labware.Kind {
         switch self {
         case .stocks: .bottle
+        case .reference: .flask
         }
     }
 }
@@ -44,6 +45,7 @@ extension View {
         navigationDestination(for: BenchTool.self) { tool in
             switch tool {
             case .stocks: StocksView(lexicon: lexicon)
+            case .reference: ReferencePage(lexicon: lexicon)
             }
         }
     }

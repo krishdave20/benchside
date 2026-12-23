@@ -320,6 +320,19 @@ Everything is answered on the phone, so no question ever leaves it.
 - If he doesn't know, he says so and offers to keep the question for later. He never guesses.
 - An online lookup would send the question to someone else's server. It is not planned.
 
+Built so far (23 December 2026):
+
+- **The book.** `Reference` in Core reads `reference.json` and the lexicon. It has all 118 elements,
+  the chemicals in the lexicon with their formulas, 15 more common ones, five constants and the SI
+  prefixes. A file with a fact that names no source does not load.
+- **Formulas are added up** from IUPAC's atomic weights. One that can't be read gives the reason.
+- **One call for voice:** `answer(about:)` gives one entry, a list to choose from, or nothing. Salts and
+  hydrates, close spellings, and letters such as PBS that also read as a formula are always asked about.
+- **A page to look things up by touch,** with Copy and Keep for later. A question with no answer can be
+  kept as a note to ask someone. The page still has to be linked from Tools.
+- Not yet: a larger list of chemicals, a glossary and explanations. The sources are in
+  `docs/REFERENCE_SOURCES.md`, and nothing is downloaded before the user says yes.
+
 ## Camera features: later (decided by the user, 23 December 2026)
 
 Nothing that uses the camera is being built now. It waits until boxes with spots work by touch.

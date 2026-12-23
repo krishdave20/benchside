@@ -782,6 +782,39 @@
         }
       }
     },
+    "reference.idle.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molar masses, formulas and constants."
+          }
+        }
+      }
+    },
+    "reference.idle.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a chemical, a formula or a constant."
+          }
+        }
+      }
+    },
+    "reference.idle.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up what a label should say."
+          }
+        }
+      }
+    },
     "said.timer.line.1": {
       "extractionState": "manual",
       "localizations": {

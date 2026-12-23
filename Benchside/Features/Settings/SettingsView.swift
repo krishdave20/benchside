@@ -94,7 +94,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool), pipettes
 
-    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) } + [.page(.locations), .pipettes]
+    static let all = [LabRow.page(.me)] + [.tool(.stocks), .page(.locations), .pipettes, .tool(.reference)]
 
     var id: String {
         switch self {
