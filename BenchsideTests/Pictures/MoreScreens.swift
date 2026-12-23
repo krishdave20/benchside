@@ -24,6 +24,14 @@ extension PictureScreen {
             return Pushed { PlatesPage() }
         },
         plate(.setup), plate(.painting), plate(.filling),
+        PictureScreen(name: "mastermix-next") { world in
+            world.mixes.put(PictureData.mix())
+            return Pushed { MasterMixView() }
+        },
+        PictureScreen(name: "bench-where") { world in
+            world.plates.put(try PictureData.plate(.filling))
+            return Tabbed(tab: .bench) { BenchScreen(flow: world.flow, lexicon: world.lexicon, board: world.board) { _ in } }
+        },
     ]
 
     private static func plate(_ stage: PlateSheet.Stage) -> PictureScreen {

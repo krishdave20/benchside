@@ -17,6 +17,8 @@ struct StockDraft: Equatable {
     /// Starts as today for a new bottle. An old one without a date stays without.
     var made: CalendarDay?
     var initials = ""
+    /// Never filled in for the person.
+    var expires: CalendarDay?
     /// Set while changing a bottle that is already saved.
     private(set) var id: UUID?
     private var savedDay: CalendarDay?
@@ -40,6 +42,7 @@ struct StockDraft: Equatable {
         place = stock.place
         made = stock.made
         initials = stock.initials ?? ""
+        expires = stock.expires
         id = stock.id
         savedDay = stock.made
     }
@@ -63,7 +66,8 @@ struct StockDraft: Equatable {
         if let made, made > lastDay(today: today) { throw Problem.madeInTheFuture }
         var stock = Stock(
             id: id ?? UUID(), name: name, concentration: concentration, note: note.nilIfBlank, location: place.location,
-            spot: place.location == nil ? nil : place.spot, made: made, initials: initials.nilIfBlank)
+            spot: place.location == nil ? nil : place.spot, made: made, initials: initials.nilIfBlank,
+            expires: expires)
         // What the form does not show stays as it is on the shelf now.
         let old = others.first { $0.id == stock.id }
         stock.thaws = old?.thaws

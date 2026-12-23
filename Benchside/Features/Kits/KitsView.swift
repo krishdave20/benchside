@@ -45,12 +45,13 @@ extension LabThings {
     }
 }
 
-private struct KitRow: View {
+struct KitRow: View {
     let kit: ReagentKit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(kit.name).font(Look.title(.headline))
+            NearExpiry(day: kit.expires)
             ForEach(kit.setup) { setup in
                 VStack(alignment: .leading, spacing: 0) {
                     Text(setup.text)
@@ -84,6 +85,12 @@ struct KitEditor: View {
                 VStack(alignment: .leading, spacing: 18) {
                     field("kit.name", .name, $draft.name, hint: "kit.name.example").sketchCard()
                     setup.sketchCard()
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(Copy.text("expiry.title")).font(.headline).accessibilityHidden(true)
+                        DayField(day: $draft.expires, key: "expiry.title", isOnTape: false)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .sketchCard()
                     if let problem {
                         Label(Copy.text("kit.problem.\(problem.rawValue)"), systemImage: "exclamationmark.triangle.fill")
                             .font(.headline)

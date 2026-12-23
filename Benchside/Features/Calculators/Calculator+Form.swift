@@ -152,7 +152,7 @@ extension Calculator {
         case .digest:
             [
                 FormLine(field: .enzymeActivity, entry: .number(UnitChoice.of(EnzymeActivity.self, .units))),
-                FormLine(field: .stockConcentration, entry: .number(UnitChoice.of(ActivityConcentration.self, .unitsPerMicroliter, .unitsPerMilliliter))),
+                FormLine(field: .stockConcentration, entry: .number(UnitChoice.activityConcentrations)),
             ]
         case .recipe:
             [
@@ -171,6 +171,7 @@ extension Calculator {
         switch self {
         case .dilution, .antibiotic: .stockConcentration
         case .serialDilution: .startConcentration
+        case .digest: .dnaConcentration
         default: nil
         }
     }

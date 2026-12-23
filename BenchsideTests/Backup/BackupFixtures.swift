@@ -85,13 +85,17 @@ enum BackupFixtures {
             var mix = MixSheet()
             mix.reagents = [.init(name: name, volume: "2.5")]
             return try saved(mix)
-        case .kits: return try saved(ReagentKit(name: name).adding("Buffer added", on: WeekFixtures.day(2026, 12, 23)))
+        case .kits:
+            var kit = try ReagentKit(name: name).adding("Buffer added", on: WeekFixtures.day(2026, 12, 23))
+            kit.expires = try WeekFixtures.day(2027, 6, 30)
+            return try saved(kit)
         case .low: return try saved(LowItem(name: name, day: WeekFixtures.day(2026, 12, 23)))
         case .plates:
             var plate = PlateSheet(shape: GridShape(rows: 8, columns: 12))
             plate.map.name = name
             plate.map.addSamples("\(name) 1, \(name) 2")
-            plate.map.toggle(Well(row: 0, column: 1))
+            plate.map.volume = Volume(10, .microliters)
+            _ = plate.tap(Well(row: 0, column: 1), at: ProtocolFixtures.start)
             plate.stage = .filling
             return try saved(plate)
         case .recipes:
@@ -135,6 +139,7 @@ private extension Stock {
     func counted() throws -> Stock {
         var stock = try thawed(on: WeekFixtures.day(2026, 12, 22)).thawed(on: WeekFixtures.day(2026, 12, 23))
         stock.thawLimit = 5
+        stock.expires = try WeekFixtures.day(2027, 1, 9)
         return stock
     }
 }

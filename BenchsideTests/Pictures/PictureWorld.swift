@@ -130,7 +130,7 @@ import SwiftUI
         week.addToDo("Label the new box")
 
         let day = CalendarDay(.now.addingTimeInterval(-6 * 24 * 3600))
-        lab.kits.put(ReagentKit(name: "Example kit", setup: [.init(text: "Buffer B mixed", day: day)]))
+        lab.kits.put(ReagentKit(name: "Example kit", setup: [.init(text: "Buffer B mixed", day: day)], expires: CalendarDay.today.adding(12)))
         lab.kits.put(ReagentKit(name: "Another kit"))
         for name in ["Tips, 200 µL", "Gloves", "Buffer A"] { lab.low.put(LowItem(name: name, day: day)) }
         lab.recipes.put(try PictureData.recipe())

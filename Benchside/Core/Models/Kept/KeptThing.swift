@@ -3,13 +3,15 @@ import Foundation
 /// Something the person saved, as it was saved. Search gives these back, so every number and date
 /// in an answer comes from the saved item. Tubes and plates join here later.
 enum KeptThing: Identifiable, Hashable, Sendable {
-    enum Kind: String, CaseIterable, Sendable { case topic, session, note, stock, location }
+    enum Kind: String, CaseIterable, Sendable { case topic, session, note, stock, location, kit, recipe }
 
     case topic(Topic)
     case session(Session)
     case note(LogEntry)
     case stock(Stock)
     case location(Location)
+    case kit(ReagentKit)
+    case recipe(Recipe)
 
     var id: UUID {
         switch self {
@@ -18,6 +20,8 @@ enum KeptThing: Identifiable, Hashable, Sendable {
         case .note(let note): note.id
         case .stock(let stock): stock.id
         case .location(let location): location.id
+        case .kit(let kit): kit.id
+        case .recipe(let recipe): recipe.id
         }
     }
 
@@ -29,6 +33,8 @@ enum KeptThing: Identifiable, Hashable, Sendable {
         case .note(let note): note.note?.text ?? ""
         case .stock(let stock): stock.name
         case .location(let location): location.name
+        case .kit(let kit): kit.name
+        case .recipe(let recipe): recipe.name
         }
     }
 
@@ -39,6 +45,8 @@ enum KeptThing: Identifiable, Hashable, Sendable {
         case .note: .note
         case .stock: .stock
         case .location: .location
+        case .kit: .kit
+        case .recipe: .recipe
         }
     }
 }

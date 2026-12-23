@@ -25,10 +25,12 @@ struct UnitChoice: Hashable, Identifiable, Sendable {
     static let massConcentrations = of(
         MassConcentration.self, .milligramsPerMilliliter, .microgramsPerMilliliter, .nanogramsPerMilliliter,
         .microgramsPerMicroliter, .nanogramsPerMicroliter, .gramsPerLiter)
+    static let activityConcentrations = of(ActivityConcentration.self, .unitsPerMicroliter, .unitsPerMilliliter)
     static let molarConcentrations = of(MolarConcentration.self, .millimolar, .molar, .micromolar, .nanomolar)
     static let anyConcentration =
         of(FoldConcentration.self, .fold) + molarConcentrations + massConcentrations
         + of(PercentWeightVolume.self, .percent) + of(PercentVolumeVolume.self, .percent)
+        + activityConcentrations
     static let lengths = of(SequenceLength.self, .bases, .kilobases)
     static let od = of(OpticalDensity.self, .od600)
     static let fold = of(DilutionFactor.self, .fold)

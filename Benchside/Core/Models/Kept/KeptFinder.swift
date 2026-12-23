@@ -10,6 +10,9 @@ struct KeptFinder: Sendable {
     var sessions: [Session] = []
     var notes: [LogEntry] = []
     var topics = TopicList()
+    /// Only the typed search looks through these two.
+    var kits: [ReagentKit] = []
+    var recipes: [Recipe] = []
 
     func find(_ query: KeptQuery) -> KeptAnswer {
         guard let words = query.location else { return .found(things(query, in: nil)) }
@@ -48,6 +51,13 @@ struct KeptFinder: Sendable {
         let bottles = stocks.filter { same.contains($0.id) || words.fit([$0.name, $0.note].compactMap(\.self)) }
         return record(KeptQuery(name: typed), in: nil) + sorted(bottles).map(KeptThing.stock)
             + places.outline.map(\.location).filter { words.fit([$0.name]) }.map(KeptThing.location)
+            + named(kits, \.name) { words.fit([$0.name] + $0.setup.map(\.text)) }.map(KeptThing.kit)
+            + named(recipes, \.name) { words.fit([$0.name] + $0.parts.map(\.name)) }.map(KeptThing.recipe)
+    }
+
+    /// The ones that fit, in order of name.
+    private func named<Item>(_ items: [Item], _ name: KeyPath<Item, String>, fits: (Item) -> Bool) -> [Item] {
+        items.filter(fits).sorted { $0[keyPath: name].localizedStandardCompare($1[keyPath: name]) == .orderedAscending }
     }
 
     /// Topics, sessions and notes.

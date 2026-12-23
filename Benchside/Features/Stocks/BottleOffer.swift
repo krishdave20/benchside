@@ -14,10 +14,12 @@ struct BottleOffer: View {
     @State private var adding: StockDraft?
 
     private var text: StockText { StockText(places: book.list) }
+    private var usable: [Stock] { form.usable(shelf.items) }
 
     var body: some View {
         // Not even an empty stack, which would leave a gap in the form.
-        if form.bottle != nil || !shelf.items.isEmpty { offer }
+        // The antibiotic form has its own words for a bottle in another unit.
+        if form.bottle != nil || form.calculator == .antibiotic && !shelf.items.isEmpty || !usable.isEmpty { offer }
     }
 
     private var offer: some View {
@@ -33,7 +35,7 @@ struct BottleOffer: View {
                 .buttonStyle(InkButtonStyle())
             }
         }
-        .sheet(isPresented: $isPicking) { BottlePicker(lexicon: lexicon) { form.use($0) } }
+        .sheet(isPresented: $isPicking) { BottlePicker(lexicon: lexicon, stocks: usable) { form.use($0) } }
         .sheet(item: $adding) { draft in StockEditor(draft: draft, saved: { form.use($0) }) }
         .buzzes(.selection, trigger: form.bottle)
     }
@@ -115,9 +117,10 @@ struct BottleOffer: View {
     }
 }
 
-/// Every saved bottle, for the calculators that do not know which reagent is meant.
+/// The bottles that fit, for the calculators that do not know which reagent is meant.
 struct BottlePicker: View {
     let lexicon: LabLexicon
+    let stocks: [Stock]
     let picked: (Stock) -> Void
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(\.dismiss) private var dismiss
@@ -126,7 +129,7 @@ struct BottlePicker: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 12) {
-                    ForEach(shelf.items.onShelf) { stock in
+                    ForEach(stocks.onShelf) { stock in
                         Button {
                             picked(stock)
                             dismiss()

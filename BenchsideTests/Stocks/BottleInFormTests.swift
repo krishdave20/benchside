@@ -67,6 +67,63 @@ struct BottleInFormTests {
         #expect(!isUsedInGel)
     }
 
+    // MARK: Enzymes and DNA
+
+    /// 20 U/µL to 2 U/µL in 50 µL: 50 × 2 / 20 = 5 µL.
+    @Test func anEnzymeBottleCanBeDiluted() throws {
+        var form = CalculatorForm(.dilution)
+        form.use(Stock(name: "EcoRI", concentration: try LabelConcentration(20, .unitsPerMicroliter)), locale: us)
+        let (units, target) = try unit("U/mL", .targetConcentration, in: form)
+        form.setUnit(units, for: target)
+        form.setText("2000", for: .targetConcentration)
+        let (micro, final) = try unit("µL", .finalVolume, in: form)
+        form.setUnit(micro, for: final)
+        form.setText("50", for: .finalVolume)
+        guard case .done(let record) = form.outcome(lexicon: lexicon, locale: us) else { Issue.record("no answer"); return }
+        #expect(close(try #require(record.results.first?.value.quantity as? Volume), Volume(5, .microliters)))
+    }
+
+    /// Units are not a mass. Nothing may turn one into the other.
+    @Test func unitsNeverMeetAMass() throws {
+        let enzyme = try LabelConcentration(20, .unitsPerMicroliter)
+        #expect(ConcentrationPair(stock: enzyme.value, target: kan.concentration.value) == nil)
+        #expect(!CalculatorForm(.antibiotic).canUse(Stock(name: "x", concentration: enzyme)))
+    }
+
+    /// 1 µg at 100 ng/µL is 10 µL, and 10 U at 20 U/µL is 0.5 µL.
+    @Test func aDigestTakesItsDNAAndEnzymeFromBottles() throws {
+        let plasmid = Stock(name: "Plasmid A", concentration: try LabelConcentration(100, .nanogramsPerMicroliter))
+        let enzyme = Stock(name: "EcoRI", concentration: try LabelConcentration(20, .unitsPerMicroliter))
+        var form = CalculatorForm(.digest)
+        if form.rows.isEmpty { form.addRow() }
+        #expect(form.usable([kan, dye, plasmid, enzyme]) == [plasmid])
+        #expect(form.enzymes(among: [kan, dye, plasmid, enzyme]) == [enzyme])
+        #expect(CalculatorForm(.recipe).enzymes(among: [enzyme]).isEmpty)
+        let row = try #require(form.rows.first).id
+        form.use(plasmid, locale: us)
+        form.use(enzyme, row: row, locale: us)
+        #expect(form.rows.first?.name == "EcoRI")
+        form.setText("1", for: .dnaMass)
+        form.setText("10", for: .bufferConcentration)
+        form.setText("50", for: .totalVolume)
+        form.setText("10", for: .enzymeActivity, row: row)
+        guard case .done(let record) = form.outcome(lexicon: lexicon, locale: us) else { Issue.record("no answer"); return }
+        let volumes = record.results.compactMap { $0.value.quantity as? Volume }
+        for expected in [10, 0.5] { #expect(volumes.contains { close($0, Volume(expected, .microliters)) }, "\(expected)") }
+        #expect(record.inputs.first { $0.field == .dnaConcentration }?.source?.contains("Plasmid A") == true)
+    }
+
+    /// 5 U/mL must not read as 0.005 U/µL.
+    @Test func weakEnzymesAreShownInUnitsPerMilliliter() {
+        let text = QuantityText(locale: us)
+        for (number, unit, words) in [
+            (20, .unitsPerMicroliter, "20\u{00A0}U/µL"), (0.5, .unitsPerMicroliter, "0.5\u{00A0}U/µL"),
+            (5, .unitsPerMilliliter, "5\u{00A0}U/mL"),
+        ] as [(Double, ActivityConcentration.Unit, String)] {
+            #expect(text.screen(ActivityConcentration(number, unit).recorded, field: .stockConcentration) == words)
+        }
+    }
+
     // MARK: Letting go
 
     @Test func typingOverTheNumberLetsGoOfTheBottle() {
@@ -159,7 +216,7 @@ struct BottleInFormTests {
 
     /// A calculator takes a bottle by its unit, so every mass per volume on a label has to be there.
     @Test func everyMassUnitOnALabelCanBeUsed() {
-        for unit in LabelConcentration.Unit.allCases where unit.rawValue.hasSuffix("L") {
+        for unit in LabelConcentration.Unit.allCases where unit.rawValue.hasSuffix("L") && !unit.rawValue.hasPrefix("U") {
             #expect(UnitChoice.massConcentrations.contains { $0.symbol == unit.rawValue }, "\(unit.rawValue)")
         }
     }

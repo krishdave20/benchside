@@ -1063,7 +1063,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undo"
+            "value": "Back"
           }
         }
       }
@@ -1273,6 +1273,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "At the bench"
+          }
+        }
+      }
+    },
+    "plate.volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume in each well in µL, optional"
+          }
+        }
+      }
+    },
+    "plate.volume.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume in each well in microliters, optional"
+          }
+        }
+      }
+    },
+    "held.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where was I?"
+          }
+        }
+      }
+    },
+    "held.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: next is %2$@"
           }
         }
       }

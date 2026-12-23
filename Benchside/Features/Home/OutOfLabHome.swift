@@ -29,6 +29,7 @@ struct OutOfLabHome: View {
                 Label(Copy.text("plan.title"), systemImage: "calendar.day.timeline.left").frame(maxWidth: .infinity)
             }
             .buttonStyle(InkButtonStyle())
+            WhereWasI()
             ComingUp()
             ToolsDoor(open: open, openTools: openTools) { title, names in
                 VStack(spacing: 2) {

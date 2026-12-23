@@ -3,6 +3,8 @@ import SwiftUI
 
 enum HomePage: Hashable {
     case tools, plan, pipettes, masterMix, plates, rotor, benchMath, count
+    /// One plate, to go back to.
+    case plate(UUID)
 }
 
 /// Things to work something out with. The calculators sit behind their groups, so the page stays
@@ -162,6 +164,7 @@ extension View {
             case .pipettes: PipettesView()
             case .masterMix: MasterMixView()
             case .plates: PlatesPage()
+            case .plate(let id): PlatePage(id: id)
             case .rotor: RotorView()
             case .benchMath: BenchMathView()
             case .count: CountView()

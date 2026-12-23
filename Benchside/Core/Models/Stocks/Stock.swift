@@ -16,6 +16,8 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
     /// The spot in the box, such as C4.
     var spot: Well?
     var made: CalendarDay?
+    /// The expiry date on the label, if the person typed it in. Nothing works one out.
+    var expires: CalendarDay?
     /// Kept as text, so a new name in the profile leaves old labels as they were.
     var initials: String?
     /// One day for each time it was thawed. Nil for a bottle nobody counts, and for old ones.
@@ -25,7 +27,8 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
 
     init(
         id: UUID = UUID(), name: String, concentration: LabelConcentration, note: String? = nil,
-        location: UUID? = nil, spot: Well? = nil, made: CalendarDay? = nil, initials: String? = nil
+        location: UUID? = nil, spot: Well? = nil, made: CalendarDay? = nil, initials: String? = nil,
+        expires: CalendarDay? = nil
     ) {
         self.id = id
         self.name = name
@@ -35,12 +38,13 @@ struct Stock: Identifiable, Hashable, Codable, Sendable, Stored {
         self.spot = spot
         self.made = made
         self.initials = initials
+        self.expires = expires
     }
 
     /// True when nothing on the two labels, or where they are kept, tells them apart.
     func looksLike(_ other: Stock) -> Bool {
         name.lowercased() == other.name.lowercased() && concentration == other.concentration
             && note?.lowercased() == other.note?.lowercased() && place == other.place && made == other.made
-            && initials?.lowercased() == other.initials?.lowercased()
+            && initials?.lowercased() == other.initials?.lowercased() && expires == other.expires
     }
 }

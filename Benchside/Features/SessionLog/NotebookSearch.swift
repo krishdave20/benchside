@@ -7,11 +7,13 @@ struct NotebookSearch: View {
     let typed: String
     let lexicon: LabLexicon
     @State private var label: StockDraft?
+    @State private var kit: KitDraft?
     @State private var offer: UndoOffer?
     @Environment(SessionLog.self) private var log
     @Environment(TopicBook.self) private var topics
     @Environment(ItemKeeper<Stock>.self) private var shelf
     @Environment(LocationBook.self) private var places
+    @Environment(LabThings.self) private var lab
 
     var body: some View {
         let found = finder.search(typed)
@@ -33,11 +35,13 @@ struct NotebookSearch: View {
         .scrollDismissesKeyboard(.immediately)
         .offersUndo($offer)
         .sheet(item: $label) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
+        .sheet(item: $kit) { draft in KitEditor(draft: draft, deleted: { offer = $0 }) }
     }
 
     private var finder: KeptFinder {
         KeptFinder(
-            stocks: shelf.items, places: places.list, lexicon: lexicon, sessions: log.all, notes: log.notes, topics: topics.list)
+            stocks: shelf.items, places: places.list, lexicon: lexicon, sessions: log.all, notes: log.notes, topics: topics.list,
+            kits: lab.kits.items, recipes: lab.recipes.items)
     }
 
     @ViewBuilder private func row(_ thing: KeptThing) -> some View {
@@ -53,6 +57,14 @@ struct NotebookSearch: View {
         case .location(let location):
             NavigationLink { LocationPage(id: location.id) { offer = $0 } } label: {
                 name(places.list.label(location.id) ?? location.name, "mappin.and.ellipse")
+            }
+        case .kit(let found):
+            Button { kit = KitDraft(found) } label: { KitRow(kit: found) }
+                .buttonStyle(.plain)
+                .accessibilityHint(Copy.text("kit.edit.hint"))
+        case .recipe(let recipe):
+            NavigationLink { RecipePage(id: recipe.id, volume: recipe.volume, lexicon: lexicon) { offer = $0 } } label: {
+                name(recipe.name, "flask")
             }
         }
     }
