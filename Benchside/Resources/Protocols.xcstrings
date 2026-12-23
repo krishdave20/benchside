@@ -2878,29 +2878,18 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starters"
+            "value": "Ready-made protocols"
           }
         }
       }
     },
-    "protocol.starters.hide": {
+    "protocol.starters.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide"
-          }
-        }
-      }
-    },
-    "protocol.starters.hideAll": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hide all of these"
+            "value": "Common ones for each field. Opening one makes your own copy, with its source on the page. Check it against your lab's version before you use it."
           }
         }
       }
@@ -2912,39 +2901,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saves a copy of your own"
-          }
-        }
-      }
-    },
-    "protocol.starters.options": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Options for the starters"
-          }
-        }
-      }
-    },
-    "protocol.starters.row.options": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Options for %@"
-          }
-        }
-      }
-    },
-    "protocol.starters.showHidden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bring back hidden starters"
           }
         }
       }
@@ -3473,17 +3429,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Showing"
-          }
-        }
-      }
-    },
-    "protocol.yours": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yours"
           }
         }
       }

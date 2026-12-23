@@ -1014,11 +1014,10 @@ Built so far:
   only. The last page offers to save them to the protocol or as a new one.
 - **The record.** A run keeps its steps, times, notes and changes, also after its protocol is deleted.
   During a bench session, each settled step and note goes into the session too.
-- **The starter shelf.** Protocols that come with the app, for the person's fields, above their own.
-  Opening one makes their own copy, with its source on the page. The copy can be edited, deleted and
-  put back as it was when opened. Starters can be hidden, one or all, and brought back from "Add a
-  protocol". With no starter files, or no field chosen, the shelf is not there. 84 starters ship, in
-  all eight fields, converted from the user's guide of common protocols by field. Each names its
+- **Ready-made protocols.** 84 in all eight fields, converted from the user's guide of common protocols
+  by field. They are never on the Protocols page: "Add a protocol", then "Ready-made protocols", then a
+  field. Opening one makes the person's own copy, with its source on the page. The copy can be edited,
+  deleted and put back as it was when opened. Each names its
   source. The user or someone who has run the protocol reviews it before a release.
 
 Not built yet: voice for protocols and

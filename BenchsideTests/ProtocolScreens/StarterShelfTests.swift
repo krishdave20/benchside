@@ -6,53 +6,32 @@ import Testing
 @MainActor @Suite struct StarterShelfTests {
     private typealias F = StarterFixtures
 
-    private let defaults: UserDefaults
     private let store = FakeItemStore<SavedProtocol>()
     private let library: ItemKeeper<SavedProtocol>
     private let tea: Starter
     private let compost: Starter
 
     init() throws {
-        defaults = try #require(UserDefaults(suiteName: "starters.\(UUID().uuidString)"))
         library = ItemKeeper(store: store)
         tea = try F.starter()
         compost = try F.starter("compost", name: "Compost", fields: #"["plantBiology"]"#)
     }
 
-    private func shelf() -> StarterShelf { StarterShelf([compost, tea], defaults: defaults) }
+    private func shelf() -> StarterShelf { StarterShelf([compost, tea]) }
 
-    @Test func onlyThePersonsFieldsAreOffered() {
-        let shelf = shelf()
-        #expect(shelf.offered(for: [], beside: []).isEmpty)
-        #expect(shelf.offered(for: [.chemistry], beside: []).isEmpty)
-        #expect(shelf.offered(for: [.teachingLab], beside: []).map(\.id) == ["tea"])
-        #expect(shelf.offered(for: [.teachingLab, .plantBiology], beside: []).map(\.id) == ["compost", "tea"])
-        #expect(StarterShelf([], defaults: defaults).offered(for: [.teachingLab], beside: []).isEmpty)
-    }
-
-    @Test func hidingLastsAndCanBeUndone() {
-        shelf().hide(["tea"])
-        let again = shelf()
-        #expect(again.offered(for: [.teachingLab, .plantBiology], beside: []).map(\.id) == ["compost"])
-        #expect(again.hasHidden(for: [.teachingLab]))
-        #expect(!again.hasHidden(for: [.plantBiology]))
-        // Bringing back one field's starters leaves the others alone.
-        again.showAll(for: [.plantBiology])
-        #expect(again.hasHidden(for: [.teachingLab]))
-        again.showAll(for: [.teachingLab])
-        #expect(shelf().offered(for: [.teachingLab], beside: []).map(\.id) == ["tea"])
+    @Test func thePersonsFieldsComeFirst() {
+        #expect(shelf().fields(first: []) == [.plantBiology, .teachingLab])
+        #expect(shelf().fields(first: [.teachingLab, .chemistry]) == [.teachingLab, .plantBiology])
+        #expect(StarterShelf([]).fields(first: [.chemistry]).isEmpty)
+        #expect(shelf().starters(in: .teachingLab).map(\.id) == ["tea"])
     }
 
     @Test func openingMakesOneCopy() throws {
-        let shelf = shelf()
         let id = try library.open(tea)
         #expect(try library.open(tea) == id)
         #expect(library.items.count == 1)
         #expect(library[id]?.origin?.source == tea.source)
         #expect(library[id]?.content == tea.content)
-        #expect(shelf.offered(for: [.teachingLab], beside: library.items).isEmpty)
-        library.remove(id)
-        #expect(shelf.offered(for: [.teachingLab], beside: library.items).map(\.id) == ["tea"])
     }
 
     @Test func aCopyCanBeEditedAndRestored() throws {

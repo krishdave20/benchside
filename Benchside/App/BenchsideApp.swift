@@ -32,9 +32,7 @@ struct BenchsideApp: View {
     @State private var thaw: ThawBook
     @State private var live = LiveTimerBoard(port: LivePort.make())
     @State private var reminders: ReminderBook
-    /// Made once, because it reads every bundled file.
-    @State private var shelf = StarterShelf(
-        Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
+    @State private var shelf = StarterShelf.bundled()
     private let lexicon: LabLexicon?
 
     init() {

@@ -1915,6 +1915,28 @@
         }
       }
     },
+    "news.readyMade": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready-made protocols"
+          }
+        }
+      }
+    },
+    "news.readyMade.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "84 common ones across eight fields, each with its source. They stay out of your list until you want one: add a protocol, then open Ready-made protocols."
+          }
+        }
+      }
+    },
     "news.reminding": {
       "extractionState": "manual",
       "localizations": {

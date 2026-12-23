@@ -109,7 +109,7 @@ import SwiftUI
         guide = StepGuide(desk: desk, library: protocols, board: board)
         thaw = ThawBook(book: dayBook, alerts: NoAlerts(), defaults: defaults)
         reminders = ReminderBook(alerts: NoAlerts(), defaults: defaults)
-        shelf = StarterShelf([], defaults: defaults)
+        shelf = StarterShelf.bundled()
         voices = VoiceCatalog(defaults: defaults)
         // A listener that never opens the microphone, and a speaker that says nothing.
         flow = VoiceFlow(

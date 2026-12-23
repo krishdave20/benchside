@@ -1,38 +1,23 @@
 import Foundation
 import Observation
 
-/// The protocols that come with the app, and which of them the person has hidden.
+/// The protocols that come with the app. Opening one makes the person's own copy of it.
 @MainActor @Observable final class StarterShelf {
-    /// Where the hidden ones are kept. Changing it would bring them all back.
-    static let key = "starters.hidden"
+    /// Read when the page for them is first within reach, so that they never slow the app's start.
+    @ObservationIgnored private(set) lazy var starters = load()
+    @ObservationIgnored private let load: () -> [Starter]
 
-    let starters: [Starter]
-    private(set) var hidden: Set<String>
-    private let defaults: UserDefaults
+    init(_ load: @escaping @autoclosure () -> [Starter]) { self.load = load }
 
-    init(_ starters: [Starter], defaults: UserDefaults = .standard) {
-        self.starters = starters
-        self.defaults = defaults
-        hidden = Set(defaults.stringArray(forKey: Self.key) ?? [])
+    static func bundled() -> StarterShelf {
+        StarterShelf(Starter.load(from: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []).starters)
     }
 
-    /// The ones to offer. One that was opened is with the person's own protocols instead, and
-    /// comes back here if they delete it. With no fields chosen there are none.
-    func offered(for fields: Set<LabField>, beside library: [SavedProtocol]) -> [Starter] {
-        let opened = Set(library.compactMap(\.origin?.starter))
-        return all(for: fields).filter { !hidden.contains($0.id) && !opened.contains($0.id) }
+    /// Every field that has some, with the person's own fields at the top.
+    func fields(first own: Set<LabField>) -> [LabField] {
+        let filled = LabField.allCases.filter { !starters(in: $0).isEmpty }
+        return filled.filter(own.contains) + filled.filter { !own.contains($0) }
     }
 
-    /// True if there is something here to bring back.
-    func hasHidden(for fields: Set<LabField>) -> Bool { all(for: fields).contains { hidden.contains($0.id) } }
-
-    func hide(_ ids: [Starter.ID]) { save(hidden.union(ids)) }
-    func showAll(for fields: Set<LabField>) { save(hidden.subtracting(all(for: fields).map(\.id))) }
-
-    private func all(for fields: Set<LabField>) -> [Starter] { starters.filter { !$0.fields.isDisjoint(with: fields) } }
-
-    private func save(_ ids: Set<String>) {
-        hidden = ids
-        defaults.set(ids.sorted(), forKey: Self.key)
-    }
+    func starters(in field: LabField) -> [Starter] { starters.filter { $0.fields.contains(field) } }
 }

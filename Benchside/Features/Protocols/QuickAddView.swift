@@ -22,7 +22,6 @@ struct QuickAddView: View {
     @State private var newName = ""
     @Environment(ItemKeeper<SavedProtocol>.self) private var library
     @Environment(StarterShelf.self) private var shelf
-    @Environment(ProfileKeeper.self) private var keeper
     @FocusState private var isTyping: Bool
 
     var body: some View {
@@ -44,12 +43,14 @@ struct QuickAddView: View {
                         Button { isNaming = true } label: {
                             Text(Copy.text("protocol.add.blank")).underline().frame(maxWidth: .infinity, minHeight: 44)
                         }
-                        if shelf.hasHidden(for: keeper.profile.fields) {
-                            Button {
-                                shelf.showAll(for: keeper.profile.fields)
-                                dismiss()
+                        if !shelf.starters.isEmpty {
+                            NavigationLink {
+                                StarterFields {
+                                    saved($0)
+                                    dismiss()
+                                }
                             } label: {
-                                Text(Copy.text("protocol.starters.showHidden")).underline().frame(maxWidth: .infinity, minHeight: 44)
+                                Text(Copy.text("protocol.starters")).underline().frame(maxWidth: .infinity, minHeight: 44)
                             }
                         }
                     }

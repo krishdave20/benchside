@@ -143,6 +143,7 @@ extension PictureScreen {
             Pushed { ProtocolPage(id: world.example.id, path: .constant([])) { _ in } }
         },
         PictureScreen(name: "protocol-add") { _ in QuickAddView { _ in } },
+        PictureScreen(name: "protocol-ready-made") { _ in Pushed { StarterFields { _ in } } },
         PictureScreen(name: "protocol-check") { _ in
             NavigationStack { StepCheckView(draft: ProtocolDraft(PictureData.pasted), name: "Example to check") { _ in } }
         },
