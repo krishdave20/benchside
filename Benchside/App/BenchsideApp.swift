@@ -99,9 +99,13 @@ struct BenchsideApp: View {
         dayBook.calendar = { calendar.planMeetings }
         _dayBook = State(initialValue: dayBook)
         _thaw = State(initialValue: ThawBook(book: dayBook, alerts: alerts))
-        _reminders = State(initialValue: ReminderBook(alerts: alerts))
+        let reminders = ReminderBook(alerts: alerts)
+        _reminders = State(initialValue: reminders)
+        let sound = PhoneSound()
+        let spokenReminders = ReminderHandler(book: reminders, isPrivate: { sound.hasHeadphones })
         let guide = StepGuide(desk: desk, library: protocols, board: board)
         _guide = State(initialValue: guide)
+        guide.reminders = spokenReminders
         flow?.guide = guide
         let cues = TimerCues(timers: { board.timers })
         _cues = State(initialValue: cues)
@@ -109,13 +113,13 @@ struct BenchsideApp: View {
         let leaving = LeavingBook()
         _leaving = State(initialValue: leaving)
         let dayCues = DayCues(book: dayBook, leaving: leaving, log: log, board: board)
-        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, dayCues, week, calendar], flow: $0, sound: PhoneSound()) }
+        let speaking = flow.map { SpeakingUp(sources: [cues, runCues, dayCues, week, calendar], flow: $0, sound: sound) }
         _speaking = State(initialValue: speaking)
         flow?.quiet = { speaking?.quiet() }
         flow?.didAnswer = { log.add(.calculation(LoggedCalculation($0.record, reagent: $0.request.reagent?.canonical))) }
         if let lexicon {
             let shelf = ShelfHandler(shelf: stocks, book: locations, profile: profile, lexicon: lexicon)
-            flow?.things = ThingDesk([shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
+            flow?.things = ThingDesk([spokenReminders, shelf, LabHandler(lab: lab, shelf: stocks, lexicon: lexicon), guide])
         }
         Self.useSerifTitles()
     }

@@ -14,6 +14,8 @@ import Observation
 
     private(set) var list: ReminderList
     private(set) var notice: Notice?
+    /// As it was the last time the notifications were set, which happens whenever the app is opened.
+    private(set) var permission = AlertPermission.notAsked
     private let alerts: any ReminderAlerting
     private let defaults: UserDefaults
     private let now: () -> Date
@@ -49,10 +51,23 @@ import Observation
     /// Adds it, or changes the one with its ID. This is the only thing that asks for notifications.
     /// False if it has no words, or if all of it is over.
     @discardableResult func save(_ item: PlannedReminder) async -> Bool {
-        guard item.last > now(), change({ $0.put(item) }) else { return false }
+        guard put(item) else { return false }
+        await askAndSchedule()
+        return true
+    }
+
+    /// The same for a voice reply, which cannot wait for the notifications to be set.
+    func keep(_ item: PlannedReminder) -> Bool {
+        guard put(item) else { return false }
+        Task { await askAndSchedule() }
+        return true
+    }
+
+    private func put(_ item: PlannedReminder) -> Bool { item.last > now() && change { $0.put(item) } }
+
+    private func askAndSchedule() async {
         if await alerts.permission() == .notAsked { _ = await alerts.askPermission() }
         await schedule()
-        return true
     }
 
     /// Returns it, for Undo. Whoever watches `list` then sets the notifications again.
@@ -84,7 +99,7 @@ import Observation
         let date = now()
         change { $0.dropOld(at: date) }
         let wanted = list.alerts(after: date)
-        let permission = await alerts.permission()
+        permission = await alerts.permission()
         guard permission == .allowed else {
             // Old ones may still be waiting from before, and would come if notifications were turned on again
             // with the app closed. A deleted or changed reminder must not.

@@ -1750,6 +1750,28 @@
         }
       }
     },
+    "news.reminding": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me tomorrow at nine"
+          }
+        }
+      }
+    },
+    "news.reminding.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say what and when, or how often and how many times. Erlen reads back the day and the time, and sets it after your yes. \"What are my reminders\" tells you what is next."
+          }
+        }
+      }
+    },
     "news.samples": {
       "extractionState": "manual",
       "localizations": {

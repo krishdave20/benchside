@@ -1100,7 +1100,9 @@ big.
   steps have no time set.
 - Timer clash warning [5]: says when two timers will end within a minute of each other
 - Tomorrow reminders [5]: "remind me to take the plates out at nine". Built by touch, in Plan my day
-  and Coming up. Not by voice yet.
+  and Coming up, and by voice. By voice it is read back with the day and the clock time and waits for a
+  yes. A time that is over today is offered for tomorrow, and "every" without a number asks how many
+  times. "What are my reminders" reads the next ones, and without headphones only how many there are.
 - Running low list [6, phase 1], built in My stocks: "we're low on filter tips" adds a line to a list you can share
 - Loose ends [6, phase 1]: at the end of a session, lists timers still running, skipped steps and
   reminders set

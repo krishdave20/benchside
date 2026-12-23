@@ -103,8 +103,12 @@ import Testing
         #expect(minutes == [10] && board.timers.runs.first?.name == "order tips")
     }
 
-    @Test(arguments: ["remind me to take an OD every thirty minutes six times", "remind me to take the plates out at nine", "remind me in 2 days at 9 am to split cells"])
-    func aReminderItCannotKeepSetsNothing(phrase: String) async {
+    /// Clock times and time courses are never timers. `ReminderTalkTests` has what happens to them.
+    @Test(arguments: [
+        "remind me to take an OD every thirty minutes six times", "remind me to take the plates out tomorrow at 9 am",
+        "remind me to take the plates out at nine", "remind me in 2 days at 9 am to split cells",
+    ])
+    func aReminderByTheClockIsNotATimer(phrase: String) async {
         await type(phrase)
         await type("yes")
         #expect(board.timers.runs.isEmpty)
