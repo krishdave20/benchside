@@ -33,6 +33,9 @@ struct MasterMixView: View {
             .padding(20)
         }
         .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if mix.isMixing, case .done(let plan) = outcome { MixNext(sheet: sheet, plan: plan) }
+        }
         .background { PageBackground() }
         .foregroundStyle(Look.ink)
         .animation(reduceMotion ? nil : .snappy, value: mix.isMixing)

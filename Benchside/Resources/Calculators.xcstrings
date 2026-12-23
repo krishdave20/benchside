@@ -1683,6 +1683,61 @@
           }
         }
       }
+    },
+    "mix.isIn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in"
+          }
+        }
+      }
+    },
+    "mix.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "mix.said.in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in."
+          }
+        }
+      }
+    },
+    "mix.said.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: back to how it was."
+          }
+        }
+      }
+    },
+    "mix.said.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next, %@."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

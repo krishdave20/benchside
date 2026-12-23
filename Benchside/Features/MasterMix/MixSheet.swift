@@ -34,6 +34,17 @@ struct MixSheet: Identifiable, Codable, Equatable, Sendable {
     var isMixing = false
     var kept = NotebookMark()
     private(set) var added: [UUID: Added] = [:]
+    /// Every tap, so "back" also works after the app was closed. Nil in mixes saved before there was one.
+    private(set) var taps: [Tap]?
+    /// The last tap at the bench.
+    private(set) var touched: Date?
+
+    /// One tap, and what stood there before it.
+    struct Tap: Codable, Equatable, Sendable {
+        let row: UUID
+        let name: String
+        let before: Added?
+    }
 
     /// One for as long as the app runs, so its id stays the same until it is first saved.
     static let blank = MixSheet()
@@ -111,8 +122,21 @@ struct MixSheet: Identifiable, Codable, Equatable, Sendable {
     }
 
     /// Ticks a reagent, or takes the tick away. One whose amount has changed is ticked at the new one.
-    mutating func toggle(_ row: Plan.Row) {
+    mutating func toggle(_ row: Plan.Row, at date: Date = .now) {
+        taps = (taps ?? []) + [Tap(row: row.id, name: row.name, before: added[row.id])]
+        touched = date
         added[row.id] = state(of: row) == .isIn ? nil : Added(name: row.name, volume: row.volume)
+    }
+
+    /// The first one still to go in. One whose amount changed after it went in is left to the person.
+    func next(in plan: Plan) -> Plan.Row? { plan.rows.first { state(of: $0) == .waiting } }
+
+    /// Takes back the last tap, and says which reagent it was.
+    mutating func back(at date: Date = .now) -> String? {
+        guard let tap = taps?.popLast() else { return nil }
+        added[tap.row] = tap.before
+        touched = date
+        return tap.name
     }
 
     func isAllIn(_ plan: Plan) -> Bool { plan.rows.allSatisfy { state(of: $0) == .isIn } }
@@ -126,6 +150,8 @@ struct MixSheet: Identifiable, Codable, Equatable, Sendable {
     /// The same mix once more, in a fresh tube. It is a new entry in the Notebook too.
     mutating func startAgain() {
         added = [:]
+        taps = nil
+        touched = nil
         kept = NotebookMark()
     }
 }

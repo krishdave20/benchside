@@ -106,6 +106,45 @@ import Testing
         #expect(sheet.added.isEmpty && sheet.reagents == reagents)
     }
 
+    // MARK: Next and back
+
+    @Test func nextGoesDownTheListAndBackComesUpAgain() throws {
+        var sheet = sheet()
+        let plan = try plan(sheet)
+        #expect(sheet.next(in: plan) == plan.rows[0])
+        // Passed over, so it comes up again.
+        sheet.toggle(plan.rows[1])
+        #expect(sheet.next(in: plan) == plan.rows[0])
+        sheet.toggle(plan.rows[0])
+        #expect(sheet.next(in: plan) == plan.rows[2])
+        let last = sheet.back()
+        #expect(last == plan.rows[0].name && sheet.next(in: plan) == plan.rows[0])
+        let (first, nothing) = (sheet.back(), sheet.back())
+        #expect(first == plan.rows[1].name && nothing == nil && sheet.added.isEmpty)
+    }
+
+    /// The button only ever offers what is not in yet. A changed amount needs a look at the tube.
+    @Test func aChangedAmountIsNotNext() throws {
+        var sheet = sheet(extra: "0")
+        let before = try plan(sheet)
+        for row in before.rows.prefix(2) { sheet.toggle(row) }
+        sheet.reactions = "20"
+        let after = try plan(sheet)
+        #expect(sheet.next(in: after) == after.rows[2])
+        sheet.toggle(after.rows[0])
+        let name = sheet.back()
+        #expect(name == after.rows[0].name)
+        #expect(sheet.state(of: after.rows[0]) == .changed(from: before.rows[0].volume))
+    }
+
+    @Test func anOldMixStillOpens() throws {
+        let sheet = sheet()
+        let old = try JSONEncoder().encode(sheet)
+        let words = String(decoding: old, as: UTF8.self)
+        #expect(!words.contains("taps") && !words.contains("touched"))
+        #expect(try JSONDecoder().decode(MixSheet.self, from: old) == sheet)
+    }
+
     // MARK: Saving
 
     /// Goes through a real database, and drops everything that was in memory.

@@ -22,6 +22,7 @@ struct SessionHome: View {
                 }
             }
             if !board.timers.runs.isEmpty { timers }
+            WhereWasI()
             VStack(spacing: 12) {
                 Button(action: openTimers) { large(Copy.text("home.timer"), "timer") }
                 Button(action: write) { large(Copy.text("home.note"), "square.and.pencil") }

@@ -91,7 +91,8 @@ enum BackupFixtures {
             var plate = PlateSheet(shape: GridShape(rows: 8, columns: 12))
             plate.map.name = name
             plate.map.addSamples("\(name) 1, \(name) 2")
-            plate.map.toggle(Well(row: 0, column: 1))
+            plate.map.volume = Volume(10, .microliters)
+            _ = plate.tap(Well(row: 0, column: 1), at: ProtocolFixtures.start)
             plate.stage = .filling
             return try saved(plate)
         case .recipes:

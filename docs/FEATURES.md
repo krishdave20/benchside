@@ -298,6 +298,10 @@ The user approved all of these. Phase 0 unless marked. Build the first three fir
    keeper and "hold my place" from the bench buddy list, by touch as well as by voice.
    - Built (23 December 2026), as one tool with the plate map: "Plates and tubes" on the Tools page.
      With no samples painted on, every well counts. Not yet: voice.
+   - The next well is named with its sample and volume, over one large button, and "Back" takes the
+     last tap back. The master mix has the same two buttons. While a plate or a mix is half done, the
+     Bench page has one line, "Where was I?", that goes straight back to it. It is gone once everything
+     is in, or a day after the last tap.
 3. **Plan my day.** Pick your protocols and see them on one timeline, with the waits overlapped,
    hands-on time never double booked, and a gap for lunch. Steps with no time set are asked
    about. It needs saved protocols first.
@@ -327,7 +331,8 @@ Then:
   - Built (23 December 2026), with number 2. Any plate from 6 to 384 wells, or a rack of the person's
     own size. Samples are typed or pasted, then placed in order with their replicates, or painted by
     well, row or column. A filled well cannot be painted over. The ticks can be cleared for the next
-    reagent. A plate goes in the Notebook when every well is in. It holds no volume per well.
+    reagent. A plate goes in the Notebook when every well is in. A volume for every well can be typed in,
+    and it goes when the ticks are cleared for the next reagent.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
   - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount

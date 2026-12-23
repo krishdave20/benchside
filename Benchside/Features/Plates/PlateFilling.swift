@@ -50,7 +50,14 @@ struct PlateFilling: View {
                 Text(Copy.text("plate.next")).font(.subheadline.weight(.semibold)).foregroundStyle(Look.faintInk)
                 HStack(alignment: .firstTextBaseline, spacing: 14) {
                     Text(next.name).font(.system(size: large, weight: .heavy, design: .rounded)).highlighted()
-                    if let sample = sheet.map.sample(in: next) { Text(sample.name).font(Look.title(.title2)).lineLimit(2) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let sample = sheet.map.sample(in: next) { Text(sample.name).font(Look.title(.title2)).lineLimit(2) }
+                        if let volume = sheet.map.volume {
+                            Text(PlateText().volume(volume))
+                                .font(Look.number(.title2))
+                                .accessibilityLabel(PlateText().volume(volume, spoken: true))
+                        }
+                    }
                 }
                 .minimumScaleFactor(0.6)
                 Text(PlateText().progress(sheet.map)).font(.subheadline)
@@ -75,9 +82,10 @@ struct PlateFilling: View {
     }
 
     private func mark(_ well: Well) {
-        guard sheet.map.toggle(well) else { return }
-        let isIn = sheet.map.filled.contains(well)
-        let next = sheet.map.next.map { [$0.name, sheet.map.sample(in: $0)?.name].compactMap(\.self).joined(separator: ", ") }
+        guard sheet.tap(well) else { return }
+        let map = sheet.map
+        let isIn = map.filled.contains(well)
+        let next = map.next.map { [$0.name, PlateText().contents(of: $0, map, spoken: true)].compactMap(\.self).joined(separator: ", ") }
         // Said aloud with VoiceOver, because the button under the finger has just changed.
         AccessibilityNotification.Announcement(
             [Copy.text(isIn ? "plate.said.in" : "plate.said.out", well.name), next.map { Copy.text("plate.said.next", $0) }]
@@ -86,7 +94,7 @@ struct PlateFilling: View {
     }
 
     private func undo() {
-        guard let well = sheet.map.undo() else { return }
+        guard let well = sheet.back() else { return }
         AccessibilityNotification.Announcement(
             Copy.text(sheet.map.filled.contains(well) ? "plate.said.in" : "plate.said.out", well.name)).post()
     }

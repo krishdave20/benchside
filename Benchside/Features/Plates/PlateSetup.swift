@@ -11,9 +11,16 @@ struct PlateSetup: View {
     @State private var renaming: PlateMap.Sample?
     @State private var newName = ""
     @State private var isOwnSize = false
+    @State private var volume: String
     @FocusState private var focus: Entry?
-    private enum Entry { case name, samples }
+    private enum Entry { case name, volume, samples }
     private let text = PlateText()
+
+    init(sheet: Binding<PlateSheet>, offer: Binding<UndoOffer?>) {
+        _sheet = sheet
+        _offer = offer
+        _volume = State(initialValue: sheet.wrappedValue.map.volume.map { NumberEntry.text($0.value(in: .microliters)) } ?? "")
+    }
 
     var body: some View {
         ScrollView {
@@ -21,6 +28,7 @@ struct PlateSetup: View {
                 VStack(alignment: .leading, spacing: 16) {
                     field("plate.name", $sheet.map.name, .name)
                     size
+                    amount
                 }
                 .sketchCard()
                 samples.sketchCard()
@@ -67,6 +75,21 @@ struct PlateSetup: View {
         } catch {
             problem = error as? PlateMap.Problem
         }
+    }
+
+    // MARK: Volume
+
+    private var amount: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            field("plate.volume", $volume, .volume, spoken: "plate.volume.spoken").keyboardType(.decimalPad)
+            // Never the old number next to one that does not read.
+            if !volume.isBlank, sheet.map.volume == nil {
+                Label(Copy.text("calc.unreadable", Copy.text("field.volumePerWell")), systemImage: "exclamationmark.triangle.fill")
+                    .font(.callout)
+                    .symbolRenderingMode(.multicolor)
+            }
+        }
+        .onChange(of: volume) { sheet.map.volume = PlateSheet.volume(typed: volume) }
     }
 
     // MARK: Size
@@ -189,7 +212,7 @@ struct PlateSetup: View {
         }
     }
 
-    private func field(_ key: String, _ typed: Binding<String>, _ entry: Entry) -> some View {
+    private func field(_ key: String, _ typed: Binding<String>, _ entry: Entry, spoken: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Copy.text(key)).font(.headline).accessibilityHidden(true)
             TextField("", text: typed)
@@ -203,7 +226,7 @@ struct PlateSetup: View {
                     focus = .samples
                 }
                 .inkField(isFocused: focus == entry)
-                .accessibilityLabel(Copy.text(key))
+                .accessibilityLabel(Copy.text(spoken ?? key))
         }
     }
 }
