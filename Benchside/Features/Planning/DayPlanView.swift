@@ -74,6 +74,7 @@ struct DayPlanView: View {
             }
             DayChart(day: day)
         }
+        PlanMeetings(day: day)
         ForEach(day.rows) { row in
             PlanRow(
                 row: row, day: day,
