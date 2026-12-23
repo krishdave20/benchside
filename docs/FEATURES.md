@@ -542,8 +542,27 @@ rule in `CLAUDE.md`. Friends and protocol sharing are phase 1.5 in `docs/PLAN.md
   documentation and handle longer runs, such as overnight cultures, with notifications.
 - Handle Live Activities being turned off in Settings, and phones with no Dynamic Island.
 
+## Fitting in with a lab's own system
+
+Many labs already keep protocols and storage somewhere, such as Notion, Benchling, a shared
+spreadsheet or a binder. Erlen is for the bench and does not replace any of them.
+
+First, files and sharing, which need no network or account:
+
+- Bring a protocol in by pasting, sharing or opening a text or Markdown file, then check the steps.
+  It uses the same checking screen as printed protocols.
+- Bring in a storage list as CSV. The person matches their columns to ours once, because every lab
+  names them differently, and Erlen remembers.
+- Send a finished session out as text to paste, Markdown or PDF.
+- Test it with made-up files in the shapes these systems export. Never put a real lab's protocols
+  or storage list in the repository.
+
 ## Needs a decision before building
 
+- A direct connection to Notion or another system. It would be the first feature to use the network,
+  so it needs the user's yes and a change to the rules in `CLAUDE.md`. If built: off by default, only
+  the pages the person picks, a copy on the phone for offline use, and a question before anything is
+  changed there. Someone using a lab's workspace may need the lab's permission.
 - Siri and Shortcuts. The action would start in Siri, so check what leaves the device
   before promising that nothing does.
 - Apple Watch timers. A second app target.
