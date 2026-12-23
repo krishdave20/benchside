@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "labels.plate.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the plate with these"
+          }
+        }
+      }
+    },
+    "labels.plate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lay these out on a plate"
+          }
+        }
+      }
+    },
     "kept.add": {
       "extractionState": "manual",
       "localizations": {

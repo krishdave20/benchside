@@ -1,6 +1,160 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "plate.layout.kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The layout is in the Notebook"
+          }
+        }
+      }
+    },
+    "plate.layout.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the layout in the Notebook"
+          }
+        }
+      }
+    },
+    "plate.saw.unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate (%@)"
+          }
+        }
+      }
+    },
+    "plate.saw.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "plate.saw.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you saw"
+          }
+        }
+      }
+    },
+    "plate.saw": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write what you saw"
+          }
+        }
+      }
+    },
+    "plate.labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels for these"
+          }
+        }
+      }
+    },
+    "plate.mix.volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@, from the mix"
+          }
+        }
+      }
+    },
+    "plate.mix.like": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same reagents as %@"
+          }
+        }
+      }
+    },
+    "plate.mix.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New mix"
+          }
+        }
+      }
+    },
+    "plate.mix.count.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reactions, one for each well with a sample."
+          }
+        }
+      }
+    },
+    "plate.mix.count.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reaction, for the one well with a sample."
+          }
+        }
+      }
+    },
+    "plate.mix.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the mix for this plate"
+          }
+        }
+      }
+    },
+    "plate.mix.make": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make the mix for this plate"
+          }
+        }
+      }
+    },
     "count.again": {
       "extractionState": "manual",
       "localizations": {
