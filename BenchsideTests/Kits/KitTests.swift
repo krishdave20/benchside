@@ -77,7 +77,8 @@ import Testing
 
     @Test func theAnswerIsWhatWasWritten() throws {
         lab.kits.put(ReagentKit(name: "Miniprep").adding("Ethanol added", on: day))
-        let answer = try #require(readBack(try #require(request("did I add ethanol to the miniprep kit"))))
+        let asked = try #require(request("did I add ethanol to the miniprep kit"))
+        let answer = try #require(readBack(asked))
         #expect(!answer.needsYes && answer.words.contains("Ethanol added"))
         #expect(handler.plan(ThingRequest(action: .find, kind: .kit, name: "gel")) == .refused(Copy.text("kit.unknown", "gel")))
     }

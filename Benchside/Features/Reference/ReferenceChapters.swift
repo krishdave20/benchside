@@ -74,6 +74,8 @@ struct ReferenceEntryPage: View {
         ScrollView { ReferenceAnswerView(entry: entry).padding(20) }
             .background { PageBackground() }
             .foregroundStyle(Look.ink)
+            .navigationTitle(entry.name)
+            .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -133,7 +135,6 @@ struct ReferenceAnswerView: View {
             AccessibilityNotification.Announcement(Copy.text("reference.copied")).post()
         } label: {
             Label(Copy.text(isCopied ? "reference.copied" : "reference.copy"), systemImage: isCopied ? "checkmark" : "doc.on.doc")
-                .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle())
@@ -155,7 +156,6 @@ struct KeepReferenceButton: View {
             AccessibilityNotification.Announcement(Copy.text("reference.kept")).post()
         } label: {
             Label(Copy.text(isKept ? "reference.kept" : title), systemImage: isKept ? "checkmark" : "bookmark")
-                .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle(isProminent: isProminent))

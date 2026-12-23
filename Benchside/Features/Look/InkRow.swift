@@ -28,7 +28,7 @@ struct InkRow<Icon: View>: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            icon.frame(width: 38).accessibilityHidden(true)
+            icon.iconColumn(38).accessibilityHidden(true)
             Text(title)
                 .font(.system(.title3, design: .rounded, weight: .semibold))
                 .multilineTextAlignment(.leading)
@@ -43,6 +43,12 @@ struct InkRow<Icon: View>: View {
         .frame(minHeight: atBench ? 80 : 70)
         .contentShape(Rectangle())
     }
+}
+
+extension View {
+    /// An icon at the start of a row. It stops growing before it runs out of its column and into the
+    /// words, which go on growing.
+    func iconColumn(_ width: CGFloat) -> some View { dynamicTypeSize(...DynamicTypeSize.xxLarge).frame(width: width) }
 }
 
 extension InkRow where Icon == AnyView {

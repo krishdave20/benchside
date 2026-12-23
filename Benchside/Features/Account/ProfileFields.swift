@@ -69,7 +69,7 @@ struct ProfileLine: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).font(Look.title(.headline)).accessibilityHidden(true)
-            TextField(title, text: typed, prompt: Text(prompt))
+            TextField(title, text: typed, prompt: Text(prompt).foregroundStyle(Look.faintInk))
                 .focused($isFocused)
                 .autocorrectionDisabled()
                 .submitLabel(.done)

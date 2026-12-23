@@ -126,7 +126,12 @@ struct LocationPicker: View {
 }
 
 extension View {
-    /// The look of every list of locations.
+    /// The look of a page that lists locations and bottles, on sheets like the Notebook's.
+    func placeSheets(title: String) -> some View {
+        inkList().navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The look of a picker of locations.
     func placeList(title: String) -> some View {
         scrollContentBackground(.hidden)
             .background { PageBackground() }
