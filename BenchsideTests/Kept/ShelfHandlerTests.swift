@@ -213,4 +213,32 @@ import Testing
         try handler.carryOut(ask(.find, .stock, "kan")).open?()
         #expect(shown == [.stock(kan)])
     }
+
+    @Test func aRangeOfDaysIsNamedAndUndatedBottlesAreCounted() throws {
+        var amp = Stock(name: "Amp", concentration: try LabelConcentration(100, .milligramsPerMilliliter))
+        amp.made = today.adding(-3)
+        shelf.put(amp)
+        let days = today.adding(-7)...today
+        let words = try readBack(ask(.find, .stock, nil, [.madeOn: .days(days)]))
+        #expect(words.contains("Dec 16, 2026") && words.contains("Dec 23, 2026"))
+        #expect(words.contains("Amp") && !words.contains("Kan") && words.contains(Copy.text("kept.undated.one")))
+        let none = try readBack(ask(.find, .stock, nil, [.madeOn: .day(today)]))
+        #expect(!none.contains("Amp") && none.contains(Copy.text("kept.undated.one")))
+    }
+
+    @Test func aNameThatIsAlmostRightIsOfferedAndNeverUsed() throws {
+        let request = ask(.change, .stock, "kan", [.location: .words("bogs a")])
+        guard case .missing(.location, let question)? = handler.plan(request) else {
+            Issue.record("It has to ask.")
+            return
+        }
+        #expect(!question.contains("Freezer 2"))
+        guard case .missing(.location, let close)? = handler.plan(ask(.change, .stock, "kan", [.location: .words("box B")])) else {
+            Issue.record("It has to ask.")
+            return
+        }
+        #expect(close.contains("Box A"))
+        #expect(shelf.items == [kan])
+        #expect(LocationList([box]).close(to: "a").isEmpty && LocationList([box]).close(to: "centrifuge").isEmpty)
+    }
 }

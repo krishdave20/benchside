@@ -18,8 +18,8 @@ struct RootView: View {
     @AppStorage(LittleMovements.key) private var littleMovements = true
     @State private var tab = AppTab.bench
     @Environment(SessionLog.self) private var log
-    @Environment(StepGuide.self) private var guide
     @Environment(ProtocolInbox.self) private var inbox
+    @Environment(StepGuide.self) private var guide
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -53,6 +53,7 @@ struct RootView: View {
         .task { await voices.refresh() }
         .onOpenURL { url in Task { await inbox.receive(url) } }
         .task(id: inbox.waiting) { await showArrival() }
+        .followsCalendars()
         .task { await flow.resumeAfterInterruptions() }
         .modifier(SpeakingUpHere(speaking: speaking, cues: cues))
         // Timers go into the session's record from here, whichever screen they were started on.

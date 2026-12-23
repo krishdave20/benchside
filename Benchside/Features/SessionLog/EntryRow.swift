@@ -4,7 +4,10 @@ import SwiftUI
 struct EntryRow: View {
     let entry: LogEntry
     var showsDay = false
+    /// The topic a note is in, on pages where that isn't clear.
+    var topic: String?
     @State private var isEditing = false
+    @State private var isFiling = false
     @Environment(SessionLog.self) private var log
     private let text = SessionText()
 
@@ -19,12 +22,17 @@ struct EntryRow: View {
         }
         .swipeActions { Button(role: .destructive) { log.remove(entry.id) } label: { deleteLabel } }
         .sheet(isPresented: $isEditing) { NoteSheet(editing: entry) }
+        .sheet(isPresented: $isFiling) { NoteTopicPicker(id: entry.id) }
     }
 
     private var menu: some View {
         Menu {
             if entry.isNote {
                 Button { isEditing = true } label: { Label(Copy.text("note.edit"), systemImage: "pencil") }
+            }
+            // Every note, and a calculation kept outside a session. The rest belongs to its session.
+            if entry.isNote || log.session(with: entry.id) == nil {
+                Button { isFiling = true } label: { Label(Copy.text("topic.file"), systemImage: "bookmark") }
             }
             AskPIButton(entry: entry)
             Button(role: .destructive) { log.remove(entry.id) } label: { deleteLabel }
@@ -43,11 +51,12 @@ struct EntryRow: View {
 
     private var label: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Image(systemName: text.symbol(entry.content)).foregroundStyle(Look.accent).frame(width: 24)
+            Image(systemName: text.symbol(entry.content)).foregroundStyle(Look.accent).iconColumn(24)
             VStack(alignment: .leading, spacing: 3) {
                 Text(text.title(entry.content)).font(.body.weight(entry.isNote ? .regular : .semibold))
                 if let detail = text.detail(entry.content) { Text(detail) }
                 Text(time).font(.footnote).foregroundStyle(Look.faintInk)
+                if let topic { Label(topic, systemImage: "bookmark.fill").font(.footnote).foregroundStyle(Look.faintInk) }
             }
             .monospacedDigit()
         }
@@ -55,7 +64,7 @@ struct EntryRow: View {
         .padding(.vertical, 2)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            [text.title(entry.content), text.detail(entry.content, spoken: true), time].compactMap(\.self).joined(separator: ". "))
+            [text.title(entry.content), text.detail(entry.content, spoken: true), time, topic].compactMap(\.self).joined(separator: ". "))
     }
 
     private var time: String {

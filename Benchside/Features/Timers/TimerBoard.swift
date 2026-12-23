@@ -23,6 +23,8 @@ import Observation
     private let alerts: any AlertScheduling
     /// Nil if the database could not be opened. Timers still run, but are not saved.
     private let store: (any TimerStoring)?
+    /// Places left free for other notifications, out of the few that iOS allows.
+    private let reserved: Int
     private let now: () -> Date
     private let text = TimerText()
 
@@ -30,9 +32,10 @@ import Observation
     @ObservationIgnored private var planIsStale = false
     @ObservationIgnored private var mayAsk = false
 
-    init(alerts: any AlertScheduling, store: (any TimerStoring)?, now: @escaping () -> Date = { .now }) {
+    init(alerts: any AlertScheduling, store: (any TimerStoring)?, reserved: Int = 0, now: @escaping () -> Date = { .now }) {
         self.alerts = alerts
         self.store = store
+        self.reserved = reserved
         self.now = now
         do {
             guard let saved = try store?.load() else { storageNotice = .notSaved; return }
@@ -124,7 +127,7 @@ import Observation
             notice = permission == .denied ? .notificationsOff : nil
             return
         }
-        let plan = AlertPlan(runs: timers.runs, after: now())
+        let plan = AlertPlan(runs: timers.runs, after: now(), limit: AlertPlan.systemLimit - reserved)
         let requests = plan.scheduled.compactMap { alert in
             timers[alert.timer].map { text.request(for: alert, run: $0) }
         }

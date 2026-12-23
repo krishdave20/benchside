@@ -19,7 +19,7 @@ extension ShelfHandler {
         }
         let places = book.list.matching(name)
         switch places.count {
-        case 0: return refused("kept.noPlace", name)
+        case 0: return noPlace(name)
         case 1: return then(places[0])
         default: return Decision(plan: .which(.name, places.map(choice)))
         }

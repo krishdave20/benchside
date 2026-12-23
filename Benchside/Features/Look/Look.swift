@@ -17,6 +17,7 @@ enum Look {
     static let liquid = pair(0x7CC4EA, 0x4E93B8)
     static let agar = pair(0xF6CF87, 0xA5803F)
     static let blush = pair(0xF59B9B, 0xD98484)
+    static let leaf = pair(0x9CCB8F, 0x5E8F66)
 
     static let line: CGFloat = 2.5
 
@@ -111,7 +112,10 @@ struct InkButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(atBench ? .title3 : .headline, design: .rounded, weight: .bold))
+            // For words that need a second line: they stay clear of the outline, and in the middle.
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 18)
+            .padding(.vertical, 8)
             .frame(minHeight: atBench ? 64 : 48)
             .foregroundStyle(isProminent ? Look.onAccent : Look.ink)
             .background(isProminent ? Look.accent : Look.card, in: SketchBox(corner: 16))

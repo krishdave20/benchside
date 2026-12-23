@@ -3,7 +3,6 @@ import SwiftUI
 enum NotebookPage: Hashable {
     case session(Session.ID)
     case calculation(LoggedCalculation)
-    case notes
     case topic(Topic.ID)
     case loose
     case ran(ProtocolShelf.ID)
@@ -14,7 +13,6 @@ extension View {
         navigationDestination(for: NotebookPage.self) { page in
             switch page {
             case .session(let id): SessionView(id: id)
-            case .notes: NotesView()
             case .topic(let id): TopicPage(id: id)
             case .loose: LoosePages()
             case .ran(let id): ProtocolSessions(id: id)
@@ -29,6 +27,8 @@ extension View {
                 }
                 .background { PageBackground() }
                 .foregroundStyle(Look.ink)
+                .navigationTitle(SessionText().title(.calculation(made)))
+                .navigationBarTitleDisplayMode(.inline)
             }
         }
     }
@@ -84,6 +84,26 @@ struct EmptyPage<Action: View>: View {
         .padding(.vertical, 20)
         .frame(maxWidth: .infinity)
         .onPage()
+    }
+}
+
+/// A row that opens a page of the Notebook.
+struct NotebookLine: View {
+    let name: String
+    let symbol: String
+    var detail: String?
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.system(.title3, design: .rounded, weight: .semibold))
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(Look.faintInk) }
+            }
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(Look.accent)
+        }
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -1,0 +1,137 @@
+import Foundation
+import Lexicon
+import SwiftUI
+
+@testable import Benchside
+
+/// Everything a screen asks for, made up and kept in memory. No file of the app is opened: the lists
+/// are plain arrays, and the settings go to a separate place that is emptied each time.
+@MainActor final class PictureWorld {
+    enum Filling { case empty, full }
+
+    static let settingsName = "screen-pictures"
+
+    let lexicon: LabLexicon
+    let defaults: UserDefaults
+    let board: TimerBoard
+    let log: SessionLog
+    let topics: TopicBook
+    let week: MyWeek
+    let stocks: ItemKeeper<Stock>
+    let locations: LocationBook
+    let pipettes: ItemKeeper<Pipette>
+    let tubes: ItemKeeper<Tube>
+    let mixes = ItemKeeper<MixSheet>(store: FakeItemStore())
+    let profile: ProfileKeeper
+    let protocols: ItemKeeper<SavedProtocol>
+    let desk: ProtocolDesk
+    let inbox = ProtocolInbox()
+    let dayBook: DayBook
+    let leaving: LeavingBook
+    let shelf: StarterShelf
+    let voices: VoiceCatalog
+    let flow: VoiceFlow
+
+    // Things that screens are opened on.
+    let freezer = Location(name: "Freezer 2", kind: .freezer)
+    let box: Location
+    let example: SavedProtocol
+    let pastSession: Session
+
+    init(_ filling: Filling = .full, atBench: Bool = false) throws {
+        let isFull = filling == .full
+        lexicon = try LabLexicon.bundled()
+        UserDefaults().removePersistentDomain(forName: Self.settingsName)
+        defaults = UserDefaults(suiteName: Self.settingsName) ?? UserDefaults()
+        defaults.set(true, forKey: "account.offered")
+
+        box = Location(name: "Plasmid box", inside: freezer.id, kind: .box, grid: GridShape(rows: 9, columns: 9))
+        example = SavedProtocol(bench: try BenchProtocol(PictureData.example), isFavorite: true)
+        pastSession = try PictureData.pastSession(example)
+
+        let places = FakeItemStore<Location>()
+        let bottles = FakeItemStore<Stock>()
+        let library = FakeItemStore<SavedProtocol>()
+        let sessions = FakeItemStore<Session>()
+        let notes = FakeItemStore<LogEntry>()
+        let topicStore = FakeItemStore<Topic>()
+        let rack = FakeItemStore<Pipette>()
+        let tubeStore = FakeItemStore<Tube>()
+        if isFull {
+            let fridge = Location(name: "Fridge by the door", kind: .fridge)
+            places.saved = [
+                freezer, box, fridge, Location(name: "Top shelf", inside: fridge.id, kind: .shelf),
+                Location(name: "Room 12", kind: .room),
+            ]
+            bottles.saved = try PictureData.bottles(box: box.id, fridge: fridge.id)
+            library.saved = [
+                example, SavedProtocol(bench: try BenchProtocol(PictureData.other)),
+                SavedProtocol(bench: try BenchProtocol(PictureData.longName)),
+            ]
+            sessions.saved = [pastSession, try PictureData.olderSession()]
+            notes.saved = PictureData.looseNotes
+            topicStore.saved = [Topic(name: "Example topic"), Topic(name: "Side project")]
+            rack.saved = PictureData.pipettes
+            tubeStore.saved = [Tube(size: Volume(1.5, .milliliters)), Tube(size: Volume(50, .milliliters))]
+        }
+        if atBench {
+            var now = Session(startedAt: .now.addingTimeInterval(-47 * 60))
+            try now.add(LogEntry(.note(Note("Tube 4 looks a bit cloudy")), at: .now.addingTimeInterval(-20 * 60)))
+            sessions.saved.append(now)
+        }
+
+        board = TimerBoard(alerts: NoAlerts(), store: FakeTimerStore())
+        log = SessionLog(sessions: sessions, notes: notes)
+        topics = TopicBook(keeper: ItemKeeper(store: topicStore), log: log)
+        week = MyWeek(
+            log: log, marks: FakeItemStore(), meetings: FakeItemStore(), drafts: FakeItemStore(), defaults: defaults)
+        stocks = ItemKeeper(store: bottles)
+        locations = LocationBook(keeper: ItemKeeper(store: places), holders: [stocks])
+        pipettes = ItemKeeper(store: rack)
+        tubes = ItemKeeper(store: tubeStore)
+        profile = ProfileKeeper(defaults: defaults)
+        if isFull {
+            profile.profile = Profile(name: "Sam Example", fields: [.molecularBiology], experience: .someExperience, isAccount: true)
+        }
+        protocols = ItemKeeper(store: library)
+        desk = ProtocolDesk(runs: FakeItemStore(), library: protocols, timers: board, log: log, startsTimers: { false })
+        dayBook = DayBook(library: protocols, desk: desk, board: board, defaults: defaults)
+        leaving = LeavingBook(defaults: defaults)
+        shelf = StarterShelf([], defaults: defaults)
+        voices = VoiceCatalog(defaults: defaults)
+        // A listener that never opens the microphone, and a speaker that says nothing.
+        flow = VoiceFlow(
+            parser: IntentParser(lexicon: lexicon), listener: FakeListener(), speaker: FakeSpeaker(), phrases: [])
+        let helper = BenchHelper(board: board, log: log)
+        flow.carryOut = { helper.carryOut($0) }
+    }
+
+    /// One that runs, one that is paused and one that is done.
+    func startTimers() throws {
+        try board.start(name: "Heat block", duration: TimeSpan(12, .minutes))
+        let paused = try board.start(name: "Second wash, plate 2", duration: TimeSpan(95, .minutes))
+        board.pause(paused)
+        try board.start(name: "Spin", duration: TimeSpan(0.2, .seconds))
+    }
+
+    /// A run of the example, `steps` steps in.
+    func run(steps: Int = 0) throws -> UUID {
+        let id = try desk.start(example)
+        for _ in 0..<steps { try desk.next(id) }
+        return id
+    }
+
+    /// The view with everything it can ask for around it, the way `BenchsideApp` and `RootView` do it.
+    func around(_ view: some View) -> AnyView {
+        AnyView(
+            view
+                .environment(stocks).environment(locations).environment(pipettes).environment(tubes).environment(mixes)
+                .environment(profile).environment(voices).environment(log).environment(topics).environment(week)
+                .environment(protocols).environment(desk).environment(inbox).environment(dayBook).environment(leaving)
+                .environment(shelf).environment(board)
+                .tint(Look.accent)
+                // Every drawing is in its place at once, so two runs give the same picture.
+                .environment(\.littleMovements, false)
+                .defaultAppStorage(defaults))
+    }
+}

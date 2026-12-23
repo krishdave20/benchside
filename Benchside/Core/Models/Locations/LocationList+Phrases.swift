@@ -23,6 +23,35 @@ extension LocationList {
         }
     }
 
+    /// Saved names that sound or look much like the words, best first, for when nothing matches.
+    /// Only ever offered, never used: "box B" is one letter from "box A".
+    func close(to phrase: String) -> [Location] {
+        let said = Self.words(phrase).joined()
+        guard said.count > 1 else { return [] }
+        let near = all.compactMap { location -> (Location, Int)? in
+            let name = Self.words(location.name).joined()
+            let steps = Self.steps(from: said, to: name)
+            return steps <= max(1, min(said.count, name.count) / 4) ? (location, steps) : nil
+        }
+        return near.sorted { $0.1 < $1.1 }.prefix(3).map(\.0)
+    }
+
+    /// How many letters have to be changed, added or taken out to get from one to the other.
+    private static func steps(from a: String, to b: String) -> Int {
+        let b = Array(b)
+        var row = Array(0...b.count)
+        for (i, letter) in a.enumerated() {
+            var corner = row[0]
+            row[0] = i + 1
+            for j in b.indices {
+                let change = corner + (letter == b[j] ? 0 : 1)
+                corner = row[j + 1]
+                row[j + 1] = min(change, row[j] + 1, row[j + 1] + 1)
+            }
+        }
+        return row[b.count]
+    }
+
     /// True for the location itself and for anything inside it, however deep.
     func contains(_ id: UUID?, in outer: UUID) -> Bool { path(to: id).contains { $0.id == outer } }
 

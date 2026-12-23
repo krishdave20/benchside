@@ -14,6 +14,7 @@ struct StocksView: View {
     @State private var looking: Stock?
     @State private var offer: UndoOffer?
     @State private var showsLocations = false
+    @State private var page: ShelfPage?
     @State private var line = Int.random(in: 1...5)
 
     var body: some View {
@@ -38,6 +39,7 @@ struct StocksView: View {
         .animation(reduceMotion ? nil : .snappy, value: order)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { more } }
         .navigationDestination(isPresented: $showsLocations) { LocationsView() }
+        .shelfPages($page, lexicon: lexicon)
         .offersUndo($offer)
         .sheet(item: $editing) { draft in StockEditor(draft: draft, deleted: { offer = $0 }) }
         .sheet(item: $looking) { WhereIsIt(name: $0.name, place: $0.place) }
@@ -49,6 +51,7 @@ struct StocksView: View {
                 ForEach(ShelfOrder.allCases, id: \.self) { Text(Copy.text("stock.order.\($0.rawValue)")).tag($0) }
             }
             Button(Copy.text("place.title"), systemImage: "mappin.and.ellipse") { showsLocations = true }
+            ShelfPageButtons(page: $page)
         } label: {
             Image(systemName: "ellipsis.circle").frame(minWidth: 44, minHeight: 44)
         }

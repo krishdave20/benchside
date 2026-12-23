@@ -29,7 +29,20 @@ struct DayPlan: Hashable, Codable, Sendable {
         var isHandsOn: Bool
     }
 
+    /// What someone said about one thing to get ready.
+    struct PrepAnswer: Hashable, Codable, Sendable {
+        /// Nil keeps the suggested time.
+        var at: Date?
+        /// Ready, or not needed.
+        var isSettled = false
+    }
+
     var startsAt: Date
+    /// When they want to be gone, in minutes after midnight. Optional, like everything added since the
+    /// first version, so a plan saved before it still reads.
+    var leave: Int?
+    /// By `PrepPlanner.Need.id`. For this day only.
+    var prep: [String: PrepAnswer]?
     var lunch: Lunch? = Lunch(start: 12 * 60, minutes: 30)
     var items: [Item] = []
     /// By step, and kept from day to day, so nobody is asked twice.
@@ -57,10 +70,19 @@ struct DayPlan: Hashable, Codable, Sendable {
     mutating func roll(to now: Date, calendar: Calendar = .current) {
         guard startsAt < calendar.startOfDay(for: now) else { return }
         startsAt = now
+        prep = nil
         for index in items.indices {
             items[index].notBefore = nil
             items[index].run = nil
         }
+    }
+
+    /// How far the plan runs past the time to leave. Nil if it does not, or if none is set.
+    func pastLeaving(from start: Date, to end: Date, calendar: Calendar = .current) -> Int? {
+        guard let leave, end > start,
+            let time = calendar.date(bySettingHour: leave / 60, minute: leave % 60, second: 0, of: start), end > time
+        else { return nil }
+        return Int(end.timeIntervalSince(max(time, start)).rounded(.up))
     }
 
     // MARK: Times

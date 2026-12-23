@@ -4,6 +4,7 @@ import SwiftUI
 /// waiting, so color is not needed to tell them apart. The list under it says the same in words.
 struct DayChart: View {
     let day: DayBook.Day
+    let prep: PrepPlanner.Plan
     @ScaledMetric(relativeTo: .caption) private var labelHeight = 18
     private let laneHeight: CGFloat = 26
 
@@ -15,6 +16,8 @@ struct DayChart: View {
                 .accessibilityElement()
                 .accessibilityLabel(Copy.text("plan.chart"))
             Text(Copy.text("plan.legend")).font(.footnote).foregroundStyle(Look.faintInk)
+            if hasMeetings { Text(Copy.text("calendar.plan.legend")).font(.footnote).foregroundStyle(Look.faintInk) }
+            if !prep.groups.isEmpty { Text(Copy.text("prep.legend")).font(.footnote).foregroundStyle(Look.faintInk) }
         }
         .sketchCard()
         // Larger names would cover the bars. The list below grows with every size.
@@ -29,6 +32,7 @@ struct DayChart: View {
             let band = CGRect(x: x(lunch.lowerBound), y: labelHeight, width: x(lunch.upperBound) - x(lunch.lowerBound), height: size.height)
             context.fill(Path(band), with: .color(Look.highlighter.opacity(0.45)))
         }
+        draw(day.shownMeetings, in: size, top: labelHeight, &context, x: x)
         for tick in hours(room: size.width) {
             let at = x(Int(tick.timeIntervalSince(day.start)))
             var line = Path()
@@ -53,6 +57,14 @@ struct DayChart: View {
                     context.fill(Path(bar), with: .color(Look.accent))
                 }
                 context.stroke(Path(whole), with: .color(Look.ink), lineWidth: 2)
+            }
+            for item in prep.groups.flatMap(\.self) where item.need.job == row.id {
+                let at = min(max(x(item.at), 6), size.width - 6)
+                var flag = Path()
+                flag.addLines([CGPoint(x: at - 6, y: lane - 9), CGPoint(x: at + 6, y: lane - 9), CGPoint(x: at, y: lane + 1)])
+                flag.closeSubpath()
+                context.fill(flag, with: .color(Look.highlighter))
+                context.stroke(flag, with: .color(Look.ink), lineWidth: 1.5)
             }
         }
     }

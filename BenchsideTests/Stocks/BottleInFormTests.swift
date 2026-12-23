@@ -156,4 +156,11 @@ struct BottleInFormTests {
             }
         }
     }
+
+    /// A calculator takes a bottle by its unit, so every mass per volume on a label has to be there.
+    @Test func everyMassUnitOnALabelCanBeUsed() {
+        for unit in LabelConcentration.Unit.allCases where unit.rawValue.hasSuffix("L") {
+            #expect(UnitChoice.massConcentrations.contains { $0.symbol == unit.rawValue }, "\(unit.rawValue)")
+        }
+    }
 }

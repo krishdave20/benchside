@@ -1,6 +1,7 @@
 import Foundation
 
-/// A divider in the Notebook. It holds sessions, and can hold smaller topics, but no deeper.
+/// A divider in the Notebook. It holds sessions and notes, and can hold smaller topics, but no
+/// deeper.
 ///
 /// A session keeps the id of its topic, so a new name shows everywhere.
 struct Topic: Identifiable, Hashable, Codable, Sendable {

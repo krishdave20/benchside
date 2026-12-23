@@ -20,7 +20,11 @@ struct ThingRules: Sendable {
         ("have i got", .find), ("what is inside", .find), ("what's inside", .find), ("what is in", .find),
         ("what's in", .find), ("whats in", .find), ("look for", .find), ("find me", .find), ("find", .find),
         ("show me", .open), ("open", .open),
-    ]
+    ] + spotOpenings.map { ($0, .find) }
+    /// "What's the next free spot in box A?" The longer ones come first here too.
+    private static let spotOpenings = ["what's the ", "whats the ", "what is the ", "the ", ""].flatMap { lead in
+        ["next", "first"].flatMap { next in ["free", "empty"].map { "\(lead)\(next) \($0)" } }
+    }
     /// These belong to other features, and a request about them is not about a bottle.
     private static let others: Set = [
         "timer", "timers", "alarm", "countdown", "note", "notes", "reminder", "protocol", "protocols", "step", "steps",
@@ -34,6 +38,7 @@ struct ThingRules: Sendable {
     private static let pronouns: Set = ["it", "that", "this", "them", "these", "those", "one", "everything", "out"]
 
     func parse(_ utterance: Utterance) -> Utterance.Result? {
+        if let request = LabRules(days: days).parse(utterance) { return (.thing(request), []) }
         let all = utterance.trimmed
         guard let (opening, action) = Self.openings.first(where: { utterance.starts(with: $0.0) }) else { return nil }
         let words = all.map(\.word)
@@ -57,7 +62,10 @@ struct ThingRules: Sendable {
             guard takeConcentration(from: &rest, into: &request, &issues) else { return nil }
         }
         let isBottle = rest.contains { Self.bottleWords.contains($0.word) }
-        let isLocation = rest.contains { Self.locationWords.contains($0.word) }
+        // "Move the kan to the next free spot" is about the kan.
+        let thing = action == .change || action == .make
+            ? Self.split(rest, at: ["to", "as", "in", "into", "inside", "on"]).0 : rest
+        let isLocation = thing.contains { Self.locationWords.contains($0.word) }
         request.kind = isBottle ? .stock : isLocation ? .location : nil
 
         let fits = switch action {
@@ -120,6 +128,12 @@ struct ThingRules: Sendable {
     }
 
     private func find(_ request: inout ThingRequest, _ rest: [Token], _ opening: String) -> Bool {
+        if Self.spotOpenings.contains(opening) {
+            request.kind = .location
+            request.name = "next free"
+            request.details[.location] = Self.split(rest, at: ["in", "inside", "of", "on"]).1.flatMap { Self.name($0) }.map { .words($0) }
+            return true
+        }
         if opening.hasSuffix(" in") || opening.hasSuffix(" inside") {
             request.kind = .location
             return named(&request, rest)
@@ -179,7 +193,7 @@ struct ThingRules: Sendable {
 
     /// The words as heard, without articles around them. "Bottle" is not part of a name, unless
     /// the person said that it is, as in "called media bottle".
-    private static func name(_ tokens: [Token], keepsNouns: Bool = false) -> String? {
+    static func name(_ tokens: [Token], keepsNouns: Bool = false) -> String? {
         var words = tokens[...]
         if !keepsNouns { words = words.filter { !bottleWords.contains($0.word) && !locationWords.contains($0.word) }[...] }
         while let first = words.first, articles.contains(first.word) { words = words.dropFirst() }

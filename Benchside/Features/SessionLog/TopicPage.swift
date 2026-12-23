@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One topic: the smaller topics in it, and its sessions.
+/// One topic: the smaller topics in it, its sessions and its notes. A note from one of the sessions
+/// is listed once, with the other notes.
 struct TopicPage: View {
     let id: Topic.ID
     @State private var editing: TopicDraft?
@@ -11,6 +12,8 @@ struct TopicPage: View {
     var body: some View {
         let inner = topics.list.topics(in: id)
         let sessions = topics.sessions(in: id)
+        let notes = topics.notes(in: id)
+        let counts = topics.noteCounts
         List {
             if let parent = topics.list.parent(of: id) {
                 Label(parent.name, systemImage: "bookmark").font(.headline).foregroundStyle(Look.faintInk)
@@ -19,16 +22,17 @@ struct TopicPage: View {
             }
             ForEach(Array(inner.enumerated()), id: \.element.id) { index, topic in
                 NavigationLink(value: NotebookPage.topic(topic.id)) {
-                    Label(topic.name, systemImage: "bookmark.fill")
-                        .font(.system(.title3, design: .rounded, weight: .semibold))
-                        .badge(topics.sessions(in: topic.id).count)
-                        .frame(minHeight: 44)
+                    NotebookLine(
+                        name: topic.name, symbol: "bookmark.fill",
+                        detail: SessionText().contents(topics.sessions(in: topic.id).count, notes: counts[topic.id] ?? 0))
                 }
                 .onSheet(row: index, of: inner.count)
             }
-            if !inner.isEmpty, !sessions.isEmpty { SheetTitle("topic.sessions") }
+            if !(inner.isEmpty && notes.isEmpty), !sessions.isEmpty { SheetTitle("topic.sessions") }
             SessionRows(sessions: sessions)
-            if inner.isEmpty, sessions.isEmpty {
+            if !notes.isEmpty { SheetTitle("home.notes") }
+            NoteRows(notes: notes)
+            if inner.isEmpty, sessions.isEmpty, notes.isEmpty {
                 Text(Copy.text("topic.nothing")).foregroundStyle(Look.faintInk).onPage()
             }
         }
@@ -49,7 +53,7 @@ struct TopicPage: View {
                 if !topics.list.canMerge(id).isEmpty {
                     Button(Copy.text("topic.merge"), systemImage: "arrow.triangle.merge") { isMerging = true }
                 }
-                // No question first. Every session stays, and Undo brings the topic back.
+                // No question first. Every session and note stays, and Undo brings the topic back.
                 Button(Copy.text("topic.delete"), systemImage: "trash", role: .destructive) {
                     topics.remove(id)
                     dismiss()
@@ -59,14 +63,24 @@ struct TopicPage: View {
     }
 }
 
-/// Sessions in no topic.
+/// Sessions and notes in no topic.
 struct LoosePages: View {
     @Environment(TopicBook.self) private var topics
 
     var body: some View {
-        List { SessionRows(sessions: topics.loose) }
-            .notebookList()
-            .navigationTitle(Copy.text("topic.loose"))
+        let sessions = topics.loose
+        let notes = topics.notes(in: nil)
+        List {
+            if !sessions.isEmpty, !notes.isEmpty { SheetTitle("topic.sessions") }
+            SessionRows(sessions: sessions)
+            if !notes.isEmpty { SheetTitle("home.notes") }
+            NoteRows(notes: notes)
+            if sessions.isEmpty, notes.isEmpty {
+                Text(Copy.text("topic.nothing")).foregroundStyle(Look.faintInk).onPage()
+            }
+        }
+        .notebookList()
+        .navigationTitle(Copy.text("topic.loose"))
     }
 }
 
@@ -91,7 +105,7 @@ struct TopicLine: View {
     @Environment(TopicBook.self) private var topics
 
     var body: some View {
-        content.sheet(isPresented: $isPicking) { TopicPicker(session: session.id) }
+        content.sheet(isPresented: $isPicking) { SessionTopicPicker(id: session.id) }
     }
 
     @ViewBuilder private var content: some View {

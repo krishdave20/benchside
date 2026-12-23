@@ -5,11 +5,13 @@ import Observation
 @MainActor @Observable final class DayBook {
     private(set) var plan: DayPlan
     private let library: ItemKeeper<SavedProtocol>
-    private let desk: ProtocolDesk
+    let desk: ProtocolDesk
     private let board: any TimerLooking
     private let defaults: UserDefaults
-    private let now: () -> Date
+    let now: () -> Date
     private static let key = "day.plan"
+    /// What is on the calendars the person ticked. Set once, by the app.
+    @ObservationIgnored var calendar: @MainActor () -> [PlanMeeting] = { [] }
 
     init(
         library: ItemKeeper<SavedProtocol>, desk: ProtocolDesk, board: any TimerLooking,
@@ -50,6 +52,7 @@ import Observation
         let notBefore: Date?
         /// The timer of the step in hand, if it was started and is still on the board.
         var timer: TimerRun.ID?
+        var materials: [Material] = []
         /// Empty if it is done, or if a time is missing.
         var placed: [DayPlanner.Placed] = []
     }
@@ -59,16 +62,21 @@ import Observation
         let start: Date
         let rows: [Row]
         let plan: DayPlanner.Plan
+        /// Those left out too.
+        var meetings: [PlanMeeting] = []
 
         func date(_ seconds: Int) -> Date { start.addingTimeInterval(Double(seconds)) }
     }
+
+    /// What is in the plan, without any times.
+    var rows: [Row] { plan.items.compactMap(row) }
 
     /// The whole day as it looks at `date`. Nothing that has not begun is planned in the past, so a
     /// late start moves the rest by itself.
     func day(at date: Date) -> Day {
         // Whole minutes, so the times on screen do not flicker.
         let minute = Date(timeIntervalSinceReferenceDate: (date.timeIntervalSinceReferenceDate / 60).rounded(.down) * 60)
-        let rows = plan.items.compactMap(row)
+        let rows = rows
         let isRunning = rows.contains { if case .underWay = $0.state { true } else { false } }
         let start = isRunning ? minute : max(minute, plan.startsAt)
         let jobs = rows.compactMap { row -> DayPlanner.Job? in
@@ -86,15 +94,18 @@ import Observation
                 id: row.id, blocks: blocks, earliest: max(0, Int(earliest.timeIntervalSince(start).rounded(.up))),
                 isUnderWay: isUnderWay)
         }
-        let made = DayPlanner.plan(jobs, lunch: plan.lunch(from: start))
+        let meetings = Self.meetings(calendar(), from: start, rows: rows)
+        let made = DayPlanner.plan(jobs, lunch: plan.lunch(from: start), meetings: .init(meetings, from: start))
         return Day(
             start: start,
             rows: rows.map { row in
                 var row = row
                 row.placed = made.blocks(of: row.id)
                 return row
-            }, plan: made)
+            }, plan: made, meetings: meetings)
     }
+
+    func pastLeaving(_ day: Day) -> Int? { plan.pastLeaving(from: day.start, to: day.date(day.plan.end)) }
 
     /// Protocols that can be picked: the ones with steps.
     var choices: [SavedProtocol] { library.items.filter { !$0.content.steps.isEmpty }.byName }
@@ -107,17 +118,18 @@ import Observation
             let left = run.run.isEnded ? [] : run.run.steps.filter { !$0.isSettled }.map(\.step)
             return Row(
                 id: item.id, name: run.name, state: run.run.isEnded ? .done : .underWay(run.id), steps: left,
-                missing: plan.missing(left), notBefore: nil, timer: timer(run)?.id)
+                missing: plan.missing(left), notBefore: nil, timer: timer(run)?.id,
+                materials: run.run.original.materials)
         }
         guard let saved = library[item.protocolID] else { return nil }
         let steps = saved.content.steps
         return Row(
             id: item.id, name: saved.content.name, state: .waiting, steps: steps, missing: plan.missing(steps),
-            notBefore: item.notBefore)
+            notBefore: item.notBefore, materials: saved.content.materials)
     }
 
     /// What is left on the timer of the step in hand, in seconds. Nil if it has none running.
-    private func timeLeft(_ id: UUID, at date: Date) -> Int? {
+    func timeLeft(_ id: UUID, at date: Date) -> Int? {
         guard let timer = desk[id].flatMap(timer) else { return nil }
         if timer.phase(at: date) == .finished { return 0 }
         return timer.estimatedFinish(at: date).map { Int($0.timeIntervalSince(date).rounded(.up)) }

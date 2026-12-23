@@ -936,6 +936,28 @@
         }
       }
     },
+    "news.ahead": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A plan that looks ahead"
+          }
+        }
+      }
+    },
+    "news.ahead.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan my day tells you when to get ice or start the heat block, what fits in a wait, and what you are making twice. It can also remind you the night before to thaw something, if you ask it to."
+          }
+        }
+      }
+    },
     "news.book": {
       "extractionState": "manual",
       "localizations": {
@@ -976,6 +998,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tell Erlen about your bottles: add one, move it, or ask where it is."
+          }
+        }
+      }
+    },
+    "news.boxes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A spot for every tube"
+          }
+        }
+      }
+    },
+    "news.boxes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put a box in a freezer, set its rows and columns, and tap the spot where each bottle sits. For a location you already have, edit it and pick what it is."
+          }
+        }
+      }
+    },
+    "news.calendars": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans that know about seminar"
+          }
+        }
+      }
+    },
+    "news.calendars.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on calendars in Settings, My lab, and Plan my day works around your meetings. Lab meetings can come from a calendar too. Erlen reads the ones you tick, on this phone only."
           }
         }
       }
@@ -1024,6 +1090,50 @@
         }
       }
     },
+    "news.filing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A place for every note"
+          }
+        }
+      }
+    },
+    "news.filing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes can go in topics, and sort by topic or kind. The Notebook has pages for Sessions, Notes, Lab meeting and My stocks. The Bench tab shows what is coming up."
+          }
+        }
+      }
+    },
+    "news.following": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hands full? Just say next"
+          }
+        }
+      }
+    },
+    "news.following.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a protocol and talk your way through it: next, go back, read me the step, start the timer. Nothing is marked done unless you say so."
+          }
+        }
+      }
+    },
     "news.hearing": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1152,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erlen catches more lab words and more ways of asking. When it could have been another number, he checks with you first."
+          }
+        }
+      }
+    },
+    "news.kits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thaws, kits and running low"
+          }
+        }
+      }
+    },
+    "news.kits.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count how often a bottle has been thawed, write down what you added to a kit and when, and keep a list of what is running low."
           }
         }
       }
@@ -1151,7 +1283,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My week is new in the Notebook tab. Turn your notes into talking points, practice them, and keep a list of questions for your PI. There is room for a brain dump too."
+            "value": "New in the Notebook tab. Turn your notes into talking points, practice them, and list questions for your PI. There is room for a brain dump too."
           }
         }
       }

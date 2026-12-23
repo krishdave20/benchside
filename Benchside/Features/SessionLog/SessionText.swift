@@ -21,6 +21,12 @@ struct SessionText {
         Copy.text("\(key).\(count == 1 ? "one" : "other")", String(count))
     }
 
+    /// "2 sessions, 5 notes". Without notes it says only the sessions, even if there are none.
+    func contents(_ sessions: Int, notes: Int) -> String {
+        [sessions > 0 || notes == 0 ? count("topic.sessions", sessions) : nil, notes > 0 ? count("topic.notes", notes) : nil]
+            .compactMap(\.self).joined(separator: ", ")
+    }
+
     /// The time, with the day in front if it was not today.
     func moment(_ date: Date, now: Date = .now) -> String {
         Calendar.current.isDate(date, inSameDayAs: now)

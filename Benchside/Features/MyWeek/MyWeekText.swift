@@ -1,6 +1,6 @@
 import Foundation
 
-/// Words for My week.
+/// Words for meetings, questions, to-dos and the rest of `MyWeek`.
 struct MyWeekText {
     var mentor = Mentor.pi
     var sessions = SessionText()
