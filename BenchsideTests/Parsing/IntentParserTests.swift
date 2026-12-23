@@ -21,7 +21,7 @@ import Testing
         let covered = Set(Self.phrases.map(\.intent))
         #expect(covered == [
             "startTimer", "startNamedTimer", "calculate", "note", "correct", "command", "startProtocol",
-            "timeLeft", "stopTimer", "repeatCalculation", "remind", "unrecognized",
+            "timeLeft", "stopTimer", "repeatCalculation", "remind", "unrecognized", "jot", "readQuestions",
         ])
         let commands = Set(Self.phrases.compactMap { $0.expect["command"] })
         #expect(commands == Set(RunCommand.allCases.map(\.rawValue)))

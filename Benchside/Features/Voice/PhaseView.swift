@@ -60,7 +60,7 @@ struct PhaseView: View {
             message(spoken.line(for: flow.conversation.phase) ?? "", detail: name.map { TimerText().name($0) })
             Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
         case .askingNote:
-            message(spoken.line(for: flow.conversation.phase) ?? "")
+            message(spoken.line(for: flow.conversation) ?? "")
             Button(Copy.text("confirm.cancel")) { flow.cancel() }.buttonStyle(InkButtonStyle())
         case .thing(.ask(let question)): ThingQuestionView(flow: flow, question: question)
         case .thing(.confirm(let proposal)): message(proposal.readBack)

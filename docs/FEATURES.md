@@ -277,7 +277,10 @@ full. It is never the only way to do something.
      takes the last timer or note back. A long step is read in parts, with "go on" for the next.
      "Say that again" also repeats what he said without being asked. "Okay" is never a yes. "Remind
      me in 40 minutes to check the plates" sets a timer with that name. Outside a session, a
-     microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. Not yet:
+     microphone in the top bar of Timers, Protocols and Notebook opens for one exchange. "Ask my
+     PI if 30 minutes is enough" and "brain dump" save the words exactly as heard, and nothing in
+     them is acted on or answered. "What do I need to ask my PI?" reads the open questions, three
+     at a time. Not yet:
      interrupting him while he talks, and reminders that repeat.
    - Two recognizers listen. What only one of them understood is asked about. On 40 phrases nobody
      tuned on, in four synthetic voices, 89 of 160 quiet clips and 62 of 160 noisy ones came out

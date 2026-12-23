@@ -7,6 +7,7 @@ import Foundation
 
     private let board: TimerBoard
     private let log: SessionLog
+    let week: (any WeekTalking)?
     private let now: () -> Date
     private let pickLine: () -> Int
     private let intents = IntentText()
@@ -15,11 +16,12 @@ import Foundation
     private(set) var takeBack: (@MainActor () -> Conversation.Reply)?
 
     init(
-        board: TimerBoard, log: SessionLog, now: @escaping () -> Date = { .now },
+        board: TimerBoard, log: SessionLog, week: (any WeekTalking)? = nil, now: @escaping () -> Date = { .now },
         pickLine: @escaping () -> Int = { .random(in: 1...BenchHelper.startedLines) }
     ) {
         self.board = board
         self.log = log
+        self.week = week
         self.now = now
         self.pickLine = pickLine
     }
@@ -43,11 +45,19 @@ import Foundation
         case .command(.resume): return resume()
         case .note(let text):
             guard let id = log.writeNote(text) else { return nil }
-            takeBack = { [log] in .init(Copy.text(log.remove(id) ? "kept.undone" : "kept.changed")) }
+            takesBack(note: id)
             return .init(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
+        case .jot(let kind, let text): return jot(kind, text)
+        case .readQuestions: return readQuestions()
         default: return nil
         }
     }
+
+    func takesBack(note id: LogEntry.ID) {
+        takeBack = { [log] in .init(Copy.text(log.remove(id) ? "kept.undone" : "kept.changed")) }
+    }
+
+    var savingWarning: String? { log.isNotSaved ? Copy.text("protocol.notice.notSaved") : nil }
 
     /// A reminder is a timer with the thing to do as its name, so it rings and shows like any other.
     /// Nil if it repeats, which timers can't do.

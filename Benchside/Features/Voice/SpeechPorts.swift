@@ -55,6 +55,8 @@ enum Wait: CaseIterable, Sendable {
     case noSpeech
     /// A pause after some words, taken as the end.
     case silence
+    /// The same during a brain dump, where people stop to think.
+    case thinking
     /// The time to object after a read-back.
     case sayNo
     /// The recognizer finishing its last transcript.
@@ -70,6 +72,7 @@ enum Wait: CaseIterable, Sendable {
         switch self {
         case .noSpeech: .seconds(6)
         case .silence: .seconds(1.5)
+        case .thinking: .seconds(4)
         case .sayNo: .seconds(4)
         case .finalTranscript: .seconds(3)
         case .longest: .seconds(55)

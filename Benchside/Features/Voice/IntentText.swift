@@ -65,6 +65,8 @@ struct IntentText {
         case .calculate(let request):
             return calculations.title(request.kind, reagent: request.reagent?.canonical)
         case .note(let text): return Copy.text("understood.note", text.isEmpty ? "..." : text)
+        case .jot(let kind, let text): return Copy.text("understood.\(kind.rawValue)", text)
+        case .readQuestions: return Copy.text("understood.readQuestions")
         case .correct(let text): return text
         case .command(let command):
             return capitalized(Copy.text("command.\(command.rawValue)"))
@@ -85,7 +87,8 @@ struct IntentText {
     /// Why nothing happened. Each line has to be true for this version of the app.
     func notBuilt(_ intent: Intent) -> String {
         switch intent {
-        case .note: Copy.text("later.notes")
+        case .note, .jot: Copy.text("later.notes")
+        case .readQuestions: Copy.text("later.protocols")
         case .startProtocol: Copy.text("later.protocols")
         case .remind: Copy.text("later.reminders")
         case .calculate: Copy.text("later.masterMix")

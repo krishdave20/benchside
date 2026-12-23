@@ -5160,6 +5160,39 @@
           }
         }
       }
+    },
+    "understood.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question: %@"
+          }
+        }
+      }
+    },
+    "understood.dump" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brain dump: %@"
+          }
+        }
+      }
+    },
+    "understood.readQuestions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the questions"
+          }
+        }
+      }
     }
   }
 }

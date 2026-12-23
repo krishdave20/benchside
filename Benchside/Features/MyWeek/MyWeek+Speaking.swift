@@ -22,3 +22,8 @@ extension MyWeek: SpokenUpdateSource {
     /// The open questions in the order of the list, word for word, for reading out one by one.
     func openQuestionsWordForWord() -> [String] { openQuestions.map(\.words) }
 }
+
+extension MyWeek: WeekTalking {
+    var mentorName: String { MyWeekText(mentor: mentor).mentorName }
+    @discardableResult func addQuestion(_ words: String) -> LogEntry.ID? { addQuestion(words, during: nil) }
+}

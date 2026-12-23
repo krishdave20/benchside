@@ -236,7 +236,7 @@ import Observation
     func present(turnsLeft: Int) async {
         doWhatWasAsked()
         if alwaysNeedsYes() || wasCalled { conversation.requireYes() }
-        if !isSilent, let line = spokenText.line(for: conversation.phase) {
+        if !isSilent, let line = spokenText.line(for: conversation) {
             spokeUp = nil
             activity = .speaking
             await speaker.speak(line)
@@ -337,7 +337,7 @@ import Observation
                     // The first sound of a "no" stops the clock. It does not wait for the word.
                     window = nil
                     conversation.requireYes()
-                    startTimer(.silence) { $0.finishListening() }
+                    startTimer(conversation.jot == .dump ? .thinking : .silence) { $0.finishListening() }
                 }
                 if transcript.isFinal { break }
             }

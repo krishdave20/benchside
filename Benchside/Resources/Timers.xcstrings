@@ -1056,6 +1056,83 @@
           }
         }
       }
+    },
+    "said.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved for %1$@: \"%2$@\"."
+          }
+        }
+      }
+    },
+    "said.dump": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved, word for word. It can be sorted later."
+          }
+        }
+      }
+    },
+    "said.question.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's the question?"
+          }
+        }
+      }
+    },
+    "said.dump.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go ahead, in any order. A long pause ends it."
+          }
+        }
+      }
+    },
+    "said.questions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ questions for %1$@."
+          }
+        }
+      }
+    },
+    "said.questions.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One question for %1$@."
+          }
+        }
+      }
+    },
+    "said.questions.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open questions for %@."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

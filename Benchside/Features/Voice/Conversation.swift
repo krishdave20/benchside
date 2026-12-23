@@ -100,10 +100,15 @@ struct Conversation {
     let parser: IntentParser
     /// Changed only here and in `ThingStep.swift`.
     var phase: Phase = .idle {
-        didSet { if !isWaiting, !isReady { isReplacing = false } }
+        didSet {
+            if !isWaiting, !isReady { isReplacing = false }
+            if phase != .askingNote { jot = nil }
+        }
     }
     /// The timer or note that came after the last calculation. "No, fifteen" is about that one.
     var lastDone: LastDone?
+    /// What the words that are waited for in `askingNote` are for. Nil for an ordinary note.
+    private(set) var jot: Jot?
     /// What waits for an answer takes the place of `lastDone`.
     var isReplacing = false
     /// The last calculation that was done. "Make that eighty" and "same again" refer to it.
@@ -182,6 +187,8 @@ struct Conversation {
     /// may start without a yes.
     mutating func doubt() {
         requireYes()
+        // The words were kept as they are, and "scratch that" takes them back.
+        if case .ready(.jot) = phase { return }
         if case .ready(let intent) = phase { phase = .suggested(Suggestion(intent: intent, issues: [])) }
     }
 
@@ -228,7 +235,7 @@ struct Conversation {
             if !isTakingNote || [.reject, .cancel, .undo].contains(command) { return hear(command, parsed) }
         }
         if isTakingNote {
-            phase = .ready(.note(transcript))
+            phase = .ready(jot.map { .jot($0, transcript) } ?? .note(transcript))
             return .changed
         }
         if case .correct(let text) = parsed.intent {
@@ -346,6 +353,10 @@ struct Conversation {
         case .unrecognized(let text):
             if case .asking = phase { markUnclear() } else { phase = .notice(.notUnderstood(text)) }
         case .startTimer, .startNamedTimer, .note, .timeLeft, .stopTimer, .remind: suggest(parsed)
+        case .jot(let kind, let text):
+            guard text.isEmpty else { return phase = .ready(parsed.intent) }
+            ask(for: kind)
+        case .readQuestions: phase = .ready(parsed.intent)
         // Always read back before anything changes, so nothing has to be asked first.
         case .thing(let request): phase = .thing(.plan(request))
         case .startProtocol(let name):
@@ -355,6 +366,11 @@ struct Conversation {
     }
 
     // MARK: Timers and notes
+
+    mutating func ask(for kind: Jot) {
+        phase = .askingNote
+        jot = kind
+    }
 
     /// These can be undone, so what was heard clearly needs no yes. Doubt still does.
     private mutating func suggest(_ parsed: ParsedIntent) {

@@ -4,6 +4,11 @@ struct SpokenText {
 
     private var calculations: CalculationText { intents.calculations }
 
+    func line(for conversation: Conversation) -> String? {
+        if let jot = conversation.jot { return Copy.text("said.\(jot.rawValue).ask") }
+        return line(for: conversation.phase)
+    }
+
     /// Nil when there is nothing worth saying.
     func line(for phase: Conversation.Phase) -> String? {
         switch phase {

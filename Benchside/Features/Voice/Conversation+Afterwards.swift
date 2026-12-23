@@ -13,7 +13,7 @@ extension Conversation {
         case .remind(let reminder):
             guard case .after(let time) = reminder.when else { return lastDone = LastDone(intent: intent, canReplace: false) }
             lastDone = LastDone(intent: .startNamedTimer(name: reminder.text, duration: time), canReplace: canReplace)
-        case .startNamedTimer, .startTimer, .note: lastDone = LastDone(intent: intent, canReplace: canReplace)
+        case .startNamedTimer, .startTimer, .note, .jot: lastDone = LastDone(intent: intent, canReplace: canReplace)
         default: break
         }
     }
@@ -36,6 +36,7 @@ extension Conversation {
                 phase = .askingTime(name: name, wasUnclear: true)
             }
         case .note: phase = .askingNote
+        case .jot(let kind, _): ask(for: kind)
         default:
             phase = .notice(.nothingToCorrect)
             return true
