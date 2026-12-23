@@ -37,24 +37,28 @@ struct NotebookView: View {
     var body: some View {
         NavigationStack {
             List {
-                LogNotice().listRowBackground(Look.card)
-                Section {
-                    NavigationLink(value: NotebookPage.notes) {
-                        Label(Copy.text("home.notes"), systemImage: "pencil")
-                            .badge(log.notes.count)
-                            .frame(minHeight: 44)
+                LogNotice().onPage()
+                NavigationLink(value: NotebookPage.notes) {
+                    Label {
+                        Text(Copy.text("home.notes")).font(.system(.title3, design: .rounded, weight: .semibold))
+                    } icon: {
+                        Image(systemName: "pencil").foregroundStyle(Look.accent)
                     }
+                    .badge(log.notes.count)
+                    .frame(minHeight: 44)
                 }
-                .listRowBackground(Look.card)
+                .onSheet()
                 if let session = log.current {
-                    Section(Copy.text("notebook.now")) { row(session) }.listRowBackground(Look.card)
+                    SheetTitle("notebook.now")
+                    row(session).onSheet()
                 }
                 if !log.past.isEmpty {
-                    Section(Copy.text("home.past")) { ForEach(log.past) { row($0) } }.listRowBackground(Look.card)
+                    SheetTitle("home.past")
+                    ForEach(Array(log.past.enumerated()), id: \.element.id) { index, session in
+                        row(session).onSheet(row: index, of: log.past.count)
+                    }
                 } else if !log.isInSession {
-                    EmptyPage(name: "notebook", labware: .plate)
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
+                    EmptyPage(name: "notebook", labware: .plate).frame(maxWidth: .infinity).onPage()
                 }
             }
             .notebookList()
@@ -101,7 +105,7 @@ struct NotesView: View {
             if log.notes.isEmpty {
                 EmptyPage(name: "notes", labware: .clipboard)
                     .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
+                    .onPage()
             }
             if !log.notes.isEmpty {
                 Picker(Copy.text("notes.show"), selection: $tag) {
@@ -109,12 +113,15 @@ struct NotesView: View {
                     ForEach(Note.Tag.allCases, id: \.self) { Text(Copy.text("note.tag.\($0.rawValue)")).tag(Optional($0)) }
                 }
                 .tint(Look.accent)
-                .listRowBackground(Look.card)
+                .onSheet()
             }
             if shown.isEmpty, !log.notes.isEmpty {
-                Text(Copy.text("notes.none")).foregroundStyle(Look.faintInk).listRowBackground(Look.card)
+                Text(Copy.text("notes.none")).foregroundStyle(Look.faintInk).onPage()
             }
-            ForEach(shown) { EntryRow(entry: $0, showsDay: true) }.listRowBackground(Look.card)
+            if !shown.isEmpty { SheetTitle(tag.map { "note.tag.\($0.rawValue)" } ?? "notes.all") }
+            ForEach(Array(shown.enumerated()), id: \.element.id) { index, entry in
+                EntryRow(entry: entry, showsDay: true).onSheet(row: index, of: shown.count)
+            }
         }
         .notebookList()
         .navigationTitle(Copy.text("home.notes"))
@@ -157,11 +164,16 @@ private struct EmptyPage: View {
     }
 }
 
-extension View {
-    func notebookList() -> some View {
-        foregroundStyle(Look.ink)
-            .scrollContentBackground(.hidden)
-            .background { PageBackground() }
-            .undoBar()
+/// A heading between two sheets.
+struct SheetTitle: View {
+    let key: String
+    init(_ key: String) { self.key = key }
+
+    var body: some View {
+        Text(Copy.text(key)).font(Look.title(.title2)).accessibilityAddTraits(.isHeader).onPage()
     }
+}
+
+extension View {
+    func notebookList() -> some View { inkList().undoBar() }
 }

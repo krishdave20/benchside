@@ -8,19 +8,23 @@ struct SessionView: View {
     @State private var name = ""
     @Environment(SessionLog.self) private var log
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let text = SessionText()
 
     var body: some View {
         List {
             if let session = log[id] {
-                Section { SessionCounts(session: session) }.listRowBackground(Look.card)
-                Section(Copy.text("session.timeline")) {
-                    if session.entries.isEmpty { Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk) }
-                    ForEach(session.entries) { EntryRow(entry: $0) }
+                SessionCounts(session: session).onSheet()
+                SheetTitle("session.timeline")
+                if session.entries.isEmpty {
+                    Text(Copy.text("session.nothing")).foregroundStyle(Look.faintInk).onPage()
                 }
-                .listRowBackground(Look.card)
+                ForEach(Array(session.entries.enumerated()), id: \.element.id) { index, entry in
+                    EntryRow(entry: entry).onSheet(row: index, of: session.entries.count)
+                }
             }
         }
+        .animation(reduceMotion ? nil : .snappy, value: log[id]?.entries.count)
         .notebookList()
         .navigationTitle(log[id].map { $0.title ?? text.moment($0.startedAt) } ?? "")
         .navigationBarTitleDisplayMode(.inline)
