@@ -10,6 +10,7 @@ struct BenchsideApp: App {
     @State private var board: TimerBoard
     @State private var log: SessionLog
     @State private var stocks: ItemKeeper<Stock>
+    @State private var locations: LocationBook
     @State private var profile = ProfileKeeper()
     @State private var protocols: ItemKeeper<SavedProtocol>
     @State private var desk: ProtocolDesk
@@ -31,9 +32,13 @@ struct BenchsideApp: App {
             notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) })
         _log = State(initialValue: log)
         let stockStore = (try? ItemFile.stocks.container(inMemory: Self.isForScreenshots)).map { ItemStore<Stock>(container: $0) }
+        let stocks = ItemKeeper(store: stockStore)
+        _stocks = State(initialValue: stocks)
+        let places = (try? ItemFile.locations.container(inMemory: Self.isForScreenshots)).map { ItemStore<Location>(container: $0) }
+        // Everything that can be kept somewhere is listed here, so deleting a location reaches it.
+        _locations = State(initialValue: LocationBook(keeper: ItemKeeper(store: places), holders: [stocks]))
         let helper = BenchHelper(board: board, log: log)
         flow?.carryOut = { helper.carryOut($0) }
-        _stocks = State(initialValue: ItemKeeper(store: stockStore))
         let protocolStore = (try? ItemFile.protocols.container(inMemory: Self.isForScreenshots)).map { ItemStore<SavedProtocol>(container: $0) }
         let protocols = ItemKeeper(store: protocolStore)
         _protocols = State(initialValue: protocols)
@@ -49,8 +54,9 @@ struct BenchsideApp: App {
                     // Any screen under this one can ask for the shelf and the log, without each screen in
                     // between having to pass them on.
                     .environment(stocks)
-                    .environment(log)
+                    .environment(locations)
                     .environment(profile)
+                    .environment(log)
                     .environment(protocols)
                     .environment(desk)
                     .environment(board)

@@ -936,6 +936,28 @@
         }
       }
     },
+    "news.locations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where things are kept"
+          }
+        }
+      }
+    },
+    "news.locations.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a location once and pick it for any bottle. Labels in My stocks also have the date made and initials now."
+          }
+        }
+      }
+    },
     "news.protocols": {
       "extractionState": "manual",
       "localizations": {

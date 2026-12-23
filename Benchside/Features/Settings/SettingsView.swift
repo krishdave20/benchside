@@ -2,13 +2,17 @@ import Lexicon
 import SwiftUI
 
 enum SettingsPage: String, Identifiable {
-    case me, look, voice, about, features, news
+    case me, locations, look, voice, about, features, news
 
     var id: Self { self }
+
+    /// Locations has its name from its own page.
+    var title: String { Copy.text(self == .locations ? "place.title" : "settings.\(rawValue)") }
 
     var symbol: String {
         switch self {
         case .me: "person"
+        case .locations: "mappin.and.ellipse"
         case .look: "paintbrush"
         case .voice: "speaker.wave.2"
         case .about: "flask"
@@ -49,6 +53,7 @@ struct SettingsView: View {
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
                 case .me: MyNamePage()
+                case .locations: LocationsView()
                 case .look: LookPage()
                 case .voice: VoicePicker(voices: voices)
                 case .about: AboutErlen()
@@ -70,7 +75,7 @@ struct SettingsView: View {
     private func rows(_ pages: [SettingsPage]) -> some View { RuledRows(items: pages) { link($0) } }
 
     private func link(_ page: SettingsPage) -> some View {
-        NavigationLink(value: page) { InkRow(title: Copy.text("settings.\(page.rawValue)"), symbol: page.symbol, inset: 4) }
+        NavigationLink(value: page) { InkRow(title: page.title, symbol: page.symbol, inset: 4) }
     }
 }
 
@@ -78,7 +83,7 @@ struct SettingsView: View {
 private enum LabRow: Identifiable {
     case page(SettingsPage), tool(BenchTool)
 
-    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) }
+    static let all = [LabRow.page(.me)] + BenchTool.allCases.map { .tool($0) } + [.page(.locations)]
 
     var id: String {
         switch self {

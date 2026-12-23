@@ -62,6 +62,12 @@ boxes, kits and thaw counts. The person makes a location once and picks the same
 - A new one can be added from the picker. A name that is nearly the same offers the existing one.
 - Deleting a location never deletes what is in it.
 - Locations are managed in Settings, My lab.
+- Built for touch: the list, the picker, and a page for each location that shows what is in it. My
+  stocks uses them. Deleting an empty location offers Undo. Deleting one with something in it asks
+  first, and can move the things somewhere else.
+- `LocationBook` in Core holds the list. A new kind of thing joins by having a `location` (`Stored`)
+  and by being named in `BenchsideApp`.
+- The list opens from Settings, My lab, and from the menu in My stocks. Not yet: voice.
 
 ## Date made and initials (asked for by the user, 23 December 2026)
 
@@ -73,6 +79,8 @@ This is for stocks only.
   and stays on the phone.
 - Bottles saved before this have neither, and the app never guesses them.
 - The date helps tell two bottles apart. The app does not say when something has expired.
+- Built: `CalendarDay`, `Profile` and `ProfileKeeper` in Core. Until Settings can show the name, the
+  first initials typed on a bottle are remembered for the next one.
 
 ## More AI, never for calculations (asked for by the user, 23 December 2026)
 
@@ -190,12 +198,13 @@ full. It is never the only way to do something.
 The user approved all of these. Phase 0 unless marked. Build the first three first, in order.
 
 1. **My stocks.** Save your own bottles once: name, concentration, and an optional note such as
-   where it is kept. Calculators and voice then use your stock, and always show which one they
+   which prep it was. Calculators and voice then use your stock, and always show which one they
    used. With two bottles of the same thing, ask. Never guess a concentration.
    - Built for touch: a shelf on the Bench tab to add, change and delete bottles, kept on the
      phone only. Dilution, serial dilution and antibiotic calculators offer them. The person
      always picks, even from one. The bottle is named next to the field, over the number pad and
      in the result. Typing over the number, or choosing another antibiotic, lets go of it.
+     With no bottles saved, the calculators show nothing about them.
    - The antibiotic calculator matches names through the lexicon, so "Kan" is kanamycin. Only the
      whole name counts. A bottle in X or molar units is refused there, with the reason.
    - Not yet: voice. `StockLookup` in Core is ready for it. Enzyme units and ng/µL are not

@@ -2,23 +2,30 @@ import Lexicon
 import SwiftUI
 
 /// Under the stock concentration in a calculator: the saved bottle in use, or a way to pick one.
-/// It never picks by itself, even when there is only one.
+/// It never picks by itself, even when there is only one. With no bottles saved it shows nothing,
+/// so the calculators stay as they are for someone who never saves one.
 struct BottleOffer: View {
     @Binding var form: CalculatorForm
     let lexicon: LabLexicon
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(LocationBook.self) private var book
+    @Environment(ProfileKeeper.self) private var profile
     @State private var isPicking = false
     @State private var adding: StockDraft?
-    private let text = StockText()
+
+    private var text: StockText { StockText(places: book.list) }
 
     var body: some View {
+        // Not even an empty stack, which would leave a gap in the form.
+        if form.bottle != nil || !shelf.items.isEmpty { offer }
+    }
+
+    private var offer: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let bottle = form.bottle {
                 inUse(bottle)
             } else if form.calculator == .antibiotic {
                 if let reagent = form.entries.choice { matches(reagent) }
-            } else if shelf.items.isEmpty {
-                addButton(name: "", title: Copy.text("stock.offer.first"))
             } else {
                 Button { isPicking = true } label: {
                     Label(Copy.text("stock.offer.pick"), systemImage: "hand.point.up.left.fill").frame(maxWidth: .infinity)
@@ -27,7 +34,7 @@ struct BottleOffer: View {
             }
         }
         .sheet(isPresented: $isPicking) { BottlePicker(lexicon: lexicon) { form.use($0) } }
-        .sheet(item: $adding) { draft in StockEditor(draft: draft) { form.use($0) } }
+        .sheet(item: $adding) { draft in StockEditor(draft: draft, saved: { form.use($0) }) }
         .sensoryFeedback(.selection, trigger: form.bottle)
     }
 
@@ -93,9 +100,9 @@ struct BottleOffer: View {
 
     private func addButton(name: String, title: String) -> some View {
         Button { adding = draft(named: name) } label: {
-            Label(title, systemImage: "plus").frame(maxWidth: .infinity)
+            Label(title, systemImage: "plus").font(.subheadline.weight(.semibold)).frame(minHeight: 44)
         }
-        .buttonStyle(InkButtonStyle())
+        .foregroundStyle(Look.accent)
     }
 
     /// Starts with whatever is already typed in the calculator.
@@ -103,7 +110,8 @@ struct BottleOffer: View {
         let line = form.lines.first { $0.field == form.calculator.stockField }
         return StockDraft(
             name: name, number: line.map { form.text($0.field) } ?? "",
-            unit: line.flatMap { form.unit($0) }.flatMap { LabelConcentration.Unit(rawValue: $0.symbol) })
+            unit: line.flatMap { form.unit($0) }.flatMap { LabelConcentration.Unit(rawValue: $0.symbol) },
+            initials: profile.profile.initials)
     }
 }
 
