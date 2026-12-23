@@ -529,6 +529,28 @@
         }
       }
     },
+    "look.loud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra excitement"
+          }
+        }
+      }
+    },
+    "look.loud.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many, MANY exclamation marks!!! Off keeps the jokes, in an indoor voice."
+          }
+        }
+      }
+    },
     "look.outfit": {
       "extractionState": "manual",
       "localizations": {

@@ -41,6 +41,7 @@ Fun by default. The joke comes from real lab life, never from generic cheer.
 - None of that in numbers, questions about values, errors, safety notes or the record.
 - No CAPS in a line that is said aloud, because a voice may spell the word out.
 - Each of these lines has a plain version in `Plain.xcstrings`, for when Jokes is off.
+- With Extra excitement off, `Calm` turns the punctuation and CAPS down and keeps the joke.
 - No greetings, praise or cheerleading: "Great job", "You're all set", "Let's get started"
 - No "I" or "we" from the app. The personality is in the lines, not a mascot.
 - No filler: "simply", "easily", "effortlessly", "smart", "unlock", "elevate", "journey",
