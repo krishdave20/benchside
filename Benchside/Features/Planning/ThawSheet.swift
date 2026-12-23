@@ -33,7 +33,7 @@ struct ThawSheet: View {
         } else if thaw.notice == .refused {
             ProblemLabel(text: Copy.text("thaw.refused"))
         } else {
-            Text(ThawText().status(thaw)).foregroundStyle(Look.faintInk)
+            Text(ThawReminderText().status(thaw)).foregroundStyle(Look.faintInk)
         }
     }
 
@@ -85,7 +85,7 @@ struct ThawSheet: View {
     }
 }
 
-@MainActor struct ThawText {
+@MainActor struct ThawReminderText {
     /// One line on where the reminder stands.
     func status(_ thaw: ThawBook) -> String {
         guard thaw.list.isOn else { return Copy.text("thaw.status.off") }
