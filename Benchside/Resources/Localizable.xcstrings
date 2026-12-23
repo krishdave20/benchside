@@ -651,28 +651,6 @@
         }
       }
     },
-    "empty.notebook.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The session log isn't built yet. Results stay on the Bench tab until the next one."
-          }
-        }
-      }
-    },
-    "empty.notebook.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shh! The plate is asleep."
-          }
-        }
-      }
-    },
     "empty.protocols.body" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -116,6 +116,31 @@ The home screen has two sides, and starting a bench session moves between them.
 - A session survives a locked phone or a closed app. If one looks forgotten, the app asks. It
   does not end a session by itself, and timers keep running after one ends.
 
+Built so far (23 December 2026):
+
+- **The record.** `Session` and `LogEntry` in Core. A session holds calculations, notes, timers,
+  protocol steps and single readings. Values stay typed with their unit and get a label, so search
+  can match "annealing temperature" to 58 °C. A correction keeps what the entry said before. Every
+  change is saved at once, and a session that was cut off is still running when the app opens again.
+- **Start and end.** Ending shows how long it took, what was done and which timers are still going.
+  After six quiet hours with no timer running, the Bench tab asks if you are still there. It offers
+  to end the session at the time of the last entry. Six hours is this app's own choice.
+- **Two sides of the Bench tab.** Out of the lab: Erlen, one button to start a session, and Tools.
+  In a session: the time so far, running timers, and three large buttons for Timer, Note and Tools.
+  One bar at the bottom of both has the microphone, typing and hands-free.
+- **Tools.** The calculators used last, then the rest in groups.
+- **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
+  for a question to ask, the end of the day, and words that were spoken. A note needs no session.
+- A calculation can name the saved bottle it used, for the compare screen later.
+
+Not yet:
+
+- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
+  have to call `SessionLog.add`.
+- Notes and timers by voice, protocol steps, photos and tubes in the record
+- Search, sharing, corrections and adding a note to a past session, on screen
+- Listening on every tab, and keeping the screen awake for the whole session
+
 ## About Erlen (asked for by the user, 22 December 2026)
 
 A fun page in Settings. The flask is front and center and does something silly when tapped, with

@@ -8,6 +8,7 @@ struct BenchsideApp: App {
     @State private var flow: VoiceFlow?
     @State private var voices: VoiceCatalog
     @State private var board: TimerBoard
+    @State private var log: SessionLog
     private let lexicon: LabLexicon?
 
     init() {
@@ -17,8 +18,11 @@ struct BenchsideApp: App {
         let voices = VoiceCatalog()
         _voices = State(initialValue: voices)
         _flow = State(initialValue: lexicon.map { Self.makeFlow(voices: voices, lexicon: $0) })
-        let store = (try? TimerStore.container()).map { TimerStore(container: $0) }
+        let store = (try? TimerStore.container(inMemory: Self.isForScreenshots)).map { TimerStore(container: $0) }
         _board = State(initialValue: TimerBoard(alerts: NotificationAlerts(), store: store))
+        _log = State(initialValue: SessionLog(
+            sessions: (try? ItemFile.sessions.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) },
+            notes: (try? ItemFile.notes.container(inMemory: Self.isForScreenshots)).map { ItemStore(container: $0) }))
         Self.useSerifTitles()
     }
 
@@ -26,10 +30,21 @@ struct BenchsideApp: App {
         WindowGroup {
             if let flow, let lexicon {
                 RootView(flow: flow, voices: voices, board: board, lexicon: lexicon)
+                    // Any screen under this one can write in the log without it being passed along.
+                    .environment(log)
             } else {
                 ContentUnavailableView(Copy.text("app.noVocabulary"), systemImage: "exclamationmark.triangle")
             }
         }
+    }
+
+    /// Screenshots start from an empty app and leave nothing behind.
+    private static var isForScreenshots: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "shot.memory")
+        #else
+        false
+        #endif
     }
 
     private static func makeFlow(voices: VoiceCatalog, lexicon: LabLexicon) -> VoiceFlow {
