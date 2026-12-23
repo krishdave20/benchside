@@ -128,7 +128,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your phone turns speech into text by itself. No account, and nothing gets sent anywhere. What you save is in the phone's own backup, if you make one."
+            "value": "Your phone turns speech into text by itself. No sign-in, and nothing gets sent anywhere. What you save is in the phone's own backup, if you make one."
           }
         }
       }

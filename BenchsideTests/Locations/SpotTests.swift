@@ -166,9 +166,9 @@ import Testing
 
 /// Rows exactly as the version before kinds and spots (b7968b8) wrote them.
 @MainActor struct OldLocationFileTests {
-    private let fridge = #"{"id":"0B0E3B1C-3C1B-4E0B-9D53-0A4D1C6F2A01","name":"Fridge","used":788000000}"#
-    private let box = #"{"id":"0B0E3B1C-3C1B-4E0B-9D53-0A4D1C6F2A02","name":"Box A","inside":"0B0E3B1C-3C1B-4E0B-9D53-0A4D1C6F2A01"}"#
-    private let bottle = #"{"concentration":{"number":50,"unit":"mg/mL"},"id":"0B0E3B1C-3C1B-4E0B-9D53-0A4D1C6F2A03","initials":"AT","location":"0B0E3B1C-3C1B-4E0B-9D53-0A4D1C6F2A02","made":{"day":20,"month":12,"year":2026},"name":"Kan","note":"door"}"#
+    private let fridge = #"{"name":"Fridge","used":788000000,"id":"5091BE2F-B6F0-44FA-8D67-00A9DE165AA7"}"#
+    private let box = #"{"name":"Box A","inside":"5091BE2F-B6F0-44FA-8D67-00A9DE165AA7","id":"F96BFB45-1ACA-4DE3-A262-BCB76AF6B61B"}"#
+    private let bottle = #"{"note":"door","location":"F96BFB45-1ACA-4DE3-A262-BCB76AF6B61B","concentration":{"unit":"mg\/mL","number":50},"id":"37CF6E7B-B061-4983-A739-F27F75732925","made":{"day":20,"month":12,"year":2026},"initials":"AT","name":"Kan"}"#
 
     private func load<Item: Codable & Identifiable & Sendable>(_ rows: [String], from file: ItemFile) throws -> SavedItems<Item>
     where Item.ID == UUID {

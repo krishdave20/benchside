@@ -115,7 +115,7 @@ struct SizeField: View {
         .accessibilityAddTraits(isPicked ? .isSelected : [])
     }
 
-    private func stepper(_ name: String, _ value: Int, _ limits: ClosedRange<Int>, set: @escaping (Int) -> Void) -> some View {
+    private func stepper(_ name: String, _ value: Int, _ limits: ClosedRange<Int>, set: @escaping @MainActor (Int) -> Void) -> some View {
         Stepper(value: Binding(get: { value }, set: set), in: limits) {
             Text("\(Copy.text(name)): \(value)").monospacedDigit()
         }
