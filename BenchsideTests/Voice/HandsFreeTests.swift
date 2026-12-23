@@ -176,6 +176,20 @@ import Testing
         await until { flow.activity == .waiting && listener.isOpen }
     }
 
+    @Test func theButtonsStillWork() async throws {
+        let flow = try makeFlow()
+        await startWaiting(flow)
+        await hear("Hey Benchside \(phrase)")
+        flow.confirm()
+        await until { isAnswered(flow) && flow.activity == .waiting }
+        #expect(flow.isHandsFree)
+        flow.submit(typed: phrase)
+        await until { isProposed(flow) }
+        flow.reject()
+        await until { if case .asking = flow.conversation.phase { true } else { false } }
+        #expect(flow.isHandsFree)
+    }
+
     /// A tap is the person holding the phone, so the short way still works.
     @Test func aTappedCommandKeepsTheTimeToSayNo() async throws {
         let flow = try makeFlow()

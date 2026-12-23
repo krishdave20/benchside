@@ -271,7 +271,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Concentration from A260"
+            "value": "DNA, RNA from A260"
           }
         }
       }
@@ -436,7 +436,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transformation efficiency"
+            "value": "Colonies per µg DNA"
           }
         }
       }

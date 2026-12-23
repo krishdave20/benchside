@@ -87,15 +87,15 @@ struct ListenView: View {
 
     private func targetHeight(in height: CGFloat) -> CGFloat {
         if isProposed { return max(72, height * (typeSize.isAccessibilitySize ? 0.1 : 0.13)) }
-        // Big when it is the only thing to do. Smaller once there are numbers to read.
-        switch flow.conversation.phase {
-        case .answered, .asking, .refused: return max(96, height * 0.17)
-        default: return max(140, height * (typeSize.isAccessibilitySize ? 0.24 : 0.34))
-        }
+        // Wide enough for a glove, but the calculators get most of the screen. Talking is one
+        // way to use the app, not the main one.
+        return max(96, height * 0.17)
     }
 
-    /// Out of the way while something is being read back or asked.
+    /// Out of the way while something is being read back or asked. Hands-free adds a way to use
+    /// the app and takes none away, so there the buttons stay, under whatever is going on.
     private var showsCalculators: Bool {
+        if flow.isHandsFree { return true }
         guard flow.activity == .still || flow.activity == .waiting else { return false }
         return switch flow.conversation.phase {
         case .idle, .answered, .notice, .notAvailable: true

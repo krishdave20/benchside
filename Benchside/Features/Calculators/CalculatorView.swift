@@ -27,7 +27,9 @@ struct CalculatorView: View {
                     ForEach(form.lines) { line in
                         FormLineView(line: line, form: $form, lexicon: lexicon, focus: $focus)
                     }
-                    buttons
+                    if form.isEmpty, let last {
+                        Button(Copy.text("calc.refill")) { form.refill(from: last) }.buttonStyle(InkButtonStyle())
+                    }
                 }
                 .sketchCard()
                 answer(outcome)
@@ -40,17 +42,18 @@ struct CalculatorView: View {
         .animation(reduceMotion ? nil : .snappy, value: form.lines.count)
         .navigationTitle(Copy.text("calc.name.\(form.calculator.rawValue)"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { keyboardBar }
+        .toolbar {
+            keyboardBar
+            ToolbarItem(placement: .topBarTrailing) {
+                if !form.isEmpty { Button(Copy.text("calc.clear")) { form.clear() } }
+            }
+        }
+        // The number pad covers the answer, so while it is up the answer also sits above it.
+        .safeAreaInset(edge: .bottom) {
+            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome)) }
+        }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
         .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
-    }
-
-    @ViewBuilder private var buttons: some View {
-        if form.isEmpty, let last {
-            Button(Copy.text("calc.refill")) { form.refill(from: last) }.buttonStyle(InkButtonStyle())
-        } else if !form.isEmpty {
-            Button(Copy.text("calc.clear")) { form.clear() }.buttonStyle(InkButtonStyle())
-        }
     }
 
     // MARK: Answer
@@ -64,7 +67,7 @@ struct CalculatorView: View {
             }
             .accessibilityElement(children: .combine)
         case .unreadable(let field):
-            problem(Copy.text("calc.unreadable", name(field)))
+            problem(unreadableText(field))
         case .refused(let error):
             problem(text.error(error))
         case .done(let record):
@@ -72,6 +75,12 @@ struct CalculatorView: View {
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
         }
+    }
+
+    private func unreadableText(_ field: Field) -> String { Copy.text("calc.unreadable", name(field)) }
+
+    private func unreadable(_ outcome: CalculatorForm.Outcome) -> String? {
+        if case .unreadable(let field) = outcome { unreadableText(field) } else { nil }
     }
 
     private func problem(_ message: String) -> some View {
