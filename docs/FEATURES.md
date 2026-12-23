@@ -125,7 +125,9 @@ This is for stocks only.
 - The initials fill in from the person's name and can be changed for each bottle. The name is optional
   and stays on the phone.
 - Bottles saved before this have neither, and the app never guesses them.
-- The date helps tell two bottles apart. The app does not say when something has expired.
+- The date helps tell two bottles apart. An expiry date can be added too, on a bottle
+  or a kit. Lists show it from 30 days before. The app gives the date and never says that a reagent is
+  still good or has gone bad.
 - Built: `CalendarDay`, `Profile` and `ProfileKeeper` in Core. Until Settings can show the name, the
   first initials typed on a bottle are remembered for the next one.
 
@@ -767,7 +769,7 @@ At the bench:
 Remembering for you:
 
 - **Kit setup.** *(built: My stocks, Kits)* Note "ethanol added" and the date when you open a kit. Erlen shows it next time.
-- **Expiry and thaw counts.** *(thaw counts built, on each bottle; expiry is not)* Tap a stock each time it is thawed. The person sets the limits, and
+- **Expiry and thaw counts.** *(both built, on each bottle; kits have an expiry date too)* Tap a stock each time it is thawed. The person sets the limits, and
   Erlen never says a reagent is still good.
 - **Monday catch-up.** Where you stopped, and what is still in the incubator.
 

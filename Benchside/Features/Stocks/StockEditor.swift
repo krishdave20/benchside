@@ -139,12 +139,17 @@ struct StockEditor: View {
                 .foregroundStyle(Tape.pen)
                 .sheet(isPresented: $isLooking) { WhereIsIt(name: draft.name, place: draft.place) }
             }
+            expires
             line("stock.note", .note, text: $draft.note, size: 22, hint: "stock.note.example").submitLabel(.done)
         }
     }
 
     private var made: some View {
-        TapeLine(title: Copy.text("stock.made")) { DayField(day: $draft.made, last: draft.lastDay()) }
+        TapeLine(title: Copy.text("stock.made")) { DayField(day: $draft.made, key: "stock.made", last: draft.lastDay()) }
+    }
+
+    private var expires: some View {
+        TapeLine(title: Copy.text("expiry.title")) { DayField(day: $draft.expires, key: "expiry.title") }
     }
 
     private var initials: some View {
@@ -199,40 +204,6 @@ private extension StockEditor.Entry {
         case .number: .initials
         case .initials: .note
         case .note: nil
-        }
-    }
-}
-
-/// A date that may be missing. An old bottle shows a button to add one, and never a guess.
-private struct DayField: View {
-    @Binding var day: CalendarDay?
-    let last: CalendarDay
-
-    var body: some View {
-        if let day {
-            HStack {
-                DatePicker(
-                    Copy.text("stock.made"), selection: Binding(get: { day.date() }, set: { self.day = CalendarDay($0) }),
-                    // Up to the end of the last day, because the picker works with moments.
-                    in: ...last.date().addingTimeInterval(11 * 3600), displayedComponents: .date
-                )
-                .labelsHidden()
-                .tint(Tape.pen)
-                // The tape is pale in dark mode too.
-                .environment(\.colorScheme, .light)
-                Spacer(minLength: 0)
-                Button { self.day = nil } label: {
-                    Image(systemName: "xmark").font(.subheadline.bold()).frame(width: 44, height: 44).contentShape(Rectangle())
-                }
-                .accessibilityLabel(Copy.text("stock.made.clear"))
-            }
-        } else {
-            Button { day = .today } label: {
-                Label(Copy.text("stock.made.add"), systemImage: "calendar").font(Tape.marker(20))
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .foregroundStyle(Tape.pen)
         }
     }
 }
