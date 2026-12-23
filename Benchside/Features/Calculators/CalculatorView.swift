@@ -6,9 +6,13 @@ import SwiftUI
 struct CalculatorView: View {
     let lexicon: LabLexicon
     @State private var form: CalculatorForm
+    @State private var kept = NotebookMark()
     @State private var waitingLine = Int.random(in: 1...3)
     @FocusState private var focus: Field?
     @Environment(ItemKeeper<Stock>.self) private var shelf
+    @Environment(ItemKeeper<Pipette>.self) private var rack
+    @Environment(ItemKeeper<Tube>.self) private var tubes
+    @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let last: CalculatorForm.Entries?
@@ -48,16 +52,19 @@ struct CalculatorView: View {
         .toolbar {
             keyboardBar
             ToolbarItem(placement: .topBarTrailing) {
-                if !form.isEmpty { Button(Copy.text("calc.clear")) { form.clear() } }
+                if !form.isEmpty { Button(Copy.text("calc.clear"), action: clear) }
             }
         }
         // The number pad covers the answer, so while it is up the answer also sits above it.
         .safeAreaInset(edge: .bottom) {
-            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle) }
+            if focus != nil { CalculatorPeek(outcome: outcome, unreadable: unreadable(outcome), bottle: form.bottle, kit: kit) }
         }
         .sensoryFeedback(.success, trigger: isDone(outcome)) { _, done in done }
+        .recordsAnswer(form.logged(outcome), isTyping: focus != nil, kept: $kept)
         .onDisappear { if isDone(form.outcome(lexicon: lexicon)) { form.save() } }
     }
+
+    private var kit: BenchKit { BenchKit(pipettes: rack.items, tubes: tubes.items) }
 
     // MARK: Answer
 
@@ -74,10 +81,17 @@ struct CalculatorView: View {
         case .refused(let error):
             problem(text.error(error))
         case .done(let record):
-            RecordView(record: record, reagent: reagent)
+            RecordView(record: record, reagent: form.reagent, kit: kit)
                 .sketchCard()
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
+            if let answer = form.logged(outcome) { KeepLine(answer: answer, kept: $kept) }
         }
+    }
+
+    /// Whoever clears an answer to start the next one is finished with it.
+    private func clear() {
+        kept.finish(form.logged(form.outcome(lexicon: lexicon)), in: log)
+        form.clear()
     }
 
     private func unreadableText(_ field: Field) -> String { Copy.text("calc.unreadable", name(field)) }
@@ -92,8 +106,6 @@ struct CalculatorView: View {
             .symbolRenderingMode(.multicolor)
             .sketchCard()
     }
-
-    private var reagent: String? { form.calculator == .antibiotic ? form.entries.choice : form.bottle?.name }
 
     private func name(_ field: Field) -> String {
         form.lines.first { $0.field == field }?.label.map { Copy.text($0) } ?? text.name(field)

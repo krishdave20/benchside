@@ -161,8 +161,8 @@ minutes: ideas, worries, tomorrow's plan, something they forgot to write down.
 This comes before anything else on the list. Voice is a shortcut for when your hands are
 full. It is never the only way to do something.
 
-1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting, a
-   digest and a master mix still need forms, because they take a sequence or a list.
+1. **Everything works by touch.** Timers and 21 calculators do now. Primer melting and
+   a digest still need forms, because they take a sequence or a list.
    Protocols have a library, an editor and a screen to follow.
 2. **Hear lab words correctly.** On iOS 26 and later, two of Apple's on-device models listen
    together, and the parser picks the guess that makes sense. Two good guesses that disagree
@@ -241,6 +241,8 @@ Then:
   pipetting. It shares its grid with number 2.
 - **Master mix that checks itself.** Enter the reactions once, choose the extra volume, and tick
   off each reagent as it goes in. This is also the missing master mix form.
+  - Built, on the Tools page. There is one mix at a time, saved as it is typed. A reagent whose amount
+    changes after it went in loses its tick and says how much is already in the tube.
 - **Snap the label.** Photograph a tube or bottle and read its name and concentration on the
   phone. It fills in the form, and the person checks it before it is used.
 - **Rescue mode.** "I forgot the ligase" finds your own notes from the last time it happened. It
@@ -362,6 +364,9 @@ Built so far (23 December 2026):
 - **Notebook tab.** Past sessions and notes, to open and read. There is one kind of note, with tags
   for a question to ask, the end of the day, and words that were spoken. A note needs no session.
 - A calculation can name the saved bottle it used, for the compare screen later.
+- **Calculations by touch.** A finished answer goes into the session by itself. It is finished when
+  the number pad is away and it has stood for three seconds, or when it is cleared or its page is
+  left. Outside a session a "Keep this" button puts it with the loose notes.
 - **Change and delete.** Any note, entry or session can be deleted, by a swipe or from a menu. An
   entry goes at once, with Undo for a few seconds. A whole session asks first and says how many
   entries go with it. The file is changed at once, so closing the app makes it final. Deleting an
@@ -370,8 +375,6 @@ Built so far (23 December 2026):
 
 Not yet:
 
-- Calculations done by touch are not recorded. Spoken and typed ones are. The calculator screens
-  have to call `SessionLog.add`.
 - Notes and timers by voice, photos and tubes in the record
 - Search, sharing and adding a note to a past session, on screen
 - Listening on every tab, and keeping the screen awake for the whole session
@@ -509,6 +512,8 @@ protocols exist.
 2. **Printed protocols.** Photograph the page taped above the bench, and Erlen turns it into steps.
    The person checks every step against the photo before the first run. Numbers and units are
    copied as printed, and anything unclear is marked and asked about.
+   - Later. The user put camera features off on 23 December 2026. A first version is parked on the
+     branch `claude/printed-protocols` and is not in the app.
 3. **Same as last time.** Repeat a past session with its protocol, volumes and timers, then change
    what is different. It shows what it copied before starting.
    - Built (23 December 2026), from a protocol's page and from a past session that has steps of a
@@ -567,8 +572,13 @@ Catching mistakes:
   well, or the volumes add up to more than the tube holds. It uses the pipette ranges and tube
   sizes the person entered, and says nothing when it has none. It never blocks a result or
   changes a number.
+  - Built: it compares with the largest tube size entered, since nobody has said which one is in use.
+    Plates and culture vessels are left out, because what goes in them is not one tube.
 - **Pipette picker.** Enter your pipettes and their ranges once, and each volume names the one to
   use. If two fit, it says both.
+  - Built: a page to enter them, with an optional name and plunger color. The color is only ever the
+    one the person picked, since codes differ between makers and labs. Its name is always written out.
+    An old record in the Notebook does not name a pipette.
 - **Balance the rotor.** Enter the rotor's places and how many tubes you have, and see where they
   go. If they cannot balance, it says to add a balance tube of equal mass. Check the layouts by
   hand, and point to the rotor's manual.
