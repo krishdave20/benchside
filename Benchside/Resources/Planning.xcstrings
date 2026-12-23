@@ -683,6 +683,127 @@
         }
       }
     },
+    "say.break.about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have about %1$@. Then: %2$@."
+          }
+        }
+      }
+    },
+    "say.break.left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %1$@. Then: %2$@."
+          }
+        }
+      }
+    },
+    "say.break.now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This needs you now: %@."
+          }
+        }
+      }
+    },
+    "say.break.uncounted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not counted: %@."
+          }
+        }
+      }
+    },
+    "say.leaving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your list. %@."
+          }
+        }
+      }
+    },
+    "say.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still open from before: %@."
+          }
+        }
+      }
+    },
+    "say.ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %1$@. %2$@"
+          }
+        }
+      }
+    },
+    "say.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still going: %@."
+          }
+        }
+      }
+    },
+    "say.running.until": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ until %2$@"
+          }
+        }
+      }
+    },
+    "say.starts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is planned for %2$@."
+          }
+        }
+      }
+    },
+    "say.today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On for today: %@."
+          }
+        }
+      }
+    },
     "thaw.add": {
       "extractionState": "manual",
       "localizations": {

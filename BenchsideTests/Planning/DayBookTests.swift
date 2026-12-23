@@ -237,4 +237,72 @@ import Testing
         book.move(id, to: nil)
         #expect(prep(book).groups.first?.first?.at == 3000)
     }
+
+    // MARK: Things to say
+
+    private func cues(_ book: DayBook, session: Session? = nil, last: Session? = nil, list: LeavingList = .init()) -> [DayCue] {
+        book.cues(
+            session: session, last: last, timers: TimerSet(runs: Array(timers.runs.values)), leaving: list, leads: ten, at: clock.now)
+    }
+
+    @Test func comingInSaysWhatIsOnAndWhatIsOpen() throws {
+        let book = book()
+        #expect(cues(book, session: Session(startedAt: F.start)).isEmpty)
+        book.change { $0.toggle(tea); $0.toggle(toast) }
+        _ = try book.start(toast)
+        let session = Session(startedAt: F.at(60))
+        clock.now = F.at(120)
+        let cue = try #require(cues(book, session: session).first)
+        #expect(cue.kind == .wayIn(planned: ["Tea"], open: ["Toast"]))
+        #expect(cue.due == F.at(60) && cue.expires == F.at(660))
+        clock.now = F.at(180)
+        #expect(cues(book, session: session).first?.id == cue.id)
+        // Planned for another day.
+        book.change { $0.startsAt = F.at(2 * 86_400) }
+        #expect(cues(book, session: session).first?.kind == .wayIn(planned: [], open: ["Toast"]))
+    }
+
+    @Test func leavingSaysWhatIsGoingAndThenTheList() throws {
+        let book = book()
+        var session = Session(startedAt: F.start)
+        try session.end(at: F.at(600))
+        clock.now = F.at(610)
+        #expect(cues(book, last: session).isEmpty)
+        var list = LeavingList()
+        list.add("Kettle off")
+        #expect(cues(book, last: session, list: list).map(\.kind) == [.headingOut([], list: ["Kettle off"])])
+        _ = try timers.start(name: "Oven", program: F.minutes(5))
+        guard case .headingOut(let ends, _)? = cues(book, last: session, list: list).first?.kind else { Issue.record(); return }
+        #expect(ends.count == 1)
+        // Someone back at the bench is not on the way out.
+        #expect(cues(book, session: Session(startedAt: F.at(605)), last: session, list: list).isEmpty)
+    }
+
+    @Test func onlyATimeOfItsOwnIsAnnounced() throws {
+        let bread = try bake([oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        // It could begin at any moment, so there is no moment to announce.
+        #expect(cues(book).isEmpty)
+        book.change { $0.items[0].notBefore = F.at(3600) }
+        let all = cues(book)
+        #expect(all.count == 2)
+        let ids = Set(all.map(\.id))
+        let ready = try #require(all.first { if case .ready = $0.kind { true } else { false } })
+        #expect(abs(ready.due.timeIntervalSince(F.at(3000))) <= 60)
+        clock.now = F.at(1500)
+        #expect(Set(cues(book).map(\.id)) == ids)
+        // Moving it makes it news again.
+        book.change { $0.items[0].notBefore = F.at(7200) }
+        #expect(Set(cues(book).map(\.id)).isDisjoint(with: ids))
+    }
+
+    @Test func aRunUnderWaySpeaksForItself() throws {
+        let bread = try bake([ProtocolStep(name: "Rise", timer: F.minutes(60)), oven()])
+        let book = book()
+        book.change { $0.toggle(bread) }
+        let run = try #require(try book.start(bread))
+        try desk.startTimer(run)
+        #expect(cues(book).isEmpty)
+    }
 }
