@@ -22,7 +22,7 @@ enum SavedSettings {
         // What was picked last, hidden or turned down
         "habits", "habitsOff", "recentCalculators", "benchPins", "place.lastSize", "stock.order", "notesOrder", "sessionsOrder",
         "starters.hidden", "leaving.declined",
-        "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession",
+        "week.catchUp.putAway", "protocol.timer.startsWithStep", "handsFreeFromSession", "sessionEar",
     ]
 
     /// Names that end in what they are for, such as `calculator.dilution`.
@@ -36,7 +36,9 @@ enum SavedSettings {
     ///
     /// The `EventLink` in a lab meeting does stay in the backup. It also has the name the calendar's
     /// server gave the event, which is the same on every phone. Where nothing fits, it does nothing.
-    static let leftOut: Set<String> = ["backup.lastSaved", "calendars.on", "calendars.ticked", "calendars.leftOut"]
+    ///
+    /// A mute belongs to the session that is running on this phone.
+    static let leftOut: Set<String> = ["backup.lastSaved", "sessionMuted", "calendars.on", "calendars.ticked", "calendars.leftOut"]
 
     /// For taking screenshots and pictures, from the launch and never saved.
     static let leftOutFamilies = ["shot.", "ERLEN_"]

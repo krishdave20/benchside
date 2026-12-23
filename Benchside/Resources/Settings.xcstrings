@@ -1486,6 +1486,28 @@
         }
       }
     },
+    "news.hearsYou": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hey Erlen on every tab"
+          }
+        }
+      }
+    },
+    "news.hearsYou.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During a session you can say \"Hey Erlen\" from any tab. A line at the bottom shows when the microphone is on, with a button to mute it. The screen stays on until the session ends."
+          }
+        }
+      }
+    },
     "news.kits": {
       "extractionState": "manual",
       "localizations": {

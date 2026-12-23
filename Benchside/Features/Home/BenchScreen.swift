@@ -7,6 +7,8 @@ struct BenchScreen: View {
     let flow: VoiceFlow
     let lexicon: LabLexicon
     let board: TimerBoard
+    /// Whether this page itself shows, and not another tab or a page opened from here.
+    var isInFront: Binding<Bool> = .constant(true)
     let open: (AppTab) -> Void
     @State private var path = NavigationPath()
     @State private var wrapUp: WrapUpView.Stage?
@@ -15,8 +17,6 @@ struct BenchScreen: View {
     @State private var pinned: Pin?
     /// Numbers the results on this page, the way figures are numbered in a paper.
     @State private var figure = 0
-    /// So that ending a session turns off only what starting it turned on.
-    @AppStorage("handsFreeFromSession") private var isFromSession = false
     @Environment(SessionLog.self) private var log
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -86,19 +86,10 @@ struct BenchScreen: View {
         .foregroundStyle(Look.ink)
         .background { PageBackground() }
         .animation(reduceMotion ? nil : .snappy, value: log.isInSession)
-        .modifier(ListeningHere(flow: flow, place: .bench))
+        .onAppear { isInFront.wrappedValue = true }
+        .onDisappear { isInFront.wrappedValue = false }
         .onChange(of: flow.conversation.phase) { _, phase in
             if case .answered = phase { figure += 1 }
-        }
-        // At the bench Erlen listens for its name from the start. The ear button turns that off.
-        .onChange(of: log.isInSession) { _, started in
-            if started {
-                isFromSession = !flow.isHandsFree
-                flow.setHandsFree(true)
-            } else if isFromSession {
-                isFromSession = false
-                flow.setHandsFree(false)
-            }
         }
         .buzzes(.start, trigger: log.isInSession) { _, started in started }
     }

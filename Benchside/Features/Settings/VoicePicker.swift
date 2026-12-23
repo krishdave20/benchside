@@ -6,6 +6,7 @@ struct VoicePicker: View {
     let voices: VoiceCatalog
     @State private var reader: SpeechReader
     @State private var preview: Task<Void, Never>?
+    @Environment(VoiceFlow.self) private var flow: VoiceFlow?
 
     init(voices: VoiceCatalog) {
         self.voices = voices
@@ -14,6 +15,7 @@ struct VoicePicker: View {
 
     var body: some View {
         SettingsScroll(title: "settings.voice") {
+            ListeningChoice()
             SpeaksUpChoice()
             if voices.options.isEmpty {
                 Text(Copy.text("voice.none")).sketchCard()
@@ -27,7 +29,12 @@ struct VoicePicker: View {
             }
         }
         .task { await voices.refresh() }
-        .onDisappear { stop() }
+        // The samples use the sound, so nothing may listen while this page is open.
+        .onAppear { flow?.setHeld(true) }
+        .onDisappear {
+            stop()
+            flow?.setHeld(false)
+        }
     }
 
     private struct Choice: Identifiable {

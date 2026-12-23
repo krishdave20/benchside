@@ -20,8 +20,11 @@ struct BenchBar: View {
                 mic
                 side(
                     "bar.wakeName", symbol: flow.isHandsFree ? "ear.fill" : "ear",
-                    caption: Copy.text("bar.handsFree", handsFree), isOn: flow.isHandsFree
-                ) { flow.setHandsFree(!flow.isHandsFree) }
+                    caption: Copy.text("bar.handsFree", handsFree), isOn: flow.isHandsFree && !flow.isMuted
+                ) {
+                    // Muted on another tab: the first tap here takes that back.
+                    if flow.isMuted { flow.setMuted(false) } else { flow.setHandsFree(!flow.isHandsFree) }
+                }
                 .accessibilityValue(handsFree)
                 .accessibilityAddTraits(.isToggle)
             }
@@ -33,6 +36,7 @@ struct BenchBar: View {
     /// "On" only while that is true.
     private var handsFree: String {
         guard flow.isHandsFree else { return Copy.text("bar.off") }
+        if flow.isMuted { return Copy.text("bar.muted") }
         return Copy.text(flow.activity == .still ? "bar.paused" : "bar.on")
     }
 
