@@ -49,7 +49,9 @@ struct Conversation {
     /// What was done, in words.
     struct Reply: Equatable {
         let text: String
-        let spoken: String
+        var spoken: String
+        /// The parts of a long answer still to be said, for "go on". All of it is on screen.
+        var rest: [String] = []
         /// What a "yes" right after this would do, such as starting the timer it offered.
         var offer: Intent?
 
@@ -97,7 +99,13 @@ struct Conversation {
 
     let parser: IntentParser
     /// Changed only here and in `ThingStep.swift`.
-    var phase: Phase = .idle
+    var phase: Phase = .idle {
+        didSet { if !isWaiting, !isReady { isReplacing = false } }
+    }
+    /// The timer or note that came after the last calculation. "No, fifteen" is about that one.
+    var lastDone: LastDone?
+    /// What waits for an answer takes the place of `lastDone`.
+    var isReplacing = false
     /// The last calculation that was done. "Make that eighty" and "same again" refer to it.
     private(set) var last: CalculationRequest?
     /// The phase is `ready` because of a yes, so nobody has to ask again.
@@ -114,6 +122,7 @@ struct Conversation {
         if case .thing = phase { return confirmThing() }
         guard case .proposed(let proposal) = phase else { return }
         last = proposal.request
+        lastDone = nil
         phase = .answered(Answer(request: proposal.request, record: proposal.record))
     }
 
@@ -263,6 +272,8 @@ struct Conversation {
         // With nothing to say again, "repeat" is about the step on screen.
         case .repeatStep where phase != .idle: return .repeatAloud
         case .confirm, .reject: phase = .idle
+        case .gotIt where !isWaiting: phase = .idle
+        case .goOn where !isWaiting: goOn()
         default:
             if isWaiting {
                 markUnclear()
@@ -289,6 +300,8 @@ struct Conversation {
         default: false
         }
     }
+
+    private var isReady: Bool { if case .ready = phase { true } else { false } }
 
     private var isWaitingToAct: Bool {
         switch phase {
@@ -321,6 +334,7 @@ struct Conversation {
     }
 
     private mutating func start(_ parsed: ParsedIntent) {
+        isReplacing = false
         switch parsed.intent {
         case .calculate(let request): propose(request, parsed.issues)
         case .repeatCalculation(let volume):
@@ -368,9 +382,15 @@ struct Conversation {
             timer = name
         default: return false
         }
-        let parsed = parser.parse("set a timer for \(transcript)")
-        guard parsed.confidence == .high, case .startNamedTimer(nil, let duration?) = parsed.intent else { return false }
-        phase = .ready(.startNamedTimer(name: timer, duration: duration))
+        if let time = time(in: transcript) {
+            phase = .ready(.startNamedTimer(name: timer, duration: time))
+            return true
+        }
+        // "No, fifteen", about a time that was read back.
+        guard case .suggested(let suggestion) = phase, case .startNamedTimer(_, let old?) = suggestion.intent,
+            let time = time(in: transcript, like: old)
+        else { return false }
+        phase = .suggested(Suggestion(intent: .startNamedTimer(name: timer, duration: time), issues: [.assumedCorrection]))
         return true
     }
 
@@ -446,7 +466,9 @@ struct Conversation {
             if answer(question, with: text) { return }
             target = (question.request, question.issues)
         case .refused(let request, _): target = (request, [])
-        default: target = last.map { ($0, []) }
+        default:
+            if replaceLastDone(with: text) { return }
+            target = last.map { ($0, []) }
         }
         guard let target else { return phase = .notice(.nothingToCorrect) }
         guard let request = parser.correct(target.request, with: text) else {

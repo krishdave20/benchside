@@ -45,21 +45,31 @@ extension VoiceFlow {
     }
 
     private func carryOut(_ intent: Intent) {
+        // The old one goes only once the new one is there.
+        let replaced = conversation.isReplacing ? replaceable : nil
         switch guide?.carryOut(intent, isAgreed: conversation.isAgreed) {
         case .said(let reply, let takeBack):
             undo = takeBack
             conversation.finish(reply)
+            conversation.remember(intent, canReplace: false)
+            _ = replaced?()
         case .ask(let command): conversation.askFirst(command)
         case .open(let request): conversation.phase = .thing(.plan(request))
         case nil:
-            undo = nil
-            conversation.finish(carryOut?(intent))
+            let reply = carryOut?(intent)
+            undo = reply == nil ? nil : takeBackLast?()
+            conversation.finish(reply)
+            guard reply != nil else { return }
+            conversation.remember(intent, canReplace: undo != nil)
+            if let undo { replaceable = undo }
+            _ = replaced?()
         }
     }
 
     private func takeBack() {
         if let undo {
             self.undo = nil
+            conversation.lastDone = nil
             conversation.finish(undo())
         } else if case .ask(let command) = guide?.undo() {
             // The step may have been marked by a tap long ago, so this asks.

@@ -35,6 +35,10 @@ enum RunCommand: String, Codable, Sendable, CaseIterable {
     case finishRun
     /// "Not now": no more speaking up in this session.
     case quiet
+    /// "Got it": heard, and nothing else to do.
+    case gotIt
+    /// The next part of a long answer. With none left it means `resume`.
+    case goOn
     /// The tally counter: add one, or take the last action back.
     case count, undo
     case whereWasI, whatsNext, holdPlace, lastEntry, finishTime, wentWrong

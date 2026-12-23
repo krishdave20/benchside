@@ -11,6 +11,8 @@ import Foundation
     private let pickLine: () -> Int
     private let intents = IntentText()
     private let timers = TimerText()
+    /// Takes back the timer or note that was just made.
+    private(set) var takeBack: (@MainActor () -> Conversation.Reply)?
 
     init(
         board: TimerBoard, log: SessionLog, now: @escaping () -> Date = { .now },
@@ -24,22 +26,32 @@ import Foundation
 
     /// Nil if this is not something it can do. The app then says so.
     func carryOut(_ intent: Intent) -> Conversation.Reply? {
+        takeBack = nil
         switch intent {
         case .startNamedTimer(let name, let duration?):
-            guard (try? board.start(name: name, duration: duration)) != nil else { return nil }
+            guard let id = try? board.start(name: name, duration: duration) else { return nil }
+            takeBack = { [self] in remove(id) }
             return started(name.map { timers.name($0) }, screen(duration), spoken(duration))
         case .startTimer(let program):
-            guard (try? board.start(name: nil, program: program)) != nil else { return nil }
+            guard let id = try? board.start(name: nil, program: program) else { return nil }
+            takeBack = { [self] in remove(id) }
             return .init(intents.understood(intent), spoken: Copy.text("said.program"), warning: warning)
         case .timeLeft(let name): return about(name) { self.timeLeft($0) }
         case .stopTimer(let name): return about(name) { self.pause($0) }
         case .command(.pause): return about(nil) { self.pause($0) }
         case .command(.resume): return resume()
         case .note(let text):
-            guard log.addNote(text) else { return nil }
+            guard let id = log.writeNote(text) else { return nil }
+            takeBack = { [log] in .init(Copy.text(log.remove(id) ? "kept.undone" : "kept.changed")) }
             return .init(Copy.text(log.isNotSaved ? "said.note.notSaved" : "said.note", text))
         default: return nil
         }
+    }
+
+    private func remove(_ id: TimerRun.ID) -> Conversation.Reply {
+        guard board.timers[id] != nil else { return .init(Copy.text("kept.changed")) }
+        board.remove(id)
+        return .init(Copy.text("kept.undone"))
     }
 
     private func started(_ name: String?, _ screen: String, _ spoken: String) -> Conversation.Reply {

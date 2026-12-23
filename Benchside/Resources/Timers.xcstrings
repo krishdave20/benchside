@@ -474,6 +474,17 @@
         }
       }
     },
+    "said.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say \"go on\" for the rest."
+          }
+        }
+      }
+    },
     "said.noEnd": {
       "extractionState": "manual",
       "localizations": {
